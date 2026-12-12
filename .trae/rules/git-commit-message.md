@@ -5,6 +5,12 @@ scene: git_message
 
 # Git Conventions Guidelines 🔄
 
+## Never Auto-Commit
+
+This project requires human review before committing. **Do NOT run `git commit` automatically**, even after large batch changes or when the task appears complete. Always present the diff summary and wait for explicit user approval to commit.
+
+Only commit when the user explicitly says "commit" or similar unambiguous approval. Do not interpret task completion, test passing, or the user's silence as commit consent.
+
 ## Commit Message Format
 
 All commit messages MUST follow the [Conventional Commits](mdc:https:/www.conventionalcommits.org) specification:
@@ -47,8 +53,8 @@ The scope MUST be enclosed in parentheses and specify the name of the affected r
 
 - Use the imperative, present tense: "change" not "changed" nor "changes"
 - Don't capitalize the first word of the description
-- Keep proper nouns and brands capitalized correctly (e.g., Google, OAuth2, Windows)
-- Use the correct letter case for acronyms (e.g., URL, ORM, OAuth2)
+- Keep proper nouns and brands capitalized correctly (e.g., Google, DocBlock, Windows)
+- Use the correct letter case for acronyms (e.g., URL, ORM, OAuth2, PHPDoc)
 - No dot (.) at the end
 - Write in English
 
@@ -74,6 +80,7 @@ To mark a BREAKING CHANGE:
 - `chore: update dependencies and bump npm package version`
 - `refactor(application)!: rename parse_attrs to parseAttrs`
 - `refactor(application): rename $xmlrpc to $xmlRpc` (NOT a breaking change, internal variable only)
+- `docs(system): update DocBlock @package annotations for ORM classes`
 
 Breaking change using footer:
 
