@@ -1,8 +1,10 @@
 <?php
 
 /**
- * A version of the stock PHPUnit testcase that includes some extra helpers
- * and default settings
+ * A version of the stock PHPUnit testcase that includes some extra helpers and default settings.
+ *
+ * @package    Kohana/UnitTest
+ * @category   Base
  */
 abstract class Kohana_Unittest_TestCase extends PHPUnit\Framework\DOMTestCase
 {

@@ -3,8 +3,10 @@
 use PHPUnit\Framework\TestResult;
 
 /**
- * A version of the stock PHPUnit testsuite that supports whitelisting and
- * blacklisting for code coverage filter
+ * A version of the stock PHPUnit testsuite that supports whitelisting and blacklisting for code coverage filter.
+ *
+ * @package    Kohana/UnitTest
+ * @category   Base
  */
 abstract class Kohana_Unittest_TestSuite extends PHPUnit\Framework\TestSuite
 {
