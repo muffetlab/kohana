@@ -20,6 +20,11 @@ class Request implements HTTP\Request
     public static $user_agent = '';
 
     /**
+     * @var  string  Namespace root for application controllers
+     */
+    public static $baseClass = 'App\\Controller';
+
+    /**
      * @var  string  client IP address
      */
     public static $client_ip = '0.0.0.0';

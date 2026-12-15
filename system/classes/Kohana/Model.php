@@ -23,8 +23,11 @@ abstract class Model
      */
     public static function factory(string $name): Model
     {
-        // Add the model prefix
-        $class = 'App\\Model\\' . $name;
+        $class = Kohana::resolveClass(str_replace('_', '\\', $name), ['App\\Model', 'Kohana\\Model']);
+
+        if ($class === null) {
+            throw new \Kohana\Exception('Model :name was not found', [':name' => $name]);
+        }
 
         return new $class;
     }

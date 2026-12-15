@@ -43,8 +43,11 @@ class ORM extends \Kohana\Model implements \Serializable
      */
     public static function factory(string $name, $id = null): \Kohana\Model
     {
-        // Set class name
-        $model = 'Model_' . $name;
+        $model = Kohana::resolveClass(str_replace('_', '\\', $name), ['App\\Model', 'Kohana\\Model']);
+
+        if ($model === null) {
+            throw new \Kohana\Exception('Model :name was not found', [':name' => $name]);
+        }
 
         return new $model($id);
     }

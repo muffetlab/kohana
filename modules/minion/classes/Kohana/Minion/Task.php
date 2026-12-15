@@ -20,6 +20,12 @@ abstract class Task
     public static $task_separator = ':';
 
     /**
+     * Namespace root for application tasks
+     * @var string
+     */
+    public static $taskNamespace = 'App\\Task';
+
+    /**
      * Converts a task (e.g. db:migrate to a namespace-relative class name)
      *
      * @param string $task Task name
@@ -47,7 +53,7 @@ abstract class Task
             $class = get_class($class);
         }
 
-        foreach (['App\\Task\\', 'Kohana\\Task\\'] as $prefix) {
+        foreach ([Task::$taskNamespace . '\\', 'Kohana\\Task\\'] as $prefix) {
             if (strpos($class, $prefix) === 0) {
                 $class = substr($class, strlen($prefix));
                 break;
@@ -77,14 +83,7 @@ abstract class Task
         }
 
         $name = Task::convert_task_to_class_name($task);
-        $class = null;
-
-        foreach (['App\\Task\\', 'Kohana\\Task\\'] as $root) {
-            if (class_exists($root . $name)) {
-                $class = $root . $name;
-                break;
-            }
-        }
+        $class = \Kohana\Kohana::resolveClass($name, [Task::$taskNamespace, 'Kohana\\Task']);
 
         if ($class === null) {
             throw new Exception\InvalidTask("Task ':task' is not a valid minion task", [':task' => $name]);

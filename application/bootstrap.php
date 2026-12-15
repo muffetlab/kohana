@@ -6,13 +6,15 @@ use Kohana\HTTP;
 use Kohana\I18n;
 use Kohana\Kohana;
 use Kohana\Log\File as LogFile;
+use Kohana\Request;
 use Kohana\Route;
 
 // Register the Composer autoloader
 $loader = require DOCROOT . '../vendor/autoload.php';
 
+Kohana::$loader = $loader;
+
 // -- Environment setup --------------------------------------------------------
-// Composer handles class loading; the fallback registered below is transitional.
 
 /**
  * Set the default time zone.
@@ -29,18 +31,6 @@ date_default_timezone_set('America/Chicago');
  * @link https://www.php.net/function.setlocale
  */
 setlocale(LC_ALL, 'en_US.utf-8');
-
-/**
- * Enable the Kohana autoloader.
- *
- * @link https://kohana.top/guide/using.autoloading
- * @link https://www.php.net/function.spl-autoload-register
- */
-spl_autoload_register([Kohana::class, 'auto_load']);
-
-// The Composer class loader is held in a single place; assign after the fallback is registered and treat it as
-// read-only afterward.
-Kohana::$loader = $loader;
 
 /**
  * Enable the Kohana autoloader for unserialization.
@@ -97,6 +87,11 @@ if (isset($_SERVER['KOHANA_ENV'])) {
 Kohana::init([
     'base_url' => '/kohana/',
 ]);
+
+/**
+ * Set the namespace root for application controllers.
+ */
+Request::$baseClass = 'App\\Controller';
 
 /**
  * Attach the file writer to logging. Multiple writers are supported.

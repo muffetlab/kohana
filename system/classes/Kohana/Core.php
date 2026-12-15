@@ -345,9 +345,6 @@ class Core
     public static function deinit()
     {
         if (Kohana::$_init) {
-            // Removed the autoloader
-            spl_autoload_unregister([\Kohana\Kohana::class, 'auto_load']);
-
             if (Kohana::$errors) {
                 // Go back to the previous error handler
                 restore_error_handler();
@@ -445,57 +442,6 @@ class Core
         }
 
         return $value;
-    }
-
-    /**
-     * Provides autoloading support of classes that follow Kohana's [class
-     * naming conventions](kohana/conventions#class-names-and-file-location).
-     * See [Loading Classes](kohana/autoloading) for more information.
-     *
-     *     // Loads classes/My/Class/Name.php
-     *     Kohana::auto_load('My_Class_Name');
-     *
-     * or with a custom directory:
-     *
-     *     // Loads vendor/My/Class/Name.php
-     *     Kohana::auto_load('My_Class_Name', 'vendor');
-     *
-     * You should never have to call this function, as simply calling a class
-     * will cause it to be called.
-     *
-     * This function must be enabled as an autoloader in the bootstrap:
-     *
-     *     spl_autoload_register(['Kohana', 'auto_load']);
-     *
-     * @param string $class Class name
-     * @param string $directory Directory to load from
-     * @return  bool
-     */
-    public static function auto_load(string $class, string $directory = 'classes'): bool
-    {
-        // Transform the class name according to PSR-0
-        $class = ltrim($class, '\\');
-        $file = '';
-        $namespace = '';
-
-        if ($last_namespace_position = strripos($class, '\\')) {
-            $namespace = substr($class, 0, $last_namespace_position);
-            $class = substr($class, $last_namespace_position + 1);
-            $file = str_replace('\\', DIRECTORY_SEPARATOR, $namespace) . DIRECTORY_SEPARATOR;
-        }
-
-        $file .= str_replace('_', DIRECTORY_SEPARATOR, $class);
-
-        if ($path = Kohana::find_file($directory, $file)) {
-            // Load the class file
-            require $path;
-
-            // Class has been found
-            return true;
-        }
-
-        // Class is not in the filesystem
-        return false;
     }
 
     /**
@@ -787,6 +733,31 @@ class Core
         ksort($found);
 
         return $found;
+    }
+
+    /**
+     * Resolves a namespace-relative class name against an ordered list of roots.
+     *
+     * The first root declaring the class wins. Only class existence is probed; instantiation and domain exceptions
+     * belong to the calling factory.
+     *
+     * @param string $name Namespace-relative class name
+     * @param array $roots Ordered namespace roots
+     * @return string|null First matching FQCN, or null
+     */
+    public static function resolveClass(string $name, array $roots): ?string
+    {
+        $name = str_replace('/', '\\', trim($name, '\\/'));
+
+        foreach ($roots as $root) {
+            $class = rtrim($root, '\\') . '\\' . $name;
+
+            if (class_exists($class)) {
+                return $class;
+            }
+        }
+
+        return null;
     }
 
     /**
