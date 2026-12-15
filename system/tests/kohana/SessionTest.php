@@ -24,10 +24,10 @@ class Kohana_SessionTest extends Unittest_TestCase
      * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
-    public function getMockSession(array $config = []): Session
+    public function getMockSession(array $config = []): \Kohana\Session
         // @codingStandardsIgnoreEnd
     {
-        return $this->getMockForAbstractClass('Session', [$config]);
+        return $this->getMockForAbstractClass('Kohana\Session', [$config]);
     }
 
     /**
@@ -78,10 +78,10 @@ class Kohana_SessionTest extends Unittest_TestCase
      */
     public function test_constructor_uses_settings_from_config_and_casts($expected, $config)
     {
-        $session = $this->getMockForAbstractClass('Session', [$config]);
+        $session = $this->getMockForAbstractClass('Kohana\Session', [$config]);
 
         foreach ($expected as $var => $value) {
-            $reflection = new ReflectionClass($session);
+            $reflection = new \ReflectionClass($session);
             $property = $reflection->getProperty('_' . $var);
             $property->setAccessible(true);
 
@@ -103,7 +103,7 @@ class Kohana_SessionTest extends Unittest_TestCase
         $session_id = 'lolums';
 
         // Don't auto-call constructor, we need to set up the mock first
-        $session = $this->getMockBuilder('Session')
+        $session = $this->getMockBuilder('Kohana\Session')
             ->disableOriginalConstructor()
             ->setMethods(['read'])
             ->getMockForAbstractClass();
@@ -126,7 +126,7 @@ class Kohana_SessionTest extends Unittest_TestCase
      */
     public function test_bind_actually_binds_variable()
     {
-        $session = $this->getMockForAbstractClass('Session');
+        $session = $this->getMockForAbstractClass('Kohana\Session');
 
         $var = 'asd';
 
@@ -176,7 +176,7 @@ class Kohana_SessionTest extends Unittest_TestCase
     {
         $session = $this->getMockSession();
 
-        $reflection = new ReflectionClass($session);
+        $reflection = new \ReflectionClass($session);
         $property = $reflection->getProperty('_encrypted');
         $property->setAccessible(true);
 
@@ -193,7 +193,7 @@ class Kohana_SessionTest extends Unittest_TestCase
     {
         $session = $this->getMockSession();
 
-        $reflection = new ReflectionClass($session);
+        $reflection = new \ReflectionClass($session);
         $property = $reflection->getProperty('_destroyed');
         $property->setAccessible(true);
 

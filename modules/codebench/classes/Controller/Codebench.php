@@ -9,7 +9,7 @@
  * @copyright  (c) 2009 Kohana Team
  * @license    https://kohana.top/license.html
  */
-class Controller_Codebench extends Kohana_Controller_Template
+class Controller_Codebench extends \Kohana\Controller\Template
 {
     // The codebench view
     public $template = 'codebench';
@@ -28,7 +28,7 @@ class Controller_Codebench extends Kohana_Controller_Template
     {
         if ($this->auto_render) {
             // Get the media route
-            $media = Route::get('code-bench/media');
+            $media = \Kohana\Route::get('code-bench/media');
 
             // Add scripts
             $this->template->set('scripts', [
@@ -45,14 +45,14 @@ class Controller_Codebench extends Kohana_Controller_Template
 
         // Convert submitted class name to URI segment
         if (isset($_POST['class'])) {
-            throw HTTP_Exception::factory(302)->location('codebench/' . trim($_POST['class']));
+            throw \Kohana\HTTP\Exception::factory(302)->location('codebench/' . trim($_POST['class']));
         }
 
         // Pass the class name on to the view
         $this->template->class = (string) $class;
 
         // Try to load the class, then run it
-        if (Kohana::auto_load($class) === true) {
+        if (\Kohana\Kohana::auto_load($class) === true) {
             $codebench = new $class;
             $this->template->codebench = $codebench->run();
         }
@@ -69,7 +69,7 @@ class Controller_Codebench extends Kohana_Controller_Template
         // Remove the extension from the filename
         $file = substr($file, 0, -(strlen($ext) + 1));
 
-        if ($file = Kohana::find_file('media/guide', $file, $ext)) {
+        if ($file = \Kohana\Kohana::find_file('media/guide', $file, $ext)) {
             // Check if the browser sent an "if-none-match: <etag>" header, and tell if the file hasn't changed
             $this->check_cache(sha1($this->request->uri()) . filemtime($file));
 
@@ -77,7 +77,7 @@ class Controller_Codebench extends Kohana_Controller_Template
             $this->response->body(file_get_contents($file));
 
             // Set the proper headers to allow caching
-            $this->response->headers('content-type', File::mime_by_ext($ext));
+            $this->response->headers('content-type', \Kohana\File::mime_by_ext($ext));
             $this->response->headers('last-modified', date('r', filemtime($file)));
         } else {
             // Return a 404 status

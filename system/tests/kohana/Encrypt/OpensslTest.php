@@ -169,7 +169,7 @@ class Kohana_Encrypt_OpensslTest extends Unittest_TestCase
     public function testEncode(string $method, string $key, string $iv, string $txtPlain, string $txtEncoded)
     {
         // Initialize.
-        $e = $this->getMockBuilder('Encrypt_Openssl')
+        $e = $this->getMockBuilder('Kohana\Encrypt\Openssl')
             ->enableOriginalConstructor()
             ->setConstructorArgs(['name' => 'openssl', 'config' => ['driver' => 'openssl', 'method' => $method, 'key' => $key, 'iv' => $iv]])
             ->setMethods()
@@ -333,7 +333,7 @@ class Kohana_Encrypt_OpensslTest extends Unittest_TestCase
     public function testDecode(string $method, string $key, string $iv, string $txtEncoded, string $txtPlain)
     {
         // Initialize.
-        $e = $this->getMockBuilder('Encrypt_Openssl')
+        $e = $this->getMockBuilder('Kohana\Encrypt\Openssl')
             ->enableOriginalConstructor()
             ->setConstructorArgs(['name' => 'openssl', 'config' => ['driver' => 'openssl', 'method' => $method, 'key' => $key]])
             ->setMethods()
@@ -388,7 +388,7 @@ class Kohana_Encrypt_OpensslTest extends Unittest_TestCase
     public function testEncodeDecode(string $key, string $method, string $txtPlain)
     {
         // Initialize.
-        $e = $this->getMockBuilder('Encrypt_Openssl')
+        $e = $this->getMockBuilder('Kohana\Encrypt\Openssl')
             ->enableOriginalConstructor()
             ->setConstructorArgs(['name' => 'openssl', 'config' => ['driver' => 'openssl', 'method' => $method, 'key' => $key]])
             ->setMethods()
@@ -445,7 +445,7 @@ class Kohana_Encrypt_OpensslTest extends Unittest_TestCase
     public function testDecodeInvalidData(string $key, string $method, string $txtInvalidEncoded)
     {
         // Initialize.
-        $e = $this->getMockBuilder('Encrypt_Openssl')
+        $e = $this->getMockBuilder('Kohana\Encrypt\Openssl')
             ->enableOriginalConstructor()
             ->setConstructorArgs(['name' => 'openssl', 'config' => ['driver' => 'openssl', 'cipher' => $method, 'key' => $key]])
             ->setMethods()
@@ -468,7 +468,7 @@ class Kohana_Encrypt_OpensslTest extends Unittest_TestCase
     public function testConsecutiveEncodeProduceDifferentResults(string $key, string $method, string $txtPlain)
     {
         // Initialize, encode twice.
-        $e = $this->getMockBuilder('Encrypt_Openssl')
+        $e = $this->getMockBuilder('Kohana\Encrypt\Openssl')
             ->enableOriginalConstructor()
             ->setConstructorArgs(['name' => 'openssl', 'config' => ['driver' => 'openssl', 'cipher' => $method, 'key' => $key]])
             ->setMethods()
@@ -486,10 +486,10 @@ class Kohana_Encrypt_OpensslTest extends Unittest_TestCase
      */
     public function testInstanceThrowExceptionWhenNoKeyProvided()
     {
-        $this->expectException(Kohana_Exception::class);
+        $this->expectException(\Kohana\Exception::class);
         $this->expectExceptionMessage('No encryption key is defined in the encryption configuration group: default');
 
-        Encrypt::instance('default', ['driver' => 'openssl']);
+        \Kohana\Encrypt::instance('default', ['driver' => 'openssl']);
     }
 
     /**
@@ -540,9 +540,9 @@ class Kohana_Encrypt_OpensslTest extends Unittest_TestCase
     public function testInstanceReturnsSingleton(string $instanceName, array $configArray)
     {
         // Load config.
-        $config = Kohana::$config->load('encrypt');
+        $config = \Kohana\Kohana::$config->load('encrypt');
         // If instance name is null the config group should be the default.
-        $configGroup = $instanceName ?: Encrypt::$default;
+        $configGroup = $instanceName ?: \Kohana\Encrypt::$default;
         // If config group does not exist, create one.
         if (!array_key_exists($configGroup, $config)) {
             $config[$configGroup] = [];
@@ -551,12 +551,12 @@ class Kohana_Encrypt_OpensslTest extends Unittest_TestCase
         $config[$configGroup] = $config[$configGroup] + $configArray;
 
         // Call instance twice.
-        $e = Encrypt::instance($instanceName);
-        $e2 = Encrypt::instance($instanceName);
+        $e = \Kohana\Encrypt::instance($instanceName);
+        $e2 = \Kohana\Encrypt::instance($instanceName);
 
         // Assert instances.
-        $this->assertInstanceOf('Encrypt_Openssl', $e);
-        $this->assertInstanceOf('Encrypt_Openssl', $e2);
+        $this->assertInstanceOf('Kohana\Encrypt\Openssl', $e);
+        $this->assertInstanceOf('Kohana\Encrypt\Openssl', $e2);
         $this->assertSame($e, $e2);
 
         // Test if instances are well configured.
@@ -578,7 +578,7 @@ class Kohana_Encrypt_OpensslTest extends Unittest_TestCase
      */
     protected function assertSameProtectedProperty($expect, $object, string $name)
     {
-        $refl = new ReflectionClass($object);
+        $refl = new \ReflectionClass($object);
         $property = $refl->getProperty($name);
         $property->setAccessible(true);
         $this->assertSame($expect, $property->getValue($object));

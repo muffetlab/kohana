@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Request\Client;
+
 /**
  * Request Client for internal execution
  *
@@ -10,7 +12,7 @@
  * @license    https://kohana.top/license
  * @since      3.1.0
  */
-class Kohana_Request_Client_Internal extends Request_Client
+class Internal extends \Kohana\Request\Client
 {
     /**
      * @var    array
@@ -30,7 +32,7 @@ class Kohana_Request_Client_Internal extends Request_Client
      * @uses    [Kohana::$profiling]
      * @uses    [Profiler]
      */
-    public function execute_request(Request $request, Response $response): Response
+    public function execute_request(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
     {
         // Create the class prefix
         $prefix = 'Controller_';
@@ -46,35 +48,35 @@ class Kohana_Request_Client_Internal extends Request_Client
             $prefix .= str_replace(['\\', '/'], '_', trim($directory, '/')) . '_';
         }
 
-        if (Kohana::$profiling) {
+        if (\Kohana\Kohana::$profiling) {
             // Set the benchmark name
             $benchmark = '"' . $request->uri() . '"';
 
-            if ($request !== Request::$initial && Request::$current) {
+            if ($request !== \Kohana\Request::$initial && \Kohana\Request::$current) {
                 // Add the parent request URI
-                $benchmark .= ' « "' . Request::$current->uri() . '"';
+                $benchmark .= ' « "' . \Kohana\Request::$current->uri() . '"';
             }
 
             // Start benchmarking
-            $benchmark = Profiler::start('Requests', $benchmark);
+            $benchmark = \Kohana\Profiler::start('Requests', $benchmark);
         }
 
         // Store the currently active request
-        $previous = Request::$current;
+        $previous = \Kohana\Request::$current;
 
         // Change the current request to this request
-        Request::$current = $request;
+        \Kohana\Request::$current = $request;
 
         try {
             if (!class_exists($prefix . $controller)) {
-                throw HTTP_Exception::factory(404, 'The requested URL :uri was not found on this server.', [':uri' => $request->uri()])->request($request);
+                throw \Kohana\HTTP\Exception::factory(404, 'The requested URL :uri was not found on this server.', [':uri' => $request->uri()])->request($request);
             }
 
             // Load the controller using reflection
-            $class = new ReflectionClass($prefix . $controller);
+            $class = new \ReflectionClass($prefix . $controller);
 
             if ($class->isAbstract()) {
-                throw new Kohana_Exception('Cannot create instances of abstract :controller', [':controller' => $prefix . $controller]);
+                throw new \Kohana\Exception('Cannot create instances of abstract :controller', [':controller' => $prefix . $controller]);
             }
 
             // Create a new instance of the controller
@@ -83,11 +85,11 @@ class Kohana_Request_Client_Internal extends Request_Client
             // Run the controller's execute() method
             $response = $class->getMethod('execute')->invoke($controller);
 
-            if (!$response instanceof Response) {
+            if (!$response instanceof \Kohana\Response) {
                 // Controller failed to return a Response.
-                throw new Kohana_Exception('Controller failed to return a Response');
+                throw new \Kohana\Exception('Controller failed to return a Response');
             }
-        } catch (HTTP_Exception $e) {
+        } catch (\Kohana\HTTP\Exception $e) {
             // Store the request context in the Exception
             if ($e->request() === null) {
                 $e->request($request);
@@ -95,17 +97,17 @@ class Kohana_Request_Client_Internal extends Request_Client
 
             // Get the response via the Exception
             $response = $e->get_response();
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // Generate an appropriate Response object
-            $response = Kohana_Exception::_handler($e);
+            $response = \Kohana\Exception::_handler($e);
         }
 
         // Restore the previous request
-        Request::$current = $previous;
+        \Kohana\Request::$current = $previous;
 
         if (isset($benchmark)) {
             // Stop the benchmark
-            Profiler::stop($benchmark);
+            \Kohana\Profiler::stop($benchmark);
         }
 
         // Return the response

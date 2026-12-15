@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Security helper class.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Security
+class Security
 {
     /**
      * @var  string  key name used for token storage
@@ -30,7 +32,7 @@ class Kohana_Security
      *
      *     $array->rules('csrf', [
      *         ['not_empty'],
-     *         ['Security::check'],
+     *         ['Kohana\Security::check'],
      *     ]);
      *
      * This provides a basic, but effective, method of preventing CSRF attacks.
@@ -68,7 +70,7 @@ class Kohana_Security
     /**
      * Check that the given token matches the currently stored security token.
      *
-     *     if (Security::check($token))
+     *     if (Kohana\Security::check($token))
      *     {
      *         // Pass
      *     }

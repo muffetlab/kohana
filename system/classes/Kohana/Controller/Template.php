@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Controller;
+
 /**
  * Abstract controller class for automatic templating.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Controller_Template extends Controller
+abstract class Template extends \Kohana\Controller
 {
     /**
      * @var  View  page template
@@ -30,7 +32,7 @@ abstract class Kohana_Controller_Template extends Controller
 
         if ($this->auto_render === true) {
             // Load the template
-            $this->template = View::factory($this->template);
+            $this->template = \Kohana\View::factory($this->template);
         }
     }
 

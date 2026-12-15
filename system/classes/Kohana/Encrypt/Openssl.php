@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Encrypt;
+
 /**
  * [Kohana Encrypt](api/Kohana_Encrypt) OpenSSL driver. Provides two-way
  * encryption of text and binary strings using the [OpenSSL](https://www.php.net/openssl)
@@ -11,7 +13,7 @@
  * @copyright   (c) 2018 Kohana Group
  * @license     https://kohana.top/license
  */
-class Kohana_Encrypt_Openssl extends Encrypt
+class Openssl extends \Kohana\Encrypt
 {
     /**
      * @var string  The cipher method.
@@ -64,7 +66,7 @@ class Kohana_Encrypt_Openssl extends Encrypt
     {
         if (!isset($config['key'])) {
             // No default encryption key is provided!
-            throw new Kohana_Exception('No encryption key is defined in the encryption configuration group: :group', [':group' => $name]);
+            throw new \Kohana\Exception('No encryption key is defined in the encryption configuration group: :group', [':group' => $name]);
         }
 
         if (!isset($config['method'])) {

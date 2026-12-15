@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\View;
+
 /**
  * @package    Kohana
  * @category   Exceptions
@@ -7,7 +9,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_View_Exception extends Kohana_Exception
+class Exception extends \Kohana\Exception
 {
     
 }

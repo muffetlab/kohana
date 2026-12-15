@@ -48,12 +48,12 @@ class Kohana_Kodoc_Method_Param extends Kodoc
 
     public function __construct($method, $param)
     {
-        $this->param = new ReflectionParameter($method, $param);
+        $this->param = new \ReflectionParameter($method, $param);
 
         $this->name = $this->param->name;
 
         if ($this->param->isDefaultValueAvailable()) {
-            $this->default = Debug::dump($this->param->getDefaultValue());
+            $this->default = \Kohana\Debug::dump($this->param->getDefaultValue());
         }
 
         if ($this->param->isPassedByReference()) {

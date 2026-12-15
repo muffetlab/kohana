@@ -58,8 +58,8 @@ class Kohana_UploadTest extends Unittest_TestCase
                             'error' => UPLOAD_ERR_OK,
                             'name' => 'Unit_Test File',
                             'type' => 'image/png',
-                            'tmp_name' => Kohana::find_file('tests', 'test_data/github', 'png'),
-                            'size' => filesize(Kohana::find_file('tests', 'test_data/github', 'png')),
+                            'tmp_name' => \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
+                            'size' => filesize(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png')),
                         ]
                     ]
                 ],
@@ -73,8 +73,8 @@ class Kohana_UploadTest extends Unittest_TestCase
                             'error' => UPLOAD_ERR_OK,
                             'name' => 'Unit_Test File',
                             'type' => 'image/png',
-                            'tmp_name' => Kohana::find_file('tests', 'test_data/github', 'png'),
-                            'size' => filesize(Kohana::find_file('tests', 'test_data/github', 'png')),
+                            'tmp_name' => \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
+                            'size' => filesize(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png')),
                         ]
                     ]
                 ],
@@ -100,7 +100,7 @@ class Kohana_UploadTest extends Unittest_TestCase
     {
         $this->setEnvironment($environment);
 
-        $this->assertSame($expected, Upload::size($_FILES[$field], $bytes));
+        $this->assertSame($expected, \Kohana\Upload::size($_FILES[$field], $bytes));
     }
 
     /**
@@ -111,7 +111,7 @@ class Kohana_UploadTest extends Unittest_TestCase
      */
     public function test_size_throws_exception_for_invalid_size()
     {
-        $this->expectException(Kohana_Exception::class);
+        $this->expectException(\Kohana\Exception::class);
 
         $this->setEnvironment([
             '_FILES' => [
@@ -119,13 +119,13 @@ class Kohana_UploadTest extends Unittest_TestCase
                     'error' => UPLOAD_ERR_OK,
                     'name' => 'Unit_Test File',
                     'type' => 'image/png',
-                    'tmp_name' => Kohana::find_file('tests', 'test_data/github', 'png'),
-                    'size' => filesize(Kohana::find_file('tests', 'test_data/github', 'png')),
+                    'tmp_name' => \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
+                    'size' => filesize(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png')),
                 ]
             ]
         ]);
 
-        Upload::size($_FILES['unit_test'], '1DooDah');
+        \Kohana\Upload::size($_FILES['unit_test'], '1DooDah');
     }
 
     /**
@@ -142,8 +142,8 @@ class Kohana_UploadTest extends Unittest_TestCase
                     'error' => UPLOAD_ERR_OK,
                     'name' => 'Unit_Test File',
                     'type' => 'image/png',
-                    'tmp_name' => Kohana::find_file('tests', 'test_data/github', 'png'),
-                    'size' => filesize(Kohana::find_file('tests', 'test_data/github', 'png')),
+                    'tmp_name' => \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
+                    'size' => filesize(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png')),
                 ]
             ],
             [
@@ -151,8 +151,8 @@ class Kohana_UploadTest extends Unittest_TestCase
                 [
                     'name' => 'Unit_Test File',
                     'type' => 'image/png',
-                    'tmp_name' => Kohana::find_file('tests', 'test_data/github', 'png'),
-                    'size' => filesize(Kohana::find_file('tests', 'test_data/github', 'png')),
+                    'tmp_name' => \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
+                    'size' => filesize(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png')),
                 ]
             ],
             [
@@ -160,8 +160,8 @@ class Kohana_UploadTest extends Unittest_TestCase
                 [
                     'error' => UPLOAD_ERR_OK,
                     'type' => 'image/png',
-                    'tmp_name' => Kohana::find_file('tests', 'test_data/github', 'png'),
-                    'size' => filesize(Kohana::find_file('tests', 'test_data/github', 'png')),
+                    'tmp_name' => \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
+                    'size' => filesize(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png')),
                 ]
             ],
             [
@@ -169,17 +169,8 @@ class Kohana_UploadTest extends Unittest_TestCase
                 [
                     'name' => 'Unit_Test File',
                     'error' => UPLOAD_ERR_OK,
-                    'tmp_name' => Kohana::find_file('tests', 'test_data/github', 'png'),
-                    'size' => filesize(Kohana::find_file('tests', 'test_data/github', 'png')),
-                ]
-            ],
-            [
-                false,
-                [
-                    'error' => UPLOAD_ERR_OK,
-                    'name' => 'Unit_Test File',
-                    'type' => 'image/png',
-                    'size' => filesize(Kohana::find_file('tests', 'test_data/github', 'png')),
+                    'tmp_name' => \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
+                    'size' => filesize(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png')),
                 ]
             ],
             [
@@ -188,7 +179,16 @@ class Kohana_UploadTest extends Unittest_TestCase
                     'error' => UPLOAD_ERR_OK,
                     'name' => 'Unit_Test File',
                     'type' => 'image/png',
-                    'tmp_name' => Kohana::find_file('tests', 'test_data/github', 'png'),
+                    'size' => filesize(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png')),
+                ]
+            ],
+            [
+                false,
+                [
+                    'error' => UPLOAD_ERR_OK,
+                    'name' => 'Unit_Test File',
+                    'type' => 'image/png',
+                    'tmp_name' => \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
                 ]
             ],
         ];
@@ -209,7 +209,7 @@ class Kohana_UploadTest extends Unittest_TestCase
             ],
         ]);
 
-        $this->assertSame($expected, Upload::valid($_FILES['unit_test']));
+        $this->assertSame($expected, \Kohana\Upload::valid($_FILES['unit_test']));
     }
 
     /**
@@ -226,15 +226,15 @@ class Kohana_UploadTest extends Unittest_TestCase
                     'error' => UPLOAD_ERR_OK,
                     'name' => 'github.png',
                     'type' => 'image/png',
-                    'tmp_name' => Kohana::find_file('tests', 'test_data/github', 'png'),
-                    'size' => filesize(Kohana::find_file('tests', 'test_data/github', 'png')),
+                    'tmp_name' => \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
+                    'size' => filesize(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png')),
                 ]
             ]
         ]);
 
-        $this->assertTrue(Upload::type($_FILES['unit_test'], ['jpg', 'png', 'gif']));
+        $this->assertTrue(\Kohana\Upload::type($_FILES['unit_test'], ['jpg', 'png', 'gif']));
 
-        $this->assertFalse(Upload::type($_FILES['unit_test'], ['docx']));
+        $this->assertFalse(\Kohana\Upload::type($_FILES['unit_test'], ['docx']));
     }
 
 }

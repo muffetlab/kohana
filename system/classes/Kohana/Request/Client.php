@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Request;
+
 /**
  * Request Client. Processes a [Request] and handles [HTTP_Caching] if
  * available. Will usually return a [Response] object as a result of the
@@ -12,7 +14,7 @@
  * @license    https://kohana.top/license
  * @since      3.1.0
  */
-abstract class Kohana_Request_Client
+abstract class Client
 {
     /**
      * @var HTTP_Cache Caching library for request caching
@@ -38,7 +40,7 @@ abstract class Kohana_Request_Client
      * @var array  Callbacks to use when response contains given headers
      */
     protected $_header_callbacks = [
-        'Location' => 'Request_Client::on_header_location'
+        'Location' => 'Kohana\Request\Client::on_header_location'
     ];
 
     /**
@@ -92,19 +94,19 @@ abstract class Kohana_Request_Client
      * @uses    [Kohana::$profiling]
      * @uses    [Profiler]
      */
-    public function execute(Request $request): Response
+    public function execute(\Kohana\Request $request): \Kohana\Response
     {
         // Prevent too much recursion of header callback requests
         if ($this->callback_depth() > $this->max_callback_depth())
-            throw new Request_Client_Recursion_Exception("Could not execute request to :uri - too many recursions after :depth requests", [
+            throw new Client\Recursion\Exception("Could not execute request to :uri - too many recursions after :depth requests", [
             ':uri' => $request->uri(),
             ':depth' => $this->callback_depth() - 1,
             ]);
 
         // Execute the request and pass the currently used protocol
-        $orig_response = $response = Response::factory(['_protocol' => $request->protocol()]);
+        $orig_response = $response = \Kohana\Response::factory(['_protocol' => $request->protocol()]);
 
-        if (($cache = $this->cache()) instanceof HTTP_Cache)
+        if (($cache = $this->cache()) instanceof \Kohana\HTTP\Cache)
             return $cache->execute($this, $request, $response);
 
         $response = $this->execute_request($request, $response);
@@ -114,14 +116,14 @@ abstract class Kohana_Request_Client
             if ($response->headers($header)) {
                 $cb_result = call_user_func($callback, $request, $response, $this);
 
-                if ($cb_result instanceof Request) {
+                if ($cb_result instanceof \Kohana\Request) {
                     // If the callback returns a request, automatically assign client params
                     $this->assign_client_properties($cb_result->client());
                     $cb_result->client()->callback_depth($this->callback_depth() + 1);
 
                     // Execute the request
                     $response = $cb_result->execute();
-                } elseif ($cb_result instanceof Response) {
+                } elseif ($cb_result instanceof \Kohana\Response) {
                     // Assign the returned response
                     $response = $cb_result;
                 }
@@ -146,7 +148,7 @@ abstract class Kohana_Request_Client
      * @return  Response
      * @since   3.2.0
      */
-    abstract public function execute_request(Request $request, Response $response): Response;
+    abstract public function execute_request(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response;
 
     /**
      * Getter and setter for the internal caching engine,
@@ -155,7 +157,7 @@ abstract class Kohana_Request_Client
      * @param HTTP_Cache|null $cache engine to use for caching
      * @return HTTP_Cache|Kohana_Request_Client
      */
-    public function cache(HTTP_Cache $cache = null)
+    public function cache(\Kohana\HTTP\Cache $cache = null)
     {
         if ($cache === null)
             return $this->_cache;
@@ -229,11 +231,11 @@ abstract class Kohana_Request_Client
      * the given header and can either issue a subsequent request or manipulate
      * the response as required.
      *
-     * By default, the [Request_Client::on_header_location] callback is assigned
+     * By default, the [Kohana\Request\Client::on_header_location] callback is assigned
      * to the Location header to support automatic redirect following.
      *
      *     $client->header_callbacks([
-     *         'Location' => 'Request_Client::on_header_location',
+     *         'Location' => 'Kohana\Request\Client::on_header_location',
      *         'WWW-Authenticate' => function($request, $response, $client) {
      *             return $new_response;
      *         }
@@ -325,7 +327,7 @@ abstract class Kohana_Request_Client
         }
         // Getter for single value
         elseif ($value === null) {
-            return Arr::get($this->_callback_params, $param);
+            return \Kohana\Arr::get($this->_callback_params, $param);
         }
         // Setter for single value
         else {
@@ -340,7 +342,7 @@ abstract class Kohana_Request_Client
      *
      * @param Request_Client $client
      */
-    public function assign_client_properties(Request_Client $client)
+    public function assign_client_properties(Client $client)
     {
         $client->cache($this->cache());
         $client->follow($this->follow());
@@ -364,7 +366,7 @@ abstract class Kohana_Request_Client
      * @throws Kohana_Exception
      * @throws Request_Exception
      */
-    public static function on_header_location(Request $request, Response $response, Request_Client $client)
+    public static function on_header_location(\Kohana\Request $request, \Kohana\Response $response, Client $client)
     {
         // Do we need to follow a Location header ?
         if ($client->follow() && in_array($response->status(), [201, 301, 302, 303, 307])) {
@@ -377,14 +379,14 @@ abstract class Kohana_Request_Client
                     break;
                 case 201:
                 case 303:
-                    $follow_method = Request::GET;
+                    $follow_method = \Kohana\Request::GET;
                     break;
                 case 302:
                     // Cater for sites with broken HTTP redirect implementations
                     if ($client->strict_redirect()) {
                         $follow_method = $request->method();
                     } else {
-                        $follow_method = Request::GET;
+                        $follow_method = \Kohana\Request::GET;
                     }
                     break;
             }
@@ -392,13 +394,13 @@ abstract class Kohana_Request_Client
             // Prepare the additional request, copying any follow_headers that were present on the original request
             $orig_headers = $request->headers()->getArrayCopy();
             $follow_header_keys = array_intersect(array_keys($orig_headers), $client->follow_headers());
-            $follow_headers = Arr::extract($orig_headers, $follow_header_keys);
+            $follow_headers = \Kohana\Arr::extract($orig_headers, $follow_header_keys);
 
-            $follow_request = Request::factory($response->headers('Location'))
+            $follow_request = \Kohana\Request::factory($response->headers('Location'))
                 ->method($follow_method)
                 ->headers($follow_headers);
 
-            if ($follow_method !== Request::GET) {
+            if ($follow_method !== \Kohana\Request::GET) {
                 $follow_request->body($request->body());
             }
 

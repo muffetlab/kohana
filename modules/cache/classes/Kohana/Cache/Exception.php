@@ -9,7 +9,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Cache_Exception extends Kohana_Exception
+class Kohana_Cache_Exception extends \Kohana\Exception
 {
     
 }

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Request. Uses the [Route] class to determine what
  * [Controller] to send the request to.
@@ -10,7 +12,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Request implements HTTP_Request
+class Request implements HTTP\Request
 {
     /**
      * @var  string  client user agent
@@ -63,7 +65,7 @@ class Kohana_Request implements HTTP_Request
             $protocol = HTTP::$protocol;
 
             // Use the server request method, or default to GET.
-            $method = $_SERVER['REQUEST_METHOD'] ?? HTTP_Request::GET;
+            $method = $_SERVER['REQUEST_METHOD'] ?? HTTP\Request::GET;
 
             if (
                 !empty($_SERVER['HTTPS']) && filter_var($_SERVER['HTTPS'], FILTER_VALIDATE_BOOLEAN)
@@ -117,7 +119,7 @@ class Kohana_Request implements HTTP_Request
                 Request::$client_ip = $_SERVER['REMOTE_ADDR'];
             }
 
-            if ($method !== HTTP_Request::GET) {
+            if ($method !== HTTP\Request::GET) {
                 // Ensure the raw body is saved for future use
                 $body = file_get_contents('php://input');
             }
@@ -220,7 +222,7 @@ class Kohana_Request implements HTTP_Request
             } else {
                 // If you ever see this error, please report an issue at http://dev.kohanaphp.com/projects/kohana3/issues
                 // along with any relevant information about your web server setup. Thanks!
-                throw new Kohana_Exception('Unable to detect the URI using PATH_INFO, REQUEST_URI, PHP_SELF or REDIRECT_URL');
+                throw new Exception('Unable to detect the URI using PATH_INFO, REQUEST_URI, PHP_SELF or REDIRECT_URL');
             }
 
             // Get the path from the base URL, including the index file
@@ -301,7 +303,7 @@ class Kohana_Request implements HTTP_Request
     public static function post_max_size_exceeded(): bool
     {
         // Make sure the request method is POST
-        if (Request::$initial->method() !== HTTP_Request::POST)
+        if (Request::$initial->method() !== HTTP\Request::POST)
             return false;
 
         // Get the post_max_size in bytes
@@ -513,7 +515,7 @@ class Kohana_Request implements HTTP_Request
         $uri = $uri ?? '';
 
         // Initialise the header
-        $this->_header = new HTTP_Header([]);
+        $this->_header = new HTTP\Header([]);
 
         // Assign injected routes
         $this->_routes = $injected_routes;
@@ -534,7 +536,7 @@ class Kohana_Request implements HTTP_Request
             $this->_uri = trim($uri, '/');
 
             // Apply the client
-            $this->_client = new Request_Client_Internal($client_params);
+            $this->_client = new Request\Client\Internal($client_params);
         } else {
             // Create a route
             $this->_route = new Route($uri);
@@ -551,7 +553,7 @@ class Kohana_Request implements HTTP_Request
             $this->_external = true;
 
             // Set up the client
-            $this->_client = Request_Client_External::factory($client_params);
+            $this->_client = Request\Client\External::factory($client_params);
         }
     }
 
@@ -727,7 +729,7 @@ class Kohana_Request implements HTTP_Request
      *
      * @return Kohana_Request|Request_Client
      */
-    public function client(Request_Client $client = null)
+    public function client(Request\Client $client = null)
     {
         if ($client === null)
             return $this->_client;
@@ -811,13 +813,13 @@ class Kohana_Request implements HTTP_Request
         }
 
         if (!$this->_route instanceof Route) {
-            return HTTP_Exception::factory(404, 'Unable to find a route to match the URI: :uri', [':uri' => $this->_uri])
+            return HTTP\Exception::factory(404, 'Unable to find a route to match the URI: :uri', [':uri' => $this->_uri])
                     ->request($this)
                     ->get_response();
         }
 
-        if (!$this->_client instanceof Request_Client) {
-            throw new Request_Exception('Unable to execute :uri without a Kohana_Request_Client', [':uri' => $this->_uri]);
+        if (!$this->_client instanceof Request\Client) {
+            throw new Request\Exception('Unable to execute :uri without a Kohana_Request_Client', [':uri' => $this->_uri]);
         }
 
         return $this->_client->execute($this);
@@ -930,7 +932,7 @@ class Kohana_Request implements HTTP_Request
      */
     public function headers($key = null, string $value = null)
     {
-        if ($key instanceof HTTP_Header) {
+        if ($key instanceof HTTP\Header) {
             // Act a setter, replace all headers
             $this->_header = $key;
 

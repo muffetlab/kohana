@@ -48,7 +48,7 @@ abstract class Kohana_Codebench
     public function __construct()
     {
         // Set the maximum execution time
-        set_time_limit(Kohana::$config->load('codebench')->max_execution_time);
+        set_time_limit(\Kohana\Kohana::$config->load('codebench')->max_execution_time);
     }
 
     /**
@@ -87,7 +87,7 @@ abstract class Kohana_Codebench
 
             // Using Reflection because simply calling $this->$method($subject) in the loop below
             // results in buggy benchmark times correlating to the length of the method name.
-            $reflection = new ReflectionMethod(get_class($this), $method);
+            $reflection = new \ReflectionMethod(get_class($this), $method);
 
             // Benchmark each subject on each method
             foreach ($this->subjects as $subject_key => $subject) {
@@ -97,7 +97,7 @@ abstract class Kohana_Codebench
                 $return = $reflection->invoke($this, $subject);
 
                 // Start the timer for one subject
-                $token = Profiler::start('codebench', $method . $subject_key);
+                $token = \Kohana\Profiler::start('codebench', $method . $subject_key);
 
                 // The heavy work
                 for ($i = 0; $i < $this->loops; ++$i) {
@@ -105,7 +105,7 @@ abstract class Kohana_Codebench
                 }
 
                 // Stop and read the timer
-                $benchmark = Profiler::total($token);
+                $benchmark = \Kohana\Profiler::total($token);
 
                 // Benchmark output specific to the current method and subject
                 $codebench['benchmarks'][$method]['subjects'][$subject_key] = [

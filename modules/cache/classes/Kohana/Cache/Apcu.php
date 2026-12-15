@@ -96,7 +96,7 @@ class Kohana_Cache_Apcu extends Cache implements Cache_Arithmetic
     public function set(string $id, $data, int $lifetime = null): bool
     {
         if ($lifetime === null) {
-            $lifetime = Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
+            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
         }
 
         return apcu_store($this->_sanitize_id($id), $data, $lifetime);

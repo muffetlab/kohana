@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Request\Client;
+
 /**
  * [Request_Client_External] HTTP driver performs external requests using the
  * php-http extension. To use this driver, ensure the following is completed
@@ -17,7 +19,7 @@
  * @license    https://kohana.top/license
  * @uses       [PECL HTTP](https://wiki.php.net/rfc/pecl_http)
  */
-class Kohana_Request_Client_HTTP extends Request_Client_External
+class HTTP extends External
 {
     /**
      * Creates a new `Request_Client` object,
@@ -30,7 +32,7 @@ class Kohana_Request_Client_HTTP extends Request_Client_External
     {
         // Check that PECL HTTP supports requests
         if (!http_support(HTTP_SUPPORT_REQUESTS)) {
-            throw new Request_Exception('Need HTTP request support!');
+            throw new \Kohana\Request\Exception('Need HTTP request support!');
         }
 
         // Carry on
@@ -53,21 +55,21 @@ class Kohana_Request_Client_HTTP extends Request_Client_External
      * @throws Kohana_Exception
      * @throws Request_Exception
      */
-    public function _send_message(Request $request, Response $response): Response
+    public function _send_message(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
     {
         $http_method_mapping = [
-            HTTP_Request::GET => HTTPRequest::METH_GET,
-            HTTP_Request::HEAD => HTTPRequest::METH_HEAD,
-            HTTP_Request::POST => HTTPRequest::METH_POST,
-            HTTP_Request::PUT => HTTPRequest::METH_PUT,
-            HTTP_Request::DELETE => HTTPRequest::METH_DELETE,
-            HTTP_Request::OPTIONS => HTTPRequest::METH_OPTIONS,
-            HTTP_Request::TRACE => HTTPRequest::METH_TRACE,
-            HTTP_Request::CONNECT => HTTPRequest::METH_CONNECT,
+            \Kohana\HTTP\Request::GET => \HTTPRequest::METH_GET,
+            \Kohana\HTTP\Request::HEAD => \HTTPRequest::METH_HEAD,
+            \Kohana\HTTP\Request::POST => \HTTPRequest::METH_POST,
+            \Kohana\HTTP\Request::PUT => \HTTPRequest::METH_PUT,
+            \Kohana\HTTP\Request::DELETE => \HTTPRequest::METH_DELETE,
+            \Kohana\HTTP\Request::OPTIONS => \HTTPRequest::METH_OPTIONS,
+            \Kohana\HTTP\Request::TRACE => \HTTPRequest::METH_TRACE,
+            \Kohana\HTTP\Request::CONNECT => \HTTPRequest::METH_CONNECT,
         ];
 
         // Create an http request object
-        $http_request = new HTTPRequest($request->uri(), $http_method_mapping[$request->method()]);
+        $http_request = new \HTTPRequest($request->uri(), $http_method_mapping[$request->method()]);
 
         if ($this->_options) {
             // Set custom options
@@ -84,7 +86,7 @@ class Kohana_Request_Client_HTTP extends Request_Client_External
         $http_request->setQueryData($request->query());
 
         // Set the body
-        if ($request->method() === HTTP_Request::PUT) {
+        if ($request->method() === \Kohana\HTTP\Request::PUT) {
             $http_request->addPutData($request->body());
         } else {
             $http_request->setBody($request->body());
@@ -92,12 +94,12 @@ class Kohana_Request_Client_HTTP extends Request_Client_External
 
         try {
             $http_request->send();
-        } catch (HTTPRequestException $e) {
-            throw new Request_Exception($e->getMessage());
-        } catch (HTTPMalformedHeaderException $e) {
-            throw new Request_Exception($e->getMessage());
-        } catch (HTTPEncodingException $e) {
-            throw new Request_Exception($e->getMessage());
+        } catch (\HTTPRequestException $e) {
+            throw new \Kohana\Request\Exception($e->getMessage());
+        } catch (\HTTPMalformedHeaderException $e) {
+            throw new \Kohana\Request\Exception($e->getMessage());
+        } catch (\HTTPEncodingException $e) {
+            throw new \Kohana\Request\Exception($e->getMessage());
         }
 
         // Build the response

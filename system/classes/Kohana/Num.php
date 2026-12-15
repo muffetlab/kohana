@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Number helper class. Provides additional formatting methods that for working
  * with numbers.
@@ -10,7 +12,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Num
+class Num
 {
     const ROUND_HALF_UP = 1;
     const ROUND_HALF_DOWN = 2;
@@ -195,7 +197,7 @@ class Kohana_Num
 
         // Verify the size format and store the matching parts
         if (!preg_match($pattern, $size, $matches))
-            throw new Kohana_Exception('The byte unit size, ":size", is improperly formatted.', [':size' => $size,]);
+            throw new Exception('The byte unit size, ":size", is improperly formatted.', [':size' => $size,]);
 
         // Find the float value of the size
         $size = (float) $matches[1];

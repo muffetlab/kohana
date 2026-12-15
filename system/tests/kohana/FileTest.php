@@ -26,7 +26,7 @@ class Kohana_FileTest extends Unittest_TestCase
         return [
             // $value, $result
             [
-                Kohana::find_file('tests', 'test_data/github', 'png'),
+                \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
                 'image/png'
             ],
         ];
@@ -44,7 +44,7 @@ class Kohana_FileTest extends Unittest_TestCase
     public function test_mime($input, string $expected)
     {
         //@todo: File::mime coverage needs significant improvement or to be dropped for a composer package - it's a "horribly unreliable" method with very little testing
-        $this->assertSame($expected, File::mime($input));
+        $this->assertSame($expected, \Kohana\File::mime($input));
     }
 
     /**
@@ -56,7 +56,7 @@ class Kohana_FileTest extends Unittest_TestCase
     {
         return [
             // $value, $result
-            [Kohana::find_file('tests', 'test_data/github', 'png'), .01, 1],
+            [\Kohana\Kohana::find_file('tests', 'test_data/github', 'png'), .01, 1],
         ];
     }
 
@@ -71,10 +71,10 @@ class Kohana_FileTest extends Unittest_TestCase
      */
     public function test_split_join($input, int $peices, int $expected)
     {
-        $this->assertSame($expected, File::split($input, $peices));
-        $this->assertSame($expected, File::join($input));
+        $this->assertSame($expected, \Kohana\File::split($input, $peices));
+        $this->assertSame($expected, \Kohana\File::join($input));
 
-        foreach (glob(Kohana::find_file('tests', 'test_data/github', 'png') . '.*') as $file) {
+        foreach (glob(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png') . '.*') as $file) {
             unlink($file);
         }
     }

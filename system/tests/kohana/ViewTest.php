@@ -27,12 +27,12 @@ class Kohana_ViewTest extends Unittest_TestCase
     public static function setupBeforeClass()
     // @codingStandardsIgnoreEnd
     {
-        self::$old_modules = Kohana::modules();
+        self::$old_modules = \Kohana\Kohana::modules();
 
         $new_modules = self::$old_modules + [
             'test_views' => realpath(__DIR__ . '/../test_data/')
         ];
-        Kohana::modules($new_modules);
+        \Kohana\Kohana::modules($new_modules);
     }
 
     /**
@@ -45,7 +45,7 @@ class Kohana_ViewTest extends Unittest_TestCase
     public static function teardownAfterClass()
     // @codingStandardsIgnoreEnd
     {
-        Kohana::modules(self::$old_modules);
+        \Kohana\Kohana::modules(self::$old_modules);
     }
 
     /**
@@ -72,7 +72,7 @@ class Kohana_ViewTest extends Unittest_TestCase
         return [
             ['foo', 'bar', 'foo', 'bar'],
             [['foo' => 'bar'], null, 'foo', 'bar'],
-            [new ArrayIterator(['foo' => 'bar']), null, 'foo', 'bar'],
+            [new \ArrayIterator(['foo' => 'bar']), null, 'foo', 'bar'],
         ];
     }
 
@@ -86,9 +86,9 @@ class Kohana_ViewTest extends Unittest_TestCase
     public function test_instantiate($path, $expects_exception)
     {
         try {
-            new View($path);
+            new \Kohana\View($path);
             $this->assertSame(false, $expects_exception);
-        } catch (View_Exception $e) {
+        } catch (\Kohana\View\Exception $e) {
             $this->assertSame(true, $expects_exception);
         }
     }
@@ -103,7 +103,7 @@ class Kohana_ViewTest extends Unittest_TestCase
      */
     public function test_set($data_key, $value, $test_key, $expected)
     {
-        $view = View::factory()->set($data_key, $value);
+        $view = \Kohana\View::factory()->set($data_key, $value);
         $this->assertSame($expected, $view->$test_key);
     }
 
@@ -117,7 +117,7 @@ class Kohana_ViewTest extends Unittest_TestCase
      */
     public function test_set_global($data_key, $value, $test_key, $expected)
     {
-        $view = View::factory();
+        $view = \Kohana\View::factory();
         $view::set_global($data_key, $value);
         $this->assertSame($expected, $view->$test_key);
     }

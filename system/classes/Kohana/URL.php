@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * URL helper class.
  *
@@ -11,7 +13,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_URL
+class URL
 {
     /**
      * Gets the base URL to the application.
@@ -85,12 +87,12 @@ class Kohana_URL
                 // check that host does not contain forbidden characters (see RFC 952 and RFC 2181)
                 // use preg_replace() instead of preg_match() to prevent DoS attacks with long host names
                 if ($host && '' !== preg_replace('/(?:^\[)?[a-zA-Z0-9-:\]_]+\.?/', '', $host)) {
-                    throw new Kohana_Exception('Invalid host :host', [':host' => $host]);
+                    throw new Exception('Invalid host :host', [':host' => $host]);
                 }
 
                 // Validate $host, see if it matches trusted hosts
                 if (!static::is_trusted_host($host)) {
-                    throw new Kohana_Exception('Untrusted host :host. If you trust :host, add it to the trusted hosts in the `url` config file.', [':host' => $host]);
+                    throw new Exception('Untrusted host :host. If you trust :host, add it to the trusted hosts in the `url` config file.', [':host' => $host]);
                 }
             }
 

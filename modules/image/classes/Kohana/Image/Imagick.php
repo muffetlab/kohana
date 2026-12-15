@@ -25,7 +25,7 @@ class Kohana_Image_Imagick extends Image
     public static function check(): bool
     {
         if (!extension_loaded('imagick')) {
-            throw new Kohana_Exception('Imagick is not installed, or the extension is not loaded');
+            throw new \Kohana\Exception('Imagick is not installed, or the extension is not loaded');
         }
 
         return Image_Imagick::$_checked = true;
@@ -307,7 +307,7 @@ class Kohana_Image_Imagick extends Image
                 $type = IMAGETYPE_PNG;
                 break;
             default:
-                throw new Kohana_Exception('Installed ImageMagick does not support :type images', [':type' => $extension]);
+                throw new \Kohana\Exception('Installed ImageMagick does not support :type images', [':type' => $extension]);
         }
 
         return [$format, $type];

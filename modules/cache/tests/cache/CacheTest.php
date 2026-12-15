@@ -25,7 +25,7 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
     {
         $base = [];
 
-        if (Kohana::$config->load('cache.file')) {
+        if (\Kohana\Kohana::$config->load('cache.file')) {
             $base = [
                 // Test default group
                 [
@@ -213,7 +213,7 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
     {
         $cache = $this->createMock('Cache');
 
-        $cache_reflection = new ReflectionClass($cache);
+        $cache_reflection = new \ReflectionClass($cache);
         $sanitize_id = $cache_reflection->getMethod('_sanitize_id');
         $sanitize_id->setAccessible(true);
 

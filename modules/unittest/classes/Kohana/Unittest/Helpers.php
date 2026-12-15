@@ -51,12 +51,12 @@ class Kohana_Unittest_Helpers
      */
     static public function clean_cache_dir()
     {
-        $cache_dir = opendir(Kohana::$cache_dir);
+        $cache_dir = opendir(\Kohana\Kohana::$cache_dir);
 
         while ($dir = readdir($cache_dir)) {
             // Cache files are split into directories based on first two characters of hash
             if ($dir[0] !== '.' && strlen($dir) === 2) {
-                $dir = self::dir_separator(Kohana::$cache_dir . '/' . $dir . '/');
+                $dir = self::dir_separator(\Kohana\Kohana::$cache_dir . '/' . $dir . '/');
 
                 $cache = opendir($dir);
 
@@ -120,7 +120,7 @@ class Kohana_Unittest_Helpers
             elseif (strpos($option, '::$') !== false) {
                 list($class, $var) = explode('::$', $option, 2);
 
-                $class = new ReflectionClass($class);
+                $class = new \ReflectionClass($class);
 
                 if ($backup_needed) {
                     $this->_environment_backup[$option] = $class->getStaticPropertyValue($var);
@@ -139,12 +139,12 @@ class Kohana_Unittest_Helpers
             // Else we assume this is a config option
             else {
                 if ($backup_needed) {
-                    $this->_environment_backup[$option] = Kohana::$config->load($option);
+                    $this->_environment_backup[$option] = \Kohana\Kohana::$config->load($option);
                 }
 
                 list($group, $var) = explode('.', $option, 2);
 
-                Kohana::$config->load($group)->set($var, $value);
+                \Kohana\Kohana::$config->load($group)->set($var, $value);
             }
         }
     }

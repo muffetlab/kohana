@@ -3,7 +3,7 @@
 include_once('bootstrap.php');
 
 // Enable all modules we can find
-$modules_iterator = new DirectoryIterator(MODPATH);
+$modules_iterator = new \DirectoryIterator(MODPATH);
 
 $modules = [];
 
@@ -13,6 +13,6 @@ foreach ($modules_iterator as $module) {
     }
 }
 
-Kohana::modules(Kohana::modules() + $modules);
+\Kohana\Kohana::modules(\Kohana\Kohana::modules() + $modules);
 
 unset($modules_iterator, $modules, $module);

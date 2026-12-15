@@ -78,7 +78,7 @@
         </style>
 
         <?php foreach ($scripts as $script)
-            echo HTML::script($script, null, null, true), "\n";
+            echo \Kohana\HTML::script($script, null, null, true), "\n";
         ?>
         <script>
             $(document).ready(function() {
@@ -113,7 +113,7 @@
                     }
                 });
 
-<?php if (Kohana::$config->load('codebench')->expand_all) { ?>
+<?php if (\Kohana\Kohana::$config->load('codebench')->expand_all) { ?>
                     // Expand all benchmark details by default
                     $toggle_all.trigger('click');
 <?php } ?>
@@ -150,7 +150,7 @@
     </head>
     <body>
 
-        <form id="runner" method="post" action="<?php echo URL::site('codebench') ?>">
+        <form id="runner" method="post" action="<?php echo \Kohana\URL::site('codebench') ?>">
             <h1>
                 <input name="class" type="text" value="<?php echo $class !== '' ? $class : 'Bench_' ?>" size="25" title="Name of the Codebench library to run" />
                 <input type="submit" value="Run" />
@@ -194,7 +194,7 @@
                                     <thead>
                                         <tr>
                                             <th style="width:50%">subject → return</th>
-                                            <th class="numeric" style="width:25%" title="Total method memory"><?php echo Text::bytes($benchmark['memory'], 'MB', '%01.6f%s') ?></th>
+                                            <th class="numeric" style="width:25%" title="Total method memory"><?php echo \Kohana\Text::bytes($benchmark['memory'], 'MB', '%01.6f%s') ?></th>
                                             <th class="numeric" style="width:25%" title="Total method time"><?php printf('%01.6f', $benchmark['time']) ?>s</th>
                                         </tr>
                                     </thead>
@@ -203,16 +203,16 @@
                                         <?php foreach ($benchmark['subjects'] as $subject_key => $subject) { ?>
                                             <tr>
                                                 <td>
-                                                    <strong class="help" title="(<?php echo gettype($codebench['subjects'][$subject_key]) ?>) <?php echo HTML::chars(var_export($codebench['subjects'][$subject_key], true)) ?>">
-                                                        [<?php echo HTML::chars($subject_key) ?>] →
+                                                    <strong class="help" title="(<?php echo gettype($codebench['subjects'][$subject_key]) ?>) <?php echo \Kohana\HTML::chars(var_export($codebench['subjects'][$subject_key], true)) ?>">
+                                                        [<?php echo \Kohana\HTML::chars($subject_key) ?>] →
                                                     </strong>
                                                     <span class="quiet">(<?php echo gettype($subject['return']) ?>)</span>
-                                                    <?php echo HTML::chars(var_export($subject['return'], true)) ?>
+                                                    <?php echo \Kohana\HTML::chars(var_export($subject['return'], true)) ?>
                                                 </td>
                                                 <td class="numeric">
                                                     <span title="+<?php echo (int) $subject['percent']['fastest']['memory'] ?>% memory">
                                                         <span style="width:<?php echo $subject['percent']['slowest']['memory'] ?>%">
-                                                            <span><?php echo Text::bytes($subject['memory'], 'MB', '%01.6f%s') ?></span>
+                                                            <span><?php echo \Kohana\Text::bytes($subject['memory'], 'MB', '%01.6f%s') ?></span>
                                                         </span>
                                                     </span>
                                                 </td>
@@ -237,14 +237,14 @@
             <?php } ?>
 
             <?php if (!empty($codebench['description'])) { ?>
-                <?php echo Text::auto_p(Text::auto_link($codebench['description']), false) ?>
+                <?php echo \Kohana\Text::auto_p(\Kohana\Text::auto_link($codebench['description']), false) ?>
             <?php } ?>
 
         <?php } ?>
 
         <p id="footer">
             Page executed in <strong><?php echo round(microtime(true) - KOHANA_START_TIME, 2) ?>&nbsp;s</strong>
-            using <strong><?php echo Text::widont(Text::bytes(memory_get_usage(), 'MB')) ?></strong> of memory.<br />
+            using <strong><?php echo \Kohana\Text::widont(\Kohana\Text::bytes(memory_get_usage(), 'MB')) ?></strong> of memory.<br />
             <a href="https://github.com/kohana/codebench">Codebench</a>, a <a href="https://kohana.top/">Kohana</a> module
             by <a href="http://www.geertdedeckere.be/article/introducing-codebench">Geert De Deckere</a>.
         </p>

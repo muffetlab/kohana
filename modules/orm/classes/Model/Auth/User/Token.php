@@ -56,7 +56,7 @@ class Model_Auth_User_Token extends ORM
         return $this;
     }
 
-    public function create(Validation $validation = null): Kohana_ORM
+    public function create(\Kohana\Validation $validation = null): Kohana_ORM
     {
         $this->token = $this->create_token();
 
@@ -66,7 +66,7 @@ class Model_Auth_User_Token extends ORM
     protected function create_token(): string
     {
         do {
-            $token = sha1(uniqid(Text::random('alnum', 32), true));
+            $token = sha1(uniqid(\Kohana\Text::random('alnum', 32), true));
         } while (ORM::factory('User_Token', ['token' => $token])->loaded());
 
         return $token;

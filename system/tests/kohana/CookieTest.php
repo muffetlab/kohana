@@ -31,7 +31,7 @@ class Kohana_CookieTest extends Unittest_TestCase
         Kohana_CookieTest_TestableCookie::$_mock_cookies_set = [];
 
         $this->setEnvironment([
-            'Cookie::$salt' => 'some-random-salt',
+            'Kohana\Cookie::$salt' => 'some-random-salt',
             'HTTP_USER_AGENT' => 'cli'
         ]);
     }
@@ -44,10 +44,10 @@ class Kohana_CookieTest extends Unittest_TestCase
     public function test_set_creates_cookie_with_configured_cookie_options()
     {
         $this->setEnvironment([
-            'Cookie::$path' => '/path',
-            'Cookie::$domain' => 'my.domain',
-            'Cookie::$secure' => true,
-            'Cookie::$httponly' => false,
+            'Kohana\Cookie::$path' => '/path',
+            'Kohana\Cookie::$domain' => 'my.domain',
+            'Kohana\Cookie::$secure' => true,
+            'Kohana\Cookie::$httponly' => false,
         ]);
 
         Kohana_CookieTest_TestableCookie::set('cookie', 'value');
@@ -86,7 +86,7 @@ class Kohana_CookieTest extends Unittest_TestCase
     public function test_set_calculates_expiry_from_lifetime(?int $expiration, int $expect_expiry)
     {
         $this->setEnvironment([
-            'Cookie::$expiration' => self::COOKIE_EXPIRATION
+            'Kohana\Cookie::$expiration' => self::COOKIE_EXPIRATION
         ]);
         Kohana_CookieTest_TestableCookie::set('foo', 'bar', $expiration);
         $this->assertSetCookieWith(['expire' => $expect_expiry]);
@@ -98,7 +98,7 @@ class Kohana_CookieTest extends Unittest_TestCase
     public function test_get_returns_default_if_cookie_missing()
     {
         unset($_COOKIE['missing_cookie']);
-        $this->assertEquals('default', Cookie::get('missing_cookie', 'default'));
+        $this->assertEquals('default', \Kohana\Cookie::get('missing_cookie', 'default'));
     }
 
     /**
@@ -109,7 +109,7 @@ class Kohana_CookieTest extends Unittest_TestCase
         Kohana_CookieTest_TestableCookie::set('cookie', 'value');
         $cookie = Kohana_CookieTest_TestableCookie::$_mock_cookies_set[0];
         $_COOKIE[$cookie['name']] = $cookie['value'];
-        $this->assertEquals('value', Cookie::get('cookie', 'default'));
+        $this->assertEquals('value', \Kohana\Cookie::get('cookie', 'default'));
     }
 
     /**
@@ -150,7 +150,7 @@ class Kohana_CookieTest extends Unittest_TestCase
      */
     public function test_get_returns_default_and_deletes_tampered_signed_cookie()
     {
-        $_COOKIE['cookie'] = Cookie::salt('cookie', 'value') . '~tampered';
+        $_COOKIE['cookie'] = \Kohana\Cookie::salt('cookie', 'value') . '~tampered';
         $this->assertEquals('default', Kohana_CookieTest_TestableCookie::get('cookie', 'default'));
         $this->assertDeletedCookie('cookie');
     }
@@ -160,7 +160,7 @@ class Kohana_CookieTest extends Unittest_TestCase
      */
     public function test_delete_removes_cookie_from_globals_and_expires_cookie()
     {
-        $_COOKIE['cookie'] = Cookie::salt('cookie', 'value') . '~tampered';
+        $_COOKIE['cookie'] = \Kohana\Cookie::salt('cookie', 'value') . '~tampered';
         $this->assertTrue(Kohana_CookieTest_TestableCookie::delete('cookie'));
         $this->assertDeletedCookie('cookie');
     }
@@ -172,7 +172,7 @@ class Kohana_CookieTest extends Unittest_TestCase
      */
     public function test_delete_does_not_require_configured_salt()
     {
-        Cookie::$salt = null;
+        \Kohana\Cookie::$salt = null;
         $this->assertTrue(Kohana_CookieTest_TestableCookie::delete('cookie'));
         $this->assertDeletedCookie('cookie');
     }
@@ -182,10 +182,10 @@ class Kohana_CookieTest extends Unittest_TestCase
      */
     public function test_salt_throws_with_no_configured_salt()
     {
-        $this->expectException(Kohana_Exception::class);
+        $this->expectException(\Kohana\Exception::class);
 
-        Cookie::$salt = null;
-        Cookie::salt('key', 'value');
+        \Kohana\Cookie::$salt = null;
+        \Kohana\Cookie::salt('key', 'value');
     }
 
     /**
@@ -195,7 +195,7 @@ class Kohana_CookieTest extends Unittest_TestCase
     {
         $name = 'cookie';
         $value = 'value';
-        $this->assertEquals(Cookie::salt($name, $value), Cookie::salt($name, $value));
+        $this->assertEquals(\Kohana\Cookie::salt($name, $value), \Kohana\Cookie::salt($name, $value));
     }
 
     /**
@@ -246,9 +246,9 @@ class Kohana_CookieTest extends Unittest_TestCase
         $second_args = array_merge($first_args, $changed_args);
         $hashes = [];
         foreach ([$first_args, $second_args] as $args) {
-            Cookie::$salt = $args['salt'];
+            \Kohana\Cookie::$salt = $args['salt'];
 
-            $hashes[] = Cookie::salt($args['name'], $args['value']);
+            $hashes[] = \Kohana\Cookie::salt($args['name'], $args['value']);
         }
 
         $this->assertNotEquals($hashes[0], $hashes[1]);
@@ -270,10 +270,10 @@ class Kohana_CookieTest extends Unittest_TestCase
             'name' => $name,
             'value' => null,
             'expire' => -86400,
-            'path' => Cookie::$path,
-            'domain' => Cookie::$domain,
-            'secure' => Cookie::$secure,
-            'httponly' => Cookie::$httponly
+            'path' => \Kohana\Cookie::$path,
+            'domain' => \Kohana\Cookie::$domain,
+            'secure' => \Kohana\Cookie::$secure,
+            'httponly' => \Kohana\Cookie::$httponly
         ]);
     }
 
@@ -296,7 +296,7 @@ class Kohana_CookieTest extends Unittest_TestCase
  * Class Kohana_CookieTest_TestableCookie wraps the cookie class to mock out the actual setcookie and time calls for
  * unit testing.
  */
-class Kohana_CookieTest_TestableCookie extends Cookie
+class Kohana_CookieTest_TestableCookie extends \Kohana\Cookie
 {
     /**
      * @var array setcookie calls that were made

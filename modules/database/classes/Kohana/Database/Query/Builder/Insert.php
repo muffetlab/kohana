@@ -51,7 +51,7 @@ class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
     public function table(string $table): Kohana_Database_Query_Builder_Insert
     {
         if (!is_string($table))
-            throw new Kohana_Exception('INSERT INTO syntax does not allow table aliasing');
+            throw new \Kohana\Exception('INSERT INTO syntax does not allow table aliasing');
 
         $this->_table = $table;
 
@@ -81,7 +81,7 @@ class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
     public function values(array ...$values): Kohana_Database_Query_Builder_Insert
     {
         if (!is_array($this->_values)) {
-            throw new Kohana_Exception('INSERT INTO ... SELECT statements cannot be combined with INSERT INTO ... VALUES');
+            throw new \Kohana\Exception('INSERT INTO ... SELECT statements cannot be combined with INSERT INTO ... VALUES');
         }
 
         foreach ($values as $value) {
@@ -101,7 +101,7 @@ class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
     public function select(Database_Query $query): Kohana_Database_Query_Builder_Insert
     {
         if ($query->type() !== Database::SELECT) {
-            throw new Kohana_Exception('Only SELECT queries can be combined with INSERT queries');
+            throw new \Kohana\Exception('Only SELECT queries can be combined with INSERT queries');
         }
 
         $this->_values = $query;

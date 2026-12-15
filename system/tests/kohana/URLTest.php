@@ -24,7 +24,7 @@ class Kohana_URLTest extends Unittest_TestCase
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
-        Kohana::$config->load('url')->set('trusted_hosts', [
+        \Kohana\Kohana::$config->load('url')->set('trusted_hosts', [
             'example\.com',
             'example\.org'
         ]);
@@ -36,8 +36,8 @@ class Kohana_URLTest extends Unittest_TestCase
      */
     // @codingStandardsIgnoreStart
     protected $environmentDefault = [
-        'Kohana::$base_url' => '/kohana/',
-        'Kohana::$index_file' => 'index.php',
+        'Kohana\Kohana::$base_url' => '/kohana/',
+        'Kohana\Kohana::$index_file' => 'index.php',
         'HTTP_HOST' => 'example.com',
         '_GET' => [],
     ];
@@ -98,7 +98,7 @@ class Kohana_URLTest extends Unittest_TestCase
                 'cli://example.com/kohana/index.php/',
                 [
                     'HTTPS' => false,
-                    'Request::$initial' => Request::factory('/')->protocol('cli')
+                    'Kohana\Request::$initial' => \Kohana\Request::factory('/')->protocol('cli')
                 ]
             ],
             // Change base URL
@@ -107,7 +107,7 @@ class Kohana_URLTest extends Unittest_TestCase
                 false,
                 'https://example.com/kohana/',
                 [
-                    'Kohana::$base_url' => 'omglol://example.com/kohana/'
+                    'Kohana\Kohana::$base_url' => 'omglol://example.com/kohana/'
                 ]
             ],
             // Use port in base URL, issue #3307
@@ -116,7 +116,7 @@ class Kohana_URLTest extends Unittest_TestCase
                 false,
                 'http://example.com:8080/',
                 [
-                    'Kohana::$base_url' => 'example.com:8080/'
+                    'Kohana\Kohana::$base_url' => 'example.com:8080/'
                 ]
             ],
             // Use protocol from base URL if none specified
@@ -125,7 +125,7 @@ class Kohana_URLTest extends Unittest_TestCase
                 false,
                 'http://www.example.com/',
                 [
-                    'Kohana::$base_url' => 'http://www.example.com/'
+                    'Kohana\Kohana::$base_url' => 'http://www.example.com/'
                 ]
             ],
             // Use HTTP_HOST before SERVER_NAME
@@ -168,7 +168,7 @@ class Kohana_URLTest extends Unittest_TestCase
         $this->setEnvironment($enviroment);
 
         $this->assertSame(
-            $expected, URL::base($protocol, $index)
+            $expected, \Kohana\URL::base($protocol, $index)
         );
     }
 
@@ -281,7 +281,7 @@ class Kohana_URLTest extends Unittest_TestCase
         $this->setEnvironment($enviroment);
 
         $this->assertSame(
-            $expected, URL::site($uri, $protocol)
+            $expected, \Kohana\URL::site($uri, $protocol)
         );
     }
 
@@ -321,7 +321,7 @@ class Kohana_URLTest extends Unittest_TestCase
      */
     public function test_site_url_encode_uri($expected, $uri)
     {
-        $this->assertSame($expected, URL::site($uri, false));
+        $this->assertSame($expected, \Kohana\URL::site($uri, false));
     }
 
     /**
@@ -416,7 +416,7 @@ class Kohana_URLTest extends Unittest_TestCase
     public function test_title(string $expected, string $title, string $separator, $ascii_only = false)
     {
         $this->assertSame(
-            $expected, URL::title($title, $separator, $ascii_only)
+            $expected, \Kohana\URL::title($title, $separator, $ascii_only)
         );
     }
 
@@ -510,7 +510,7 @@ class Kohana_URLTest extends Unittest_TestCase
         $this->setEnvironment($enviroment);
 
         $this->assertSame(
-            $expected, URL::query($params, $use_get)
+            $expected, \Kohana\URL::query($params, $use_get)
         );
     }
 
@@ -561,7 +561,7 @@ class Kohana_URLTest extends Unittest_TestCase
     public function test_is_trusted_host(string $host, array $trusted_hosts, bool $expected)
     {
         $this->assertSame(
-            $expected, URL::is_trusted_host($host, $trusted_hosts)
+            $expected, \Kohana\URL::is_trusted_host($host, $trusted_hosts)
         );
     }
 
@@ -572,13 +572,13 @@ class Kohana_URLTest extends Unittest_TestCase
      */
     public function test_if_invalid_host_throws_exception()
     {
-        $this->expectException(Kohana_Exception::class);
+        $this->expectException(\Kohana\Exception::class);
         $this->expectExceptionMessage('Invalid host <invalid>');
 
         // set the global HTTP_HOST to <invalid>
         $_SERVER['HTTP_HOST'] = '<invalid>';
         // trigger exception
-        URL::base('https');
+        \Kohana\URL::base('https');
     }
 
     /**
@@ -588,13 +588,13 @@ class Kohana_URLTest extends Unittest_TestCase
      */
     public function test_if_untrusted_host_throws_exception()
     {
-        $this->expectException(Kohana_Exception::class);
+        $this->expectException(\Kohana\Exception::class);
         $this->expectExceptionMessage('Untrusted host untrusted.com');
 
         // set the global HTTP_HOST to a valid but untrusted host
         $_SERVER['HTTP_HOST'] = 'untrusted.com';
         // trigger exception
-        URL::base('https');
+        \Kohana\URL::base('https');
     }
 
 }

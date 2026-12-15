@@ -78,10 +78,10 @@ abstract class Kohana_Unittest_Database_TestCase extends PHPUnit\Framework\TestC
      * @return PDO
      * @throws Kohana_Exception
      */
-    public function getConnection(): PDO
+    public function getConnection(): \PDO
     {
         // Get the unittesting db connection
-        $config = Kohana::$config->load('database.' . $this->_database_connection);
+        $config = \Kohana\Kohana::$config->load('database.' . $this->_database_connection);
 
         if (strtolower($config['type']) !== 'pdo') {
             $config['connection']['dsn'] = strtolower($config['type']) . ':' .
@@ -89,12 +89,12 @@ abstract class Kohana_Unittest_Database_TestCase extends PHPUnit\Framework\TestC
                 'dbname=' . $config['connection']['database'];
         }
 
-        $pdo = new PDO(
+        $pdo = new \PDO(
             $config['connection']['dsn'],
             $config['connection']['username'],
             $config['connection']['password']
         );
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
         return $pdo;
     }
@@ -107,7 +107,7 @@ abstract class Kohana_Unittest_Database_TestCase extends PHPUnit\Framework\TestC
      */
     public function getKohanaConnection(): Kohana_Database
     {
-        return Database::instance(Kohana::$config->load('unittest')->db_connection);
+        return Database::instance(\Kohana\Kohana::$config->load('unittest')->db_connection);
     }
 
     /**

@@ -53,12 +53,12 @@ class Kohana_Kodoc_Method extends Kodoc
 
     public function __construct($class, $method)
     {
-        $this->method = new ReflectionMethod($class, $method);
+        $this->method = new \ReflectionMethod($class, $method);
 
         $this->class = $parent = $this->method->getDeclaringClass();
 
         if ($modifiers = $this->method->getModifiers()) {
-            $this->modifiers = '<small>' . implode(' ', Reflection::getModifierNames($modifiers)) . '</small> ';
+            $this->modifiers = '<small>' . implode(' ', \Reflection::getModifierNames($modifiers)) . '</small> ';
         }
 
         do {

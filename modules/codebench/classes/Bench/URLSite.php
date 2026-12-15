@@ -75,9 +75,9 @@ class Bench_URLSite extends Codebench
     public function bench_regex($uri): string
     {
         preg_match('~^(?:[-a-z0-9+.]++://[^/]++/?)?([^?#]++)?(\?[^#]*+)?(#.*)?~', trim($uri, '/'), $matches);
-        $path = Arr::get($matches, 1, '');
-        $query = Arr::get($matches, 2, '');
-        $fragment = Arr::get($matches, 3, '');
+        $path = \Kohana\Arr::get($matches, 1, '');
+        $query = \Kohana\Arr::get($matches, 2, '');
+        $fragment = \Kohana\Arr::get($matches, 3, '');
 
         return $path . $query . $fragment;
     }

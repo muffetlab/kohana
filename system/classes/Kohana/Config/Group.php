@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Config;
+
 /**
  * The group wrapper acts as an interface to all the config directives
  * gathered from across the system.
@@ -14,7 +16,7 @@
  * @copyright  (c) 2012-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Config_Group extends ArrayObject
+class Group extends \ArrayObject
 {
     /**
      * Reference the config object that created this group
@@ -38,12 +40,12 @@ class Kohana_Config_Group extends ArrayObject
      * @param string         $group    The group name
      * @param array          $config   Group's config
      */
-    public function __construct(Kohana_Config $instance, $group, array $config = [])
+    public function __construct(\Kohana\Config $instance, $group, array $config = [])
     {
         $this->_parent_instance = $instance;
         $this->_group_name = $group;
 
-        parent::__construct($config, ArrayObject::ARRAY_AS_PROPS);
+        parent::__construct($config, \ArrayObject::ARRAY_AS_PROPS);
     }
 
     /**
@@ -101,7 +103,7 @@ class Kohana_Config_Group extends ArrayObject
      * @param   mixed   $value  array value
      * @return  $this
      */
-    public function set(string $key, $value): Kohana_Config_Group
+    public function set(string $key, $value): Group
     {
         $this->offsetSet($key, $value);
 

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Array and variable validation.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Validation implements ArrayAccess
+class Validation implements \ArrayAccess
 {
     /**
      * Creates a new Validation instance.
@@ -58,7 +60,7 @@ class Kohana_Validation implements ArrayAccess
      */
     public function offsetSet($offset, $value)
     {
-        throw new Kohana_Exception('Validation objects are read-only.');
+        throw new Exception('Validation objects are read-only.');
     }
 
     /**
@@ -83,7 +85,7 @@ class Kohana_Validation implements ArrayAccess
      */
     public function offsetUnset($offset)
     {
-        throw new Kohana_Exception('Validation objects are read-only.');
+        throw new Exception('Validation objects are read-only.');
     }
 
     /**
@@ -107,7 +109,7 @@ class Kohana_Validation implements ArrayAccess
      * @return  Kohana_Validation
      * @since   3.0.5
      */
-    public function copy(array $array): Kohana_Validation
+    public function copy(array $array): Validation
     {
         // Create a copy of the current validation set
         $copy = clone $this;
@@ -135,7 +137,7 @@ class Kohana_Validation implements ArrayAccess
      * @param string $label Label
      * @return  $this
      */
-    public function label(string $field, string $label): Kohana_Validation
+    public function label(string $field, string $label): Validation
     {
         // Set the label for this field
         $this->_labels[$field] = $label;
@@ -149,7 +151,7 @@ class Kohana_Validation implements ArrayAccess
      * @param   array   $labels list of field => label names
      * @return  $this
      */
-    public function labels(array $labels): Kohana_Validation
+    public function labels(array $labels): Validation
     {
         $this->_labels = $labels + $this->_labels;
 
@@ -188,7 +190,7 @@ class Kohana_Validation implements ArrayAccess
      * @param array|null $params extra parameters for the rule
      * @return  $this
      */
-    public function rule($field, $rule, ?array $params = null): Kohana_Validation
+    public function rule($field, $rule, ?array $params = null): Validation
     {
         if ($params === null) {
             // Default to [':value']
@@ -213,7 +215,7 @@ class Kohana_Validation implements ArrayAccess
      * @param   array   $rules  list of callbacks
      * @return  $this
      */
-    public function rules(string $field, array $rules): Kohana_Validation
+    public function rules(string $field, array $rules): Validation
     {
         foreach ($rules as $rule) {
             $this->rule($field, $rule[0], Arr::get($rule, 1));
@@ -233,7 +235,7 @@ class Kohana_Validation implements ArrayAccess
      * @param   mixed   $value  value
      * @return  $this
      */
-    public function bind($key, $value = null): Kohana_Validation
+    public function bind($key, $value = null): Validation
     {
         if (is_array($key)) {
             foreach ($key as $name => $value) {
@@ -347,15 +349,15 @@ class Kohana_Validation implements ArrayAccess
                     // This is a lambda function, there is no error name (errors must be added manually)
                     $error_name = false;
                     $passed = call_user_func_array($rule, $params);
-                } elseif (method_exists('Valid', $rule)) {
+                } elseif (method_exists('Kohana\Valid', $rule)) {
                     // Use a method in this object
-                    $method = new ReflectionMethod('Valid', $rule);
+                    $method = new \ReflectionMethod('Kohana\Valid', $rule);
 
                     // Call static::$rule($this[$field], $param, ...) with Reflection
                     $passed = $method->invokeArgs(null, $params);
                 } elseif (strpos($rule, '::') === false) {
                     // Use a function call
-                    $function = new ReflectionFunction($rule);
+                    $function = new \ReflectionFunction($rule);
 
                     // Call $function($this[$field], $param, ...) with Reflection
                     $passed = $function->invokeArgs($params);
@@ -364,7 +366,7 @@ class Kohana_Validation implements ArrayAccess
                     list($class, $method) = explode('::', $rule, 2);
 
                     // Use a static method call
-                    $method = new ReflectionMethod($class, $method);
+                    $method = new \ReflectionMethod($class, $method);
 
                     // Call $Class::$method($this[$field], $param, ...) with Reflection
                     $passed = $method->invokeArgs(null, $params);
@@ -409,7 +411,7 @@ class Kohana_Validation implements ArrayAccess
      * @param array|null $params
      * @return  $this
      */
-    public function error(string $field, string $error, array $params = null): Kohana_Validation
+    public function error(string $field, string $error, array $params = null): Validation
     {
         $this->_errors[$field] = [$error, $params];
 

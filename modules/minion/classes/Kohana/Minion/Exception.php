@@ -9,7 +9,7 @@
  * @copyright  (c) 2009-2011 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Minion_Exception extends Kohana_Exception
+class Kohana_Minion_Exception extends \Kohana\Exception
 {
     /**
      * Inline exception handler, displays the error message, source of the
@@ -21,16 +21,16 @@ class Kohana_Minion_Exception extends Kohana_Exception
      * @return  void
      * @uses    Kohana_Exception::text
      */
-    public static function handler(Throwable $e)
+    public static function handler(\Throwable $e)
     {
         try {
             // Log the exception
-            Kohana_Exception::log($e);
+            \Kohana\Exception::log($e);
 
             if ($e instanceof Minion_Exception) {
                 echo $e->format_for_cli();
             } else {
-                echo Kohana_Exception::text($e);
+                echo \Kohana\Exception::text($e);
             }
 
             $exit_code = $e->getCode();
@@ -41,12 +41,12 @@ class Kohana_Minion_Exception extends Kohana_Exception
             }
 
             exit($exit_code);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // Clean the output buffer if one exists
             ob_get_level() and ob_clean();
 
             // Display the exception text
-            echo Kohana_Exception::text($e), "\n";
+            echo \Kohana\Exception::text($e), "\n";
 
             // Exit with an error status
             exit(1);
@@ -55,7 +55,7 @@ class Kohana_Minion_Exception extends Kohana_Exception
 
     public function format_for_cli(): string
     {
-        return Kohana_Exception::text($this);
+        return \Kohana\Exception::text($this);
     }
 
 }

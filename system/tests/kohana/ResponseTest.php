@@ -22,7 +22,7 @@ class Kohana_ResponseTest extends Unittest_TestCase
      */
     public function provider_body(): array
     {
-        $view = $this->createMock('View');
+        $view = $this->createMock('Kohana\View');
 
         $view->expects($this->any())
             ->method('__toString')
@@ -43,7 +43,7 @@ class Kohana_ResponseTest extends Unittest_TestCase
      */
     public function test_body($source, $expected)
     {
-        $response = new Response;
+        $response = new \Kohana\Response;
         $response->body($source);
         $this->assertSame($response->body(), $expected);
 
@@ -76,7 +76,7 @@ class Kohana_ResponseTest extends Unittest_TestCase
      */
     public function test_body_string_zero(string $string, string $expected)
     {
-        $response = new Response;
+        $response = new \Kohana\Response;
         $response->body($string);
 
         $this->assertSame($expected, $response->body());
@@ -96,7 +96,7 @@ class Kohana_ResponseTest extends Unittest_TestCase
                 [
                     'test1' => [
                         'value' => 'foo',
-                        'expiration' => Cookie::$expiration
+                        'expiration' => \Kohana\Cookie::$expiration
                     ],
                 ]
             ],
@@ -109,7 +109,7 @@ class Kohana_ResponseTest extends Unittest_TestCase
                 [
                     'test2' => [
                         'value' => 'stfu',
-                        'expiration' => Cookie::$expiration
+                        'expiration' => \Kohana\Cookie::$expiration
                     ],
                     'test3' => [
                         'value' => 'snafu',
@@ -134,7 +134,7 @@ class Kohana_ResponseTest extends Unittest_TestCase
     public function test_cookie_set($key, ?string $value, array $expected)
     {
         // Set up the Response and apply cookie
-        $response = new Response;
+        $response = new \Kohana\Response;
         $response->cookie($key, $value);
 
         foreach ($expected as $_key => $_value) {
@@ -152,7 +152,7 @@ class Kohana_ResponseTest extends Unittest_TestCase
      */
     public function test_cookie_get()
     {
-        $response = new Response;
+        $response = new \Kohana\Response;
 
         // Test for empty cookies
         $this->assertSame([], $response->cookie());
@@ -164,7 +164,7 @@ class Kohana_ResponseTest extends Unittest_TestCase
         $cookie = $response->cookie('foo');
 
         $this->assertSame('bar', $cookie['value']);
-        $this->assertSame(Cookie::$expiration, $cookie['expiration']);
+        $this->assertSame(\Kohana\Cookie::$expiration, $cookie['expiration']);
     }
 
     /**
@@ -175,7 +175,7 @@ class Kohana_ResponseTest extends Unittest_TestCase
     public function test_content_type_when_set()
     {
         $content_type = 'application/json';
-        $response = new Response;
+        $response = new \Kohana\Response;
         $response->headers('content-type', $content_type);
         $headers = $response->send_headers()->headers();
         $this->assertSame($content_type, (string) $headers['content-type']);

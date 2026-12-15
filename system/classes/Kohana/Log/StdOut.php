@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Log;
+
 /**
  * STDOUT log writer. Writes out messages to STDOUT.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Log_StdOut extends Log_Writer
+class StdOut extends Writer
 {
     /**
      * Writes each of the messages to STDOUT.

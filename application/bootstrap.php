@@ -1,19 +1,18 @@
 <?php
 
+use Kohana\Config\File as ConfigFile;
+use Kohana\Cookie;
+use Kohana\HTTP;
+use Kohana\I18n;
+use Kohana\Kohana;
+use Kohana\Log\File as LogFile;
+use Kohana\Route;
+
 // Register the Composer autoloader
-require DOCROOT . '../vendor/autoload.php';
+$loader = require DOCROOT . '../vendor/autoload.php';
 
 // -- Environment setup --------------------------------------------------------
-// Load the core Kohana class
-require SYSPATH . 'classes/Kohana/Core.php';
-
-if (is_file(APPPATH . 'classes/Kohana.php')) {
-    // Application extends the core
-    require APPPATH . 'classes/Kohana.php';
-} else {
-    // Load empty core extension
-    require SYSPATH . 'classes/Kohana.php';
-}
+// Composer handles class loading; the fallback registered below is transitional.
 
 /**
  * Set the default time zone.
@@ -37,15 +36,11 @@ setlocale(LC_ALL, 'en_US.utf-8');
  * @link https://kohana.top/guide/using.autoloading
  * @link https://www.php.net/function.spl-autoload-register
  */
-spl_autoload_register(['Kohana', 'auto_load']);
+spl_autoload_register([Kohana::class, 'auto_load']);
 
-/**
- * Optionally, you can enable a compatibility autoloader for use with
- * older modules that have not been updated for PSR-0.
- *
- * It is recommended to not enable this unless absolutely necessary.
- */
-//spl_autoload_register(['Kohana', 'auto_load_lowercase']);
+// The Composer class loader is held in a single place; assign after the fallback is registered and treat it as
+// read-only afterward.
+Kohana::$loader = $loader;
 
 /**
  * Enable the Kohana autoloader for unserialization.
@@ -81,7 +76,7 @@ if (isset($_SERVER['SERVER_PROTOCOL'])) {
  * saying "Couldn't find constant Kohana::<INVALID_ENV_NAME>"
  */
 if (isset($_SERVER['KOHANA_ENV'])) {
-    Kohana::$environment = constant('Kohana::' . strtoupper($_SERVER['KOHANA_ENV']));
+    Kohana::$environment = constant('Kohana\\Kohana::' . strtoupper($_SERVER['KOHANA_ENV']));
 }
 
 /**
@@ -106,12 +101,12 @@ Kohana::init([
 /**
  * Attach the file writer to logging. Multiple writers are supported.
  */
-Kohana::$log->attach(new Log_File(APPPATH . 'logs'));
+Kohana::$log->attach(new LogFile(APPPATH . 'logs'));
 
 /**
  * Attach a file reader to config. Multiple readers are supported.
  */
-Kohana::$config->attach(new Config_File);
+Kohana::$config->attach(new ConfigFile);
 
 /**
  * Enable modules. Modules are referenced by a relative or absolute path.

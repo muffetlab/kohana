@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Message logging with observer-based log writing.
  *
@@ -11,7 +13,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Log
+class Log
 {
     // Log message levels - Windows users see PHP Bug #18090
     const EMERGENCY = LOG_EMERG;    // 0
@@ -74,7 +76,7 @@ class Kohana_Log
      * @param int $min_level Min level to write IF $levels is not an array
      * @return  Kohana_Log
      */
-    public function attach(Log_Writer $writer, $levels = [], int $min_level = 0): Kohana_Log
+    public function attach(Log\Writer $writer, $levels = [], int $min_level = 0): Log
     {
         if (!is_array($levels)) {
             $levels = range($min_level, $levels);
@@ -96,7 +98,7 @@ class Kohana_Log
      * @param   Log_Writer  $writer instance
      * @return  Kohana_Log
      */
-    public function detach(Log_Writer $writer): Kohana_Log
+    public function detach(Log\Writer $writer): Log
     {
         // Remove the writer
         unset($this->_writers["$writer"]);
@@ -118,7 +120,7 @@ class Kohana_Log
      * @param array|null $additional additional custom parameters to supply to the log writer
      * @return  Kohana_Log
      */
-    public function add(string $level, string $message, array $values = null, array $additional = null): Kohana_Log
+    public function add(string $level, string $message, array $values = null, array $additional = null): Log
     {
         if ($values) {
             // Insert the values into the message

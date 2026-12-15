@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Request\Client;
+
 /**
  * [Request_Client_External] Stream driver performs external requests using php
  * sockets. To use this driver, ensure the following is completed
@@ -17,7 +19,7 @@
  * @license    https://kohana.top/license
  * @uses       [PHP Streams](https://www.php.net/manual/en/book.stream.php)
  */
-class Kohana_Request_Client_Stream extends Request_Client_External
+class Stream extends External
 {
     /**
      * Sends the HTTP message [Request] to a remote server and processes
@@ -29,10 +31,10 @@ class Kohana_Request_Client_Stream extends Request_Client_External
      * @throws Kohana_Exception
      * @uses    [PHP cURL](https://www.php.net/manual/en/book.curl.php)
      */
-    public function _send_message(Request $request, Response $response): Response
+    public function _send_message(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
     {
         // Calculate stream mode
-        $mode = $request->method() === HTTP_Request::GET ? 'r' : 'r+';
+        $mode = $request->method() === \Kohana\HTTP\Request::GET ? 'r' : 'r+';
 
         // Process cookies
         if ($cookies = $request->cookie()) {

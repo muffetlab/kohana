@@ -14,7 +14,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ORM extends Model implements serializable
+class Kohana_ORM extends \Kohana\Model implements serializable
 {
     /**
      * Stores column information for ORM models
@@ -39,7 +39,7 @@ class Kohana_ORM extends Model implements serializable
      * @param   mixed   $id     Parameter for find()
      * @return  ORM
      */
-    public static function factory(string $name, $id = null): Model
+    public static function factory(string $name, $id = null): \Kohana\Model
     {
         // Set class name
         $model = 'Model_' . $name;
@@ -284,7 +284,7 @@ class Kohana_ORM extends Model implements serializable
         }
 
         // Check if this model has already been initialized
-        if (!$init = Arr::get(ORM::$_init_cache, $this->_object_name, false)) {
+        if (!$init = \Kohana\Arr::get(ORM::$_init_cache, $this->_object_name, false)) {
             $init = [
                 '_belongs_to' => [],
                 '_has_one' => [],
@@ -293,7 +293,7 @@ class Kohana_ORM extends Model implements serializable
 
             // Set the object plural name if none predefined
             if (!isset($this->_object_plural)) {
-                $init['_object_plural'] = Inflector::plural($this->_object_name);
+                $init['_object_plural'] = \Kohana\Inflector::plural($this->_object_name);
             }
 
             if (!$this->_errors_filename) {
@@ -311,7 +311,7 @@ class Kohana_ORM extends Model implements serializable
 
                 if ($this->_table_names_plural === true) {
                     // Make the table name plural
-                    $init['_table_name'] = Arr::get($init, '_object_plural', $this->_object_plural);
+                    $init['_table_name'] = \Kohana\Arr::get($init, '_object_plural', $this->_object_plural);
                 }
             }
 
@@ -339,14 +339,14 @@ class Kohana_ORM extends Model implements serializable
 
             foreach ($this->_has_many as $alias => $details) {
                 if (!isset($details['model'])) {
-                    $defaults['model'] = str_replace(' ', '_', ucwords(str_replace('_', ' ', Inflector::singular($alias))));
+                    $defaults['model'] = str_replace(' ', '_', ucwords(str_replace('_', ' ', \Kohana\Inflector::singular($alias))));
                 }
 
                 $defaults['foreign_key'] = $this->_object_name . $this->_foreign_key_suffix;
                 $defaults['through'] = null;
 
                 if (!isset($details['far_key'])) {
-                    $defaults['far_key'] = Inflector::singular($alias) . $this->_foreign_key_suffix;
+                    $defaults['far_key'] = \Kohana\Inflector::singular($alias) . $this->_foreign_key_suffix;
                 }
 
                 $init['_has_many'][$alias] = array_merge($defaults, $details);
@@ -372,7 +372,7 @@ class Kohana_ORM extends Model implements serializable
     protected function _validation()
     {
         // Build the validation object with its rules
-        $this->_validation = Validation::factory($this->_object)
+        $this->_validation = \Kohana\Validation::factory($this->_object)
             ->bind(':model', $this)
             ->bind(':original_values', $this->_original_values)
             ->bind(':changes', $this->_changes);
@@ -853,7 +853,7 @@ class Kohana_ORM extends Model implements serializable
     public function find()
     {
         if ($this->_loaded)
-            throw new Kohana_Exception('Method find() cannot be called on loaded objects');
+            throw new \Kohana\Exception('Method find() cannot be called on loaded objects');
 
         if (!empty($this->_load_with)) {
             foreach ($this->_load_with as $alias) {
@@ -876,7 +876,7 @@ class Kohana_ORM extends Model implements serializable
     public function find_all()
     {
         if ($this->_loaded)
-            throw new Kohana_Exception('Method find_all() cannot be called on loaded objects');
+            throw new \Kohana\Exception('Method find_all() cannot be called on loaded objects');
 
         if (!empty($this->_load_with)) {
             foreach ($this->_load_with as $alias) {
@@ -1040,7 +1040,7 @@ class Kohana_ORM extends Model implements serializable
 
             // Filters are defined as [$filter, $params]
             $filter = $array[0];
-            $params = Arr::get($array, 1, [':value']);
+            $params = \Kohana\Arr::get($array, 1, [':value']);
 
             foreach ($params as $key => $param) {
                 if (is_string($param) && array_key_exists($param, $_bound)) {
@@ -1054,7 +1054,7 @@ class Kohana_ORM extends Model implements serializable
                 $value = call_user_func_array($filter, $params);
             } else {
                 // Call $function($this[$field], $param, ...) with Reflection
-                $value = (new ReflectionFunction($filter))->invokeArgs($params);
+                $value = (new \ReflectionFunction($filter))->invokeArgs($params);
             }
         }
 
@@ -1089,7 +1089,7 @@ class Kohana_ORM extends Model implements serializable
      * @throws ORM_Validation_Exception
      * @throws ReflectionException
      */
-    public function check(Validation $extra_validation = null): Kohana_ORM
+    public function check(\Kohana\Validation $extra_validation = null): Kohana_ORM
     {
         // Determine if any external validation failed
         $extra_errors = $extra_validation && !$extra_validation->check();
@@ -1120,10 +1120,10 @@ class Kohana_ORM extends Model implements serializable
      * @throws ORM_Validation_Exception
      * @throws ReflectionException
      */
-    public function create(Validation $validation = null): Kohana_ORM
+    public function create(\Kohana\Validation $validation = null): Kohana_ORM
     {
         if ($this->_loaded)
-            throw new Kohana_Exception('Cannot create :model model because it is already loaded.', [':model' => $this->_object_name]);
+            throw new \Kohana\Exception('Cannot create :model model because it is already loaded.', [':model' => $this->_object_name]);
 
         // Require model validation before saving
         if (!$this->_valid || $validation) {
@@ -1176,10 +1176,10 @@ class Kohana_ORM extends Model implements serializable
      * @throws ORM_Validation_Exception
      * @throws ReflectionException
      */
-    public function update(Validation $validation = null): Kohana_ORM
+    public function update(\Kohana\Validation $validation = null): Kohana_ORM
     {
         if (!$this->_loaded)
-            throw new Kohana_Exception('Cannot update :model model because it is not loaded.', [':model' => $this->_object_name]);
+            throw new \Kohana\Exception('Cannot update :model model because it is not loaded.', [':model' => $this->_object_name]);
 
         // Run validation if the model isn't valid, or we have additional validation rules.
         if (!$this->_valid || $validation) {
@@ -1239,7 +1239,7 @@ class Kohana_ORM extends Model implements serializable
      * @throws ORM_Validation_Exception
      * @throws ReflectionException
      */
-    public function save(Validation $validation = null): Kohana_ORM
+    public function save(\Kohana\Validation $validation = null): Kohana_ORM
     {
         return $this->loaded() ? $this->update($validation) : $this->create($validation);
     }
@@ -1254,7 +1254,7 @@ class Kohana_ORM extends Model implements serializable
     public function delete(): Kohana_ORM
     {
         if (!$this->_loaded)
-            throw new Kohana_Exception('Cannot delete :model model because it is not loaded.', [':model' => $this->_object_name]);
+            throw new \Kohana\Exception('Cannot delete :model model because it is not loaded.', [':model' => $this->_object_name]);
 
         // Use primary key value
         $id = $this->pk();
@@ -1621,7 +1621,7 @@ class Kohana_ORM extends Model implements serializable
         return $this->_updated_column;
     }
 
-    public function validation(): ?Validation
+    public function validation(): ?\Kohana\Validation
     {
         if (!isset($this->_validation)) {
             // Initialize the validation object

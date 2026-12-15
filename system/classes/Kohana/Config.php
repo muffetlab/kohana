@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Wrapper for configuration arrays. Multiple configuration readers can be
  * attached to allow loading configuration from files, database, etc.
@@ -16,7 +18,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Config
+class Config
 {
     // Configuration readers
     protected $_sources = [];
@@ -35,7 +37,7 @@ class Kohana_Config
      * @param bool $first Add the reader as the first used object
      * @return  $this
      */
-    public function attach(Kohana_Config_Source $source, bool $first = true): Kohana_Config
+    public function attach(Config\Source $source, bool $first = true): Config
     {
         if ($first === true) {
             // Place the log reader at the top of the stack
@@ -59,7 +61,7 @@ class Kohana_Config
      * @param   Kohana_Config_Source    $source instance
      * @return  $this
      */
-    public function detach(Kohana_Config_Source $source): Kohana_Config
+    public function detach(Config\Source $source): Config
     {
         if (($key = array_search($source, $this->_sources)) !== false) {
             // Remove the writer
@@ -85,11 +87,11 @@ class Kohana_Config
     public function load(string $group)
     {
         if (!count($this->_sources)) {
-            throw new Kohana_Exception('No configuration sources attached');
+            throw new Exception('No configuration sources attached');
         }
 
         if ($group === '') {
-            throw new Kohana_Exception("Need to specify a config group");
+            throw new Exception("Need to specify a config group");
         }
 
         if (strpos($group, '.') !== false) {
@@ -110,14 +112,14 @@ class Kohana_Config
         $sources = array_reverse($this->_sources);
 
         foreach ($sources as $source) {
-            if ($source instanceof Kohana_Config_Reader) {
+            if ($source instanceof Config\Reader) {
                 if ($source_config = $source->load($group)) {
                     $config = Arr::merge($config, $source_config);
                 }
             }
         }
 
-        $this->_groups[$group] = new Config_Group($this, $group, $config);
+        $this->_groups[$group] = new Config\Group($this, $group, $config);
 
         if (isset($path)) {
             return Arr::path($config, $path, null, '.');
@@ -135,7 +137,7 @@ class Kohana_Config
      * @return  $this
      * @throws Kohana_Exception
      */
-    public function copy(string $group): Kohana_Config
+    public function copy(string $group): Config
     {
         // Load the configuration group
         $config = $this->load($group);
@@ -155,10 +157,10 @@ class Kohana_Config
      * @param mixed     $value  The new value
      * @return Kohana_Config Chainable instance
      */
-    public function _write_config(string $group, string $key, $value): Kohana_Config
+    public function _write_config(string $group, string $key, $value): Config
     {
         foreach ($this->_sources as $source) {
-            if (!($source instanceof Kohana_Config_Writer)) {
+            if (!($source instanceof Config\Writer)) {
                 continue;
             }
 

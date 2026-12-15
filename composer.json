@@ -33,8 +33,40 @@
         "michelf/php-markdown": "^1.9"
     },
     "require-dev": {
+        "nikic/php-parser": "^4.19",
         "phpunit/phpunit": "^7.5",
         "phpunit/phpunit-dom-assertions": "^2.6.0"
+    },
+    "autoload": {
+        "files": ["system/helpers/i18n.php"],
+        "psr-4": {
+            "Kohana\\": [
+                "application/classes/Kohana/",
+                "modules/auth/classes/Kohana/",
+                "modules/cache/classes/Kohana/",
+                "modules/codebench/classes/Kohana/",
+                "modules/database/classes/Kohana/",
+                "modules/image/classes/Kohana/",
+                "modules/minion/classes/Kohana/",
+                "modules/orm/classes/Kohana/",
+                "modules/unittest/classes/Kohana/",
+                "modules/userguide/classes/Kohana/",
+                "system/classes/Kohana/"
+            ]
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kohana\\Tests\\": [
+                "system/tests/",
+                "modules/cache/tests/",
+                "modules/database/tests/",
+                "modules/image/tests/",
+                "modules/minion/tests/",
+                "modules/userguide/tests/"
+            ],
+            "App\\": ["application/classes/"]
+        }
     },
     "config": {
         "policy": {

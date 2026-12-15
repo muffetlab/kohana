@@ -77,9 +77,9 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
         parent::__construct($config);
 
         try {
-            $directory = Arr::get($this->_config, 'cache_dir', Kohana::$cache_dir);
-            $this->_cache_dir = new SplFileInfo($directory);
-        } catch (UnexpectedValueException $e) {
+            $directory = \Kohana\Arr::get($this->_config, 'cache_dir', \Kohana\Kohana::$cache_dir);
+            $this->_cache_dir = new \SplFileInfo($directory);
+        } catch (\UnexpectedValueException $e) {
             $this->_cache_dir = $this->_make_directory($directory, 0777, true);
         }
 
@@ -122,7 +122,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
         // Wrap operations in try/catch to handle notices
         try {
             // Open file
-            $file = new SplFileInfo($directory . $filename);
+            $file = new \SplFileInfo($directory . $filename);
 
             // If file does not exist
             if (!$file->isFile()) {
@@ -151,7 +151,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
 
                 return unserialize($cache);
             }
-        } catch (ErrorException $e) {
+        } catch (\ErrorException $e) {
             // Handle ErrorException caused by failed unserialization
             if ($e->getCode() === E_NOTICE) {
                 throw new Cache_Exception(__METHOD__ . ' failed to unserialize cached object with message : ' . $e->getMessage());
@@ -159,7 +159,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
 
             // Otherwise throw the exception
             throw $e;
-        } catch (RuntimeException $e) {
+        } catch (\RuntimeException $e) {
             // Catch RuntimeException when cache file deleted between isFile and openFile
             return $default;
         }
@@ -191,11 +191,11 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
         // If lifetime is null
         if ($lifetime === null) {
             // Set to the default expiry
-            $lifetime = Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
+            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
         }
 
         // Open directory
-        $dir = new SplFileInfo($directory);
+        $dir = new \SplFileInfo($directory);
 
         // If the directory path is not a directory
         if (!$dir->isDir()) {
@@ -203,14 +203,14 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
         }
 
         // Open file to inspect
-        $resouce = new SplFileInfo($directory . $filename);
+        $resouce = new \SplFileInfo($directory . $filename);
         $file = $resouce->openFile('w');
 
         try {
             $data = $lifetime . "\n" . serialize($data);
             $file->fwrite($data, strlen($data));
             return $file->fflush();
-        } catch (ErrorException $e) {
+        } catch (\ErrorException $e) {
             // If serialize through an error exception
             if ($e->getCode() === E_NOTICE) {
                 // Throw a caching error
@@ -237,7 +237,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
         $filename = Cache_File::filename($this->_sanitize_id($id));
         $directory = $this->_resolve_directory($filename);
 
-        return $this->_delete_file(new SplFileInfo($directory . $filename), false, true);
+        return $this->_delete_file(new \SplFileInfo($directory . $filename), false, true);
     }
 
     /**
@@ -283,7 +283,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
      * @return  bool
      * @throws  Cache_Exception
      */
-    protected function _delete_file(SplFileInfo $file, bool $retain_parent_directory = false, bool $ignore_errors = false, bool $only_expired = false): bool
+    protected function _delete_file(\SplFileInfo $file, bool $retain_parent_directory = false, bool $ignore_errors = false, bool $only_expired = false): bool
     {
         // Allow graceful error handling
         try {
@@ -309,7 +309,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
                         return unlink($file->getRealPath());
                     else
                         return false;
-                } catch (ErrorException $e) {
+                } catch (\ErrorException $e) {
                     // Catch any delete file warnings
                     if ($e->getCode() === E_WARNING) {
                         throw new Cache_Exception(__METHOD__ . ' failed to delete file : :file', [':file' => $file->getRealPath()]);
@@ -317,7 +317,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
                 }
             } elseif ($file->isDir()) {
                 // Create new DirectoryIterator
-                $files = new DirectoryIterator($file->getPathname());
+                $files = new \DirectoryIterator($file->getPathname());
 
                 // Iterate over each entry
                 while ($files->valid()) {
@@ -327,7 +327,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
                     // If the name is not a dot
                     if ($name !== '.' && $name !== '..') {
                         // Create new file resource
-                        $fp = new SplFileInfo($files->getRealPath());
+                        $fp = new \SplFileInfo($files->getRealPath());
                         // Delete the file
                         $this->_delete_file($fp, $retain_parent_directory, $ignore_errors, $only_expired);
                     }
@@ -348,7 +348,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
 
                     // Try to remove the parent directory
                     return rmdir($file->getRealPath());
-                } catch (ErrorException $e) {
+                } catch (\ErrorException $e) {
                     // Catch any delete directory warnings
                     if ($e->getCode() === E_WARNING) {
                         throw new Cache_Exception(__METHOD__ . ' failed to delete directory : :directory', [':directory' => $file->getRealPath()]);
@@ -361,7 +361,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
             }
         }
         // Catch all exceptions
-        catch (Exception $e) {
+        catch (\Exception $e) {
             // If ignore_errors is on
             if ($ignore_errors === true) {
                 // Return
@@ -400,7 +400,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
      * @return  SplFileInfo
      * @throws  Cache_Exception
      */
-    protected function _make_directory(string $directory, int $mode = 0777, bool $recursive = false, $context = null): SplFileInfo
+    protected function _make_directory(string $directory, int $mode = 0777, bool $recursive = false, $context = null): \SplFileInfo
     {
         // call mkdir according to the availability of a passed $context param
         $mkdir_result = $context ?
@@ -415,7 +415,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
         // chmod to solve potential umask issues
         chmod($directory, $mode);
 
-        return new SplFileInfo($directory);
+        return new \SplFileInfo($directory);
     }
 
     /**
@@ -425,7 +425,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
      * @return bool true if expired false otherwise
      * @throws Cache_Exception
      */
-    protected function _is_expired(SplFileInfo $file): bool
+    protected function _is_expired(\SplFileInfo $file): bool
     {
         // Open the file and parse data
         $created = $file->getMTime();

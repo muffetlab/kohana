@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Request;
+
 /**
  * Set the PHP error reporting level. If you set this in php.ini, you remove this.
  * @link https://www.php.net/errorfunc.configuration#ini.error-reporting

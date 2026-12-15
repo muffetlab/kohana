@@ -1,6 +1,6 @@
 <?php
 
-include_once(Kohana::find_file('tests/cache/arithmetic', 'CacheArithmeticMethods'));
+include_once(\Kohana\Kohana::find_file('tests/cache/arithmetic', 'CacheArithmeticMethods'));
 
 /**
  * @package    Kohana/Cache
@@ -40,8 +40,8 @@ class Kohana_ApcuTest extends Kohana_CacheArithmeticMethodsTest
                 'set "apc.enabled=1" and "apc.enable_cli=1" in your php.ini file');
         }
 
-        if (!Kohana::$config->load('cache.apcu')) {
-            Kohana::$config->load('cache')
+        if (!\Kohana\Kohana::$config->load('cache.apcu')) {
+            \Kohana\Kohana::$config->load('cache')
                 ->set(
                     'apcu', [
                     'driver' => 'apcu',

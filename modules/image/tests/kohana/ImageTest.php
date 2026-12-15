@@ -27,9 +27,9 @@ class Kohana_ImageTest extends PHPUnit\Framework\TestCase
     public function test_save_without_extension()
     {
         $image = Image::factory(MODPATH . 'image/tests/test_data/test_image');
-        $this->assertTrue($image->save(Kohana::$cache_dir . '/test_image'));
+        $this->assertTrue($image->save(\Kohana\Kohana::$cache_dir . '/test_image'));
 
-        unlink(Kohana::$cache_dir . '/test_image');
+        unlink(\Kohana\Kohana::$cache_dir . '/test_image');
     }
 
 }

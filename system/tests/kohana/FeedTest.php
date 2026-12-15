@@ -24,7 +24,7 @@ class Kohana_FeedTest extends Unittest_TestCase
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
-        Kohana::$config->load('url')->set('trusted_hosts', ['localhost']);
+        \Kohana\Kohana::$config->load('url')->set('trusted_hosts', ['localhost']);
     }
 
     /**
@@ -67,7 +67,7 @@ class Kohana_FeedTest extends Unittest_TestCase
     public function test_parse(string $source, $expected_titles)
     {
         $titles = [];
-        foreach (Feed::parse($source) as $item) {
+        foreach (\Kohana\Feed::parse($source) as $item) {
             $titles[] = $item['title'];
         }
 
@@ -140,10 +140,10 @@ class Kohana_FeedTest extends Unittest_TestCase
     {
         $this->setEnvironment($enviroment);
 
-        $this->assertSelectEquals($matcher_item[0], $matcher_item[1], true, Feed::create($info, $items), '', false);
+        $this->assertSelectEquals($matcher_item[0], $matcher_item[1], true, \Kohana\Feed::create($info, $items), '', false);
 
         foreach ($matchers_image as $matcher_image) {
-            $this->assertSelectEquals($matcher_image[0], $matcher_image[1], true, Feed::create($info, $items), '', false);
+            $this->assertSelectEquals($matcher_image[0], $matcher_image[1], true, \Kohana\Feed::create($info, $items), '', false);
         }
     }
 

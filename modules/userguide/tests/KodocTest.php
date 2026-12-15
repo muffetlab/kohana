@@ -139,7 +139,7 @@ COMMENT
 
     public function provider_parse_tags(): array
     {
-        $route_api = Route::get('docs/api');
+        $route_api = \Kohana\Route::get('docs/api');
 
         return [
             [
@@ -216,7 +216,7 @@ COMMENT
                     '',
                     [
                         'see' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass'])) . '">MyClass</a>',
+                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'MyClass'])) . '">MyClass</a>',
                         ],
                     ],
                 ],
@@ -232,7 +232,7 @@ COMMENT
                     '',
                     [
                         'see' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
+                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
                         ],
                     ],
                 ],
@@ -248,7 +248,7 @@ COMMENT
                     '',
                     [
                         'throws' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'Exception'])) . '">Exception</a>',
+                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'Exception'])) . '">Exception</a>',
                         ],
                     ],
                 ],
@@ -264,7 +264,7 @@ COMMENT
                     '',
                     [
                         'throws' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'Exception'])) . '">Exception</a> During failure',
+                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'Exception'])) . '">Exception</a> During failure',
                         ],
                     ],
                 ],
@@ -280,7 +280,7 @@ COMMENT
                     '',
                     [
                         'uses' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass'])) . '">MyClass</a>',
+                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'MyClass'])) . '">MyClass</a>',
                         ],
                     ],
                 ],
@@ -296,7 +296,7 @@ COMMENT
                     '',
                     [
                         'uses' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
+                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
                         ],
                     ],
                 ],

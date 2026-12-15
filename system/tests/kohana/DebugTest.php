@@ -43,7 +43,7 @@ class Kohana_DebugTest extends Unittest_TestCase
      */
     public function test_var($thing, string $expected)
     {
-        $this->assertEquals($expected, Debug::vars($thing));
+        $this->assertEquals($expected, \Kohana\Debug::vars($thing));
     }
 
     /**
@@ -76,7 +76,7 @@ class Kohana_DebugTest extends Unittest_TestCase
      */
     public function test_debug_path(string $path, string $expected)
     {
-        $this->assertEquals($expected, Debug::path($path));
+        $this->assertEquals($expected, \Kohana\Debug::path($path));
     }
 
     /**
@@ -162,7 +162,7 @@ class Kohana_DebugTest extends Unittest_TestCase
      */
     public function test_dump($input, int $length, int $limit, string $expected)
     {
-        $this->assertEquals($expected, Debug::dump($input, $length, $limit));
+        $this->assertEquals($expected, \Kohana\Debug::dump($input, $length, $limit));
     }
 
 }

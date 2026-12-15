@@ -17,9 +17,9 @@ class Bench_DateSpan extends Codebench
 
         $this->subjects = [
             time(),
-            time() - Date::MONTH,
-            time() - Date::YEAR,
-            time() - Date::YEAR * 10,
+            time() - \Kohana\Date::MONTH,
+            time() - \Kohana\Date::YEAR,
+            time() - \Kohana\Date::YEAR * 10,
         ];
     }
 
@@ -45,27 +45,27 @@ class Bench_DateSpan extends Codebench
         $timespan = abs($remote - $local);
 
         if (isset($years)) {
-            $timespan -= Date::YEAR * ($years = (int) floor($timespan / Date::YEAR));
+            $timespan -= \Kohana\Date::YEAR * ($years = (int) floor($timespan / \Kohana\Date::YEAR));
         }
 
         if (isset($months)) {
-            $timespan -= Date::MONTH * ($months = (int) floor($timespan / Date::MONTH));
+            $timespan -= \Kohana\Date::MONTH * ($months = (int) floor($timespan / \Kohana\Date::MONTH));
         }
 
         if (isset($weeks)) {
-            $timespan -= Date::WEEK * ($weeks = (int) floor($timespan / Date::WEEK));
+            $timespan -= \Kohana\Date::WEEK * ($weeks = (int) floor($timespan / \Kohana\Date::WEEK));
         }
 
         if (isset($days)) {
-            $timespan -= Date::DAY * ($days = (int) floor($timespan / Date::DAY));
+            $timespan -= \Kohana\Date::DAY * ($days = (int) floor($timespan / \Kohana\Date::DAY));
         }
 
         if (isset($hours)) {
-            $timespan -= Date::HOUR * ($hours = (int) floor($timespan / Date::HOUR));
+            $timespan -= \Kohana\Date::HOUR * ($hours = (int) floor($timespan / \Kohana\Date::HOUR));
         }
 
         if (isset($minutes)) {
-            $timespan -= Date::MINUTE * ($minutes = (int) floor($timespan / Date::MINUTE));
+            $timespan -= \Kohana\Date::MINUTE * ($minutes = (int) floor($timespan / \Kohana\Date::MINUTE));
         }
 
         // Seconds ago, 1
@@ -125,27 +125,27 @@ class Bench_DateSpan extends Codebench
         $timespan = abs($remote - $local);
 
         if (isset($output['years'])) {
-            $timespan -= Date::YEAR * ($output['years'] = (int) floor($timespan / Date::YEAR));
+            $timespan -= \Kohana\Date::YEAR * ($output['years'] = (int) floor($timespan / \Kohana\Date::YEAR));
         }
 
         if (isset($output['months'])) {
-            $timespan -= Date::MONTH * ($output['months'] = (int) floor($timespan / Date::MONTH));
+            $timespan -= \Kohana\Date::MONTH * ($output['months'] = (int) floor($timespan / \Kohana\Date::MONTH));
         }
 
         if (isset($output['weeks'])) {
-            $timespan -= Date::WEEK * ($output['weeks'] = (int) floor($timespan / Date::WEEK));
+            $timespan -= \Kohana\Date::WEEK * ($output['weeks'] = (int) floor($timespan / \Kohana\Date::WEEK));
         }
 
         if (isset($output['days'])) {
-            $timespan -= Date::DAY * ($output['days'] = (int) floor($timespan / Date::DAY));
+            $timespan -= \Kohana\Date::DAY * ($output['days'] = (int) floor($timespan / \Kohana\Date::DAY));
         }
 
         if (isset($output['hours'])) {
-            $timespan -= Date::HOUR * ($output['hours'] = (int) floor($timespan / Date::HOUR));
+            $timespan -= \Kohana\Date::HOUR * ($output['hours'] = (int) floor($timespan / \Kohana\Date::HOUR));
         }
 
         if (isset($output['minutes'])) {
-            $timespan -= Date::MINUTE * ($output['minutes'] = (int) floor($timespan / Date::MINUTE));
+            $timespan -= \Kohana\Date::MINUTE * ($output['minutes'] = (int) floor($timespan / \Kohana\Date::MINUTE));
         }
 
         // Seconds ago, 1

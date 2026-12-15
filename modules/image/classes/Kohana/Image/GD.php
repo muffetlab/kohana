@@ -30,7 +30,7 @@ class Kohana_Image_GD extends Image
     public static function check(): bool
     {
         if (!function_exists('gd_info')) {
-            throw new Kohana_Exception('GD is either not installed or not enabled, check your configuration');
+            throw new \Kohana\Exception('GD is either not installed or not enabled, check your configuration');
         }
         $functions = [
             Image_GD::IMAGEROTATE,
@@ -57,7 +57,7 @@ class Kohana_Image_GD extends Image
         }
 
         if (!version_compare($version, '2.0.1', '>=')) {
-            throw new Kohana_Exception('Image_GD requires GD version :required or greater, you have :version', ['required' => '2.0.1', ':version' => $version]);
+            throw new \Kohana\Exception('Image_GD requires GD version :required or greater, you have :version', ['required' => '2.0.1', ':version' => $version]);
         }
 
         return Image_GD::$_checked = true;
@@ -98,7 +98,7 @@ class Kohana_Image_GD extends Image
         }
 
         if (!isset($create) || !function_exists($create)) {
-            throw new Kohana_Exception('Installed GD does not support :type images', [':type' => image_type_to_extension($this->type, false)]);
+            throw new \Kohana\Exception('Installed GD does not support :type images', [':type' => image_type_to_extension($this->type, false)]);
         }
 
         // Save function for future use
@@ -229,7 +229,7 @@ class Kohana_Image_GD extends Image
     protected function _do_rotate(int $degrees)
     {
         if (empty(Image_GD::$_available_functions[Image_GD::IMAGEROTATE])) {
-            throw new Kohana_Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imagerotate']);
+            throw new \Kohana\Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imagerotate']);
         }
 
         // Loads image if not yet loaded
@@ -304,7 +304,7 @@ class Kohana_Image_GD extends Image
     protected function _do_sharpen(int $amount)
     {
         if (empty(Image_GD::$_available_functions[Image_GD::IMAGECONVOLUTION])) {
-            throw new Kohana_Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imageconvolution']);
+            throw new \Kohana\Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imageconvolution']);
         }
 
         // Loads image if not yet loaded
@@ -340,7 +340,7 @@ class Kohana_Image_GD extends Image
     protected function _do_reflection(int $height, int $opacity, bool $fade_in)
     {
         if (empty(Image_GD::$_available_functions[Image_GD::IMAGEFILTER])) {
-            throw new Kohana_Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imagefilter']);
+            throw new \Kohana\Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imagefilter']);
         }
 
         // Loads image if not yet loaded
@@ -413,7 +413,7 @@ class Kohana_Image_GD extends Image
     protected function _do_watermark(Image $image, int $offset_x, int $offset_y, int $opacity)
     {
         if (empty(Image_GD::$_available_functions[Image_GD::IMAGELAYEREFFECT])) {
-            throw new Kohana_Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imagelayereffect']);
+            throw new \Kohana\Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imagelayereffect']);
         }
 
         // Loads image if not yet loaded
@@ -591,7 +591,7 @@ class Kohana_Image_GD extends Image
                 $quality = 9;
                 break;
             default:
-                throw new Kohana_Exception('Installed GD does not support :type images', [':type' => $extension]);
+                throw new \Kohana\Exception('Installed GD does not support :type images', [':type' => $extension]);
         }
 
         return [$save, $type];

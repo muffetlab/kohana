@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Response wrapper. Created as the result of any [Request] execution
  * or utility method (i.e. Redirect). Implements standard HTTP
@@ -12,7 +14,7 @@
  * @license    https://kohana.top/license
  * @since      3.1.0
  */
-class Kohana_Response implements HTTP_Response
+class Response implements HTTP\Response
 {
     /**
      * Factory method to create a new [Response]. Pass properties
@@ -116,7 +118,7 @@ class Kohana_Response implements HTTP_Response
      */
     public function __construct(array $config = [])
     {
-        $this->_header = new HTTP_Header;
+        $this->_header = new HTTP\Header;
 
         foreach ($config as $key => $value) {
             if (property_exists($this, $key)) {
@@ -196,7 +198,7 @@ class Kohana_Response implements HTTP_Response
             $this->_status = $code;
             return $this;
         } else {
-            throw new Kohana_Exception(__METHOD__ . ' unknown status value : :value', [':value' => $code]);
+            throw new Exception(__METHOD__ . ' unknown status value : :value', [':value' => $code]);
         }
     }
 
@@ -298,7 +300,7 @@ class Kohana_Response implements HTTP_Response
      * @param string $name
      * @return  Kohana_Response
      */
-    public function delete_cookie(string $name): Kohana_Response
+    public function delete_cookie(string $name): Response
     {
         unset($this->_cookies[$name]);
         return $this;
@@ -309,7 +311,7 @@ class Kohana_Response implements HTTP_Response
      *
      * @return Kohana_Response
      */
-    public function delete_cookies(): Kohana_Response
+    public function delete_cookies(): Response
     {
         $this->_cookies = [];
         return $this;
@@ -369,7 +371,7 @@ class Kohana_Response implements HTTP_Response
 
         if ($filename === true) {
             if (empty($download)) {
-                throw new Kohana_Exception('Download name must be provided for streaming files');
+                throw new Exception('Download name must be provided for streaming files');
             }
 
             // Temporary files will automatically be deleted
@@ -416,7 +418,7 @@ class Kohana_Response implements HTTP_Response
         }
 
         if (!is_resource($file)) {
-            throw new Kohana_Exception('Could not read file to send: :file', [
+            throw new Exception('Could not read file to send: :file', [
             ':file' => $download,
             ]);
         }
@@ -490,9 +492,9 @@ class Kohana_Response implements HTTP_Response
             try {
                 // Attempt to remove the file
                 unlink($filename);
-            } catch (Exception $e) {
+            } catch (\Exception $e) {
                 // Create a text version of the exception
-                $error = Kohana_Exception::text($e);
+                $error = Exception::text($e);
 
                 if (is_object(Kohana::$log)) {
                     // Add this exception to the log
@@ -571,7 +573,7 @@ class Kohana_Response implements HTTP_Response
     public function generate_etag(): string
     {
         if ($this->_body === '') {
-            throw new Request_Exception('No response yet associated with request - cannot auto generate resource ETag');
+            throw new Request\Exception('No response yet associated with request - cannot auto generate resource ETag');
         }
 
         // Generate a unique hash for the response

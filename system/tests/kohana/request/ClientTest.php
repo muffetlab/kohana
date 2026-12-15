@@ -36,14 +36,14 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
 
         // Set a new Route to the ClientTest controller as the first route
         // This requires reflection as the API for editing defined routes is limited
-        $route_class = new ReflectionClass('Route');
+        $route_class = new \ReflectionClass('Kohana\Route');
         $routes_prop = $route_class->getProperty('_routes');
         $routes_prop->setAccessible(true);
 
         self::$_original_routes = $routes_prop->getValue('Route');
 
         $routes = [
-            'ko_request_clienttest' => new Route('<controller>/<action>/<data>', [
+            'ko_request_clienttest' => new \Kohana\Route('<controller>/<action>/<data>', [
                 'data' => '.+'
                 ])
             ] + self::$_original_routes;
@@ -59,10 +59,10 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
     {
         // @codingStandardsIgnoreEnd
         // Reset routes
-        $route_class = new ReflectionClass('Route');
+        $route_class = new \ReflectionClass('Kohana\Route');
         $routes_prop = $route_class->getProperty('_routes');
         $routes_prop->setAccessible(true);
-        $routes_prop->setValue('Route', self::$_original_routes);
+        $routes_prop->setValue('Kohana\Route', self::$_original_routes);
 
         parent::tearDownAfterClass();
     }
@@ -72,15 +72,15 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
     {
         // @codingStandardsIgnoreEnd
         parent::setUp();
-        $this->_initial_request = Request::$initial;
-        Request::$initial = new Request('/');
+        $this->_initial_request = \Kohana\Request::$initial;
+        \Kohana\Request::$initial = new \Kohana\Request('/');
     }
 
     // @codingStandardsIgnoreStart - PHPUnit does not follow standards
     public function tearDown()
     {
         // @codingStandardsIgnoreEnd
-        Request::$initial = $this->_initial_request;
+        \Kohana\Request::$initial = $this->_initial_request;
         parent::tearDown();
     }
 
@@ -161,7 +161,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
      */
     public function test_follows_redirects(bool $follow, string $request_url, string $expect_body)
     {
-        $response = Request::factory($request_url, ['follow' => $follow])
+        $response = \Kohana\Request::factory($request_url, ['follow' => $follow])
             ->execute();
 
         $data = json_decode($response->body(), true);
@@ -173,7 +173,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
      */
     public function test_follows_with_headers()
     {
-        $response = Request::factory($this->_dummy_redirect_uri(301), [
+        $response = \Kohana\Request::factory($this->_dummy_redirect_uri(301), [
                 'follow' => true,
                 'follow_headers' => ['Authorization', 'X-Follow-With-Value']
             ])
@@ -200,7 +200,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
      */
     public function test_follow_does_not_add_extra_headers()
     {
-        $response = Request::factory($this->_dummy_redirect_uri(301), [
+        $response = \Kohana\Request::factory($this->_dummy_redirect_uri(301), [
                 'follow' => true,
                 'follow_headers' => ['Authorization']
             ])
@@ -221,12 +221,12 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
     public function provider_follows_with_strict_method(): array
     {
         return [
-            [201, null, Request::POST, Request::GET],
-            [301, null, Request::GET, Request::GET],
-            [302, true, Request::POST, Request::POST],
-            [302, false, Request::POST, Request::GET],
-            [303, null, Request::POST, Request::GET],
-            [307, null, Request::POST, Request::POST],
+            [201, null, \Kohana\Request::POST, \Kohana\Request::GET],
+            [301, null, \Kohana\Request::GET, \Kohana\Request::GET],
+            [302, true, \Kohana\Request::POST, \Kohana\Request::POST],
+            [302, false, \Kohana\Request::POST, \Kohana\Request::GET],
+            [303, null, \Kohana\Request::POST, \Kohana\Request::GET],
+            [307, null, \Kohana\Request::POST, \Kohana\Request::POST],
         ];
     }
 
@@ -245,7 +245,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
      */
     public function test_follows_with_strict_method(string $status_code, ?bool $strict_redirect, string $orig_method, string $expect_method)
     {
-        $response = Request::factory($this->_dummy_redirect_uri($status_code), [
+        $response = \Kohana\Request::factory($this->_dummy_redirect_uri($status_code), [
                 'follow' => true,
                 'strict_redirect' => $strict_redirect
             ])
@@ -288,7 +288,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
      */
     public function test_follows_with_body_if_not_get(string $original_method, string $status, ?string $expect_body)
     {
-        $response = Request::factory($this->_dummy_redirect_uri($status), [
+        $response = \Kohana\Request::factory($this->_dummy_redirect_uri($status), [
                 'follow' => true
             ])
             ->method($original_method)
@@ -324,7 +324,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
             [
                 [
                     'X-test-2' => function($request, $response, $client) {
-                        return Request::factory($response->headers('X-test-2'));
+                        return \Kohana\Request::factory($response->headers('X-test-2'));
                     }
                 ],
                 $this->_dummy_uri(200, [
@@ -346,10 +346,10 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
             [
                 [
                     'X-test-1' => function($request, $response, $client) {
-                        return Request::factory($response->headers('X-test-1'));
+                        return \Kohana\Request::factory($response->headers('X-test-1'));
                     },
                     'X-test-2' => function($request, $response, $client) {
-                        return Request::factory($response->headers('X-test-2'));
+                        return \Kohana\Request::factory($response->headers('X-test-2'));
                     }
                 ],
                 $this->_dummy_uri(200, [
@@ -362,10 +362,10 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
             [
                 [
                     'X-test-1' => function($request, $response, $client) {
-                        return Request::factory($response->headers('X-test-1'));
+                        return \Kohana\Request::factory($response->headers('X-test-1'));
                     },
                     'X-test-2' => function($request, $response, $client) {
-                        return Request::factory($response->headers('X-test-2'));
+                        return \Kohana\Request::factory($response->headers('X-test-2'));
                     }
                 ],
                 $this->_dummy_uri(200, [
@@ -392,7 +392,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
      */
     public function test_triggers_header_callbacks(array $callbacks, $uri, string $expect_body)
     {
-        $response = Request::factory($uri, ['header_callbacks' => $callbacks])
+        $response = \Kohana\Request::factory($uri, ['header_callbacks' => $callbacks])
             ->execute();
 
         $data = json_decode($response->body(), true);
@@ -413,12 +413,12 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
         $this->requests_executed = 0;
 
         try {
-            Request::factory($uri, [
+            \Kohana\Request::factory($uri, [
                     'header_callbacks' => [
                         'x-cb' => function ($request, $response, $client) {
                             $client->callback_params('testcase')->requests_executed++;
                             // Recurse into a new request
-                            return Request::factory($request->uri());
+                            return \Kohana\Request::factory($request->uri());
                         }
                     ],
                     'max_callback_depth' => 2,
@@ -427,7 +427,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
                     ]
                 ])
                 ->execute();
-        } catch (Request_Client_Recursion_Exception $e) {
+        } catch (\Kohana\Request\Client\Recursion\Exception $e) {
             // Verify that two requests were executed
             $this->assertEquals(2, $this->requests_executed);
             return;
@@ -444,7 +444,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
      * @param Response $response
      * @param Request_Client $client
      */
-    public function callback_assert_params(Request $request, Response $response, Request_Client $client)
+    public function callback_assert_params(\Kohana\Request $request, \Kohana\Response $response, \Kohana\Request\Client $client)
     {
         $this->assertEquals('foo', $client->callback_params('constructor_param'));
         $this->assertEquals('bar', $client->callback_params('setter_param'));
@@ -458,7 +458,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
     public function test_client_can_hold_params_for_callbacks()
     {
         // Test with param in constructor
-        $request = Request::factory($this->_dummy_uri(302, [
+        $request = \Kohana\Request::factory($this->_dummy_uri(302, [
                     'Location' => $this->_dummy_uri('200', [
                         'X-cb' => '1'
                         ], 'followed')
@@ -466,7 +466,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
                 'follow' => true,
                 'header_callbacks' => [
                     'x-cb' => [$this, 'callback_assert_params'],
-                    'location' => 'Request_Client::on_header_location',
+                    'location' => 'Kohana\Request\Client::on_header_location',
                 ],
                 'callback_params' => [
                     'constructor_param' => 'foo'
@@ -489,7 +489,7 @@ class Kohana_Request_ClientTest extends Unittest_TestCase
  * Dummy controller class that acts as a shunt - passing back request information
  * in the response to allow inspection.
  */
-class Controller_RequestClientDummy extends Controller
+class Controller_RequestClientDummy extends \Kohana\Controller
 {
     /**
      * Takes a urlencoded 'data' parameter from the route and uses it to craft a
@@ -499,10 +499,10 @@ class Controller_RequestClientDummy extends Controller
     public function action_fake()
     {
         parse_str(urldecode($this->request->param('data')), $data);
-        $this->response->status(Arr::get($data, 'status', 200));
-        $this->response->headers(Arr::get($data, 'header', []));
+        $this->response->status(\Kohana\Arr::get($data, 'status', 200));
+        $this->response->headers(\Kohana\Arr::get($data, 'header', []));
         $this->response->body(json_encode([
-            'body' => Arr::get($data, 'body', 'ok'),
+            'body' => \Kohana\Arr::get($data, 'body', 'ok'),
             'rq_headers' => $this->request->headers(),
             'rq_body' => $this->request->body(),
             'rq_method' => $this->request->method(),

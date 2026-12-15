@@ -1,0 +1,12 @@
+<?php
+
+namespace Kohana\HTTP\Exception;
+
+class Status413 extends \Kohana\HTTP\Exception
+{
+    /**
+     * @var int HTTP 413 Request Entity Too Large
+     */
+    protected $_code = 413;
+
+}

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Kohana Encrypt provides a common interface to a variety of cryptography
  * engines, supports multiple instances of cryptography engines through a
@@ -11,7 +13,7 @@
  * @copyright  (c) 2018 Kohana Group
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Encrypt
+abstract class Encrypt
 {
     /**
      * @var  string  Default instance name.
@@ -22,6 +24,13 @@ abstract class Kohana_Encrypt
      * @var  array  Encrypt class instances.
      */
     public static $instances = [];
+
+    /**
+     * @var  array  Driver name (lowercase) => driver class FQCN
+     */
+    protected static $drivers = [
+        'openssl' => Encrypt\Openssl::class,
+    ];
 
     /**
      * Creates a singleton instance of Encrypt. An encryption key must be
@@ -48,11 +57,18 @@ abstract class Kohana_Encrypt
             }
 
             if (!isset($config['driver'])) {
-                throw new Kohana_Exception('No encryption driver is defined in the encryption configuration group: :group', [':group' => $name]);
+                throw new Exception('No encryption driver is defined in the encryption configuration group: :group', [':group' => $name]);
             }
 
-            // Set the driver class name
-            $driver = 'Encrypt_' . ucfirst($config['driver']);
+            // Set the driver class name (explicit map, no ucfirst fallback)
+            $type = strtolower($config['driver']);
+            if (!isset(Encrypt::$drivers[$type])) {
+                throw new \Kohana\Exception(
+                    'Unknown encrypt driver ":driver" for :class; registered drivers: :drivers',
+                    [':driver' => $config['driver'], ':class' => Encrypt::class, ':drivers' => implode(', ', array_keys(Encrypt::$drivers))]
+                );
+            }
+            $driver = Encrypt::$drivers[$type];
 
             // Create a new instance
             Encrypt::$instances[$name] = new $driver($name, $config);

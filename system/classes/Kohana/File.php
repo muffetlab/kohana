@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * File helper class.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_File
+class File
 {
     /**
      * Attempt to get the mime type from a file. This method is horribly
@@ -39,7 +41,7 @@ class Kohana_File
         }
 
         if (class_exists('finfo', false)) {
-            if ($info = new finfo(defined('FILEINFO_MIME_TYPE') ? FILEINFO_MIME_TYPE : FILEINFO_MIME)) {
+            if ($info = new \finfo(defined('FILEINFO_MIME_TYPE') ? FILEINFO_MIME_TYPE : FILEINFO_MIME)) {
                 return $info->file($filename);
             }
         }

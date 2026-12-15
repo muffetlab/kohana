@@ -29,7 +29,7 @@ class Kohana_CoreTest extends Unittest_TestCase
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
-        $this->old_modules = Kohana::modules();
+        $this->old_modules = \Kohana\Kohana::modules();
     }
 
     /**
@@ -42,7 +42,7 @@ class Kohana_CoreTest extends Unittest_TestCase
     public function tearDown()
     // @codingStandardsIgnoreEnd
     {
-        Kohana::modules($this->old_modules);
+        \Kohana\Kohana::modules($this->old_modules);
     }
 
     /**
@@ -74,9 +74,9 @@ class Kohana_CoreTest extends Unittest_TestCase
      */
     public function test_sanitize(string $value, string $result)
     {
-        $this->setEnvironment(['Kohana::$magic_quotes' => true]);
+        $this->setEnvironment(['Kohana\Kohana::$magic_quotes' => true]);
 
-        $this->assertSame($result, Kohana::sanitize($value));
+        $this->assertSame($result, \Kohana\Kohana::sanitize($value));
     }
 
     /**
@@ -89,7 +89,7 @@ class Kohana_CoreTest extends Unittest_TestCase
     public function test_find_file_no_extension()
     {
         // ".php" is manually appended to the _file name_, not passed as the extension
-        $path = Kohana::find_file('classes', $file = 'Kohana/Core.php', false);
+        $path = \Kohana\Kohana::find_file('classes', $file = 'Kohana/Core.php', false);
 
         $this->assertIsString($path);
 
@@ -106,9 +106,9 @@ class Kohana_CoreTest extends Unittest_TestCase
      */
     public function test_find_file_returns_false_or_array_on_failure()
     {
-        $this->assertFalse(Kohana::find_file('configy', 'zebra'));
+        $this->assertFalse(\Kohana\Kohana::find_file('configy', 'zebra'));
 
-        $this->assertSame([], Kohana::find_file('configy', 'zebra', null, true));
+        $this->assertSame([], \Kohana\Kohana::find_file('configy', 'zebra', null, true));
     }
 
     /**
@@ -119,12 +119,12 @@ class Kohana_CoreTest extends Unittest_TestCase
      */
     public function test_list_files_returns_array_on_success_and_failure()
     {
-        $files = Kohana::list_files('config');
+        $files = \Kohana\Kohana::list_files('config');
 
         $this->assertIsArray($files);
         $this->assertGreaterThan(3, count($files));
 
-        $this->assertSame([], Kohana::list_files('geshmuck'));
+        $this->assertSame([], \Kohana\Kohana::list_files('geshmuck'));
     }
 
     /**
@@ -139,7 +139,7 @@ class Kohana_CoreTest extends Unittest_TestCase
         $GLOBALS['name'] = ['', '', ''];
         $GLOBALS['_POST'] = [];
 
-        Kohana::globals();
+        \Kohana\Kohana::globals();
 
         $this->assertFalse(isset($GLOBALS['hackers']));
         $this->assertFalse(isset($GLOBALS['name']));
@@ -173,8 +173,8 @@ class Kohana_CoreTest extends Unittest_TestCase
      */
     public function test_cache(string $key, $value, int $lifetime)
     {
-        Kohana::cache($key, $value, $lifetime);
-        $this->assertEquals($value, Kohana::cache($key));
+        \Kohana\Kohana::cache($key, $value, $lifetime);
+        $this->assertEquals($value, \Kohana\Kohana::cache($key));
     }
 
     /**
@@ -249,12 +249,12 @@ class Kohana_CoreTest extends Unittest_TestCase
     public function test_message(string $file, ?string $key, string $default, $expected)
     {
         $test_path = realpath(__DIR__ . '/../test_data/message_tests');
-        Kohana::modules([
+        \Kohana\Kohana::modules([
             'top' => "$test_path/top_module",
             'bottom' => "$test_path/bottom_module"
         ]);
 
-        $this->assertEquals($expected, Kohana::message($file, $key, $default));
+        $this->assertEquals($expected, \Kohana\Kohana::message($file, $key, $default));
     }
 
     /**
@@ -285,8 +285,8 @@ class Kohana_CoreTest extends Unittest_TestCase
         $error_level = error_reporting();
         error_reporting(E_ALL);
         try {
-            Kohana::error_handler($code, $error, $file, $line);
-        } catch (Exception $e) {
+            \Kohana\Kohana::error_handler($code, $error, $file, $line);
+        } catch (\Exception $e) {
             $this->assertEquals($code, $e->getCode());
             $this->assertEquals($error, $e->getMessage());
         }
@@ -325,14 +325,14 @@ class Kohana_CoreTest extends Unittest_TestCase
      */
     public function test_modules_detects_invalid_modules(array $source)
     {
-        $this->expectException(Kohana_Exception::class);
+        $this->expectException(\Kohana\Exception::class);
 
-        $modules = Kohana::modules();
+        $modules = \Kohana\Kohana::modules();
 
-        Kohana::modules($source);
+        \Kohana\Kohana::modules($source);
 
         // Restore modules
-        Kohana::modules($modules);
+        \Kohana\Kohana::modules($modules);
     }
 
     /**
@@ -365,17 +365,17 @@ class Kohana_CoreTest extends Unittest_TestCase
      */
     public function test_modules_sets_and_returns_valid_modules(array $source, array $expected)
     {
-        $modules = Kohana::modules();
+        $modules = \Kohana\Kohana::modules();
 
         try {
-            $this->assertEquals($expected, Kohana::modules($source));
-        } catch (Exception $e) {
-            Kohana::modules($modules);
+            $this->assertEquals($expected, \Kohana\Kohana::modules($source));
+        } catch (\Exception $e) {
+            \Kohana\Kohana::modules($modules);
 
             throw $e;
         }
 
-        Kohana::modules($modules);
+        \Kohana\Kohana::modules($modules);
     }
 
     /**
@@ -388,7 +388,7 @@ class Kohana_CoreTest extends Unittest_TestCase
      */
     public function test_modules_returns_array_of_modules()
     {
-        $modules = Kohana::modules();
+        $modules = \Kohana\Kohana::modules();
 
         $this->assertIsArray($modules);
 
@@ -404,8 +404,8 @@ class Kohana_CoreTest extends Unittest_TestCase
      */
     public function test_include_paths()
     {
-        $include_paths = Kohana::include_paths();
-        $modules = Kohana::modules();
+        $include_paths = \Kohana\Kohana::include_paths();
+        $modules = \Kohana\Kohana::modules();
 
         $this->assertIsArray($include_paths);
 

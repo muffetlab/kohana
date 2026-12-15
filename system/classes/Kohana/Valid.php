@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Validation rules.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Valid
+class Valid
 {
     /**
      * Checks if a field is not empty.
@@ -19,7 +21,7 @@ class Kohana_Valid
      */
     public static function not_empty($value): bool
     {
-        if ($value instanceof ArrayObject) {
+        if ($value instanceof \ArrayObject) {
             // Get the array from the ArrayObject
             $value = $value->getArrayCopy();
         }

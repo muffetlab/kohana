@@ -40,7 +40,7 @@ class Kohana_Kodoc
             }
         }
 
-        return HTML::anchor(Route::get('docs/api')->uri(['class' => $class]) . $member, $link);
+        return \Kohana\HTML::anchor(\Kohana\Route::get('docs/api')->uri(['class' => $class]) . $member, $link);
     }
 
     public static function factory($class): Kodoc_Class
@@ -54,7 +54,7 @@ class Kohana_Kodoc
      * @return View The View object for rendering the menu
      * @throws Kohana_Exception
      */
-    public static function menu(): View
+    public static function menu(): \Kohana\View
     {
         $classes = Kodoc::classes();
 
@@ -62,7 +62,7 @@ class Kohana_Kodoc
 
         $menu = [];
 
-        $route = Route::get('docs/api');
+        $route = \Kohana\Route::get('docs/api');
 
         foreach ($classes as $class) {
             if (Kodoc::is_transparent($class, $classes))
@@ -74,7 +74,7 @@ class Kohana_Kodoc
             if (!Kodoc::show_class($class))
                 continue;
 
-            $link = HTML::anchor($route->uri(['class' => $class->class->name]), $class->class->name);
+            $link = \Kohana\HTML::anchor($route->uri(['class' => $class->class->name]), $class->class->name);
 
             if (isset($class->tags['package'])) {
                 foreach ($class->tags['package'] as $package) {
@@ -94,7 +94,7 @@ class Kohana_Kodoc
         // Sort the packages
         ksort($menu);
 
-        return View::factory('userguide/api/menu')
+        return \Kohana\View::factory('userguide/api/menu')
                 ->bind('menu', $menu);
     }
 
@@ -107,7 +107,7 @@ class Kohana_Kodoc
     public static function classes(array $list = null): array
     {
         if ($list === null) {
-            $list = Kohana::list_files('classes');
+            $list = \Kohana\Kohana::list_files('classes');
         }
 
         $classes = [];
@@ -148,7 +148,7 @@ class Kohana_Kodoc
             if (Kodoc::is_transparent($class))
                 continue;
 
-            $_class = new ReflectionClass($class);
+            $_class = new \ReflectionClass($class);
 
             $methods = [];
 
@@ -185,27 +185,27 @@ class Kohana_Kodoc
     {
         if ($tag === 'license') {
             if (strpos($text, '://') !== false)
-                return HTML::anchor($text);
+                return \Kohana\HTML::anchor($text);
         }
         elseif ($tag === 'link') {
             $split = preg_split('/\s+/', $text, 2);
 
-            return HTML::anchor(
+            return \Kohana\HTML::anchor(
                     $split[0], $split[1] ?? $split[0]
             );
         } elseif ($tag === 'copyright') {
             // Convert the copyright symbol
             return str_replace('(c)', '&copy;', $text);
         } elseif ($tag === 'throws') {
-            $route = Route::get('docs/api');
+            $route = \Kohana\Route::get('docs/api');
 
             if (preg_match('/^(\w+)\W(.*)$/D', $text, $matches)) {
-                return HTML::anchor(
+                return \Kohana\HTML::anchor(
                         $route->uri(['class' => $matches[1]]), $matches[1]
                     ) . ' ' . $matches[2];
             }
 
-            return HTML::anchor(
+            return \Kohana\HTML::anchor(
                     $route->uri(['class' => $text]), $text
             );
         } elseif ($tag === 'see' || $tag === 'uses') {
@@ -334,14 +334,14 @@ class Kohana_Kodoc
      */
     public static function show_class(Kodoc_Class $class): bool
     {
-        $api_packages = Kohana::$config->load('userguide.api_packages');
+        $api_packages = \Kohana\Kohana::$config->load('userguide.api_packages');
 
         // If api_packages is true, all packages should be shown
         if ($api_packages === true)
             return true;
 
         // Get the package tags for this class (as an array)
-        $packages = Arr::get($class->tags, 'package', ['None']);
+        $packages = \Kohana\Arr::get($class->tags, 'package', ['None']);
 
         $show_this = false;
 
@@ -383,7 +383,7 @@ class Kohana_Kodoc
         static $transparent_prefixes = null;
 
         if (!$transparent_prefixes) {
-            $transparent_prefixes = Kohana::$config->load('userguide.transparent_prefixes');
+            $transparent_prefixes = \Kohana\Kohana::$config->load('userguide.transparent_prefixes');
         }
 
         // Split the class name at the first underscore

@@ -61,11 +61,11 @@ abstract class Kohana_Database
         if (!isset(Database::$instances[$name])) {
             if ($config === null) {
                 // Load the configuration for this database
-                $config = Kohana::$config->load('database')->$name;
+                $config = \Kohana\Kohana::$config->load('database')->$name;
             }
 
             if (!isset($config['type'])) {
-                throw new Kohana_Exception('Database type not defined in :name configuration', [':name' => $name]);
+                throw new \Kohana\Exception('Database type not defined in :name configuration', [':name' => $name]);
             }
 
             // Set the driver class name

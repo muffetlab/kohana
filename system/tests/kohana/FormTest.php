@@ -22,9 +22,9 @@ class Kohana_FormTest extends Unittest_TestCase
      */
     // @codingStandardsIgnoreStart
     protected $environmentDefault = [
-        'Kohana::$base_url' => '/',
+        'Kohana\Kohana::$base_url' => '/',
         'HTTP_HOST' => 'kohanaframework.org',
-        'Kohana::$index_file' => '',
+        'Kohana\Kohana::$index_file' => '',
     ];
 
     // @codingStandardsIgnoreEnd
@@ -68,7 +68,7 @@ class Kohana_FormTest extends Unittest_TestCase
     {
         list($action, $attributes) = $input;
 
-        $tag = Form::open($action, $attributes);
+        $tag = \Kohana\Form::open($action, $attributes);
 
         $matcher = [
             'method' => 'post',
@@ -91,7 +91,7 @@ class Kohana_FormTest extends Unittest_TestCase
      */
     public function test_close()
     {
-        $this->assertSame('</form>', Form::close());
+        $this->assertSame('</form>', \Kohana\Form::close());
     }
 
     /**
@@ -143,7 +143,7 @@ class Kohana_FormTest extends Unittest_TestCase
             $selector .= '[' . $attr . ($val !== null ? '="' . $val . '"' : '') . ']';
         }
 
-        $tag = Form::$type($name, $value, $attributes);
+        $tag = \Kohana\Form::$type($name, $value, $attributes);
 
         $this->assertSelectEquals($selector,null, true, $tag);
     }
@@ -172,7 +172,7 @@ class Kohana_FormTest extends Unittest_TestCase
      */
     public function test_file(string $name, ?array $attributes, string $expected)
     {
-        $this->assertSame($expected, Form::file($name, $attributes));
+        $this->assertSame($expected, \Kohana\Form::file($name, $attributes));
     }
 
     /**
@@ -225,7 +225,7 @@ class Kohana_FormTest extends Unittest_TestCase
             $selector .= '[' . $attr . ($val !== null ? '="' . $val . '"' : '') . ']';
         }
 
-        $tag = Form::$type($name, $value, $checked, $attributes);
+        $tag = \Kohana\Form::$type($name, $value, $checked, $attributes);
 
         $this->assertSelectEquals($selector,null, true, $tag);
     }
@@ -269,7 +269,7 @@ class Kohana_FormTest extends Unittest_TestCase
             $selector .= '[' . $attr . ($val !== null ? '="' . $val . '"' : '') . ']';
         }
 
-        $tag = Form::$type($name, $body, $attributes);
+        $tag = \Kohana\Form::$type($name, $body, $attributes);
 
         $this->assertSelectEquals($selector, $body, true, $tag);
     }
@@ -336,7 +336,7 @@ class Kohana_FormTest extends Unittest_TestCase
     public function test_select(string $name, ?array $options, $selected, string $expected)
     {
         // Much more efficient just to assertSame() rather than assertTag() on each element
-        $this->assertSame($expected, Form::select($name, $options, $selected));
+        $this->assertSame($expected, \Kohana\Form::select($name, $options, $selected));
     }
 
     /**
@@ -372,7 +372,7 @@ class Kohana_FormTest extends Unittest_TestCase
             $selector .= '[' . $attr . ($val !== null ? '="' . $val . '"' : '') . ']';
         }
 
-        $this->assertSelectEquals($selector, null, true, Form::submit($name, $value));
+        $this->assertSelectEquals($selector, null, true, \Kohana\Form::submit($name, $value));
     }
 
     /**
@@ -406,7 +406,7 @@ class Kohana_FormTest extends Unittest_TestCase
      */
     public function test_image(string $name, string $value, array $attributes, string $expected)
     {
-        $this->assertSame($expected, Form::image($name, $value, $attributes));
+        $this->assertSame($expected, \Kohana\Form::image($name, $value, $attributes));
     }
 
     /**
@@ -472,7 +472,7 @@ class Kohana_FormTest extends Unittest_TestCase
      */
     function test_label(string $for, ?string $text, ?array $attributes, string $expected)
     {
-        $this->assertSame($expected, Form::label($for, $text, $attributes));
+        $this->assertSame($expected, \Kohana\Form::label($for, $text, $attributes));
     }
 
 }

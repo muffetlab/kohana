@@ -7,12 +7,12 @@
 
         <?php
         foreach ($styles as $style => $media)
-            echo HTML::style($style, ['media' => $media], null, true), "\n"
+            echo \Kohana\HTML::style($style, ['media' => $media], null, true), "\n"
             ?>
 
         <?php
         foreach ($scripts as $script)
-            echo HTML::script($script, null, null, true), "\n"
+            echo \Kohana\HTML::script($script, null, null, true), "\n"
             ?>
     </head>
     <body>
@@ -20,16 +20,16 @@
         <div id="kodoc-header">
             <div class="container">
                 <a href="https://kohana.top/" id="kodoc-logo">
-                    <img src="<?php echo Route::url('docs/media', ['file' => 'img/kohana.png']) ?>" alt="Kohana Framework Logo"/>
+                    <img src="<?php echo \Kohana\Route::url('docs/media', ['file' => 'img/kohana.png']) ?>" alt="Kohana Framework Logo"/>
                 </a>
                 <div id="kodoc-menu">
                     <ul>
                         <li class="guide first">
-                            <a href="<?php echo Route::url('docs/guide') ?>">User Guide</a>
+                            <a href="<?php echo \Kohana\Route::url('docs/guide') ?>">User Guide</a>
                         </li>
-<?php if (Kohana::$config->load('userguide.api_browser')): ?>
+<?php if (\Kohana\Kohana::$config->load('userguide.api_browser')): ?>
                             <li class="api">
-                                <a href="<?php echo Route::url('docs/api') ?>">API Browser</a>
+                                <a href="<?php echo \Kohana\Route::url('docs/api') ?>">API Browser</a>
                             </li>
 <?php endif ?>
                     </ul>
@@ -45,7 +45,7 @@
                             <ul id="kodoc-breadcrumb">
                                 <?php foreach ($breadcrumb as $link => $title): ?>
                                     <?php if (is_string($link)): ?>
-                                        <li><?php echo HTML::anchor($link, $title) ?></li>
+                                        <li><?php echo \Kohana\HTML::anchor($link, $title) ?></li>
                                     <?php else: ?>
                                         <li class="last"><?php echo $title ?></li>
         <?php endif ?>
@@ -64,7 +64,7 @@
 <?php if ($show_comments): ?>
                             <div id="disqus_thread" class="clear"></div>
                             <script type="text/javascript">
-                                const disqus_identifier = '<?php echo HTML::chars(Request::current()->uri()) ?>';
+                                const disqus_identifier = '<?php echo \Kohana\HTML::chars(\Kohana\Request::current()->uri()) ?>';
                                 (function() {
                                     const dsq = document.createElement('script');
                                     dsq.type = 'text/javascript';
@@ -91,12 +91,12 @@
 <?php endif ?>
                 </div>
                 <div class="span-12 last right">
-                    <p>Powered by <?php echo HTML::anchor('https://kohana.top/', 'Kohana') ?> v<?php echo Kohana::VERSION ?></p>
+                    <p>Powered by <?php echo \Kohana\HTML::anchor('https://kohana.top/', 'Kohana') ?> v<?php echo \Kohana\Kohana::VERSION ?></p>
                 </div>
             </div>
         </div>
 
-<?php if (Kohana::$environment === Kohana::PRODUCTION): ?>
+<?php if (\Kohana\Kohana::$environment === \Kohana\Kohana::PRODUCTION): ?>
             <script type="text/javascript">
                 //<![CDATA[
                 (function() {

@@ -1,10 +1,10 @@
 <?php
 
-if (!class_exists('Kohana')) {
+if (!class_exists(\Kohana\Kohana::class)) {
     die('Please include the kohana bootstrap file (see README.markdown)');
 }
 
-if ($file = Kohana::find_file('classes', 'Unittest/Tests')) {
+if ($file = \Kohana\Kohana::find_file('classes', 'Unittest/Tests')) {
     require_once $file;
 
     // PHPUnit requires a test suite class to be in this file,

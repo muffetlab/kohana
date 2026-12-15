@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Request\Client;
+
 /**
  * [Request_Client_External] Curl driver performs external requests using the
  * php-curl extension. This is the default driver for all external requests.
@@ -11,7 +13,7 @@
  * @license    https://kohana.top/license
  * @uses       [PHP cURL](https://www.php.net/manual/en/book.curl.php)
  */
-class Kohana_Request_Client_Curl extends Request_Client_External
+class Curl extends External
 {
     /**
      * Sends the HTTP message [Request] to a remote server and processes
@@ -23,7 +25,7 @@ class Kohana_Request_Client_Curl extends Request_Client_External
      * @throws Kohana_Exception
      * @throws Request_Exception
      */
-    public function _send_message(Request $request, Response $response): Response
+    public function _send_message(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
     {
         $options = [];
 
@@ -77,7 +79,7 @@ class Kohana_Request_Client_Curl extends Request_Client_External
 
         // Set connection options
         if (!curl_setopt_array($curl, $options)) {
-            throw new Request_Exception('Failed to set CURL options, check CURL documentation: :url', [':url' => 'https://www.php.net/curl_setopt_array']);
+            throw new \Kohana\Request\Exception('Failed to set CURL options, check CURL documentation: :url', [':url' => 'https://www.php.net/curl_setopt_array']);
         }
 
         // Get the response body
@@ -94,7 +96,7 @@ class Kohana_Request_Client_Curl extends Request_Client_External
         curl_close($curl);
 
         if (isset($error)) {
-            throw new Request_Exception('Error fetching remote :url [ status :code ] :error', [':url' => $request->url(), ':code' => $code, ':error' => $error]);
+            throw new \Kohana\Request\Exception('Error fetching remote :url [ status :code ] :error', [':url' => $request->url(), ':code' => $code, ':error' => $error]);
         }
 
         $response->status($code)
@@ -111,10 +113,10 @@ class Kohana_Request_Client_Curl extends Request_Client_External
      * @param array $options
      * @return array
      */
-    public function _set_curl_request_method(Request $request, array $options): array
+    public function _set_curl_request_method(\Kohana\Request $request, array $options): array
     {
         switch ($request->method()) {
-            case Request::POST:
+            case \Kohana\Request::POST:
                 $options[CURLOPT_POST] = true;
                 break;
             default:
