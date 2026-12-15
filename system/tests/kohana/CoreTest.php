@@ -89,7 +89,7 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
     public function test_find_file_no_extension()
     {
         // ".php" is manually appended to the _file name_, not passed as the extension
-        $path = \Kohana\Kohana::find_file('classes', $file = 'Kohana/Core.php', false);
+        $path = \Kohana\Kohana::find_file('views', $file = 'kohana/error.php', false);
 
         $this->assertIsString($path);
 

@@ -34,19 +34,20 @@ class Internal extends \Kohana\Request\Client
      */
     public function execute_request(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
     {
-        // Create the class prefix
-        $prefix = 'Controller_';
+        // Build the namespace-relative controller name
+        $segments = [];
 
-        // Directory
-        $directory = $request->directory();
-
-        // Controller
-        $controller = $request->controller();
-
-        if ($directory) {
-            // Add the directory name to the class prefix
-            $prefix .= str_replace(['\\', '/'], '_', trim($directory, '/')) . '_';
+        if ($directory = $request->directory()) {
+            foreach (explode('/', str_replace('\\', '/', trim($directory, '/'))) as $segment) {
+                $segments[] = ucfirst($segment);
+            }
         }
+
+        $segments[] = ucfirst($request->controller());
+        $name = implode('\\', $segments);
+
+        // Resolve the controller through the App -> Kohana fallback chain
+        $class = \Kohana\Kohana::resolveClass($name, [\Kohana\Request::$baseClass, 'Kohana\\Controller']);
 
         if (\Kohana\Kohana::$profiling) {
             // Set the benchmark name
@@ -68,22 +69,22 @@ class Internal extends \Kohana\Request\Client
         \Kohana\Request::$current = $request;
 
         try {
-            if (!class_exists($prefix . $controller)) {
+            if ($class === null) {
                 throw \Kohana\HTTP\Exception::factory(404, 'The requested URL :uri was not found on this server.', [':uri' => $request->uri()])->request($request);
             }
 
             // Load the controller using reflection
-            $class = new \ReflectionClass($prefix . $controller);
+            $reflection = new \ReflectionClass($class);
 
-            if ($class->isAbstract()) {
-                throw new \Kohana\Exception('Cannot create instances of abstract :controller', [':controller' => $prefix . $controller]);
+            if ($reflection->isAbstract()) {
+                throw new \Kohana\Exception('Cannot create instances of abstract :controller', [':controller' => $class]);
             }
 
             // Create a new instance of the controller
-            $controller = $class->newInstance($request, $response);
+            $controller = $reflection->newInstance($request, $response);
 
             // Run the controller's execute() method
-            $response = $class->getMethod('execute')->invoke($controller);
+            $response = $reflection->getMethod('execute')->invoke($controller);
 
             if (!$response instanceof \Kohana\Response) {
                 // Controller failed to return a Response.
