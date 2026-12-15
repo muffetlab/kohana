@@ -41,7 +41,7 @@ if (isset($_ENV['TRAVIS'])) {
                 $this->markTestSkipped('Wincache PHP Extension is not available');
             }
 
-            $this->cache(Cache::instance('wincache'));
+            $this->cache(\Kohana\Cache::instance('wincache'));
         }
 
     }

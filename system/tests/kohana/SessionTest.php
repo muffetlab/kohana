@@ -14,7 +14,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_SessionTest extends Unittest_TestCase
+class Kohana_SessionTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Gets a mock of the session class

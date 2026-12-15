@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database;
+
 /**
  * PDO database connection.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Database_PDO extends Database
+class PDO extends \Kohana\Database
 {
     // PDO uses no quoting for identifiers
     protected $_identifier = '';
@@ -52,7 +54,7 @@ class Kohana_Database_PDO extends Database
             // Create a new PDO connection
             $this->_connection = new \PDO($dsn, $username, $password, $options);
         } catch (\PDOException $e) {
-            throw new Database_Exception(':error', [':error' => $e->getMessage()], $e->getCode());
+            throw new Exception(':error', [':error' => $e->getMessage()], $e->getCode());
         }
 
         if (!empty($this->_config['charset'])) {
@@ -154,7 +156,7 @@ class Kohana_Database_PDO extends Database
             }
 
             // Convert the exception in a database exception
-            throw new Database_Exception(':error [ :query ]', [
+            throw new Exception(':error [ :query ]', [
             ':error' => $e->getMessage(),
             ':query' => $sql
             ], $e->getCode());
@@ -167,7 +169,7 @@ class Kohana_Database_PDO extends Database
         // Set the last query
         $this->last_query = $sql;
 
-        if ($type === Database::SELECT) {
+        if ($type === \Kohana\Database::SELECT) {
             // Convert the result into an array, as PDOStatement::rowCount is not reliable
             if ($as_object === false) {
                 $result->setFetchMode(\PDO::FETCH_ASSOC);
@@ -180,8 +182,8 @@ class Kohana_Database_PDO extends Database
             $result = $result->fetchAll();
 
             // Return an iterator of results
-            return new Database_Result_Cached($result, $sql, $as_object);
-        } elseif ($type === Database::INSERT) {
+            return new Result\Cached($result, $sql, $as_object);
+        } elseif ($type === \Kohana\Database::INSERT) {
             // Return a list of insert id and rows created
             return [
                 $this->_connection->lastInsertId(),

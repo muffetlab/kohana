@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Kodoc;
+
 use Michelf\MarkdownExtra;
 
 /**
@@ -11,7 +13,7 @@ use Michelf\MarkdownExtra;
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Kodoc_Markdown extends MarkdownExtra
+class Markdown extends MarkdownExtra
 {
     /**
      * @var  string  base URL for links
@@ -54,7 +56,7 @@ class Kohana_Kodoc_Markdown extends MarkdownExtra
         static $instance;
 
         if ($instance === null) {
-            $instance = new Kodoc_Markdown;
+            $instance = new Markdown;
         }
 
         return $instance->transform($text);
@@ -138,7 +140,7 @@ class Kohana_Kodoc_Markdown extends MarkdownExtra
      */
     function make_heading_id(string $heading): string
     {
-        $id = url::title($heading, '-', true);
+        $id = \Kohana\URL::title($heading, '-', true);
 
         if (isset($this->_heading_ids[$id])) {
             $id .= '-';
@@ -194,7 +196,7 @@ class Kohana_Kodoc_Markdown extends MarkdownExtra
     public function doBaseURL(string $text): string
     {
         // URLs containing "://" are left untouched
-        return preg_replace('~(?<!!)(\[.+?\]\()(?!\w++://)(?!#)(\S*(?:\s*+".+?")?\))~', '$1' . Kodoc_Markdown::$base_url . '$2', $text);
+        return preg_replace('~(?<!!)(\[.+?\]\()(?!\w++://)(?!#)(\S*(?:\s*+".+?")?\))~', '$1' . Markdown::$base_url . '$2', $text);
     }
 
     /**
@@ -208,7 +210,7 @@ class Kohana_Kodoc_Markdown extends MarkdownExtra
     public function doImageURL(string $text): string
     {
         // URLs containing "://" are left untouched
-        return preg_replace('~(!\[.+?\]\()(?!\w++://)(\S*(?:\s*+".+?")?\))~', '$1' . Kodoc_Markdown::$image_url . '$2', $text);
+        return preg_replace('~(!\[.+?\]\()(?!\w++://)(\S*(?:\s*+".+?")?\))~', '$1' . Markdown::$image_url . '$2', $text);
     }
 
     /**
@@ -221,7 +223,7 @@ class Kohana_Kodoc_Markdown extends MarkdownExtra
      */
     public function doAPI(string $text): string
     {
-        return preg_replace_callback('/\[' . Kodoc::$regex_class_member . '\]/i', 'Kodoc::link_class_member', $text);
+        return preg_replace_callback('/\[' . \Kohana\Kodoc::$regex_class_member . '\]/i', 'Kohana\Kodoc::link_class_member', $text);
     }
 
     /**

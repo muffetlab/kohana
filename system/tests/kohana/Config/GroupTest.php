@@ -13,7 +13,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Config_GroupTest extends Kohana_Unittest_TestCase
+class Kohana_Config_GroupTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Create a mock Kohana_Config instance

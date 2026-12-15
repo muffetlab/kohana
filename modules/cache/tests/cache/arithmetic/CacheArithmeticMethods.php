@@ -20,7 +20,7 @@ abstract class Kohana_CacheArithmeticMethodsTest extends Kohana_CacheBasicMethod
         // Cleanup
         $cache = $this->cache();
 
-        if ($cache instanceof Cache) {
+        if ($cache instanceof \Kohana\Cache) {
             $cache->delete_all();
         }
     }

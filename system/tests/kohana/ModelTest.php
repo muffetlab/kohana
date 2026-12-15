@@ -16,7 +16,7 @@ use Kohana\Tests\Fixture\ModelFoobar;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ModelTest extends Unittest_TestCase
+class Kohana_ModelTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Test that the fixture inherits from the framework model base class.

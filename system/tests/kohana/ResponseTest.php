@@ -13,7 +13,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ResponseTest extends Unittest_TestCase
+class Kohana_ResponseTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provider for test_body

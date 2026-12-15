@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Unittest;
+
 use PHPUnit\Framework\TestResult;
 
 /**
@@ -8,7 +10,7 @@ use PHPUnit\Framework\TestResult;
  * @package    Kohana/UnitTest
  * @category   Base
  */
-abstract class Kohana_Unittest_TestSuite extends PHPUnit\Framework\TestSuite
+class TestSuite extends \PHPUnit\Framework\TestSuite
 {
     /**
      * Holds the details of files that should be white and blacklisted for

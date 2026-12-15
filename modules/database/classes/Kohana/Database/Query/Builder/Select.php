@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database\Query\Builder;
+
 /**
  * Database query builder for SELECT statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
+class Select extends Where
 {
     // SELECT ...
     protected $_select = [];
@@ -43,7 +45,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
         }
 
         // Start the query with no actual SQL statement
-        parent::__construct(Database::SELECT, '');
+        parent::__construct(\Kohana\Database::SELECT, '');
     }
 
     /**
@@ -52,7 +54,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param bool $value enable or disable distinct columns
      * @return  $this
      */
-    public function distinct(bool $value): Kohana_Database_Query_Builder_Select
+    public function distinct(bool $value): Select
     {
         $this->_distinct = $value;
 
@@ -65,7 +67,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param mixed ...$columns column name or [$column, $alias] or object
      * @return  $this
      */
-    public function select(...$columns): Kohana_Database_Query_Builder_Select
+    public function select(...$columns): Select
     {
         $this->_select = array_merge($this->_select, $columns);
 
@@ -78,7 +80,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param   array  $columns  list of column names or aliases
      * @return  $this
      */
-    public function select_array(array $columns): Kohana_Database_Query_Builder_Select
+    public function select_array(array $columns): Select
     {
         $this->_select = array_merge($this->_select, $columns);
 
@@ -91,7 +93,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param mixed ...$tables table name or [$table, $alias] or object
      * @return  $this
      */
-    public function from(...$tables): Kohana_Database_Query_Builder_Select
+    public function from(...$tables): Select
     {
         $this->_from = array_merge($this->_from, $tables);
 
@@ -105,9 +107,9 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param string|null $type Join type (LEFT, RIGHT, INNER, etc.)
      * @return  $this
      */
-    public function join($table, string $type = null): Kohana_Database_Query_Builder_Select
+    public function join($table, string $type = null): Select
     {
-        $this->_join[] = $this->_last_join = new Database_Query_Builder_Join($table, $type);
+        $this->_join[] = $this->_last_join = new Join($table, $type);
 
         return $this;
     }
@@ -120,7 +122,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param   mixed   $c2  column name or [$column, $alias] or object
      * @return  $this
      */
-    public function on($c1, string $op, $c2): Kohana_Database_Query_Builder_Select
+    public function on($c1, string $op, $c2): Select
     {
         $this->_last_join->on($c1, $op, $c2);
 
@@ -133,7 +135,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param string ...$columns column name
      * @return  $this
      */
-    public function using(...$columns): Kohana_Database_Query_Builder_Select
+    public function using(...$columns): Select
     {
         call_user_func_array([$this->_last_join, 'using'], $columns);
 
@@ -146,7 +148,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param mixed ...$columns column name or [$column, $alias] or object
      * @return  $this
      */
-    public function group_by(...$columns): Kohana_Database_Query_Builder_Select
+    public function group_by(...$columns): Select
     {
         $this->_group_by = array_merge($this->_group_by, $columns);
 
@@ -161,7 +163,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function having($column, string $op, $value = null): Kohana_Database_Query_Builder_Select
+    public function having($column, string $op, $value = null): Select
     {
         return $this->and_having($column, $op, $value);
     }
@@ -174,7 +176,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function and_having($column, string $op, $value = null): Kohana_Database_Query_Builder_Select
+    public function and_having($column, string $op, $value = null): Select
     {
         $this->_having[] = ['AND' => [$column, $op, $value]];
 
@@ -189,7 +191,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function or_having($column, string $op, $value = null): Kohana_Database_Query_Builder_Select
+    public function or_having($column, string $op, $value = null): Select
     {
         $this->_having[] = ['OR' => [$column, $op, $value]];
 
@@ -201,7 +203,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      *
      * @return  $this
      */
-    public function having_open(): Kohana_Database_Query_Builder_Select
+    public function having_open(): Select
     {
         return $this->and_having_open();
     }
@@ -211,7 +213,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      *
      * @return  $this
      */
-    public function and_having_open(): Kohana_Database_Query_Builder_Select
+    public function and_having_open(): Select
     {
         $this->_having[] = ['AND' => '('];
 
@@ -223,7 +225,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      *
      * @return  $this
      */
-    public function or_having_open(): Kohana_Database_Query_Builder_Select
+    public function or_having_open(): Select
     {
         $this->_having[] = ['OR' => '('];
 
@@ -235,7 +237,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      *
      * @return  $this
      */
-    public function having_close(): Kohana_Database_Query_Builder_Select
+    public function having_close(): Select
     {
         return $this->and_having_close();
     }
@@ -245,7 +247,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      *
      * @return  $this
      */
-    public function and_having_close(): Kohana_Database_Query_Builder_Select
+    public function and_having_close(): Select
     {
         $this->_having[] = ['AND' => ')'];
 
@@ -257,7 +259,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      *
      * @return  $this
      */
-    public function or_having_close(): Kohana_Database_Query_Builder_Select
+    public function or_having_close(): Select
     {
         $this->_having[] = ['OR' => ')'];
 
@@ -273,12 +275,12 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @return $this
      * @throws Kohana_Exception
      */
-    public function union($select, bool $all = true): Kohana_Database_Query_Builder_Select
+    public function union($select, bool $all = true): Select
     {
         if (is_string($select)) {
-            $select = DB::select()->from($select);
+            $select = \Kohana\DB::select()->from($select);
         }
-        if (!$select instanceof Database_Query_Builder_Select)
+        if (!$select instanceof Select)
             throw new \Kohana\Exception('first parameter must be a string or an instance of Database_Query_Builder_Select');
         $this->_union [] = ['select' => $select, 'all' => $all];
         return $this;
@@ -290,7 +292,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @param int|null $number Starting result number or null to reset
      * @return  $this
      */
-    public function offset(?int $number): Kohana_Database_Query_Builder_Select
+    public function offset(?int $number): Select
     {
         $this->_offset = $number;
 
@@ -309,7 +311,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = Database::instance($db);
+            $db = \Kohana\Database::instance($db);
         }
 
         // Callback to quote columns
@@ -394,7 +396,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
      * @return $this
      * @deprecated 3.5.0
      */
-    public function reset(): Kohana_Database_Query_Builder_Select
+    public function reset(): Select
     {
         $this->_select = $this->_from = $this->_join = $this->_where = $this->_group_by = $this->_having = $this->_order_by = $this->_union = [];
 

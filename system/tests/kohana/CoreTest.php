@@ -14,7 +14,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_CoreTest extends Unittest_TestCase
+class Kohana_CoreTest extends \Kohana\Unittest\TestCase
 {
     protected $old_modules = [];
 

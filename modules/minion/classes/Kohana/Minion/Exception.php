@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Minion;
+
 /**
  * Minion exception
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2009-2011 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Minion_Exception extends \Kohana\Exception
+class Exception extends \Kohana\Exception
 {
     /**
      * Inline exception handler, displays the error message, source of the
@@ -27,7 +29,7 @@ class Kohana_Minion_Exception extends \Kohana\Exception
             // Log the exception
             \Kohana\Exception::log($e);
 
-            if ($e instanceof Minion_Exception) {
+            if ($e instanceof \Kohana\Minion\Exception) {
                 echo $e->format_for_cli();
             } else {
                 echo \Kohana\Exception::text($e);

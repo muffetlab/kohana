@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Auth;
+
 /**
  * File Auth driver.
  * [!!] this Auth driver does not support roles nor autologin.
@@ -9,7 +11,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Auth_File extends Auth
+class File extends \Kohana\Auth
 {
     // User list
     protected $_users;

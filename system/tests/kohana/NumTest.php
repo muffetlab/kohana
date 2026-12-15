@@ -13,7 +13,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_NumTest extends Unittest_TestCase
+class Kohana_NumTest extends \Kohana\Unittest\TestCase
 {
     protected $default_locale;
 

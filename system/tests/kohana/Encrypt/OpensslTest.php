@@ -17,7 +17,7 @@
  * @copyright   (c) 2018 Kohana Group
  * @license     https://kohana.top/license
  */
-class Kohana_Encrypt_OpensslTest extends Unittest_TestCase
+class Kohana_Encrypt_OpensslTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provider for test_encode.

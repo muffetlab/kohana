@@ -15,7 +15,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ConfigTest extends Unittest_TestCase
+class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
 {
     /**
      * When a config object is initially created there should be

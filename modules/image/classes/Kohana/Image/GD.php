@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Image;
+
 /**
  * Support for image manipulation using [GD](https://www.php.net/manual/en/book.image.php).
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license.html
  */
-class Kohana_Image_GD extends Image
+class GD extends \Kohana\Image
 {
     // Which GD functions are available?
     const IMAGEROTATE = 'imagerotate';
@@ -33,13 +35,13 @@ class Kohana_Image_GD extends Image
             throw new \Kohana\Exception('GD is either not installed or not enabled, check your configuration');
         }
         $functions = [
-            Image_GD::IMAGEROTATE,
-            Image_GD::IMAGECONVOLUTION,
-            Image_GD::IMAGEFILTER,
-            Image_GD::IMAGELAYEREFFECT
+            GD::IMAGEROTATE,
+            GD::IMAGECONVOLUTION,
+            GD::IMAGEFILTER,
+            GD::IMAGELAYEREFFECT
         ];
         foreach ($functions as $function) {
-            Image_GD::$_available_functions[$function] = function_exists($function);
+            GD::$_available_functions[$function] = function_exists($function);
         }
 
         if (defined('GD_VERSION')) {
@@ -60,7 +62,7 @@ class Kohana_Image_GD extends Image
             throw new \Kohana\Exception('Image_GD requires GD version :required or greater, you have :version', ['required' => '2.0.1', ':version' => $version]);
         }
 
-        return Image_GD::$_checked = true;
+        return GD::$_checked = true;
     }
 
     // Temporary image resource
@@ -77,9 +79,9 @@ class Kohana_Image_GD extends Image
      */
     public function __construct(string $file)
     {
-        if (!Image_GD::$_checked) {
+        if (!GD::$_checked) {
             // Run the installation check
-            Image_GD::check();
+            GD::check();
         }
 
         parent::__construct($file);
@@ -228,7 +230,7 @@ class Kohana_Image_GD extends Image
      */
     protected function _do_rotate(int $degrees)
     {
-        if (empty(Image_GD::$_available_functions[Image_GD::IMAGEROTATE])) {
+        if (empty(GD::$_available_functions[GD::IMAGEROTATE])) {
             throw new \Kohana\Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imagerotate']);
         }
 
@@ -273,7 +275,7 @@ class Kohana_Image_GD extends Image
         // Loads image if not yet loaded
         $this->_load_image();
 
-        if ($direction === Image::HORIZONTAL) {
+        if ($direction === \Kohana\Image::HORIZONTAL) {
             for ($x = 0; $x < $this->width; $x++) {
                 // Flip each row from top to bottom
                 imagecopy($flipped, $this->_image, $x, 0, $this->width - $x - 1, 0, 1, $this->height);
@@ -303,7 +305,7 @@ class Kohana_Image_GD extends Image
      */
     protected function _do_sharpen(int $amount)
     {
-        if (empty(Image_GD::$_available_functions[Image_GD::IMAGECONVOLUTION])) {
+        if (empty(GD::$_available_functions[GD::IMAGECONVOLUTION])) {
             throw new \Kohana\Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imageconvolution']);
         }
 
@@ -339,7 +341,7 @@ class Kohana_Image_GD extends Image
      */
     protected function _do_reflection(int $height, int $opacity, bool $fade_in)
     {
-        if (empty(Image_GD::$_available_functions[Image_GD::IMAGEFILTER])) {
+        if (empty(GD::$_available_functions[GD::IMAGEFILTER])) {
             throw new \Kohana\Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imagefilter']);
         }
 
@@ -410,9 +412,9 @@ class Kohana_Image_GD extends Image
      * @return  void
      * @throws Kohana_Exception
      */
-    protected function _do_watermark(Image $image, int $offset_x, int $offset_y, int $opacity)
+    protected function _do_watermark(\Kohana\Image $image, int $offset_x, int $offset_y, int $opacity)
     {
-        if (empty(Image_GD::$_available_functions[Image_GD::IMAGELAYEREFFECT])) {
+        if (empty(GD::$_available_functions[GD::IMAGELAYEREFFECT])) {
             throw new \Kohana\Exception('This method requires :function, which is only available in the bundled version of GD', [':function' => 'imagelayereffect']);
         }
 

@@ -11,7 +11,7 @@
  * @copyright  (c) 2025 Kohana Group
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query_Builder_UpdateTest extends Kohana_Unittest_Database_TestCase
+class Kohana_Database_Query_Builder_UpdateTest extends \Kohana\Unittest\Database\TestCase
 {
     public function setUp()
     {
@@ -49,7 +49,7 @@ class Kohana_Database_Query_Builder_UpdateTest extends Kohana_Unittest_Database_
      */
     public function test_update_set(string $table, array $assignments, string $expected)
     {
-        $query = DB::update($table)->set($assignments);
+        $query = \Kohana\DB::update($table)->set($assignments);
 
         $this->assertEquals($expected, $query->compile());
     }
@@ -80,7 +80,7 @@ class Kohana_Database_Query_Builder_UpdateTest extends Kohana_Unittest_Database_
      */
     public function test_update_set_where(string $table, array $assignments, array $whereCondition, string $expected)
     {
-        $query = DB::update($table)->set($assignments)->where(...$whereCondition);
+        $query = \Kohana\DB::update($table)->set($assignments)->where(...$whereCondition);
 
         $this->assertEquals($expected, $query->compile());
     }

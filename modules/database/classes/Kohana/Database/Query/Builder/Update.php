@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database\Query\Builder;
+
 /**
  * Database query builder for UPDATE statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query_Builder_Update extends Database_Query_Builder_Where
+class Update extends Where
 {
     // UPDATE ...
     protected $_table;
@@ -30,7 +32,7 @@ class Kohana_Database_Query_Builder_Update extends Database_Query_Builder_Where
         }
 
         // Start the query with no SQL
-        parent::__construct(Database::UPDATE, '');
+        parent::__construct(\Kohana\Database::UPDATE, '');
     }
 
     /**
@@ -39,7 +41,7 @@ class Kohana_Database_Query_Builder_Update extends Database_Query_Builder_Where
      * @param   mixed  $table  table name or [$table, $alias] or object
      * @return  $this
      */
-    public function table($table): Kohana_Database_Query_Builder_Update
+    public function table($table): Update
     {
         $this->_table = $table;
 
@@ -52,7 +54,7 @@ class Kohana_Database_Query_Builder_Update extends Database_Query_Builder_Where
      * @param   array   $pairs  associative (column => value) list
      * @return  $this
      */
-    public function set(array $pairs): Kohana_Database_Query_Builder_Update
+    public function set(array $pairs): Update
     {
         foreach ($pairs as $column => $value) {
             $this->_set[] = [$column, $value];
@@ -68,7 +70,7 @@ class Kohana_Database_Query_Builder_Update extends Database_Query_Builder_Where
      * @param   mixed  $value   column value
      * @return  $this
      */
-    public function value($column, $value): Kohana_Database_Query_Builder_Update
+    public function value($column, $value): Update
     {
         $this->_set[] = [$column, $value];
 
@@ -87,7 +89,7 @@ class Kohana_Database_Query_Builder_Update extends Database_Query_Builder_Where
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = Database::instance($db);
+            $db = \Kohana\Database::instance($db);
         }
 
         // Start an update query
@@ -120,7 +122,7 @@ class Kohana_Database_Query_Builder_Update extends Database_Query_Builder_Where
      * @return $this
      * @deprecated 3.5.0
      */
-    public function reset(): Kohana_Database_Query_Builder_Update
+    public function reset(): Update
     {
         $this->_table = null;
 

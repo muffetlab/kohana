@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Config\Database;
+
 /**
  * Database writer for the config system
  *
@@ -18,7 +20,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Config_Database_Writer extends Config_Database_Reader implements \Kohana\Config\Writer
+class Writer extends Reader implements \Kohana\Config\Writer
 {
     protected $_loaded_keys = [];
 
@@ -67,7 +69,7 @@ class Kohana_Config_Database_Writer extends Config_Database_Reader implements \K
             // and we don't know about it
             try {
                 $this->_insert($group, $key, $config);
-            } catch (Database_Exception $e) {
+            } catch (\Kohana\Database\Exception $e) {
                 // Attempt to run an update instead
                 $this->_update($group, $key, $config);
             }
@@ -85,9 +87,9 @@ class Kohana_Config_Database_Writer extends Config_Database_Reader implements \K
      * @return Kohana_Config_Database_Writer
      * @throws Kohana_Exception
      */
-    protected function _insert(string $group, string $key, string $config): Kohana_Config_Database_Writer
+    protected function _insert(string $group, string $key, string $config): Writer
     {
-        DB::insert($this->_table_name, ['group_name', 'config_key', 'config_value'])
+        \Kohana\DB::insert($this->_table_name, ['group_name', 'config_key', 'config_value'])
             ->values([$group, $key, $config])
             ->execute($this->_db_instance);
 
@@ -103,9 +105,9 @@ class Kohana_Config_Database_Writer extends Config_Database_Reader implements \K
      * @return Kohana_Config_Database_Writer
      * @throws Kohana_Exception
      */
-    protected function _update(string $group, string $key, string $config): Kohana_Config_Database_Writer
+    protected function _update(string $group, string $key, string $config): Writer
     {
-        DB::update($this->_table_name)
+        \Kohana\DB::update($this->_table_name)
             ->set(['config_value' => $config])
             ->where('group_name', '=', $group)
             ->where('config_key', '=', $key)

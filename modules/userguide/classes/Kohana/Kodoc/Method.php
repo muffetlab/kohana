@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Kodoc;
+
 /**
  * Class method documentation generator.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Kodoc_Method extends Kodoc
+class Method extends \Kohana\Kodoc
 {
     /**
      * @var  ReflectionMethod  The ReflectionMethod for this class
@@ -17,7 +19,7 @@ class Kohana_Kodoc_Method extends Kodoc
     public $method;
 
     /**
-     * @var  array  Array of Kodoc_Method_Param
+     * @var  array  Array of Kodoc\MethodParam
      */
     public $params;
 
@@ -68,17 +70,17 @@ class Kohana_Kodoc_Method extends Kodoc
             }
         } while ($parent = $parent->getParentClass());
 
-        list($this->description, $tags) = Kodoc::parse($comment);
+        list($this->description, $tags) = \Kohana\Kodoc::parse($comment);
 
         if ($file = $this->class->getFileName()) {
-            $this->source = Kodoc::source($file, $this->method->getStartLine(), $this->method->getEndLine());
+            $this->source = \Kohana\Kodoc::source($file, $this->method->getStartLine(), $this->method->getEndLine());
         }
 
         if (isset($tags['param'])) {
             $params = [];
 
             foreach ($this->method->getParameters() as $i => $param) {
-                $param = new Kodoc_Method_Param([$this->method->class, $this->method->name], $i);
+                $param = new MethodParam([$this->method->class, $this->method->name], $i);
 
                 if (isset($tags['param'][$i])) {
                     preg_match('/^(\S+)(?:\s*(?:\$' . $param->name . '\s*)?(.+))?$/s', $tags['param'][$i], $matches);

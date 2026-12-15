@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Minion;
+
 /**
  * Minion CLI helper class for command-line interaction utilities.
  *
@@ -12,7 +14,7 @@
  * @copyright  (c) 2009-2011 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Minion_CLI
+class CLI
 {
     public static $wait_msg = 'Press any key to continue...';
     protected static $foreground_colors = [
@@ -138,9 +140,9 @@ class Kohana_Minion_CLI
 
         // If options are provided and the choice is not in the array, tell them to try again
         if (!empty($options) && !in_array($input, $options)) {
-            Minion_CLI::write('This is not a valid option. Please try again.');
+            CLI::write('This is not a valid option. Please try again.');
 
-            $input = Minion_CLI::read($text, $options);
+            $input = CLI::read($text, $options);
         }
 
         // Read the input
@@ -178,7 +180,7 @@ class Kohana_Minion_CLI
             $password = shell_exec('/usr/bin/env bash -c \'read -s -p "' . escapeshellcmd($text) . '" var && echo $var\'');
         }
 
-        Minion_CLI::write();
+        CLI::write();
 
         return trim($password);
     }
@@ -193,7 +195,7 @@ class Kohana_Minion_CLI
     {
         if (is_array($text)) {
             foreach ($text as $line) {
-                Minion_CLI::write($line);
+                CLI::write($line);
             }
         } else {
             fwrite(STDOUT, $text . PHP_EOL);
@@ -245,13 +247,13 @@ class Kohana_Minion_CLI
                 $time--;
             }
 
-            Minion_CLI::write();
+            CLI::write();
         } else {
             if ($seconds > 0) {
                 sleep($seconds);
             } else {
-                Minion_CLI::write(Minion_CLI::$wait_msg);
-                Minion_CLI::read();
+                CLI::write(CLI::$wait_msg);
+                CLI::read();
             }
         }
     }
@@ -277,18 +279,18 @@ class Kohana_Minion_CLI
             return $text;
         }
 
-        if (!array_key_exists($foreground, Minion_CLI::$foreground_colors)) {
+        if (!array_key_exists($foreground, CLI::$foreground_colors)) {
             throw new \Kohana\Exception('Invalid CLI foreground color: ' . $foreground);
         }
 
-        if ($background !== null && !array_key_exists($background, Minion_CLI::$background_colors)) {
+        if ($background !== null && !array_key_exists($background, CLI::$background_colors)) {
             throw new \Kohana\Exception('Invalid CLI background color: ' . $background);
         }
 
-        $string = "\033[" . Minion_CLI::$foreground_colors[$foreground] . "m";
+        $string = "\033[" . CLI::$foreground_colors[$foreground] . "m";
 
         if ($background !== null) {
-            $string .= "\033[" . Minion_CLI::$background_colors[$background] . "m";
+            $string .= "\033[" . CLI::$background_colors[$background] . "m";
         }
 
         $string .= $text . "\033[0m";

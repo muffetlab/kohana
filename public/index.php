@@ -53,10 +53,10 @@ require APPPATH . 'bootstrap.php';
 
 if (PHP_SAPI === 'cli') {
     // Try and load minion
-    class_exists('Minion_Task') or die('Please enable the Minion module for CLI support.');
-    set_exception_handler(['Minion_Exception', 'handler']);
+    class_exists('Kohana\Minion\Task') or die('Please enable the Minion module for CLI support.');
+    set_exception_handler(['Kohana\Minion\Exception', 'handler']);
 
-    Minion_Task::factory(Minion_CLI::options())->execute();
+    \Kohana\Minion\Task::factory(\Kohana\Minion\CLI::options())->execute();
 } else {
     /**
      * Execute the main request. A source of the URI can be passed, e.g., $_SERVER['PATH_INFO'].

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database;
+
 /**
  * MySQLi database connection.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Database_MySQLi extends Database
+class MySQLi extends \Kohana\Database
 {
     // Database in use by each connection
     protected static $_current_databases = [];
@@ -25,10 +27,10 @@ class Kohana_Database_MySQLi extends Database
         if ($this->_connection)
             return;
 
-        if (Database_MySQLi::$_set_names === null) {
+        if (MySQLi::$_set_names === null) {
             // Determine if we can use mysqli_set_charset(), which is only
             // available on PHP 5.2.3+ when compiled against MySQL 5.0+
-            Database_MySQLi::$_set_names = !function_exists('mysqli_set_charset');
+            MySQLi::$_set_names = !function_exists('mysqli_set_charset');
         }
 
         // Extract the connection parameters, adding required variables
@@ -60,7 +62,7 @@ class Kohana_Database_MySQLi extends Database
             // No connection exists
             $this->_connection = null;
 
-            throw new Database_Exception(':error', [':error' => $e->getMessage()], $e->getCode());
+            throw new Exception(':error', [':error' => $e->getMessage()], $e->getCode());
         }
 
         // \xFF is a better delimiter, but the PHP driver uses underscore
@@ -116,7 +118,7 @@ class Kohana_Database_MySQLi extends Database
         // Make sure the database is connected
         $this->_connection or $this->connect();
 
-        if (Database_MySQLi::$_set_names === true) {
+        if (MySQLi::$_set_names === true) {
             // PHP is compiled against MySQL 4.x
             $status = (bool) $this->_connection->query('SET NAMES ' . $this->quote($charset));
         } else {
@@ -125,7 +127,7 @@ class Kohana_Database_MySQLi extends Database
         }
 
         if ($status === false) {
-            throw new Database_Exception(':error', [':error' => $this->_connection->error], $this->_connection->errno);
+            throw new Exception(':error', [':error' => $this->_connection->error], $this->_connection->errno);
         }
     }
 
@@ -156,7 +158,7 @@ class Kohana_Database_MySQLi extends Database
                 \Kohana\Profiler::delete($benchmark);
             }
 
-            throw new Database_Exception(':error [ :query ]', [
+            throw new Exception(':error [ :query ]', [
             ':error' => $this->_connection->error,
             ':query' => $sql
             ], $this->_connection->errno);
@@ -169,10 +171,10 @@ class Kohana_Database_MySQLi extends Database
         // Set the last query
         $this->last_query = $sql;
 
-        if ($type === Database::SELECT) {
+        if ($type === \Kohana\Database::SELECT) {
             // Return an iterator of results
-            return new Database_MySQLi_Result($result, $sql, $as_object, $params);
-        } elseif ($type === Database::INSERT) {
+            return new MySQLi\Result($result, $sql, $as_object, $params);
+        } elseif ($type === \Kohana\Database::INSERT) {
             // Return a list of insert id and rows created
             return [
                 $this->_connection->insert_id,
@@ -252,7 +254,7 @@ class Kohana_Database_MySQLi extends Database
         $this->_connection or $this->connect();
 
         if ($mode && !$this->_connection->query("SET TRANSACTION ISOLATION LEVEL $mode")) {
-            throw new Database_Exception(':error', [':error' => $this->_connection->error], $this->_connection->errno);
+            throw new Exception(':error', [':error' => $this->_connection->error], $this->_connection->errno);
         }
 
         return (bool) $this->_connection->query('START TRANSACTION');
@@ -290,10 +292,10 @@ class Kohana_Database_MySQLi extends Database
     {
         if (is_string($like)) {
             // Search for table names
-            $result = $this->query(Database::SELECT, 'SHOW TABLES LIKE ' . $this->quote($like));
+            $result = $this->query(\Kohana\Database::SELECT, 'SHOW TABLES LIKE ' . $this->quote($like));
         } else {
             // Find all table names
-            $result = $this->query(Database::SELECT, 'SHOW TABLES');
+            $result = $this->query(\Kohana\Database::SELECT, 'SHOW TABLES');
         }
 
         $tables = [];
@@ -311,10 +313,10 @@ class Kohana_Database_MySQLi extends Database
 
         if (is_string($like)) {
             // Search for column names
-            $result = $this->query(Database::SELECT, 'SHOW FULL COLUMNS FROM ' . $table . ' LIKE ' . $this->quote($like));
+            $result = $this->query(\Kohana\Database::SELECT, 'SHOW FULL COLUMNS FROM ' . $table . ' LIKE ' . $this->quote($like));
         } else {
             // Find all column names
-            $result = $this->query(Database::SELECT, 'SHOW FULL COLUMNS FROM ' . $table);
+            $result = $this->query(\Kohana\Database::SELECT, 'SHOW FULL COLUMNS FROM ' . $table);
         }
 
         $count = 0;
@@ -386,7 +388,7 @@ class Kohana_Database_MySQLi extends Database
         $this->_connection or $this->connect();
 
         if (($value = $this->_connection->real_escape_string($value)) === false) {
-            throw new Database_Exception(':error', [':error' => $this->_connection->error], $this->_connection->errno);
+            throw new Exception(':error', [':error' => $this->_connection->error], $this->_connection->errno);
         }
 
         // SQL standard is to use single-quotes for all values

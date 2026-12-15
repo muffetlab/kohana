@@ -1,5 +1,11 @@
 <?php
 
+namespace Kohana;
+
+use ReflectionClass;
+use ReflectionException;
+use Throwable;
+
 /**
  * Documentation generator.
  *
@@ -9,12 +15,13 @@
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Kodoc
+class Kodoc
 {
     /**
-     * @var string  PCRE fragment for matching 'Class', 'Class::method', 'Class::method()' or 'Class::$property'
+     * @var string PCRE fragment for matching 'Class', 'Class::method', 'Class::method()' or 'Class::$property'. Class
+     *     names may use namespace separators (\) or the slash convention (/).
      */
-    public static $regex_class_member = '((\w++)(?:::(\$?\w++))?(?:\(\))?)';
+    public static $regex_class_member = '(([\w\\\\\x2F]++)(?:::(\$?\w++))?(?:\(\))?)';
 
     /**
      * Make a class#member API link using an array of matches from [Kodoc::$regex_class_member]
@@ -43,20 +50,53 @@ class Kohana_Kodoc
         return \Kohana\HTML::anchor(\Kohana\Route::get('docs/api')->uri(['class' => $class]) . $member, $link);
     }
 
-    public static function factory($class): Kodoc_Class
+    public static function factory($class): Kodoc\ClassDoc
     {
-        return new Kodoc_Class($class);
+        return new Kodoc\ClassDoc($class);
     }
 
     /**
-     * Creates an HTML list of all classes sorted by category (or package if no category)
+     * Reflects a class, creating stubs for any parent that cannot be loaded.
+     *
+     * @param string $class Fully qualified class name
+     * @return ReflectionClass
+     * @throws Exception
+     * @throws Throwable
+     * @throws ReflectionException
+     */
+    public static function reflect(string $class): ReflectionClass
+    {
+        for ($attempt = 0; $attempt < 10; $attempt++) {
+            try {
+                return new ReflectionClass($class);
+            } catch (Throwable $e) {
+                if (preg_match('/Class [\'"]([^\'"]+)[\'"] not found/', $e->getMessage(), $matches)) {
+                    $missing = $matches[1];
+                } elseif (preg_match('/^Class (.+) does not exist$/', $e->getMessage(), $matches)) {
+                    $missing = $matches[1];
+                } else {
+                    throw $e;
+                }
+
+                if (!Kodoc\Missing::create_class($missing)) {
+                    throw $e;
+                }
+            }
+        }
+
+        throw new Exception('Unable to reflect class :class', [':class' => $class]);
+    }
+
+    /**
+     * Creates an HTML list of all classes grouped by source, namespace and class.
      *
      * @return View The View object for rendering the menu
      * @throws Kohana_Exception
      */
     public static function menu(): \Kohana\View
     {
-        $classes = Kodoc::classes();
+        $files = Kohana::psr4Files();
+        $classes = Kodoc::classes($files);
 
         ksort($classes);
 
@@ -65,66 +105,83 @@ class Kohana_Kodoc
         $route = \Kohana\Route::get('docs/api');
 
         foreach ($classes as $class) {
-            if (Kodoc::is_transparent($class, $classes))
-                continue;
-
-            $class = Kodoc_Class::factory($class);
+            $class_doc = Kodoc::factory($class);
 
             // Test if we should show this class
-            if (!Kodoc::show_class($class))
+            if (!Kodoc::show_class($class_doc))
                 continue;
 
-            $link = \Kohana\HTML::anchor($route->uri(['class' => $class->class->name]), $class->class->name);
+            $link = \Kohana\HTML::anchor($route->uri(['class' => $class]), $class);
 
-            if (isset($class->tags['package'])) {
-                foreach ($class->tags['package'] as $package) {
-                    if (isset($class->tags['category'])) {
-                        foreach ($class->tags['category'] as $category) {
-                            $menu[$package][$category][] = $link;
-                        }
-                    } else {
-                        $menu[$package]['Base'][] = $link;
-                    }
-                }
-            } else {
-                $menu['[Unknown]']['Base'][] = $link;
-            }
+            $separator = strrpos($class, '\\');
+            $namespace = $separator === false ? 'Global' : substr($class, 0, $separator);
+
+            $menu[Kodoc::classSource($class)][$namespace][] = $link;
         }
 
-        // Sort the packages
         ksort($menu);
+
+        foreach ($menu as &$namespaces) {
+            ksort($namespaces);
+        }
+        unset($namespaces);
 
         return \Kohana\View::factory('userguide/api/menu')
                 ->bind('menu', $menu);
     }
 
     /**
-     * Returns an array of all the classes available, built by listing all files in the classes folder.
+     * Returns the source (System, a module name or Application) of a class.
      *
-     * @param array|null $list array of files, obtained using Kohana::list_files
+     * @param string $class Fully qualified class name
+     * @return string
+     */
+    public static function classSource(string $class): string
+    {
+        $file = Kohana::$loader->findFile($class);
+
+        if (!$file) {
+            return '[Unknown]';
+        }
+
+        $file = realpath($file);
+
+        if (strpos($file, APPPATH) === 0) {
+            return 'Application';
+        }
+
+        if (strpos($file, SYSPATH) === 0) {
+            return 'System';
+        }
+
+        if (strpos($file, MODPATH) === 0) {
+            $module = strstr(substr($file, strlen(MODPATH)), DIRECTORY_SEPARATOR, true);
+
+            return ucfirst($module);
+        }
+
+        return '[Unknown]';
+    }
+
+    /**
+     * Returns an array of all the classes registered in the Composer PSR-4 roots.
+     *
+     * @param array|null $list Optional [class => file] map, as returned by Kohana::psr4Files
      * @return  array   an array of all the class names
      */
     public static function classes(array $list = null): array
     {
         if ($list === null) {
-            $list = \Kohana\Kohana::list_files('classes');
+            $list = Kohana::psr4Files();
         }
 
         $classes = [];
 
-        foreach ($list as $name => $path) {
-            if (is_array($path)) {
-                $classes += Kodoc::classes($path);
-            } elseif (substr($name, -4) === '.php') {
-                // Remove "classes/" and the extension
-                $class = substr($name, 8, -4);
-
-                // Convert slashes to underscores
-                $class = str_replace(DIRECTORY_SEPARATOR, '_', $class);
-
-                $classes[$class] = $class;
-            }
+        foreach ($list as $class => $file) {
+            $classes[$class] = $class;
         }
+
+        ksort($classes);
 
         return $classes;
     }
@@ -133,7 +190,7 @@ class Kohana_Kodoc
      * Get all classes and methods of files in a list.
      *
      * >  I personally don't like this as it was used on the index page.  Way too much stuff on one page.  It has potential for a package index page though.
-     * >  For example:  class_methods( Kohana::list_files('classes/sprig') ) could make a nice index page for the sprig package in the api browser
+     * >  For example:  class_methods(Kohana::psr4Files('Sprig')) could make a nice index page for the sprig package in the api browser
      * >     ~bluehawk
      *
      */
@@ -144,23 +201,12 @@ class Kohana_Kodoc
         $classes = [];
 
         foreach ($list as $class) {
-            // Skip transparent extension classes
-            if (Kodoc::is_transparent($class))
-                continue;
-
-            $_class = new \ReflectionClass($class);
+            $_class = Kodoc::reflect($class);
 
             $methods = [];
 
             foreach ($_class->getMethods() as $_method) {
-                $declares = $_method->getDeclaringClass()->name;
-
-                // Remove the transparent prefix from declaring classes
-                if ($child = Kodoc::is_transparent($declares)) {
-                    $declares = $child;
-                }
-
-                if ($declares === $_class->name || $declares === "Core") {
+                if ($_method->getDeclaringClass()->name === $_class->name) {
                     $methods[] = $_method->name;
                 }
             }
@@ -199,7 +245,7 @@ class Kohana_Kodoc
         } elseif ($tag === 'throws') {
             $route = \Kohana\Route::get('docs/api');
 
-            if (preg_match('/^(\w+)\W(.*)$/D', $text, $matches)) {
+            if (preg_match('/^([\w\\\\]+)\W(.*)$/D', $text, $matches)) {
                 return \Kohana\HTML::anchor(
                         $route->uri(['class' => $matches[1]]), $matches[1]
                     ) . ' ' . $matches[2];
@@ -292,7 +338,7 @@ class Kohana_Kodoc
 
         if ($comment && $html) {
             // Parse the comment with Markdown
-            $comment = Kodoc_Markdown::markdown($comment);
+            $comment = Kodoc\Markdown::markdown($comment);
         }
 
         return [$comment, $tags];
@@ -328,13 +374,13 @@ class Kohana_Kodoc
     /**
      * Test whether a class should be shown, based on the api_packages config option
      *
-     * @param Kodoc_Class $class the class to test
+     * @param Kodoc\ClassDoc $class the class to test
      * @return  bool  whether this class should be shown
      * @throws Kohana_Exception
      */
-    public static function show_class(Kodoc_Class $class): bool
+    public static function show_class(Kodoc\ClassDoc $class): bool
     {
-        $api_packages = \Kohana\Kohana::$config->load('userguide.api_packages');
+        $api_packages = Kohana::$config->load('userguide.api_packages');
 
         // If api_packages is true, all packages should be shown
         if ($api_packages === true)
@@ -354,61 +400,4 @@ class Kohana_Kodoc
 
         return $show_this;
     }
-
-    /**
-     * Checks whether a class is a transparent extension class or not.
-     *
-     * This method takes an optional $classes parameter, a list of all defined
-     * class names. If provided, the method will return false unless the extension
-     * class exists. If not, the method will only check known transparent class
-     * prefixes.
-     *
-     * Transparent prefixes are defined in the userguide.php config file:
-     *
-     *     'transparent_prefixes' => [
-     *         'Kohana' => true,
-     *     ];
-     *
-     * Module developers can therefore add their own transparent extension
-     * namespaces and exclude them from the userguide.
-     *
-     * @param string $class The name of the class to check for transparency
-     * @param array|null $classes An optional list of all defined classes
-     * @return string|bool If this is a transparent extension class, returns the child class name; otherwise false.
-     * @throws Kohana_Exception
-     */
-    public static function is_transparent(string $class, array $classes = null)
-    {
-
-        static $transparent_prefixes = null;
-
-        if (!$transparent_prefixes) {
-            $transparent_prefixes = \Kohana\Kohana::$config->load('userguide.transparent_prefixes');
-        }
-
-        // Split the class name at the first underscore
-        $segments = explode('_', $class, 2);
-
-        if (count($segments) === 2 && isset($transparent_prefixes[$segments[0]])) {
-            if ($segments[1] === 'Core') {
-                // Cater for Module extends Module_Core naming
-                $child_class = $segments[0];
-            } else {
-                // Cater for Foo extends Module_Foo naming
-                $child_class = $segments[1];
-            }
-
-            // It is only a transparent class if the unprefixed class also exists
-            if ($classes && !isset($classes[$child_class]))
-                return false;
-
-            // Return the name of the child class
-            return $child_class;
-        }
-        else {
-            // Not a transparent class
-            return false;
-        }
-    }
-
 }

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * [Object Relational Mapping][ref-orm] (ORM) is a method of abstracting database
  * access to standard PHP calls. All table rows are represented as model objects,
@@ -14,7 +16,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ORM extends \Kohana\Model implements serializable
+class ORM extends \Kohana\Model implements \Serializable
 {
     /**
      * Stores column information for ORM models
@@ -397,7 +399,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @chainable
      * @return Kohana_ORM
      */
-    public function clear(): Kohana_ORM
+    public function clear(): ORM
     {
         // Create an array with all the columns set to null
         $values = array_combine(array_keys($this->_object), array_fill(0, count($this->_object), null));
@@ -426,7 +428,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @return Kohana_ORM
      * @throws Kohana_Exception
      */
-    public function reload(): Kohana_ORM
+    public function reload(): ORM
     {
         $primary_key = $this->pk();
 
@@ -640,7 +642,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @return Kohana_ORM
      * @throws ReflectionException
      */
-    public function set(string $column, $value): Kohana_ORM
+    public function set(string $column, $value): ORM
     {
         if (!isset($this->_object_name)) {
             // Object not yet constructed, so we're loading data from a database call cast
@@ -688,7 +690,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param array $columns Array of columns to be set
      * @return Kohana_ORM
      */
-    public function values(array $values, array $columns): Kohana_ORM
+    public function values(array $values, array $columns): ORM
     {
         foreach ($columns as $key => $column) {
             if (is_string($key)) {
@@ -743,7 +745,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param string $target_path Target model to bind to
      * @return Kohana_ORM
      */
-    public function with(string $target_path): Kohana_ORM
+    public function with(string $target_path): ORM
     {
         if (isset($this->_with_applied[$target_path])) {
             // Don't join anything already joined
@@ -815,7 +817,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param int $type Type of Database query
      * @return Kohana_ORM
      */
-    protected function _build(int $type): Kohana_ORM
+    protected function _build(int $type): ORM
     {
         // Construct new builder object based on query type
         switch ($type) {
@@ -954,7 +956,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param  array $values Values to load
      * @return Kohana_ORM
      */
-    protected function _load_values(array $values): Kohana_ORM
+    protected function _load_values(array $values): ORM
     {
         if (array_key_exists($this->_primary_key, $values)) {
             if ($values[$this->_primary_key] !== null) {
@@ -1089,7 +1091,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @throws ORM_Validation_Exception
      * @throws ReflectionException
      */
-    public function check(\Kohana\Validation $extra_validation = null): Kohana_ORM
+    public function check(\Kohana\Validation $extra_validation = null): ORM
     {
         // Determine if any external validation failed
         $extra_errors = $extra_validation && !$extra_validation->check();
@@ -1100,7 +1102,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
         $array = $this->_validation;
 
         if (($this->_valid = $array->check()) === false || $extra_errors) {
-            $exception = new ORM_Validation_Exception($this->errors_filename(), $array);
+            $exception = new ORM\Validation\Exception($this->errors_filename(), $array);
 
             if ($extra_errors) {
                 // Merge any possible errors from the external object
@@ -1120,7 +1122,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @throws ORM_Validation_Exception
      * @throws ReflectionException
      */
-    public function create(\Kohana\Validation $validation = null): Kohana_ORM
+    public function create(\Kohana\Validation $validation = null): ORM
     {
         if ($this->_loaded)
             throw new \Kohana\Exception('Cannot create :model model because it is already loaded.', [':model' => $this->_object_name]);
@@ -1176,7 +1178,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @throws ORM_Validation_Exception
      * @throws ReflectionException
      */
-    public function update(\Kohana\Validation $validation = null): Kohana_ORM
+    public function update(\Kohana\Validation $validation = null): ORM
     {
         if (!$this->_loaded)
             throw new \Kohana\Exception('Cannot update :model model because it is not loaded.', [':model' => $this->_object_name]);
@@ -1239,7 +1241,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @throws ORM_Validation_Exception
      * @throws ReflectionException
      */
-    public function save(\Kohana\Validation $validation = null): Kohana_ORM
+    public function save(\Kohana\Validation $validation = null): ORM
     {
         return $this->loaded() ? $this->update($validation) : $this->create($validation);
     }
@@ -1251,7 +1253,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @return Kohana_ORM
      * @throws Kohana_Exception
      */
-    public function delete(): Kohana_ORM
+    public function delete(): ORM
     {
         if (!$this->_loaded)
             throw new \Kohana\Exception('Cannot delete :model model because it is not loaded.', [':model' => $this->_object_name]);
@@ -1380,7 +1382,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @return Kohana_ORM
      * @throws Kohana_Exception
      */
-    public function add(string $alias, $far_keys): Kohana_ORM
+    public function add(string $alias, $far_keys): ORM
     {
         $far_keys = $far_keys instanceof ORM ? $far_keys->pk() : $far_keys;
 
@@ -1415,7 +1417,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @return Kohana_ORM
      * @throws Kohana_Exception
      */
-    public function remove(string $alias, $far_keys = null): Kohana_ORM
+    public function remove(string $alias, $far_keys = null): ORM
     {
         $far_keys = $far_keys instanceof ORM ? $far_keys->pk() : $far_keys;
 
@@ -1531,7 +1533,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param bool $next Pass false to avoid resetting on the next call
      * @return Kohana_ORM
      */
-    public function reset(bool $next = true): Kohana_ORM
+    public function reset(bool $next = true): ORM
     {
         if ($next && $this->_db_reset) {
             $this->_db_pending = [];
@@ -1649,7 +1651,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function where($column, string $op, $value): Kohana_ORM
+    public function where($column, string $op, $value): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1668,7 +1670,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function and_where($column, string $op, $value): Kohana_ORM
+    public function and_where($column, string $op, $value): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1687,7 +1689,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function or_where($column, string $op, $value): Kohana_ORM
+    public function or_where($column, string $op, $value): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1703,7 +1705,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function where_open(): Kohana_ORM
+    public function where_open(): ORM
     {
         return $this->and_where_open();
     }
@@ -1713,7 +1715,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function and_where_open(): Kohana_ORM
+    public function and_where_open(): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1729,7 +1731,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function or_where_open(): Kohana_ORM
+    public function or_where_open(): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1745,7 +1747,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function where_close(): Kohana_ORM
+    public function where_close(): ORM
     {
         return $this->and_where_close();
     }
@@ -1755,7 +1757,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function and_where_close(): Kohana_ORM
+    public function and_where_close(): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1771,7 +1773,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function or_where_close(): Kohana_ORM
+    public function or_where_close(): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1789,7 +1791,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param string|null $direction Direction of sorting
      * @return  $this
      */
-    public function order_by($column, string $direction = null): Kohana_ORM
+    public function order_by($column, string $direction = null): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1806,7 +1808,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param int $number Maximum results to return
      * @return  $this
      */
-    public function limit(int $number): Kohana_ORM
+    public function limit(int $number): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1823,7 +1825,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param bool $value enable or disable distinct columns
      * @return  $this
      */
-    public function distinct(bool $value): Kohana_ORM
+    public function distinct(bool $value): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1840,7 +1842,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param mixed ...$columns column name or [$column, $alias] or object
      * @return  $this
      */
-    public function select(...$columns): Kohana_ORM
+    public function select(...$columns): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1857,7 +1859,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param mixed ...$tables table name or [$table, $alias] or object
      * @return  $this
      */
-    public function from(...$tables): Kohana_ORM
+    public function from(...$tables): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1875,7 +1877,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param string|null $type Join type (LEFT, RIGHT, INNER, etc.)
      * @return  $this
      */
-    public function join($table, string $type = null): Kohana_ORM
+    public function join($table, string $type = null): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1894,7 +1896,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param   mixed   $c2  column name or [$column, $alias] or object
      * @return  $this
      */
-    public function on($c1, string $op, $c2): Kohana_ORM
+    public function on($c1, string $op, $c2): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1912,7 +1914,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param   ...
      * @return  $this
      */
-    public function group_by(...$columns): Kohana_ORM
+    public function group_by(...$columns): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1931,7 +1933,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function having($column, string $op, $value = null): Kohana_ORM
+    public function having($column, string $op, $value = null): ORM
     {
         return $this->and_having($column, $op, $value);
     }
@@ -1944,7 +1946,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function and_having($column, string $op, $value = null): Kohana_ORM
+    public function and_having($column, string $op, $value = null): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1963,7 +1965,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function or_having($column, string $op, $value = null): Kohana_ORM
+    public function or_having($column, string $op, $value = null): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -1979,7 +1981,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function having_open(): Kohana_ORM
+    public function having_open(): ORM
     {
         return $this->and_having_open();
     }
@@ -1989,7 +1991,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function and_having_open(): Kohana_ORM
+    public function and_having_open(): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -2005,7 +2007,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function or_having_open(): Kohana_ORM
+    public function or_having_open(): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -2021,7 +2023,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function having_close(): Kohana_ORM
+    public function having_close(): ORM
     {
         return $this->and_having_close();
     }
@@ -2031,7 +2033,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function and_having_close(): Kohana_ORM
+    public function and_having_close(): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -2047,7 +2049,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      *
      * @return  $this
      */
-    public function or_having_close(): Kohana_ORM
+    public function or_having_close(): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -2064,7 +2066,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param int $number Starting result number
      * @return  $this
      */
-    public function offset(int $number): Kohana_ORM
+    public function offset(int $number): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -2082,7 +2084,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @return  $this
      * @uses    Kohana::$cache_life
      */
-    public function cached(int $lifetime = null): Kohana_ORM
+    public function cached(int $lifetime = null): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -2100,7 +2102,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param   mixed    $value  value to use
      * @return  $this
      */
-    public function param(string $param, $value): Kohana_ORM
+    public function param(string $param, $value): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [
@@ -2117,7 +2119,7 @@ class Kohana_ORM extends \Kohana\Model implements serializable
      * @param string $columns Column name
      * @return  $this
      */
-    public function using(string $columns): Kohana_ORM
+    public function using(string $columns): ORM
     {
         // Add pending database call which is executed after query type is determined
         $this->_db_pending[] = [

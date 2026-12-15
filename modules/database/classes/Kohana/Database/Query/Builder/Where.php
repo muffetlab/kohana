@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database\Query\Builder;
+
 /**
  * Database query builder for WHERE statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builder
+abstract class Where extends \Kohana\Database\Query\Builder
 {
     // WHERE ...
     protected $_where = [];
@@ -26,7 +28,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function where($column, string $op, $value): Kohana_Database_Query_Builder_Where
+    public function where($column, string $op, $value): Where
     {
         return $this->and_where($column, $op, $value);
     }
@@ -39,7 +41,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function and_where($column, string $op, $value): Kohana_Database_Query_Builder_Where
+    public function and_where($column, string $op, $value): Where
     {
         $this->_where[] = ['AND' => [$column, $op, $value]];
 
@@ -54,7 +56,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      * @param   mixed   $value   column value
      * @return  $this
      */
-    public function or_where($column, string $op, $value): Kohana_Database_Query_Builder_Where
+    public function or_where($column, string $op, $value): Where
     {
         $this->_where[] = ['OR' => [$column, $op, $value]];
 
@@ -66,7 +68,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      *
      * @return  $this
      */
-    public function where_open(): Kohana_Database_Query_Builder_Where
+    public function where_open(): Where
     {
         return $this->and_where_open();
     }
@@ -76,7 +78,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      *
      * @return  $this
      */
-    public function and_where_open(): Kohana_Database_Query_Builder_Where
+    public function and_where_open(): Where
     {
         $this->_where[] = ['AND' => '('];
 
@@ -88,7 +90,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      *
      * @return  $this
      */
-    public function or_where_open(): Kohana_Database_Query_Builder_Where
+    public function or_where_open(): Where
     {
         $this->_where[] = ['OR' => '('];
 
@@ -100,7 +102,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      *
      * @return  $this
      */
-    public function where_close(): Kohana_Database_Query_Builder_Where
+    public function where_close(): Where
     {
         return $this->and_where_close();
     }
@@ -111,7 +113,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      *
      * @return  $this
      */
-    public function where_close_empty(): Kohana_Database_Query_Builder_Where
+    public function where_close_empty(): Where
     {
         $group = end($this->_where);
 
@@ -129,7 +131,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      *
      * @return  $this
      */
-    public function and_where_close(): Kohana_Database_Query_Builder_Where
+    public function and_where_close(): Where
     {
         $this->_where[] = ['AND' => ')'];
 
@@ -141,7 +143,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      *
      * @return  $this
      */
-    public function or_where_close(): Kohana_Database_Query_Builder_Where
+    public function or_where_close(): Where
     {
         $this->_where[] = ['OR' => ')'];
 
@@ -155,7 +157,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      * @param string|null $direction Direction of sorting
      * @return  $this
      */
-    public function order_by($column, string $direction = null): Kohana_Database_Query_Builder_Where
+    public function order_by($column, string $direction = null): Where
     {
         $this->_order_by[] = [$column, $direction];
 
@@ -168,7 +170,7 @@ abstract class Kohana_Database_Query_Builder_Where extends Database_Query_Builde
      * @param int|null $number Maximum results to return or null to reset
      * @return  $this
      */
-    public function limit(?int $number): Kohana_Database_Query_Builder_Where
+    public function limit(?int $number): Where
     {
         $this->_limit = $number === null ? null : $number;
 

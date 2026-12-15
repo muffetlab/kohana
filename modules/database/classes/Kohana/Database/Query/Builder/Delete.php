@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database\Query\Builder;
+
 /**
  * Database query builder for DELETE statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query_Builder_Delete extends Database_Query_Builder_Where
+class Delete extends Where
 {
     // DELETE FROM ...
     protected $_table;
@@ -28,7 +30,7 @@ class Kohana_Database_Query_Builder_Delete extends Database_Query_Builder_Where
         }
 
         // Start the query with no SQL
-        parent::__construct(Database::DELETE, '');
+        parent::__construct(\Kohana\Database::DELETE, '');
     }
 
     /**
@@ -37,7 +39,7 @@ class Kohana_Database_Query_Builder_Delete extends Database_Query_Builder_Where
      * @param   mixed  $table  table name or [$table, $alias] or object
      * @return  $this
      */
-    public function table($table): Kohana_Database_Query_Builder_Delete
+    public function table($table): Delete
     {
         $this->_table = $table;
 
@@ -56,7 +58,7 @@ class Kohana_Database_Query_Builder_Delete extends Database_Query_Builder_Where
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = Database::instance($db);
+            $db = \Kohana\Database::instance($db);
         }
 
         // Start a deletion query
@@ -86,7 +88,7 @@ class Kohana_Database_Query_Builder_Delete extends Database_Query_Builder_Where
      * @return $this
      * @deprecated 3.5.0
      */
-    public function reset(): Kohana_Database_Query_Builder_Delete
+    public function reset(): Delete
     {
         $this->_table = null;
         $this->_where = [];

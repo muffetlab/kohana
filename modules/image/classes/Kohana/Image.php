@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Image manipulation support. Allows images to be resized, cropped, etc.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license.html
  */
-abstract class Kohana_Image
+abstract class Image
 {
     // Resizing constraints
     const NONE = 0x01;
@@ -24,6 +26,14 @@ abstract class Kohana_Image
 
     // Status of the driver check
     protected static $_checked = false;
+
+    /**
+     * @var array Driver name (lowercase) => driver class FQCN
+     */
+    protected static $drivers = [
+        'gd' => Image\GD::class,
+        'imagick' => Image\Imagick::class,
+    ];
 
     /**
      * Loads an image and prepares it for manipulation.
@@ -46,8 +56,16 @@ abstract class Kohana_Image
             throw new \Kohana\Exception('Image driver not defined');
         }
 
-        // Set the class name
-        $class = 'Image_' . $driver;
+        // Set the class name (explicit map, no ucfirst fallback)
+        $type = strtolower($driver);
+        if (!isset(Image::$drivers[$type])) {
+            throw new \Kohana\Exception('Unknown image driver ":driver" for :class; registered drivers: :drivers', [
+                ':driver' => $driver,
+                ':class' => Image::class,
+                ':drivers' => implode(', ', array_keys(Image::$drivers))
+            ]);
+        }
+        $class = Image::$drivers[$type];
 
         return new $class($file);
     }
@@ -163,7 +181,7 @@ abstract class Kohana_Image
      * @return  $this
      * @uses    Image::_do_resize
      */
-    public function resize(int $width = null, int $height = null, int $master = null): Kohana_Image
+    public function resize(int $width = null, int $height = null, int $master = null): Image
     {
         if ($master === null) {
             // Choose the master dimension automatically
@@ -261,7 +279,7 @@ abstract class Kohana_Image
      * @return  $this
      * @uses    Image::_do_crop
      */
-    public function crop(int $width, int $height, $offset_x = null, $offset_y = null): Kohana_Image
+    public function crop(int $width, int $height, $offset_x = null, $offset_y = null): Image
     {
         if ($width > $this->width) {
             // Use the current width
@@ -327,7 +345,7 @@ abstract class Kohana_Image
      * @return  $this
      * @uses    Image::_do_rotate
      */
-    public function rotate(int $degrees): Kohana_Image
+    public function rotate(int $degrees): Image
     {
         if ($degrees > 180) {
             do {
@@ -361,7 +379,7 @@ abstract class Kohana_Image
      * @return  $this
      * @uses    Image::_do_flip
      */
-    public function flip(int $direction): Kohana_Image
+    public function flip(int $direction): Image
     {
         if ($direction !== Image::HORIZONTAL) {
             // Flip vertically
@@ -383,7 +401,7 @@ abstract class Kohana_Image
      * @return  $this
      * @uses    Image::_do_sharpen
      */
-    public function sharpen(int $amount): Kohana_Image
+    public function sharpen(int $amount): Image
     {
         // The amount must be in the range of 1 to 100
         $amount = min(max($amount, 1), 100);
@@ -416,7 +434,7 @@ abstract class Kohana_Image
      * @return  $this
      * @uses    Image::_do_reflection
      */
-    public function reflection(int $height = null, int $opacity = 100, bool $fade_in = false): Kohana_Image
+    public function reflection(int $height = null, int $opacity = 100, bool $fade_in = false): Image
     {
         if ($height === null || $height > $this->height) {
             // Use the current height
@@ -449,7 +467,7 @@ abstract class Kohana_Image
      * @return  $this
      * @uses    Image::_do_watermark
      */
-    public function watermark(Image $watermark, $offset_x = null, $offset_y = null, int $opacity = 100): Kohana_Image
+    public function watermark(Image $watermark, $offset_x = null, $offset_y = null, int $opacity = 100): Image
     {
         if ($offset_x === null) {
             // Center the X offset
@@ -496,7 +514,7 @@ abstract class Kohana_Image
      * @return  $this
      * @uses    Image::_do_background
      */
-    public function background(string $color, int $opacity = 100): Kohana_Image
+    public function background(string $color, int $opacity = 100): Image
     {
         if ($color[0] === '#') {
             // Remove the pound

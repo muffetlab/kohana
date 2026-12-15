@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database;
+
 /**
  * Database query wrapper.  See [Parameterized Statements](database/query/parameterized) for usage and examples.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query
+class Query
 {
     // Query type
     protected $_type;
@@ -47,7 +49,7 @@ class Kohana_Database_Query
     {
         try {
             // Return the SQL string
-            return $this->compile(Database::instance());
+            return $this->compile(\Kohana\Database::instance());
         } catch (\Exception $e) {
             return \Kohana\Exception::text($e);
         }
@@ -71,7 +73,7 @@ class Kohana_Database_Query
      * @return  $this
      * @uses    Kohana::$cache_life
      */
-    public function cached(int $lifetime = null, bool $force = false): Kohana_Database_Query
+    public function cached(int $lifetime = null, bool $force = false): Query
     {
         if ($lifetime === null) {
             // Use the global setting
@@ -89,7 +91,7 @@ class Kohana_Database_Query
      *
      * @return  $this
      */
-    public function as_assoc(): Kohana_Database_Query
+    public function as_assoc(): Query
     {
         $this->_as_object = false;
 
@@ -105,7 +107,7 @@ class Kohana_Database_Query
      * @param array|null $params
      * @return  $this
      */
-    public function as_object($class = true, array $params = null): Kohana_Database_Query
+    public function as_object($class = true, array $params = null): Query
     {
         $this->_as_object = $class;
 
@@ -124,7 +126,7 @@ class Kohana_Database_Query
      * @param   mixed    $value  value to use
      * @return  $this
      */
-    public function param(string $param, $value): Kohana_Database_Query
+    public function param(string $param, $value): Query
     {
         // Add or overload a new parameter
         $this->_parameters[$param] = $value;
@@ -139,7 +141,7 @@ class Kohana_Database_Query
      * @param   mixed   $var    variable to use
      * @return  $this
      */
-    public function bind(string $param, &$var): Kohana_Database_Query
+    public function bind(string $param, &$var): Query
     {
         // Bind a value to a variable
         $this->_parameters[$param] = &$var;
@@ -153,7 +155,7 @@ class Kohana_Database_Query
      * @param   array  $params  list of parameters
      * @return  $this
      */
-    public function parameters(array $params): Kohana_Database_Query
+    public function parameters(array $params): Query
     {
         // Merge the new parameters in
         $this->_parameters = $params + $this->_parameters;
@@ -173,7 +175,7 @@ class Kohana_Database_Query
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = Database::instance($db);
+            $db = \Kohana\Database::instance($db);
         }
 
         // Import the SQL locally
@@ -203,7 +205,7 @@ class Kohana_Database_Query
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = Database::instance($db);
+            $db = \Kohana\Database::instance($db);
         }
 
         if ($as_object === null) {
@@ -217,14 +219,14 @@ class Kohana_Database_Query
         // Compile the SQL query
         $sql = $this->compile($db);
 
-        if ($this->_lifetime !== null && $this->_type === Database::SELECT) {
+        if ($this->_lifetime !== null && $this->_type === \Kohana\Database::SELECT) {
             // Set the cache key based on the database instance name and SQL
             $cache_key = 'Database::query("' . $db . '", "' . $sql . '")';
 
             // Read the cache first to delete a possible hit with lifetime <= 0
             if (($result = \Kohana\Kohana::cache($cache_key, null, $this->_lifetime)) !== null && !$this->_force_execute) {
                 // Return a cached result
-                return new Database_Result_Cached($result, $sql, $as_object);
+                return new Result\Cached($result, $sql, $as_object);
             }
         }
 

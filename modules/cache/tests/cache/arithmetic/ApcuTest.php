@@ -50,7 +50,7 @@ class Kohana_ApcuTest extends Kohana_CacheArithmeticMethodsTest
             );
         }
 
-        $this->cache(Cache::instance('apcu'));
+        $this->cache(\Kohana\Cache::instance('apcu'));
     }
 
     /**

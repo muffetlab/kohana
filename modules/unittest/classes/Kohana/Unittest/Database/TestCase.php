@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Unittest\Database;
+
 /**
  * TestCase for testing a database
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Unittest_Database_TestCase extends PHPUnit\Framework\TestCase
+abstract class TestCase extends \PHPUnit\Framework\TestCase
 {
     /**
      * Make sure PHPUnit backs up globals
@@ -48,7 +50,7 @@ abstract class Kohana_Unittest_Database_TestCase extends PHPUnit\Framework\TestC
      */
     public function setUp()
     {
-        $this->_helpers = new Kohana_Unittest_Helpers;
+        $this->_helpers = new \Kohana\Unittest\Helpers;
 
         $this->setEnvironment($this->environmentDefault);
 
@@ -105,9 +107,9 @@ abstract class Kohana_Unittest_Database_TestCase extends PHPUnit\Framework\TestC
      * @return Kohana_Database The database connection
      * @throws Kohana_Exception
      */
-    public function getKohanaConnection(): Kohana_Database
+    public function getKohanaConnection(): \Kohana\Database
     {
-        return Database::instance(\Kohana\Kohana::$config->load('unittest')->db_connection);
+        return \Kohana\Database::instance(\Kohana\Kohana::$config->load('unittest')->db_connection);
     }
 
     /**
@@ -117,7 +119,7 @@ abstract class Kohana_Unittest_Database_TestCase extends PHPUnit\Framework\TestC
      */
     public function cleanCacheDir()
     {
-        Kohana_Unittest_Helpers::clean_cache_dir();
+        \Kohana\Unittest\Helpers::clean_cache_dir();
     }
 
     /**
@@ -129,7 +131,7 @@ abstract class Kohana_Unittest_Database_TestCase extends PHPUnit\Framework\TestC
      */
     public function dirSeparator(string $path): string
     {
-        return Kohana_Unittest_Helpers::dir_separator($path);
+        return \Kohana\Unittest\Helpers::dir_separator($path);
     }
 
     /**
@@ -158,7 +160,7 @@ abstract class Kohana_Unittest_Database_TestCase extends PHPUnit\Framework\TestC
      */
     public function hasInternet(): bool
     {
-        return Kohana_Unittest_Helpers::has_internet();
+        return \Kohana\Unittest\Helpers::has_internet();
     }
 
 }

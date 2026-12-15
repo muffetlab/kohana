@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Cache;
+
 /**
  * [Kohana Cache](api/Kohana_Cache) Wincache driver. Provides an opcode based
  * driver for the Kohana Cache library.
@@ -45,7 +47,7 @@
  * @license    https://kohana.top/license
  * @deprecated 3.5.0
  */
-class Kohana_Cache_Wincache extends Cache
+class Wincache extends \Kohana\Cache
 {
     /**
      * Check for existence of the wincache extension This method cannot be invoked externally. The driver must
@@ -57,7 +59,7 @@ class Kohana_Cache_Wincache extends Cache
     protected function __construct(array $config)
     {
         if (!extension_loaded('wincache')) {
-            throw new Cache_Exception('PHP wincache extension is not available.');
+            throw new Exception('PHP wincache extension is not available.');
         }
 
         parent::__construct($config);
@@ -102,7 +104,7 @@ class Kohana_Cache_Wincache extends Cache
     public function set(string $id, $data, int $lifetime = null): bool
     {
         if ($lifetime === null) {
-            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
+            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', \Kohana\Cache::DEFAULT_EXPIRE);
         }
 
         return wincache_ucache_set($this->_sanitize_id($id), $data, $lifetime);

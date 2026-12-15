@@ -14,7 +14,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Request_ClientTest extends Unittest_TestCase
+class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
 {
     protected $_inital_request;
     protected static $_original_routes;

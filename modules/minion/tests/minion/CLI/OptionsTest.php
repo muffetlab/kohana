@@ -11,7 +11,7 @@
  * @copyright  (c) 2026 Kohana Group
  * @license    https://kohana.top/license
  */
-class Minion_CLI_OptionsTest extends Kohana_Unittest_TestCase
+class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
 {
     /**
      * @var array Backup of $_SERVER['argv']
@@ -127,7 +127,7 @@ class Minion_CLI_OptionsTest extends Kohana_Unittest_TestCase
     public function testNoArgumentsReturnsAllOptions(array $argv, array $expected)
     {
         $this->setArgv($argv);
-        $this->assertSame($expected, Minion_CLI::options());
+        $this->assertSame($expected, \Kohana\Minion\CLI::options());
     }
 
     /**
@@ -139,7 +139,7 @@ class Minion_CLI_OptionsTest extends Kohana_Unittest_TestCase
     public function testNoArgumentsNoArgsReturnsEmptyArray()
     {
         $this->setArgv([]);
-        $this->assertSame([], Minion_CLI::options());
+        $this->assertSame([], \Kohana\Minion\CLI::options());
     }
 
     /**
@@ -152,7 +152,7 @@ class Minion_CLI_OptionsTest extends Kohana_Unittest_TestCase
     {
         $this->setArgv([]);
         // argv is ['index.php'], loop starts at i=1, so nothing is parsed
-        $this->assertSame([], Minion_CLI::options());
+        $this->assertSame([], \Kohana\Minion\CLI::options());
     }
 
     /**
@@ -197,7 +197,7 @@ class Minion_CLI_OptionsTest extends Kohana_Unittest_TestCase
     public function testSingleRequestedOption(array $argv, string $requested, ?string $expected)
     {
         $this->setArgv($argv);
-        $this->assertSame($expected, Minion_CLI::options($requested));
+        $this->assertSame($expected, \Kohana\Minion\CLI::options($requested));
     }
 
     /**
@@ -209,7 +209,7 @@ class Minion_CLI_OptionsTest extends Kohana_Unittest_TestCase
     public function testMultipleRequestedOptions()
     {
         $this->setArgv(['--task=db:upgrade', '--force=1', '--verbose']);
-        $this->assertSame(['force' => '1', 'verbose' => null], Minion_CLI::options('force', 'verbose'));
+        $this->assertSame(['force' => '1', 'verbose' => null], \Kohana\Minion\CLI::options('force', 'verbose'));
     }
 
     /**
@@ -221,7 +221,7 @@ class Minion_CLI_OptionsTest extends Kohana_Unittest_TestCase
     public function testUnrequestedOptionsFilteredOut()
     {
         $this->setArgv(['--task=db:upgrade', '--force=1', 'positional']);
-        $result = Minion_CLI::options('task', 'missing');
+        $result = \Kohana\Minion\CLI::options('task', 'missing');
         $this->assertSame(['task' => 'db:upgrade'], $result);
     }
 
@@ -234,7 +234,7 @@ class Minion_CLI_OptionsTest extends Kohana_Unittest_TestCase
     public function testNoArgumentsIncludesPositionalArgs()
     {
         $this->setArgv(['migrate', '--task=db:upgrade']);
-        $this->assertSame([0 => 'migrate', 'task' => 'db:upgrade'], Minion_CLI::options());
+        $this->assertSame([0 => 'migrate', 'task' => 'db:upgrade'], \Kohana\Minion\CLI::options());
     }
 
     /**
@@ -246,6 +246,6 @@ class Minion_CLI_OptionsTest extends Kohana_Unittest_TestCase
     public function testRequestedOptionsExcludesPositionalArgs()
     {
         $this->setArgv(['migrate', '--task=db:upgrade']);
-        $this->assertSame('db:upgrade', Minion_CLI::options('task'));
+        $this->assertSame('db:upgrade', \Kohana\Minion\CLI::options('task'));
     }
 }

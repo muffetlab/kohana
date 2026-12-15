@@ -13,7 +13,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Config_File_ReaderTest extends Kohana_Unittest_TestCase
+class Kohana_Config_File_ReaderTest extends \Kohana\Unittest\TestCase
 {
     /**
      * If we don't pass a directory to the reader then it should assume

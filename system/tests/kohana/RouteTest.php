@@ -19,7 +19,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 
 include \Kohana\Kohana::find_file('tests', 'test_data/callback_routes');
 
-class Kohana_RouteTest extends Unittest_TestCase
+class Kohana_RouteTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Remove all caches

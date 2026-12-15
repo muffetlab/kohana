@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Session;
+
 /**
  * Database-based session class.
  *
@@ -19,7 +21,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Session_Database extends \Kohana\Session
+class Database extends \Kohana\Session
 {
     // Database instance
     protected $_db;
@@ -42,11 +44,11 @@ class Kohana_Session_Database extends \Kohana\Session
     {
         if (!isset($config['group'])) {
             // Use the default group
-            $config['group'] = Database::$default;
+            $config['group'] = \Kohana\Database::$default;
         }
 
         // Load the database
-        $this->_db = Database::instance($config['group']);
+        $this->_db = \Kohana\Database::instance($config['group']);
 
         if (isset($config['table'])) {
             // Set the table name
@@ -80,7 +82,7 @@ class Kohana_Session_Database extends \Kohana\Session
     protected function _read(string $id = null)
     {
         if ($id || $id = \Kohana\Cookie::get($this->_name)) {
-            $result = DB::select([$this->_columns['contents'], 'contents'])
+            $result = \Kohana\DB::select([$this->_columns['contents'], 'contents'])
                 ->from($this->_table)
                 ->where($this->_columns['session_id'], '=', ':id')
                 ->limit(1)
@@ -105,7 +107,7 @@ class Kohana_Session_Database extends \Kohana\Session
     protected function _regenerate(): string
     {
         // Create the query to find an ID
-        $query = DB::select($this->_columns['session_id'])
+        $query = \Kohana\DB::select($this->_columns['session_id'])
             ->from($this->_table)
             ->where($this->_columns['session_id'], '=', ':id')
             ->limit(1)
@@ -126,11 +128,11 @@ class Kohana_Session_Database extends \Kohana\Session
     {
         if ($this->_update_id === null) {
             // Insert a new row
-            $query = DB::insert($this->_table, $this->_columns)
+            $query = \Kohana\DB::insert($this->_table, $this->_columns)
                 ->values([':new_id', ':active', ':contents']);
         } else {
             // Update the row
-            $query = DB::update($this->_table)
+            $query = \Kohana\DB::update($this->_table)
                 ->value($this->_columns['last_active'], ':active')
                 ->value($this->_columns['contents'], ':contents')
                 ->where($this->_columns['session_id'], '=', ':old_id');
@@ -177,7 +179,7 @@ class Kohana_Session_Database extends \Kohana\Session
         }
 
         // Delete the current session
-        $query = DB::delete($this->_table)
+        $query = \Kohana\DB::delete($this->_table)
             ->where($this->_columns['session_id'], '=', ':id')
             ->param(':id', $this->_update_id);
 
@@ -209,7 +211,7 @@ class Kohana_Session_Database extends \Kohana\Session
         }
 
         // Delete all sessions that have expired
-        DB::delete($this->_table)
+        \Kohana\DB::delete($this->_table)
             ->where($this->_columns['last_active'], '<', ':time')
             ->param(':time', time() - $expires)
             ->execute($this->_db);

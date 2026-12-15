@@ -46,7 +46,7 @@ class Kohana_SqliteTest extends Kohana_CacheBasicMethodsTest
             );
         }
 
-        $this->cache(Cache::instance('sqlite'));
+        $this->cache(\Kohana\Cache::instance('sqlite'));
     }
 
 }

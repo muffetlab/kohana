@@ -13,7 +13,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ViewTest extends Unittest_TestCase
+class Kohana_ViewTest extends \Kohana\Unittest\TestCase
 {
     protected static $old_modules = [];
 

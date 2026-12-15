@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Minion;
+
 /**
  * Interface that all minion tasks must implement
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2009-2011 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Minion_Task
+abstract class Task
 {
     /**
      * The separator used to separate different levels of tasks
@@ -18,7 +20,7 @@ abstract class Kohana_Minion_Task
     public static $task_separator = ':';
 
     /**
-     * Converts a task (e.g. db:migrate to a class name)
+     * Converts a task (e.g. db:migrate to a namespace-relative class name)
      *
      * @param string $task Task name
      * @return string Class name
@@ -30,13 +32,13 @@ abstract class Kohana_Minion_Task
         if (empty($task))
             return '';
 
-        return 'Task_' . implode('_', array_map('ucfirst', explode(Minion_Task::$task_separator, $task)));
+        return implode('\\', array_map('ucfirst', explode(Task::$task_separator, $task)));
     }
 
     /**
      * Gets the task name of a task class / task object
      *
-     * @param string|Minion_Task $class The task class / object
+     * @param string|Task $class The task class / object
      * @return string             The task name
      */
     public static function convert_class_to_task($class): string
@@ -45,7 +47,14 @@ abstract class Kohana_Minion_Task
             $class = get_class($class);
         }
 
-        return strtolower(str_replace('_', Minion_Task::$task_separator, substr($class, 5)));
+        foreach (['App\\Task\\', 'Kohana\\Task\\'] as $prefix) {
+            if (strpos($class, $prefix) === 0) {
+                $class = substr($class, strlen($prefix));
+                break;
+            }
+        }
+
+        return strtolower(str_replace('\\', Task::$task_separator, $class));
     }
 
     /**
@@ -55,7 +64,7 @@ abstract class Kohana_Minion_Task
      * @return Minion_Task The Minion task
      * @throws Minion_Exception_InvalidTask
      */
-    public static function factory(array $options): Minion_Task
+    public static function factory(array $options): Task
     {
         if (($task = \Kohana\Arr::get($options, 'task')) !== null) {
             unset($options['task']);
@@ -67,26 +76,34 @@ abstract class Kohana_Minion_Task
             $task = 'help';
         }
 
-        $class = Minion_Task::convert_task_to_class_name($task);
+        $name = Task::convert_task_to_class_name($task);
+        $class = null;
 
-        if (!class_exists($class)) {
-            throw new Minion_Exception_InvalidTask("Task ':task' is not a valid minion task", [':task' => $class]);
+        foreach (['App\\Task\\', 'Kohana\\Task\\'] as $root) {
+            if (class_exists($root . $name)) {
+                $class = $root . $name;
+                break;
+            }
         }
 
-        $class = new $class;
-
-        if (!$class instanceof Minion_Task) {
-            throw new Minion_Exception_InvalidTask("Task ':task' is not a valid minion task", [':task' => $class]);
+        if ($class === null) {
+            throw new Exception\InvalidTask("Task ':task' is not a valid minion task", [':task' => $name]);
         }
 
-        $class->set_options($options);
+        $instance = new $class;
+
+        if (!$instance instanceof Task) {
+            throw new Exception\InvalidTask("Task ':task' is not a valid minion task", [':task' => $class]);
+        }
+
+        $instance->set_options($options);
 
         // Show the help page for this task if requested
         if (array_key_exists('help', $options)) {
-            $class->_method = '_help';
+            $instance->_method = '_help';
         }
 
-        return $class;
+        return $instance;
     }
 
     /**
@@ -132,7 +149,7 @@ abstract class Kohana_Minion_Task
         static $task_name = null;
 
         if ($task_name === null) {
-            $task_name = Minion_Task::convert_class_to_task($this);
+            $task_name = Task::convert_class_to_task($this);
         }
 
         return $task_name;
@@ -144,7 +161,7 @@ abstract class Kohana_Minion_Task
      * @param array $options The array of options to set
      * @return Kohana_Minion_Task
      */
-    public function set_options(array $options): Kohana_Minion_Task
+    public function set_options(array $options): Task
     {
         foreach ($options as $key => $value) {
             $this->_options[$key] = $value;
@@ -223,7 +240,7 @@ abstract class Kohana_Minion_Task
 
         if ($this->_method !== '_help' && !$validation->check()) {
             echo \Kohana\View::factory('minion/error/validation')
-                ->set('task', Minion_Task::convert_class_to_task($this))
+                ->set('task', Task::convert_class_to_task($this))
                 ->set('errors', $validation->errors($this->get_errors_file()));
         } else {
             // Finally, run the task
@@ -242,7 +259,7 @@ abstract class Kohana_Minion_Task
      */
     protected function _help(array $params)
     {
-        $this->_compile_task_list(\Kohana\Kohana::list_files('classes/task'));
+        $this->_compile_task_list();
 
         $inspector = new \ReflectionClass($this);
 
@@ -251,7 +268,7 @@ abstract class Kohana_Minion_Task
         $view = \Kohana\View::factory('minion/help/task')
             ->set('description', $description)
             ->set('tags', (array) $tags)
-            ->set('task', Minion_Task::convert_class_to_task($this));
+            ->set('task', Task::convert_class_to_task($this));
 
         echo $view;
     }
@@ -306,29 +323,25 @@ abstract class Kohana_Minion_Task
     }
 
     /**
-     * Compiles a list of available tasks from a directory structure
+     * Compiles a list of available tasks from the registered PSR-4 roots
      *
-     * @param array $files Directory structure of tasks
-     * @param string $prefix prefix
+     * @param array|null $classes Optional [class => file] map, defaults to the Task/ directories
      * @return array Compiled tasks
      */
-    protected function _compile_task_list(array $files, string $prefix = ''): array
+    protected function _compile_task_list(array $classes = null): array
     {
+        if ($classes === null) {
+            $classes = \Kohana\Kohana::psr4Files('Task');
+        }
+
         $output = [];
 
-        foreach ($files as $file => $path) {
-            $file = substr($file, strrpos($file, DIRECTORY_SEPARATOR) + 1);
-
-            if (is_array($path) && count($path)) {
-                $task = $this->_compile_task_list($path, $prefix . $file . Minion_Task::$task_separator);
-
-                if ($task) {
-                    $output = array_merge($output, $task);
-                }
-            } else {
-                $output[] = strtolower($prefix . substr($file, 0, -4));
-            }
+        foreach ($classes as $class => $file) {
+            $output[] = Task::convert_class_to_task($class);
         }
+
+        $output = array_unique($output);
+        sort($output);
 
         return $output;
     }

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Database connection wrapper/helper.
  *
@@ -17,13 +19,21 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Database
+abstract class Database
 {
     // Query types
     const SELECT = 1;
     const INSERT = 2;
     const UPDATE = 3;
     const DELETE = 4;
+
+    /**
+     * @var array Driver name (lowercase) => driver class FQCN
+     */
+    protected static $drivers = [
+        'mysqli' => Database\MySQLi::class,
+        'pdo' => Database\PDO::class,
+    ];
 
     /**
      * @var  string  default instance name
@@ -68,8 +78,16 @@ abstract class Kohana_Database
                 throw new \Kohana\Exception('Database type not defined in :name configuration', [':name' => $name]);
             }
 
-            // Set the driver class name
-            $driver = 'Database_' . ucfirst($config['type']);
+            // Set the driver class name (explicit map, no ucfirst fallback)
+            $type = strtolower($config['type']);
+            if (!isset(Database::$drivers[$type])) {
+                throw new \Kohana\Exception('Unknown database driver ":driver" for :class; registered drivers: :drivers', [
+                    ':driver' => $config['type'],
+                    ':class' => Database::class,
+                    ':drivers' => implode(', ', array_keys(Database::$drivers))
+                ]);
+            }
+            $driver = Database::$drivers[$type];
 
             // Create the database connection instance
             $driver = new $driver($name, $config);
@@ -420,10 +438,10 @@ abstract class Kohana_Database
         } elseif ($value === false) {
             return "'0'";
         } elseif (is_object($value)) {
-            if ($value instanceof Database_Query) {
+            if ($value instanceof Database\Query) {
                 // Create a sub-query
                 return '(' . $value->compile($this) . ')';
-            } elseif ($value instanceof Database_Expression) {
+            } elseif ($value instanceof Database\Expression) {
                 // Compile the expression
                 return $value->compile($this);
             } else {
@@ -472,10 +490,10 @@ abstract class Kohana_Database
             $alias = str_replace($this->_identifier, $escaped_identifier, $alias);
         }
 
-        if ($column instanceof Database_Query) {
+        if ($column instanceof Database\Query) {
             // Create a sub-query
             $column = '(' . $column->compile($this) . ')';
-        } elseif ($column instanceof Database_Expression) {
+        } elseif ($column instanceof Database\Expression) {
             // Compile the expression
             $column = $column->compile($this);
         } else {
@@ -543,10 +561,10 @@ abstract class Kohana_Database
             $alias = str_replace($this->_identifier, $escaped_identifier, $alias);
         }
 
-        if ($table instanceof Database_Query) {
+        if ($table instanceof Database\Query) {
             // Create a sub-query
             $table = '(' . $table->compile($this) . ')';
-        } elseif ($table instanceof Database_Expression) {
+        } elseif ($table instanceof Database\Expression) {
             // Compile the expression
             $table = $table->compile($this);
         } else {
@@ -608,10 +626,10 @@ abstract class Kohana_Database
             $alias = str_replace($this->_identifier, $escaped_identifier, $alias);
         }
 
-        if ($value instanceof Database_Query) {
+        if ($value instanceof Database\Query) {
             // Create a sub-query
             $value = '(' . $value->compile($this) . ')';
-        } elseif ($value instanceof Database_Expression) {
+        } elseif ($value instanceof Database\Expression) {
             // Compile the expression
             $value = $value->compile($this);
         } else {

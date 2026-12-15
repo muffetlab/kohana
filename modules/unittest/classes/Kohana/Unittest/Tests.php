@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Unittest;
+
 /**
  * PHPUnit testsuite for kohana application
  *
@@ -10,7 +12,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Unittest_Tests
+class Tests
 {
     static protected $cache = [];
 
@@ -41,9 +43,9 @@ class Kohana_Unittest_Tests
         restore_exception_handler();
         restore_error_handler();
 
-        spl_autoload_register(['Unittest_tests', 'autoload']);
+        spl_autoload_register(['\Kohana\Unittest\Tests', 'autoload']);
 
-        Unittest_tests::$cache = ($cache = \Kohana\Kohana::cache('unittest_whitelist_cache')) === null ? [] : $cache;
+        Tests::$cache = ($cache = \Kohana\Kohana::cache('unittest_whitelist_cache')) === null ? [] : $cache;
     }
 
     /**
@@ -56,23 +58,23 @@ class Kohana_Unittest_Tests
     {
         static $suite = null;
 
-        if ($suite instanceof PHPUnit\Framework\TestSuite) {
+        if ($suite instanceof \PHPUnit\Framework\TestSuite) {
             return $suite;
         }
 
-        Unittest_Tests::configure_environment();
+        Tests::configure_environment();
 
-        $suite = new Unittest_TestSuite;
+        $suite = new TestSuite;
 
         // Load the whitelist and blacklist for code coverage
         $config = \Kohana\Kohana::$config->load('unittest');
 
         if ($config->use_whitelist) {
-            Unittest_Tests::whitelist(null, $suite);
+            Tests::whitelist(null, $suite);
         }
 
         if (count($config['blacklist'])) {
-            Unittest_Tests::blacklist($config->blacklist, $suite);
+            Tests::blacklist($config->blacklist, $suite);
         }
 
         // Add tests
@@ -90,7 +92,7 @@ class Kohana_Unittest_Tests
      * @param Unittest_TestSuite  $suite   The test suite to add to
      * @param array                        $files   Array of files to test
      */
-    static function addTests(Unittest_TestSuite $suite, array $files)
+    static function addTests(TestSuite $suite, array $files)
     {
 
         foreach ($files as $path => $file) {
@@ -120,7 +122,7 @@ class Kohana_Unittest_Tests
      * @param array $blacklist_items A set of files to blacklist
      * @param Unittest_TestSuite|null $suite The test suite
      */
-    static public function blacklist(array $blacklist_items, Unittest_TestSuite $suite = null)
+    static public function blacklist(array $blacklist_items, TestSuite $suite = null)
     {
         foreach ($blacklist_items as $item) {
             if (is_dir($item)) {
@@ -140,7 +142,7 @@ class Kohana_Unittest_Tests
      * @param array|null $directories Optional directories to whitelist
      * @param Unittest_TestSuite|null $suite Suite to load the whitelist into
      */
-    static public function whitelist(array $directories = null, Unittest_TestSuite $suite = null)
+    static public function whitelist(array $directories = null, TestSuite $suite = null)
     {
         if (empty($directories)) {
             $directories = self::get_config_whitelist();
@@ -148,11 +150,12 @@ class Kohana_Unittest_Tests
 
         if (count($directories)) {
             foreach ($directories as &$directory) {
-                $directory = realpath($directory) . '/';
+                $directory = realpath($directory) . DIRECTORY_SEPARATOR;
             }
+            unset($directory);
 
-            // Only whitelist the "top" files in the cascading filesystem
-            self::set_whitelist(\Kohana\Kohana::list_files('classes', $directories), $suite);
+            // Only whitelist the "top" files in the PSR-4 roots
+            self::set_whitelist(\Kohana\Kohana::psr4Files(), $suite, $directories);
         }
     }
 
@@ -197,33 +200,42 @@ class Kohana_Unittest_Tests
     }
 
     /**
-     * Recursively whitelists an array of files
+     * Whitelists the PHP files registered for the PSR-4 roots.
      *
-     * @param array $files Array of files to whitelist
+     * @param array $files [class => file] map
      * @param Unittest_TestSuite|null $suite Suite to load the whitelist into
+     * @param array|null $directories Optional directories to restrict the whitelist to
      */
-    static protected function set_whitelist(array $files, Unittest_TestSuite $suite = null)
+    static protected function set_whitelist(array $files, TestSuite $suite = null, array $directories = null)
     {
+        foreach ($files as $class => $file) {
+            if ($directories !== null) {
+                $inScope = false;
 
-        foreach ($files as $file) {
-            if (is_array($file)) {
-                self::set_whitelist($file, $suite);
-            } else {
-                if (!isset(Unittest_tests::$cache[$file])) {
-                    $relative_path = substr($file, strrpos($file, 'classes' . DIRECTORY_SEPARATOR) + 8, -4);
-                    $cascading_file = \Kohana\Kohana::find_file('classes', $relative_path);
-
-                    // The theory is that if this file is the highest one in the cascading filesystem
-                    // then it's safe to whitelist
-                    Unittest_tests::$cache[$file] = $cascading_file === $file;
+                foreach ($directories as $directory) {
+                    if (strpos($file, $directory) === 0) {
+                        $inScope = true;
+                        break;
+                    }
                 }
 
-                if (Unittest_tests::$cache[$file]) {
-                    if (isset($suite)) {
-                        $suite->addFileToWhitelist($file);
-                    } else {
-                        PHPUnit_Util_Filter::addFileToWhitelist($file);
-                    }
+                if (!$inScope) {
+                    continue;
+                }
+            }
+
+            if (!isset(Tests::$cache[$file])) {
+                // The theory is that if this file is the one Composer resolves for the class then it's safe to
+                // whitelist.
+                $cascading_file = \Kohana\Kohana::$loader->findFile($class);
+                Tests::$cache[$file] = $cascading_file !== false && realpath($cascading_file) === $file;
+            }
+
+            if (Tests::$cache[$file]) {
+                if (isset($suite)) {
+                    $suite->addFileToWhitelist($file);
+                } else {
+                    \PHPUnit_Util_Filter::addFileToWhitelist($file);
                 }
             }
         }
