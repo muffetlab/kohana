@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Array helper.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Arr
+class Arr
 {
     /**
      * @var  string  default delimiter for path()
@@ -60,7 +62,7 @@ class Kohana_Arr
             return true;
         } else {
             // Possibly a Traversable object, functionally the same as an array
-            return $value instanceof Traversable;
+            return $value instanceof \Traversable;
         }
     }
 
@@ -137,7 +139,7 @@ class Kohana_Arr
                 $values = [];
                 foreach ($array as $arr) {
                     if (!is_array($arr)) {
-                        if ($arr instanceof Traversable) {
+                        if ($arr instanceof \Traversable) {
                             $arr = iterator_to_array($arr);
                         } else {
                             continue;
@@ -189,7 +191,7 @@ class Kohana_Arr
             // Split the keys by delimiter
             $keys = explode($delimiter, $path);
         } else {
-            throw new Kohana_Exception('Invalid path provided');
+            throw new Exception('Invalid path provided');
         }
 
         // Set current $array to inner-most array path

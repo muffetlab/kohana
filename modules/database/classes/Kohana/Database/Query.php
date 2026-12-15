@@ -48,8 +48,8 @@ class Kohana_Database_Query
         try {
             // Return the SQL string
             return $this->compile(Database::instance());
-        } catch (Exception $e) {
-            return Kohana_Exception::text($e);
+        } catch (\Exception $e) {
+            return \Kohana\Exception::text($e);
         }
     }
 
@@ -75,7 +75,7 @@ class Kohana_Database_Query
     {
         if ($lifetime === null) {
             // Use the global setting
-            $lifetime = Kohana::$cache_life;
+            $lifetime = \Kohana\Kohana::$cache_life;
         }
 
         $this->_force_execute = $force;
@@ -222,7 +222,7 @@ class Kohana_Database_Query
             $cache_key = 'Database::query("' . $db . '", "' . $sql . '")';
 
             // Read the cache first to delete a possible hit with lifetime <= 0
-            if (($result = Kohana::cache($cache_key, null, $this->_lifetime)) !== null && !$this->_force_execute) {
+            if (($result = \Kohana\Kohana::cache($cache_key, null, $this->_lifetime)) !== null && !$this->_force_execute) {
                 // Return a cached result
                 return new Database_Result_Cached($result, $sql, $as_object);
             }
@@ -233,7 +233,7 @@ class Kohana_Database_Query
 
         if (isset($cache_key) && $this->_lifetime > 0) {
             // Cache the result array
-            Kohana::cache($cache_key, $result->as_array(), $this->_lifetime);
+            \Kohana\Kohana::cache($cache_key, $result->as_array(), $this->_lifetime);
         }
 
         return $result;

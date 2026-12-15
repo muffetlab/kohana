@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Log;
+
 /**
  * STDERR log writer. Writes out messages to STDERR.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Log_StdErr extends Log_Writer
+class StdErr extends Writer
 {
     /**
      * Writes each of the messages to STDERR.

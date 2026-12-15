@@ -55,13 +55,13 @@ class Kohana_ExceptionTest extends Unittest_TestCase
     {
         switch (count($arguments)) {
             case 1:
-                $exception = new Kohana_Exception(reset($arguments));
+                $exception = new \Kohana\Exception(reset($arguments));
                 break;
             case 2:
-                $exception = new Kohana_Exception(reset($arguments), next($arguments));
+                $exception = new \Kohana\Exception(reset($arguments), next($arguments));
                 break;
             default:
-                $exception = new Kohana_Exception(reset($arguments), next($arguments), next($arguments));
+                $exception = new \Kohana\Exception(reset($arguments), next($arguments), next($arguments));
         }
 
         $this->assertSame($expected_code, $exception->getCode());
@@ -76,7 +76,7 @@ class Kohana_ExceptionTest extends Unittest_TestCase
     public function provider_text(): array
     {
         return [
-            [new Kohana_Exception('foobar'), $this->dirSeparator('Kohana_Exception [ 0 ]: foobar ~ SYSPATH/tests/kohana/ExceptionTest.php [ ' . __LINE__ . ' ]')],
+            [new \Kohana\Exception('foobar'), $this->dirSeparator('Kohana\Exception [ 0 ]: foobar ~ SYSPATH/tests/kohana/ExceptionTest.php [ ' . __LINE__ . ' ]')],
         ];
     }
 
@@ -89,9 +89,9 @@ class Kohana_ExceptionTest extends Unittest_TestCase
      * @param Exception $exception Exception to test
      * @param string $expected  expected output
      */
-    public function test_text(Exception $exception, string $expected)
+    public function test_text(\Exception $exception, string $expected)
     {
-        $this->assertEquals($expected, Kohana_Exception::text($exception));
+        $this->assertEquals($expected, \Kohana\Exception::text($exception));
     }
 
 }

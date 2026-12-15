@@ -118,10 +118,10 @@ class Kohana_Cache_Memcached extends Cache implements Cache_Arithmetic
         parent::__construct($config);
 
         // Setup Memcached.
-        $this->memcached = new Memcached;
+        $this->memcached = new \Memcached;
 
         // Load servers from configuration.
-        $servers = Arr::get($this->_config, 'servers');
+        $servers = \Kohana\Arr::get($this->_config, 'servers');
 
         if (!$servers) {
             // Throw an exception if no server found.
@@ -202,7 +202,7 @@ class Kohana_Cache_Memcached extends Cache implements Cache_Arithmetic
     {
         // If lifetime is null, set to the default expiry.
         if ($lifetime === null) {
-            $lifetime = Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
+            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
         }
 
         // If the lifetime is greater than the ceiling.

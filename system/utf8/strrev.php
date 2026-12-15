@@ -11,7 +11,7 @@
  */
 function _strrev($str): string
 {
-    if (UTF8::is_ascii($str))
+    if (\Kohana\UTF8::is_ascii($str))
         return strrev($str);
 
     preg_match_all('/./us', $str, $matches);

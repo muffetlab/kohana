@@ -1,6 +1,6 @@
 <?php
 
-include_once(Kohana::find_file('tests/cache', 'CacheBasicMethodsTest'));
+include_once(\Kohana\Kohana::find_file('tests/cache', 'CacheBasicMethodsTest'));
 
 /**
  * @package    Kohana/Cache/Memcache

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * RSS and Atom feed helper.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Feed
+class Feed
 {
     /**
      * Parses a remote feed into an array.
@@ -25,7 +27,7 @@ class Kohana_Feed
     {
         // Check if SimpleXML is installed
         if (!function_exists('simplexml_load_file'))
-            throw new Kohana_Exception('SimpleXML must be installed!');
+            throw new Exception('SimpleXML must be installed!');
 
         // Disable error reporting while opening the feed
         $error_level = error_reporting(0);
@@ -95,7 +97,7 @@ class Kohana_Feed
                 $image = $feed->channel->addChild('image');
 
                 if (!isset($value['link'], $value['url'], $value['title'])) {
-                    throw new Kohana_Exception('Feed images require a link, URL, and title');
+                    throw new Exception('Feed images require a link, URL, and title');
                 }
 
                 if (strpos($value['link'], '://') === false) {

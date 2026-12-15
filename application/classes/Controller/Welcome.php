@@ -1,6 +1,6 @@
 <?php
 
-class Controller_Welcome extends Controller
+class Controller_Welcome extends \Kohana\Controller
 {
     public function action_index()
     {

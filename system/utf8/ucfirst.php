@@ -11,9 +11,9 @@
  */
 function _ucfirst($str): string
 {
-    if (UTF8::is_ascii($str))
+    if (\Kohana\UTF8::is_ascii($str))
         return ucfirst($str);
 
     preg_match('/^(.?)(.*)$/us', $str, $matches);
-    return UTF8::strtoupper($matches[1]) . $matches[2];
+    return \Kohana\UTF8::strtoupper($matches[1]) . $matches[2];
 }

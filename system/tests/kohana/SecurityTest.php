@@ -33,7 +33,7 @@ class Kohana_SecurityTest extends Unittest_TestCase
      */
     public function test_encode_php_tags($expected, $input)
     {
-        $this->assertSame($expected, Security::encode_php_tags($input));
+        $this->assertSame($expected, \Kohana\Security::encode_php_tags($input));
     }
 
     /**
@@ -46,10 +46,10 @@ class Kohana_SecurityTest extends Unittest_TestCase
     {
         $array = [];
         for ($i = 0; $i <= 4; $i++) {
-            Security::$token_name = 'token_' . $i;
+            \Kohana\Security::$token_name = 'token_' . $i;
             $array[] = [
-                Security::token(true),
-                Security::check(Security::token()), $i
+                \Kohana\Security::token(true),
+                \Kohana\Security::check(\Kohana\Security::token()), $i
             ];
         }
         return $array;
@@ -65,10 +65,10 @@ class Kohana_SecurityTest extends Unittest_TestCase
     public function test_csrf_token($expected, $input, $iteration)
     {
         //@todo: the Security::token tests need to be reviewed to check how much of the logic they're actually covering
-        Security::$token_name = 'token_' . $iteration;
+        \Kohana\Security::$token_name = 'token_' . $iteration;
         $this->assertSame(true, $input);
-        $this->assertSame($expected, Security::token());
-        Session::instance()->delete(Security::$token_name);
+        $this->assertSame($expected, \Kohana\Security::token());
+        \Kohana\Session::instance()->delete(\Kohana\Security::$token_name);
     }
 
 }

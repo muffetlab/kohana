@@ -19,6 +19,8 @@ All commit messages MUST follow the [Conventional Commits](mdc:https:/www.conven
 <type>[optional scope]: <description>
 ```
 
+Use a title line only by default. Add a body only when essential information cannot be conveyed in the title.
+
 ### Types
 
 - `build`: Changes that affect the build system or external dependencies

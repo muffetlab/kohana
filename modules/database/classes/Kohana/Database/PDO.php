@@ -41,17 +41,17 @@ class Kohana_Database_PDO extends Database
         unset($this->_config['connection']);
 
         // Force PDO to use exceptions for all errors
-        $options[PDO::ATTR_ERRMODE] = PDO::ERRMODE_EXCEPTION;
+        $options[\PDO::ATTR_ERRMODE] = \PDO::ERRMODE_EXCEPTION;
 
         if (!empty($persistent)) {
             // Make the connection persistent
-            $options[PDO::ATTR_PERSISTENT] = true;
+            $options[\PDO::ATTR_PERSISTENT] = true;
         }
 
         try {
             // Create a new PDO connection
-            $this->_connection = new PDO($dsn, $username, $password, $options);
-        } catch (PDOException $e) {
+            $this->_connection = new \PDO($dsn, $username, $password, $options);
+        } catch (\PDOException $e) {
             throw new Database_Exception(':error', [':error' => $e->getMessage()], $e->getCode());
         }
 
@@ -140,17 +140,17 @@ class Kohana_Database_PDO extends Database
         // Make sure the database is connected
         $this->_connection or $this->connect();
 
-        if (Kohana::$profiling) {
+        if (\Kohana\Kohana::$profiling) {
             // Benchmark this query for the current instance
-            $benchmark = Profiler::start("Database ($this->_instance)", $sql);
+            $benchmark = \Kohana\Profiler::start("Database ($this->_instance)", $sql);
         }
 
         try {
             $result = $this->_connection->query($sql);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             if (isset($benchmark)) {
                 // This benchmark is worthless
-                Profiler::delete($benchmark);
+                \Kohana\Profiler::delete($benchmark);
             }
 
             // Convert the exception in a database exception
@@ -161,7 +161,7 @@ class Kohana_Database_PDO extends Database
         }
 
         if (isset($benchmark)) {
-            Profiler::stop($benchmark);
+            \Kohana\Profiler::stop($benchmark);
         }
 
         // Set the last query
@@ -170,11 +170,11 @@ class Kohana_Database_PDO extends Database
         if ($type === Database::SELECT) {
             // Convert the result into an array, as PDOStatement::rowCount is not reliable
             if ($as_object === false) {
-                $result->setFetchMode(PDO::FETCH_ASSOC);
+                $result->setFetchMode(\PDO::FETCH_ASSOC);
             } elseif (is_string($as_object)) {
-                $result->setFetchMode(PDO::FETCH_CLASS, $as_object, $params);
+                $result->setFetchMode(\PDO::FETCH_CLASS, $as_object, $params);
             } else {
-                $result->setFetchMode(PDO::FETCH_CLASS, 'stdClass');
+                $result->setFetchMode(\PDO::FETCH_CLASS, 'stdClass');
             }
 
             $result = $result->fetchAll();
@@ -219,12 +219,12 @@ class Kohana_Database_PDO extends Database
 
     public function list_tables(string $like = null): array
     {
-        throw new Kohana_Exception('Database method :method is not supported by :class', [':method' => __FUNCTION__, ':class' => __CLASS__]);
+        throw new \Kohana\Exception('Database method :method is not supported by :class', [':method' => __FUNCTION__, ':class' => __CLASS__]);
     }
 
     public function list_columns(string $table, string $like = null, bool $add_prefix = true): array
     {
-        throw new Kohana_Exception('Database method :method is not supported by :class', [':method' => __FUNCTION__, ':class' => __CLASS__]);
+        throw new \Kohana\Exception('Database method :method is not supported by :class', [':method' => __FUNCTION__, ':class' => __CLASS__]);
     }
 
     public function escape(string $value): string

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Log;
+
 /**
  * Syslog log writer.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Log_Syslog extends Log_Writer
+class Syslog extends Writer
 {
     /**
      * @var  string  The syslog identifier
@@ -45,7 +47,7 @@ class Kohana_Log_Syslog extends Log_Writer
             syslog($message['level'], $message['body']);
 
             if (isset($message['additional']['exception'])) {
-                syslog(Log_Writer::$strace_level, $message['additional']['exception']->getTraceAsString());
+                syslog(Writer::$strace_level, $message['additional']['exception']->getTraceAsString());
             }
         }
     }

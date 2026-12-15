@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 use http\Env;
 use http\Header;
 
@@ -18,7 +20,7 @@ use http\Header;
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_HTTP
+abstract class HTTP
 {
     /**
      * @var string The default protocol to use if it cannot be detected
@@ -35,10 +37,10 @@ abstract class Kohana_HTTP
      */
     public static function redirect(string $uri = '', int $code = 302)
     {
-        $e = HTTP_Exception::factory($code);
+        $e = HTTP\Exception::factory($code);
 
-        if (!$e instanceof HTTP_Exception_Redirect)
-            throw new Kohana_Exception('Invalid redirect code \':code\'', [':code' => $code]);
+        if (!$e instanceof HTTP\Exception\Redirect)
+            throw new Exception('Invalid redirect code \':code\'', [':code' => $code]);
 
         throw $e->location($uri);
     }
@@ -75,7 +77,7 @@ abstract class Kohana_HTTP
         // Check if we have a matching etag
         if ($request->headers('if-none-match') && (string) $request->headers('if-none-match') === $etag) {
             // No need to send data again
-            throw HTTP_Exception::factory(304)->headers('etag', $etag);
+            throw HTTP\Exception::factory(304)->headers('etag', $etag);
         }
 
         return $response;
@@ -87,7 +89,7 @@ abstract class Kohana_HTTP
      * @param string $header_string Header string to parse
      * @return  HTTP_Header
      */
-    public static function parse_header_string(string $header_string): HTTP_Header
+    public static function parse_header_string(string $header_string): HTTP\Header
     {
         // If the PECL HTTP extension is loaded
         if (extension_loaded('http')) {
@@ -95,7 +97,7 @@ abstract class Kohana_HTTP
             $headers = version_compare(phpversion('http'), '2.0.0', '>=') ?
                 Header::parse($header_string) :
                 http_parse_headers($header_string);
-            return new HTTP_Header($headers);
+            return new HTTP\Header($headers);
         }
 
         // Otherwise we use the slower PHP parsing
@@ -129,7 +131,7 @@ abstract class Kohana_HTTP
         }
 
         // Return the headers
-        return new HTTP_Header($headers);
+        return new HTTP\Header($headers);
     }
 
     /**
@@ -142,12 +144,12 @@ abstract class Kohana_HTTP
      *
      * @return  HTTP_Header
      */
-    public static function request_headers(): HTTP_Header
+    public static function request_headers(): HTTP\Header
     {
         // If running on apache server
         if (function_exists('apache_request_headers')) {
             // Return the much faster method
-            return new HTTP_Header(apache_request_headers());
+            return new HTTP\Header(apache_request_headers());
         }
         // If the PECL HTTP tools are installed
         elseif (extension_loaded('http')) {
@@ -155,7 +157,7 @@ abstract class Kohana_HTTP
             $headers = version_compare(phpversion('http'), '2.0.0', '>=') ?
                 Env::getRequestHeader() :
                 http_get_request_headers();
-            return new HTTP_Header($headers);
+            return new HTTP\Header($headers);
         }
 
         // Set up the output
@@ -181,7 +183,7 @@ abstract class Kohana_HTTP
             $headers[str_replace('_', '-', substr($key, 5))] = $value;
         }
 
-        return new HTTP_Header($headers);
+        return new HTTP\Header($headers);
     }
 
     /**

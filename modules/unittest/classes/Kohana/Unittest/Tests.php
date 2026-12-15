@@ -22,7 +22,7 @@ class Kohana_Unittest_Tests
     {
         $file = str_replace('_', '/', $class);
 
-        if ($file = Kohana::find_file('tests', $file)) {
+        if ($file = \Kohana\Kohana::find_file('tests', $file)) {
             require_once $file;
         }
     }
@@ -43,7 +43,7 @@ class Kohana_Unittest_Tests
 
         spl_autoload_register(['Unittest_tests', 'autoload']);
 
-        Unittest_tests::$cache = ($cache = Kohana::cache('unittest_whitelist_cache')) === null ? [] : $cache;
+        Unittest_tests::$cache = ($cache = \Kohana\Kohana::cache('unittest_whitelist_cache')) === null ? [] : $cache;
     }
 
     /**
@@ -65,7 +65,7 @@ class Kohana_Unittest_Tests
         $suite = new Unittest_TestSuite;
 
         // Load the whitelist and blacklist for code coverage
-        $config = Kohana::$config->load('unittest');
+        $config = \Kohana\Kohana::$config->load('unittest');
 
         if ($config->use_whitelist) {
             Unittest_Tests::whitelist(null, $suite);
@@ -76,7 +76,7 @@ class Kohana_Unittest_Tests
         }
 
         // Add tests
-        $files = Kohana::list_files('tests');
+        $files = \Kohana\Kohana::list_files('tests');
         self::addTests($suite, $files);
 
         return $suite;
@@ -152,7 +152,7 @@ class Kohana_Unittest_Tests
             }
 
             // Only whitelist the "top" files in the cascading filesystem
-            self::set_whitelist(Kohana::list_files('classes', $directories), $suite);
+            self::set_whitelist(\Kohana\Kohana::list_files('classes', $directories), $suite);
         }
     }
 
@@ -164,7 +164,7 @@ class Kohana_Unittest_Tests
      */
     static protected function get_config_whitelist()
     {
-        $config = Kohana::$config->load('unittest');
+        $config = \Kohana\Kohana::$config->load('unittest');
         $directories = [];
 
         if ($config->whitelist['app']) {
@@ -172,7 +172,7 @@ class Kohana_Unittest_Tests
         }
 
         if ($modules = $config->whitelist['modules']) {
-            $k_modules = Kohana::modules();
+            $k_modules = \Kohana\Kohana::modules();
 
             // Have to do this because kohana merges config...
             // If you want to include all modules & override defaults then true must be the first
@@ -211,7 +211,7 @@ class Kohana_Unittest_Tests
             } else {
                 if (!isset(Unittest_tests::$cache[$file])) {
                     $relative_path = substr($file, strrpos($file, 'classes' . DIRECTORY_SEPARATOR) + 8, -4);
-                    $cascading_file = Kohana::find_file('classes', $relative_path);
+                    $cascading_file = \Kohana\Kohana::find_file('classes', $relative_path);
 
                     // The theory is that if this file is the highest one in the cascading filesystem
                     // then it's safe to whitelist

@@ -48,7 +48,7 @@ class Bench_Transliterate extends Codebench
 
     public function bench_utf8($subject): string
     {
-        return UTF8::transliterate_to_ascii($subject);
+        return \Kohana\UTF8::transliterate_to_ascii($subject);
     }
 
     public function bench_iconv($subject)

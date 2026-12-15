@@ -44,7 +44,7 @@ class Kohana_InflectorTest extends Unittest_TestCase
      */
     public function test_uncountable(string $input, bool $expected)
     {
-        $this->assertSame($expected, Inflector::uncountable($input));
+        $this->assertSame($expected, \Kohana\Inflector::uncountable($input));
     }
 
     /**
@@ -82,7 +82,7 @@ class Kohana_InflectorTest extends Unittest_TestCase
      */
     public function test_singular(string $input, $count, string $expected)
     {
-        $this->assertSame($expected, Inflector::singular($input, $count));
+        $this->assertSame($expected, \Kohana\Inflector::singular($input, $count));
     }
 
     /**
@@ -120,7 +120,7 @@ class Kohana_InflectorTest extends Unittest_TestCase
      */
     public function test_plural(string $input, $count, string $expected)
     {
-        $this->assertSame($expected, Inflector::plural($input, $count));
+        $this->assertSame($expected, \Kohana\Inflector::plural($input, $count));
     }
 
     /**
@@ -152,7 +152,7 @@ class Kohana_InflectorTest extends Unittest_TestCase
      */
     public function test_camelize(string $input, string $method, string $expected)
     {
-        $this->assertSame($expected, Inflector::$method($input));
+        $this->assertSame($expected, \Kohana\Inflector::$method($input));
     }
 
     /**
@@ -187,7 +187,7 @@ class Kohana_InflectorTest extends Unittest_TestCase
      */
     public function test_decamelize(string $input, string $glue, string $expected)
     {
-        $this->assertSame($expected, Inflector::decamelize($input, $glue));
+        $this->assertSame($expected, \Kohana\Inflector::decamelize($input, $glue));
     }
 
 }

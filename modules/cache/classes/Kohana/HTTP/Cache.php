@@ -59,7 +59,7 @@ class Kohana_HTTP_Cache
      * @param   Request $request
      * @return  string
      */
-    public static function basic_cache_key_generator(Request $request): string
+    public static function basic_cache_key_generator(\Kohana\Request $request): string
     {
         $uri = $request->uri();
         $query = $request->query();
@@ -128,23 +128,23 @@ class Kohana_HTTP_Cache
      * @return false|HTTP_Header|mixed|Response
      * @throws Cache_Exception
      */
-    public function execute(Request_Client $client, Request $request, Response $response)
+    public function execute(\Kohana\Request\Client $client, \Kohana\Request $request, \Kohana\Response $response)
     {
         if (!$this->_cache instanceof Cache)
             return $client->execute_request($request, $response);
 
         // If this is a destructive request, by-pass cache completely
         if (in_array($request->method(), [
-                HTTP_Request::POST,
-                HTTP_Request::PUT,
-                HTTP_Request::DELETE
+                \Kohana\HTTP\Request::POST,
+                \Kohana\HTTP\Request::PUT,
+                \Kohana\HTTP\Request::DELETE
             ])) {
             // Kill existing caches for this request
             $this->invalidate_cache($request);
 
             $response = $client->execute_request($request, $response);
 
-            $cache_control = HTTP_Header::create_cache_control([
+            $cache_control = \Kohana\HTTP\Header::create_cache_control([
                     'no-cache',
                     'must-revalidate'
             ]);
@@ -157,7 +157,7 @@ class Kohana_HTTP_Cache
         $cache_key = $this->create_cache_key($request, $this->_cache_key_callback);
 
         // Try and return cached version
-        if (($cached_response = $this->cache_response($cache_key, $request)) instanceof Response)
+        if (($cached_response = $this->cache_response($cache_key, $request)) instanceof \Kohana\Response)
             return $cached_response;
 
         // Start request time
@@ -185,7 +185,7 @@ class Kohana_HTTP_Cache
      * @param   Request  $request Response to remove from cache
      * @return  void
      */
-    public function invalidate_cache(Request $request)
+    public function invalidate_cache(\Kohana\Request $request)
     {
         if (($cache = $this->cache()) instanceof Cache) {
             $cache->delete($this->create_cache_key($request, $this->_cache_key_callback));
@@ -258,7 +258,7 @@ class Kohana_HTTP_Cache
             return $this->_cache_key_callback;
 
         if (!is_callable($callback))
-            throw new Kohana_Exception('cache_key_callback must be callable!');
+            throw new \Kohana\Exception('cache_key_callback must be callable!');
 
         $this->_cache_key_callback = $callback;
         return $this;
@@ -275,7 +275,7 @@ class Kohana_HTTP_Cache
      * @param   callable    $callback   optional callback to use instead of built-in method
      * @return  string
      */
-    public function create_cache_key(Request $request, $callback = false): string
+    public function create_cache_key(\Kohana\Request $request, $callback = false): string
     {
         if (is_callable($callback))
             return call_user_func($callback, $request);
@@ -291,13 +291,13 @@ class Kohana_HTTP_Cache
      * @param   Response  $response The Response
      * @return  bool
      */
-    public function set_cache(Response $response): bool
+    public function set_cache(\Kohana\Response $response): bool
     {
         $headers = $response->headers()->getArrayCopy();
 
-        if ($cache_control = Arr::get($headers, 'cache-control')) {
+        if ($cache_control = \Kohana\Arr::get($headers, 'cache-control')) {
             // Parse the cache control
-            $cache_control = HTTP_Header::parse_cache_control($cache_control);
+            $cache_control = \Kohana\HTTP\Header::parse_cache_control($cache_control);
 
             // If the no-cache or no-store directive is set, return
             if (array_intersect($cache_control, ['no-cache', 'no-store']))
@@ -317,7 +317,7 @@ class Kohana_HTTP_Cache
                 return false;
         }
 
-        if (($expires = Arr::get($headers, 'expires')) && !isset($cache_control['max-age'])) {
+        if (($expires = \Kohana\Arr::get($headers, 'expires')) && !isset($cache_control['max-age'])) {
             // Can't cache things that have expired already
             if (strtotime($expires) <= time())
                 return false;
@@ -339,7 +339,7 @@ class Kohana_HTTP_Cache
      * @return bool|Response
      * @throws Cache_Exception
      */
-    public function cache_response(string $key, Request $request, Response $response = null)
+    public function cache_response(string $key, \Kohana\Request $request, \Kohana\Response $response = null)
     {
         if (!$this->_cache instanceof Cache)
             return false;
@@ -356,7 +356,7 @@ class Kohana_HTTP_Cache
         if ($response === null) {
             $response = $this->_cache->get($key);
 
-            if (!$response instanceof Response)
+            if (!$response instanceof \Kohana\Response)
                 return false;
 
             // Do cache hit arithmetic, using fast arithmetic if available
@@ -392,7 +392,7 @@ class Kohana_HTTP_Cache
      * @param   Response  $response  Response to evaluate
      * @return  mixed  TTL value or false if the response should not be cached
      */
-    public function cache_lifetime(Response $response)
+    public function cache_lifetime(\Kohana\Response $response)
     {
         // Get out of here if this cannot be cached
         if (!$this->set_cache($response))
@@ -427,7 +427,7 @@ class Kohana_HTTP_Cache
         // Cache control overrides
         if ($cache_control = $response->headers('cache-control')) {
             // Parse the cache control header
-            $cache_control = HTTP_Header::parse_cache_control($cache_control);
+            $cache_control = \Kohana\HTTP\Header::parse_cache_control($cache_control);
 
             if (isset($cache_control['max-age'])) {
                 $ttl = $cache_control['max-age'];

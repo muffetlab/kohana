@@ -22,7 +22,7 @@ class Kohana_Auth_File extends Auth
         parent::__construct($config);
 
         // Load user list
-        $this->_users = Arr::get($config, 'users', []);
+        $this->_users = \Kohana\Arr::get($config, 'users', []);
     }
 
     /**
@@ -70,7 +70,7 @@ class Kohana_Auth_File extends Auth
      */
     public function password($username): string
     {
-        return Arr::get($this->_users, $username, false);
+        return \Kohana\Arr::get($this->_users, $username, false);
     }
 
     /**

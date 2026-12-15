@@ -8,7 +8,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ORM_Validation_Exception extends Kohana_Exception
+class Kohana_ORM_Validation_Exception extends \Kohana\Exception
 {
     /**
      * Array of validation objects
@@ -32,7 +32,7 @@ class Kohana_ORM_Validation_Exception extends Kohana_Exception
      * @param int $code The error code for the exception
      * @param Exception|null $previous
      */
-    public function __construct($alias, Validation $object, $message = 'Failed to validate array', array $values = null, int $code = 0, Exception $previous = null)
+    public function __construct($alias, \Kohana\Validation $object, $message = 'Failed to validate array', array $values = null, int $code = 0, \Exception $previous = null)
     {
         $this->_alias = $alias;
         $this->_objects['_object'] = $object;
@@ -60,7 +60,7 @@ class Kohana_ORM_Validation_Exception extends Kohana_Exception
      * @param  mixed      $has_many The array key to use if this exception can be merged multiple times
      * @return Kohana_ORM_Validation_Exception
      */
-    public function add_object(string $alias, Validation $object, $has_many = false): Kohana_ORM_Validation_Exception
+    public function add_object(string $alias, \Kohana\Validation $object, $has_many = false): Kohana_ORM_Validation_Exception
     {
         // We will need this when generating errors
         $this->_objects[$alias]['_has_many'] = $has_many !== false;
@@ -142,7 +142,7 @@ class Kohana_ORM_Validation_Exception extends Kohana_Exception
                     ? $this->generate_errors($alias . '/' . $key, $object, $directory, $translate)
                     // Regular models get their own file not nested within $alias
                     : $this->generate_errors($key, $object, $directory, $translate);
-            } elseif ($object instanceof Validation) {
+            } elseif ($object instanceof \Kohana\Validation) {
                 if ($directory === null) {
                     // Return the raw errors
                     $file = null;

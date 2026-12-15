@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Config\File;
+
 /**
  * File-based configuration reader. Multiple configuration directories can be
  * used by attaching multiple instances of this class to [Kohana_Config].
@@ -10,7 +12,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Config_File_Reader implements Kohana_Config_Reader
+class Reader implements \Kohana\Config\Reader
 {
     /**
      * The directory where config files are located
@@ -42,10 +44,10 @@ class Kohana_Config_File_Reader implements Kohana_Config_Reader
     {
         $config = [];
 
-        if ($files = Kohana::find_file($this->_directory, $group, null, true)) {
+        if ($files = \Kohana\Kohana::find_file($this->_directory, $group, null, true)) {
             foreach ($files as $file) {
                 // Merge each file to the configuration array
-                $config = Arr::merge($config, (array) Kohana::load($file));
+                $config = \Kohana\Arr::merge($config, (array) \Kohana\Kohana::load($file));
             }
         }
 

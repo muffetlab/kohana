@@ -43,14 +43,14 @@ class Kohana_Kodoc_Property extends Kodoc
 
     public function __construct($class, $property, $default = null)
     {
-        $property = new ReflectionProperty($class, $property);
+        $property = new \ReflectionProperty($class, $property);
 
         list($description, $tags) = Kodoc::parse($property->getDocComment());
 
         $this->description = $description;
 
         if ($modifiers = $property->getModifiers()) {
-            $this->modifiers = '<small>' . implode(' ', Reflection::getModifierNames($modifiers)) . '</small> ';
+            $this->modifiers = '<small>' . implode(' ', \Reflection::getModifierNames($modifiers)) . '</small> ';
         }
 
         if (isset($tags['var'])) {
@@ -74,12 +74,12 @@ class Kohana_Kodoc_Property extends Kodoc
             if (is_object($property->getValue($class))) {
                 $this->value = '<pre>object ' . get_class($property->getValue($class)) . '()</pre>';
             } else {
-                $this->value = Debug::vars($property->getValue($class));
+                $this->value = \Kohana\Debug::vars($property->getValue($class));
             }
         }
 
         // Store the default property
-        $this->default = Debug::vars($default);
+        $this->default = \Kohana\Debug::vars($default);
     }
 
 }

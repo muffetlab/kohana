@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Upload helper class for working with uploaded files and [Validation].
  *
@@ -19,7 +21,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Upload
+class Upload
 {
     /**
      * @var bool remove spaces in uploaded files
@@ -73,7 +75,7 @@ class Kohana_Upload
         }
 
         if (!is_dir($directory) || !is_writable(realpath($directory))) {
-            throw new Kohana_Exception('Directory :dir must be writable', [':dir' => Debug::path($directory)]);
+            throw new Exception('Directory :dir must be writable', [':dir' => Debug::path($directory)]);
         }
 
         // Make the filename into a complete path
@@ -97,7 +99,7 @@ class Kohana_Upload
      * _do_ require a file to be uploaded, add the [Upload::not_empty] rule
      * before this rule.
      *
-     *     $array->rule('file', 'Upload::valid')
+     *     $array->rule('file', 'Kohana\Upload::valid')
      *
      * @param array $file $_FILES item
      * @return  bool
@@ -204,7 +206,7 @@ class Kohana_Upload
             try {
                 // Get the width and height from the uploaded image
                 list($width, $height) = getimagesize($file['tmp_name']);
-            } catch (ErrorException $e) {
+            } catch (\ErrorException $e) {
                 // Ignore read errors
             }
 

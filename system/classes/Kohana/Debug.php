@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Contains debugging and dumping tools.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Debug
+class Debug
 {
     /**
      * Returns an HTML string of debugging information about any number of
@@ -347,12 +349,12 @@ class Kohana_Debug
                 } else {
                     if (isset($step['class'])) {
                         if (method_exists($step['class'], $step['function'])) {
-                            $reflection = new ReflectionMethod($step['class'], $step['function']);
+                            $reflection = new \ReflectionMethod($step['class'], $step['function']);
                         } else {
-                            $reflection = new ReflectionMethod($step['class'], '__call');
+                            $reflection = new \ReflectionMethod($step['class'], '__call');
                         }
                     } else {
-                        $reflection = new ReflectionFunction($step['function']);
+                        $reflection = new \ReflectionFunction($step['function']);
                     }
 
                     // Get the function parameters

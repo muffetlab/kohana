@@ -95,7 +95,7 @@ class Kohana_Auth_ORM extends Auth
                 $data = [
                     'user_id' => $user->pk(),
                     'expires' => time() + $this->_config['lifetime'],
-                    'user_agent' => sha1(Request::$user_agent),
+                    'user_agent' => sha1(\Kohana\Request::$user_agent),
                 ];
 
                 // Create a new autologin token
@@ -104,7 +104,7 @@ class Kohana_Auth_ORM extends Auth
                     ->create();
 
                 // Set the autologin cookie
-                Cookie::set('authautologin', $token->token, $this->_config['lifetime']);
+                \Kohana\Cookie::set('authautologin', $token->token, $this->_config['lifetime']);
             }
 
             // Finish the login
@@ -154,17 +154,17 @@ class Kohana_Auth_ORM extends Auth
      */
     public function auto_login()
     {
-        if ($token = Cookie::get('authautologin')) {
+        if ($token = \Kohana\Cookie::get('authautologin')) {
             // Load the token and user
             $token = ORM::factory('User_Token', ['token' => $token]);
 
             if ($token->loaded() && $token->user->loaded()) {
-                if ($token->user_agent === sha1(Request::$user_agent)) {
+                if ($token->user_agent === sha1(\Kohana\Request::$user_agent)) {
                     // Save the token to create a new unique token
                     $token->save();
 
                     // Set the new token
-                    Cookie::set('authautologin', $token->token, $token->expires - time());
+                    \Kohana\Cookie::set('authautologin', $token->token, $token->expires - time());
 
                     // Complete the login with the found data
                     $this->complete_login($token->user);
@@ -217,9 +217,9 @@ class Kohana_Auth_ORM extends Auth
         // Set by force_login()
         $this->_session->delete('auth_forced');
 
-        if ($token = Cookie::get('authautologin')) {
+        if ($token = \Kohana\Cookie::get('authautologin')) {
             // Delete the autologin cookie to prevent re-login
-            Cookie::delete('authautologin');
+            \Kohana\Cookie::delete('authautologin');
 
             // Clear the autologin token from the database
             $token = ORM::factory('User_Token', ['token' => $token]);

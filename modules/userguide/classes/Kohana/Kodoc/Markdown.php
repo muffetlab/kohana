@@ -161,16 +161,16 @@ class Kohana_Kodoc_Markdown extends MarkdownExtra
             foreach ($matches as $set) {
                 list($search, $view) = $set;
 
-                if (Kohana::find_file('views', $view)) {
+                if (\Kohana\Kohana::find_file('views', $view)) {
                     try {
-                        $replace[$search] = View::factory($view)->render();
-                    } catch (Exception $e) {
+                        $replace[$search] = \Kohana\View::factory($view)->render();
+                    } catch (\Exception $e) {
                         /**
                          * Capture the exception handler output and insert it instead.
                          *
                          * NOTE: Is this really the correct way to handle an exception?
                          */
-                        $response = Kohana_exception::_handler($e);
+                        $response = \Kohana\Exception::_handler($e);
 
                         $replace[$search] = $response->body();
                     }
@@ -253,8 +253,8 @@ class Kohana_Kodoc_Markdown extends MarkdownExtra
     public function doTOC($text)
     {
         // Only add the toc do userguide pages, not api since they already have one
-        if (self::$show_toc && Route::name(Request::current()->route()) === "docs/guide") {
-            $toc = View::factory('userguide/page-toc')
+        if (self::$show_toc && \Kohana\Route::name(\Kohana\Request::current()->route()) === "docs/guide") {
+            $toc = \Kohana\View::factory('userguide/page-toc')
                 ->set('array', self::$_toc)
                 ->render();
 

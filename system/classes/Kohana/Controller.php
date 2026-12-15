@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Abstract controller class. Controllers should only be created using a [Request].
  *
@@ -21,7 +23,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Controller
+abstract class Controller
 {
     /**
      * @var  Request  Request that created the controller
@@ -74,7 +76,7 @@ abstract class Kohana_Controller
 
         // If the action doesn't exist, it's a 404
         if (!method_exists($this, $action)) {
-            throw HTTP_Exception::factory(404, 'The requested URL :uri was not found on this server.', [':uri' => $this->request->uri()])->request($this->request);
+            throw HTTP\Exception::factory(404, 'The requested URL :uri was not found on this server.', [':uri' => $this->request->uri()])->request($this->request);
         }
 
         // Execute the action itself

@@ -1,6 +1,6 @@
 <?php
 
-include_once(Kohana::find_file('tests/cache/arithmetic', 'CacheArithmeticMethods'));
+include_once(\Kohana\Kohana::find_file('tests/cache/arithmetic', 'CacheArithmeticMethods'));
 
 /**
  * @package    Kohana/Cache/Memcache
@@ -34,8 +34,8 @@ class Kohana_CacheArithmeticMemcacheTest extends Kohana_CacheArithmeticMethodsTe
         if (!extension_loaded('memcache')) {
             $this->markTestSkipped('Memcache PHP Extension is not available');
         }
-        if (!$config = Kohana::$config->load('cache.memcache')) {
-            Kohana::$config->load('cache')
+        if (!$config = \Kohana\Kohana::$config->load('cache.memcache')) {
+            \Kohana\Kohana::$config->load('cache')
                 ->set(
                     'memcache', [
                     'driver' => 'memcache',
@@ -55,7 +55,7 @@ class Kohana_CacheArithmeticMemcacheTest extends Kohana_CacheArithmeticMethodsTe
                     'instant_death' => true,
                     ]
             );
-            $config = Kohana::$config->load('cache.memcache');
+            $config = \Kohana\Kohana::$config->load('cache.memcache');
         }
 
         $memcache = new Memcache;
@@ -98,7 +98,7 @@ class Kohana_CacheArithmeticMemcacheTest extends Kohana_CacheArithmeticMethodsTe
             'foobar',
             0,
             1.0,
-            new stdClass,
+            new \stdClass,
             ['foo', 'bar' => 1],
             true,
             null,

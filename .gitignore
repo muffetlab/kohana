@@ -15,3 +15,4 @@ composer.phar
 package-lock.json
 node_modules/
 vendor/
+/memory

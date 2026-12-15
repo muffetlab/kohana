@@ -164,7 +164,7 @@ class Kohana_Minion_CLI
     {
         $text .= ': ';
 
-        if (Kohana::$is_windows) {
+        if (\Kohana\Kohana::$is_windows) {
             $vbscript = sys_get_temp_dir() . 'Minion_CLI_Password.vbs';
 
             // Create temporary file
@@ -273,16 +273,16 @@ class Kohana_Minion_CLI
     public static function color(string $text, string $foreground, string $background = null): string
     {
 
-        if (Kohana::$is_windows) {
+        if (\Kohana\Kohana::$is_windows) {
             return $text;
         }
 
         if (!array_key_exists($foreground, Minion_CLI::$foreground_colors)) {
-            throw new Kohana_Exception('Invalid CLI foreground color: ' . $foreground);
+            throw new \Kohana\Exception('Invalid CLI foreground color: ' . $foreground);
         }
 
         if ($background !== null && !array_key_exists($background, Minion_CLI::$background_colors)) {
-            throw new Kohana_Exception('Invalid CLI background color: ' . $background);
+            throw new \Kohana\Exception('Invalid CLI background color: ' . $background);
         }
 
         $string = "\033[" . Minion_CLI::$foreground_colors[$foreground] . "m";

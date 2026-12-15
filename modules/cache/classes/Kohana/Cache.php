@@ -125,7 +125,7 @@ abstract class Kohana_Cache
             return Cache::$instances[$group];
         }
 
-        $config = Kohana::$config->load('cache');
+        $config = \Kohana\Kohana::$config->load('cache');
 
         if (!$config->offsetExists($group)) {
             throw new Cache_Exception('Failed to load Kohana Cache group: :group', [':group' => $group]);
@@ -183,7 +183,7 @@ abstract class Kohana_Cache
             $this->_config = $key;
         } else {
             if ($value === null)
-                return Arr::get($this->_config, $key);
+                return \Kohana\Arr::get($this->_config, $key);
 
             $this->_config[$key] = $value;
         }

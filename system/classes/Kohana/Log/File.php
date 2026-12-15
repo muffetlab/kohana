@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Log;
+
 /**
  * File log writer. Writes out messages and stores them in a YYYY/MM directory.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Log_File extends Log_Writer
+class File extends Writer
 {
     /**
      * @var  string  Directory to place log files in
@@ -29,7 +31,7 @@ class Kohana_Log_File extends Log_Writer
     public function __construct(string $directory)
     {
         if (!is_dir($directory) || !is_writable($directory)) {
-            throw new Kohana_Exception('Directory :dir must be writable', [':dir' => Debug::path($directory)]);
+            throw new \Kohana\Exception('Directory :dir must be writable', [':dir' => \Kohana\Debug::path($directory)]);
         }
 
         // Determine the directory path
@@ -76,7 +78,7 @@ class Kohana_Log_File extends Log_Writer
 
         if (!file_exists($filename)) {
             // Create the log file
-            file_put_contents($filename, Kohana::FILE_SECURITY . ' ?>' . PHP_EOL);
+            file_put_contents($filename, \Kohana\Kohana::FILE_SECURITY . ' ?>' . PHP_EOL);
 
             // Allow anyone to write to log files
             chmod($filename, 0666);

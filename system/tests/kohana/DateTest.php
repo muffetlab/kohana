@@ -74,7 +74,7 @@ class Kohana_DateTest extends Unittest_TestCase
      */
     public function test_offset(int $expected, string $remote, string $local, $now = null)
     {
-        $this->assertSame($expected, Date::offset($remote, $local, $now));
+        $this->assertSame($expected, \Kohana\Date::offset($remote, $local, $now));
     }
 
     /**
@@ -130,7 +130,7 @@ class Kohana_DateTest extends Unittest_TestCase
     public function test_am_pm(int $hour, string $expected)
     {
         $this->assertSame(
-            $expected, Date::ampm($hour)
+            $expected, \Kohana\Date::ampm($hour)
         );
     }
 
@@ -185,7 +185,7 @@ class Kohana_DateTest extends Unittest_TestCase
     public function test_adjust(int $hour, string $ampm, string $expected)
     {
         $this->assertSame(
-            $expected, Date::adjust($hour, $ampm)
+            $expected, \Kohana\Date::adjust($hour, $ampm)
         );
     }
 
@@ -227,7 +227,7 @@ class Kohana_DateTest extends Unittest_TestCase
      */
     public function test_days(int $month, int $year, int $expected)
     {
-        $days = Date::days($month, $year);
+        $days = \Kohana\Date::days($month, $year);
 
         $this->assertSame(
             $expected, count($days)
@@ -298,7 +298,7 @@ class Kohana_DateTest extends Unittest_TestCase
      */
     public function test_formatted_time(string $expected, $datetime_str, string $timestamp_format = null, string $timezone = null)
     {
-        $timestamp = Date::formatted_time($datetime_str, $timestamp_format, $timezone);
+        $timestamp = \Kohana\Date::formatted_time($datetime_str, $timestamp_format, $timezone);
 
         $this->assertSame($expected, $timestamp);
     }
@@ -360,7 +360,7 @@ class Kohana_DateTest extends Unittest_TestCase
                     11 => "November",
                     12 => "December"
                 ],
-                Date::MONTHS_LONG
+                \Kohana\Date::MONTHS_LONG
             ],
             [
                 [
@@ -377,7 +377,7 @@ class Kohana_DateTest extends Unittest_TestCase
                     11 => "Nov",
                     12 => "Dec"
                 ],
-                Date::MONTHS_SHORT
+                \Kohana\Date::MONTHS_SHORT
             ],
         ];
     }
@@ -392,7 +392,7 @@ class Kohana_DateTest extends Unittest_TestCase
      */
     public function test_months($expected, $format)
     {
-        $months = Date::months($format);
+        $months = \Kohana\Date::months($format);
 
         $this->assertSame($expected, $months);
     }
@@ -489,7 +489,7 @@ class Kohana_DateTest extends Unittest_TestCase
     public function test_span(int $time1, $time2, string $output, $expected)
     {
         $this->assertSame(
-            $expected, Date::span($time1, $time2, $output)
+            $expected, \Kohana\Date::span($time1, $time2, $output)
         );
     }
 
@@ -562,7 +562,7 @@ class Kohana_DateTest extends Unittest_TestCase
     public function test_fuzzy_span(string $expected, int $timestamp, int $local_timestamp)
     {
         $this->assertSame(
-            $expected, Date::fuzzy_span($timestamp, $local_timestamp)
+            $expected, \Kohana\Date::fuzzy_span($timestamp, $local_timestamp)
         );
     }
 
@@ -603,7 +603,7 @@ class Kohana_DateTest extends Unittest_TestCase
     public function test_years($expected, $start = false, $end = false)
     {
         $this->assertSame(
-            $expected, Date::years($start, $end)
+            $expected, \Kohana\Date::years($start, $end)
         );
     }
 
@@ -638,7 +638,7 @@ class Kohana_DateTest extends Unittest_TestCase
     public function test_hours($expected, $step = 1, $long = false, $start = null)
     {
         $this->assertSame(
-            $expected, Date::hours($step, $long, $start)
+            $expected, \Kohana\Date::hours($step, $long, $start)
         );
     }
 
@@ -682,7 +682,7 @@ class Kohana_DateTest extends Unittest_TestCase
     public function test_seconds($expected, $step = 1, $start = 0, $end = 60)
     {
         $this->assertSame(
-            $expected, Date::seconds($step, $start, $end)
+            $expected, \Kohana\Date::seconds($step, $start, $end)
         );
     }
 
@@ -714,7 +714,7 @@ class Kohana_DateTest extends Unittest_TestCase
     public function test_minutes($expected, $step)
     {
         $this->assertSame(
-            $expected, Date::minutes($step)
+            $expected, \Kohana\Date::minutes($step)
         );
     }
 
@@ -735,7 +735,7 @@ class Kohana_DateTest extends Unittest_TestCase
         ];
 
         $this->assertSame(
-            $minutes, Date::minutes()
+            $minutes, \Kohana\Date::minutes()
         );
     }
 
@@ -769,7 +769,7 @@ class Kohana_DateTest extends Unittest_TestCase
      */
     public function test_unix2dos(int $expected, int $timestamp)
     {
-        $this->assertSame($expected, Date::unix2dos($timestamp));
+        $this->assertSame($expected, \Kohana\Date::unix2dos($timestamp));
     }
 
     /**
@@ -795,7 +795,7 @@ class Kohana_DateTest extends Unittest_TestCase
      */
     public function test_dos2unix(int $expected, int $timestamp)
     {
-        $this->assertEquals($expected, Date::dos2unix($timestamp));
+        $this->assertEquals($expected, \Kohana\Date::dos2unix($timestamp));
     }
 
 }

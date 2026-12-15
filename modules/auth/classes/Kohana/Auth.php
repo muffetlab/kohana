@@ -24,7 +24,7 @@ abstract class Kohana_Auth
     {
         if (!isset(Auth::$_instance)) {
             // Load the configuration for this type
-            $config = Kohana::$config->load('auth');
+            $config = \Kohana\Kohana::$config->load('auth');
 
             if (!$type = $config->get('driver')) {
                 $type = 'file';
@@ -55,7 +55,7 @@ abstract class Kohana_Auth
         // Save the config in the object
         $this->_config = $config;
 
-        $this->_session = Session::instance($this->_config['session_type']);
+        $this->_session = \Kohana\Session::instance($this->_config['session_type']);
     }
 
     abstract protected function _login($username, $password, $remember);
@@ -135,7 +135,7 @@ abstract class Kohana_Auth
     public function hash(string $str): string
     {
         if (!$this->_config['hash_key'])
-            throw new Kohana_Exception('A valid hash key must be set in your auth config.');
+            throw new \Kohana\Exception('A valid hash key must be set in your auth config.');
 
         return hash_hmac($this->_config['hash_method'], $str, $this->_config['hash_key']);
     }

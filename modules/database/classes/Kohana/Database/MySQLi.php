@@ -50,13 +50,13 @@ class Kohana_Database_MySQLi extends Database
             if (is_array($ssl)) {
                 $this->_connection = mysqli_init();
                 $this->_connection->ssl_set(
-                    Arr::get($ssl, 'client_key_path'), Arr::get($ssl, 'client_cert_path'), Arr::get($ssl, 'ca_cert_path'), Arr::get($ssl, 'ca_dir_path'), Arr::get($ssl, 'cipher')
+                    \Kohana\Arr::get($ssl, 'client_key_path'), \Kohana\Arr::get($ssl, 'client_cert_path'), \Kohana\Arr::get($ssl, 'ca_cert_path'), \Kohana\Arr::get($ssl, 'ca_dir_path'), \Kohana\Arr::get($ssl, 'cipher')
                 );
                 $this->_connection->real_connect($hostname, $username, $password, $database, $port, $socket, MYSQLI_CLIENT_SSL | $flags);
             } else {
-                $this->_connection = new mysqli($hostname, $username, $password, $database, $port, $socket);
+                $this->_connection = new \mysqli($hostname, $username, $password, $database, $port, $socket);
             }
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // No connection exists
             $this->_connection = null;
 
@@ -103,7 +103,7 @@ class Kohana_Database_MySQLi extends Database
                     parent::disconnect();
                 }
             }
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // Database is probably not disconnected
             $status = !is_resource($this->_connection);
         }
@@ -144,16 +144,16 @@ class Kohana_Database_MySQLi extends Database
         // Make sure the database is connected
         $this->_connection or $this->connect();
 
-        if (Kohana::$profiling) {
+        if (\Kohana\Kohana::$profiling) {
             // Benchmark this query for the current instance
-            $benchmark = Profiler::start("Database ($this->_instance)", $sql);
+            $benchmark = \Kohana\Profiler::start("Database ($this->_instance)", $sql);
         }
 
         // Execute the query
         if (($result = $this->_connection->query($sql)) === false) {
             if (isset($benchmark)) {
                 // This benchmark is worthless
-                Profiler::delete($benchmark);
+                \Kohana\Profiler::delete($benchmark);
             }
 
             throw new Database_Exception(':error [ :query ]', [
@@ -163,7 +163,7 @@ class Kohana_Database_MySQLi extends Database
         }
 
         if (isset($benchmark)) {
-            Profiler::stop($benchmark);
+            \Kohana\Profiler::stop($benchmark);
         }
 
         // Set the last query

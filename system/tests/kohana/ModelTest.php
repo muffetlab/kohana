@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Tests\Fixture\ModelFoobar;
+
 /**
  * This test only really exists for code coverage.
  *
@@ -17,6 +19,16 @@
 class Kohana_ModelTest extends Unittest_TestCase
 {
     /**
+     * Test that the fixture inherits from the framework model base class.
+     */
+    public function testFixtureInheritance()
+    {
+        $fixture = new ModelFoobar();
+
+        $this->assertSame(\Kohana\Model::class, get_parent_class($fixture));
+    }
+
+    /**
      * Test the model's factory.
      *
      * @test
@@ -24,14 +36,14 @@ class Kohana_ModelTest extends Unittest_TestCase
      */
     public function test_create()
     {
-        $foobar = Model::factory('Foobar');
+        // Alias the fixture to satisfy the transitional factory convention.
+        if (!class_exists('App\\Model\\Foobar', false)) {
+            class_alias(ModelFoobar::class, 'App\\Model\\Foobar');
+        }
 
-        $this->assertTrue($foobar instanceof Model);
+        $foobar = \Kohana\Model::factory('Foobar');
+
+        $this->assertInstanceOf(ModelFoobar::class, $foobar);
     }
-
-}
-
-class Model_Foobar extends Model
-{
 
 }

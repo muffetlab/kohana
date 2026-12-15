@@ -52,10 +52,10 @@ class Kohana_Kodoc_Class extends Kodoc
      */
     public function __construct($class)
     {
-        $this->class = new ReflectionClass($class);
+        $this->class = new \ReflectionClass($class);
 
         if ($modifiers = $this->class->getModifiers()) {
-            $this->modifiers = '<small>' . implode(' ', Reflection::getModifierNames($modifiers)) . '</small> ';
+            $this->modifiers = '<small>' . implode(' ', \Reflection::getModifierNames($modifiers)) . '</small> ';
         }
 
         $this->constants = $this->class->getConstants();
@@ -92,7 +92,7 @@ class Kohana_Kodoc_Class extends Kodoc
     public function constants(): array
     {
         return array_map(function ($value) {
-            return Debug::vars($value);
+            return \Kohana\Debug::vars($value);
         }, $this->constants);
     }
 
@@ -135,7 +135,7 @@ class Kohana_Kodoc_Class extends Kodoc
 
         foreach ($props as $key => $property) {
             // Create Kodoc Properties for each property
-            $props[$key] = new Kodoc_Property($this->class->name, $property->name, Arr::get($defaults, $property->name));
+            $props[$key] = new Kodoc_Property($this->class->name, $property->name, \Kohana\Arr::get($defaults, $property->name));
         }
 
         return $props;

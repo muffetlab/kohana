@@ -279,7 +279,7 @@ class Kohana_Database_Query_Builder_Select extends Database_Query_Builder_Where
             $select = DB::select()->from($select);
         }
         if (!$select instanceof Database_Query_Builder_Select)
-            throw new Kohana_Exception('first parameter must be a string or an instance of Database_Query_Builder_Select');
+            throw new \Kohana\Exception('first parameter must be a string or an instance of Database_Query_Builder_Select');
         $this->_union [] = ['select' => $select, 'all' => $all];
         return $this;
     }

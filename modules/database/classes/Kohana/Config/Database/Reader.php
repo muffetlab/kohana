@@ -9,7 +9,7 @@
  * @copyright  (c) 2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Config_Database_Reader implements Kohana_Config_Reader
+class Kohana_Config_Database_Reader implements \Kohana\Config\Reader
 {
     protected $_db_instance;
     protected $_table_name = 'config';

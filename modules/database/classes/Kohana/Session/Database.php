@@ -19,7 +19,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Session_Database extends Session
+class Kohana_Session_Database extends \Kohana\Session
 {
     // Database instance
     protected $_db;
@@ -79,7 +79,7 @@ class Kohana_Session_Database extends Session
 
     protected function _read(string $id = null)
     {
-        if ($id || $id = Cookie::get($this->_name)) {
+        if ($id || $id = \Kohana\Cookie::get($this->_name)) {
             $result = DB::select([$this->_columns['contents'], 'contents'])
                 ->from($this->_table)
                 ->where($this->_columns['session_id'], '=', ':id')
@@ -154,7 +154,7 @@ class Kohana_Session_Database extends Session
         $this->_update_id = $this->_session_id;
 
         // Update the cookie with the new session id
-        Cookie::set($this->_name, $this->_session_id, $this->_lifetime);
+        \Kohana\Cookie::set($this->_name, $this->_session_id, $this->_lifetime);
 
         return true;
     }
@@ -189,8 +189,8 @@ class Kohana_Session_Database extends Session
             $this->_update_id = null;
 
             // Delete the cookie
-            Cookie::delete($this->_name);
-        } catch (Exception $e) {
+            \Kohana\Cookie::delete($this->_name);
+        } catch (\Exception $e) {
             // An error occurred, the session has not been deleted
             return false;
         }
@@ -205,7 +205,7 @@ class Kohana_Session_Database extends Session
             $expires = $this->_lifetime;
         } else {
             // Expire sessions after one month
-            $expires = Date::MONTH;
+            $expires = \Kohana\Date::MONTH;
         }
 
         // Delete all sessions that have expired

@@ -6,7 +6,7 @@ if (isset($_ENV['TRAVIS'])) {
     print "Skipping all Wincache driver tests as these will never run on Travis." . PHP_EOL;
     return;
 } else {
-    include_once(Kohana::find_file('tests/cache', 'CacheBasicMethodsTest'));
+    include_once(\Kohana\Kohana::find_file('tests/cache', 'CacheBasicMethodsTest'));
 
     /**
      * @package    Kohana/Cache

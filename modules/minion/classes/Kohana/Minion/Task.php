@@ -57,9 +57,9 @@ abstract class Kohana_Minion_Task
      */
     public static function factory(array $options): Minion_Task
     {
-        if (($task = Arr::get($options, 'task')) !== null) {
+        if (($task = \Kohana\Arr::get($options, 'task')) !== null) {
             unset($options['task']);
-        } else if (($task = Arr::get($options, 0)) !== null) {
+        } else if (($task = \Kohana\Arr::get($options, 0)) !== null) {
             // The first positional argument (aka 0) may be the task name
             unset($options[0]);
         } else {
@@ -186,7 +186,7 @@ abstract class Kohana_Minion_Task
      *
      * @return Validation
      */
-    public function build_validation(Validation $validation): Validation
+    public function build_validation(\Kohana\Validation $validation): \Kohana\Validation
     {
         // Add a rule to each key making sure it's in the task
         foreach ($validation->data() as $key => $value) {
@@ -218,11 +218,11 @@ abstract class Kohana_Minion_Task
         $options = $this->get_options();
 
         // Validate $options
-        $validation = Validation::factory($options);
+        $validation = \Kohana\Validation::factory($options);
         $validation = $this->build_validation($validation);
 
         if ($this->_method !== '_help' && !$validation->check()) {
-            echo View::factory('minion/error/validation')
+            echo \Kohana\View::factory('minion/error/validation')
                 ->set('task', Minion_Task::convert_class_to_task($this))
                 ->set('errors', $validation->errors($this->get_errors_file()));
         } else {
@@ -242,13 +242,13 @@ abstract class Kohana_Minion_Task
      */
     protected function _help(array $params)
     {
-        $this->_compile_task_list(Kohana::list_files('classes/task'));
+        $this->_compile_task_list(\Kohana\Kohana::list_files('classes/task'));
 
-        $inspector = new ReflectionClass($this);
+        $inspector = new \ReflectionClass($this);
 
         list($description, $tags) = $this->_parse_doccomment($inspector->getDocComment());
 
-        $view = View::factory('minion/help/task')
+        $view = \Kohana\View::factory('minion/help/task')
             ->set('description', $description)
             ->set('tags', (array) $tags)
             ->set('task', Minion_Task::convert_class_to_task($this));
@@ -256,7 +256,7 @@ abstract class Kohana_Minion_Task
         echo $view;
     }
 
-    public function valid_option(Validation $validation, $option)
+    public function valid_option(\Kohana\Validation $validation, $option)
     {
         if (!in_array($option, $this->_accepted_options)) {
             $validation->error($option, 'minion_option');

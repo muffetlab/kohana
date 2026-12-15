@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Routes are used to determine the controller and action for a requested URI.
  * Every route generates a regular expression which is used to match a URI
@@ -34,7 +36,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Route
+class Route
 {
     // Matches a URI group and captures the contents
     const REGEX_GROUP = '\(((?:(?>[^()]+)|(?R))*)\)';
@@ -103,7 +105,7 @@ class Kohana_Route
     public static function get(string $name): Route
     {
         if (!isset(Route::$_routes[$name])) {
-            throw new Kohana_Exception('The requested route does not exist: :route', [':route' => $name]);
+            throw new Exception('The requested route does not exist: :route', [':route' => $name]);
         }
 
         return Route::$_routes[$name];
@@ -156,9 +158,9 @@ class Kohana_Route
             try {
                 // Cache all defined routes
                 Kohana::cache('Route::cache()', Route::$_routes);
-            } catch (Exception $e) {
+            } catch (\Exception $e) {
                 // We most likely have a lambda in a route, which cannot be cached
-                throw new Kohana_Exception('One or more routes could not be cached (:message)', [
+                throw new Exception('One or more routes could not be cached (:message)', [
                 ':message' => $e->getMessage(),
                 ], 0, $e);
             }
@@ -357,10 +359,10 @@ class Kohana_Route
      * @return  $this
      * @throws  Kohana_Exception
      */
-    public function filter(array $callback): Kohana_Route
+    public function filter(array $callback): Route
     {
         if (!is_callable($callback)) {
-            throw new Kohana_Exception('Invalid Route::callback specified');
+            throw new Exception('Invalid Route::callback specified');
         }
 
         $this->_filters[] = $callback;
@@ -531,7 +533,7 @@ class Kohana_Route
             }, $portion);
 
             if ($required && $missing) {
-                throw new Kohana_Exception('Required route parameter not passed: :param', [':param' => reset($missing)]);
+                throw new Exception('Required route parameter not passed: :param', [':param' => reset($missing)]);
             }
 
             return [$result, $required];

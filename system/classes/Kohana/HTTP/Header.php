@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\HTTP;
+
 /**
  * The Kohana_HTTP_Header class provides an Object-Orientated interface
  * to HTTP headers. This can parse header arrays returned from the
@@ -13,7 +15,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_HTTP_Header extends ArrayObject
+class Header extends \ArrayObject
 {
     // Default Accept-* quality value if none supplied
     const DEFAULT_QUALITY = 1;
@@ -38,7 +40,7 @@ class Kohana_HTTP_Header extends ArrayObject
 
             // If there is no quality directive, return default
             if (!preg_match($pattern, $value, $quality)) {
-                $parsed[$value] = (float) HTTP_Header::DEFAULT_QUALITY;
+                $parsed[$value] = (float) Header::DEFAULT_QUALITY;
             } else {
                 $quality = $quality[2];
 
@@ -69,10 +71,10 @@ class Kohana_HTTP_Header extends ArrayObject
 
         // If there is no accept, let's accept everything
         if ($accepts === null)
-            return ['*' => ['*' => (float) HTTP_Header::DEFAULT_QUALITY]];
+            return ['*' => ['*' => (float) Header::DEFAULT_QUALITY]];
 
         // Parse the Accept header qualities
-        $accepts = HTTP_Header::accept_quality($accepts);
+        $accepts = Header::accept_quality($accepts);
 
         $parsed_accept = [];
 
@@ -105,10 +107,10 @@ class Kohana_HTTP_Header extends ArrayObject
     public static function parse_charset_header(string $charset = null): array
     {
         if ($charset === null) {
-            return ['*' => (float) HTTP_Header::DEFAULT_QUALITY];
+            return ['*' => (float) Header::DEFAULT_QUALITY];
         }
 
-        return HTTP_Header::accept_quality(explode(',', $charset));
+        return Header::accept_quality(explode(',', $charset));
     }
 
     /**
@@ -124,11 +126,11 @@ class Kohana_HTTP_Header extends ArrayObject
     {
         // Accept everything
         if ($encoding === null) {
-            return ['*' => (float) HTTP_Header::DEFAULT_QUALITY];
+            return ['*' => (float) Header::DEFAULT_QUALITY];
         } elseif ($encoding === '') {
-            return ['identity' => (float) HTTP_Header::DEFAULT_QUALITY];
+            return ['identity' => (float) Header::DEFAULT_QUALITY];
         } else {
-            return HTTP_Header::accept_quality(explode(',', $encoding));
+            return Header::accept_quality(explode(',', $encoding));
         }
     }
 
@@ -144,10 +146,10 @@ class Kohana_HTTP_Header extends ArrayObject
     public static function parse_language_header(string $language = null): array
     {
         if ($language === null) {
-            return ['*' => ['*' => (float) HTTP_Header::DEFAULT_QUALITY]];
+            return ['*' => ['*' => (float) Header::DEFAULT_QUALITY]];
         }
 
-        $language = HTTP_Header::accept_quality(explode(',', $language));
+        $language = Header::accept_quality(explode(',', $language));
 
         $parsed_language = [];
 
@@ -290,7 +292,7 @@ class Kohana_HTTP_Header extends ArrayObject
 
         foreach ($this as $key => $value) {
             // Put the keys back the Case-Convention expected
-            $key = Text::ucfirst($key);
+            $key = \Kohana\Text::ucfirst($key);
 
             if (is_array($value)) {
                 $header .= $key . ': ' . (implode(', ', $value)) . "\r\n";
@@ -445,12 +447,12 @@ class Kohana_HTTP_Header extends ArrayObject
                 $accept = '*/*';
             }
 
-            $this->_accept_content = HTTP_Header::parse_accept_header($accept);
+            $this->_accept_content = Header::parse_accept_header($accept);
         }
 
         // If not a real mime, try and find it in config
         if (strpos($type, '/') === false) {
-            $mime = Kohana::$config->load('mimes.' . $type);
+            $mime = \Kohana\Kohana::$config->load('mimes.' . $type);
 
             if ($mime === null)
                 return false;
@@ -542,9 +544,9 @@ class Kohana_HTTP_Header extends ArrayObject
         if ($this->_accept_charset === null) {
             if ($this->offsetExists('Accept-Charset')) {
                 $charset_header = strtolower($this->offsetGet('Accept-Charset'));
-                $this->_accept_charset = HTTP_Header::parse_charset_header($charset_header);
+                $this->_accept_charset = Header::parse_charset_header($charset_header);
             } else {
-                $this->_accept_charset = HTTP_Header::parse_charset_header();
+                $this->_accept_charset = Header::parse_charset_header();
             }
         }
 
@@ -615,7 +617,7 @@ class Kohana_HTTP_Header extends ArrayObject
                 $encoding_header = null;
             }
 
-            $this->_accept_encoding = HTTP_Header::parse_encoding_header($encoding_header);
+            $this->_accept_encoding = Header::parse_encoding_header($encoding_header);
         }
 
         // Normalize the encoding
@@ -629,7 +631,7 @@ class Kohana_HTTP_Header extends ArrayObject
             if (isset($this->_accept_encoding['*'])) {
                 return $this->_accept_encoding['*'];
             } elseif ($encoding === 'identity') {
-                return (float) HTTP_Header::DEFAULT_QUALITY;
+                return (float) Header::DEFAULT_QUALITY;
             }
         }
 
@@ -698,7 +700,7 @@ class Kohana_HTTP_Header extends ArrayObject
                 $language_header = null;
             }
 
-            $this->_accept_language = HTTP_Header::parse_language_header($language_header);
+            $this->_accept_language = Header::parse_language_header($language_header);
         }
 
         // Normalize the language
@@ -769,13 +771,13 @@ class Kohana_HTTP_Header extends ArrayObject
      * @throws Kohana_Exception
      * @since   3.2.0
      */
-    public function send_headers(HTTP_Response $response = null, bool $replace = false, callable $callback = null)
+    public function send_headers(Response $response = null, bool $replace = false, callable $callback = null)
     {
         $protocol = $response->protocol();
         $status = $response->status();
 
         // Create the response header
-        $processed_headers = [$protocol . ' ' . $status . ' ' . Response::$messages[$status]];
+        $processed_headers = [$protocol . ' ' . $status . ' ' . \Kohana\Response::$messages[$status]];
 
         // Get the headers array
         $headers = $response->headers()->getArrayCopy();
@@ -785,15 +787,15 @@ class Kohana_HTTP_Header extends ArrayObject
                 $value = implode(', ', $value);
             }
 
-            $processed_headers[] = Text::ucfirst($header) . ': ' . $value;
+            $processed_headers[] = \Kohana\Text::ucfirst($header) . ': ' . $value;
         }
 
         if (!isset($headers['content-type'])) {
-            $processed_headers[] = 'Content-Type: ' . Kohana::$content_type . '; charset=' . Kohana::$charset;
+            $processed_headers[] = 'Content-Type: ' . \Kohana\Kohana::$content_type . '; charset=' . \Kohana\Kohana::$charset;
         }
 
-        if (Kohana::$expose && !isset($headers['x-powered-by'])) {
-            $processed_headers[] = 'X-Powered-By: ' . Kohana::version();
+        if (\Kohana\Kohana::$expose && !isset($headers['x-powered-by'])) {
+            $processed_headers[] = 'X-Powered-By: ' . \Kohana\Kohana::version();
         }
 
         // Get the cookies and apply
@@ -820,7 +822,7 @@ class Kohana_HTTP_Header extends ArrayObject
      * @throws Kohana_Exception
      * @since   3.2.0
      */
-    protected function _send_headers_to_php(array $headers, bool $replace): Kohana_HTTP_Header
+    protected function _send_headers_to_php(array $headers, bool $replace): Header
     {
         // If the headers have been sent, get out
         if (headers_sent())
@@ -830,7 +832,7 @@ class Kohana_HTTP_Header extends ArrayObject
             if ($key === 'Set-Cookie' && is_array($line)) {
                 // Send cookies
                 foreach ($line as $name => $value) {
-                    Cookie::set($name, $value['value'], $value['expiration']);
+                    \Kohana\Cookie::set($name, $value['value'], $value['expiration']);
                 }
 
                 continue;

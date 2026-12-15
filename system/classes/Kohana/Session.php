@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Base session class.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Session
+abstract class Session
 {
     /**
      * @var  string  default session adapter
@@ -20,6 +22,14 @@ abstract class Kohana_Session
      * @var  array  session instances
      */
     public static $instances = [];
+
+    /**
+     * @var  array  Driver name (lowercase) => driver class FQCN
+     */
+    protected static $drivers = [
+        'native' => Session\Native::class,
+        'cookie' => Session\Cookie::class,
+    ];
 
     /**
      * Creates a singleton session of the given type. Some session types
@@ -47,8 +57,15 @@ abstract class Kohana_Session
             // Load the configuration for this type
             $config = Kohana::$config->load('session')->get($type);
 
-            // Set the session class name
-            $class = 'Session_' . ucfirst($type);
+            // Set the session class name (explicit map, no ucfirst fallback)
+            $driver = strtolower($type);
+            if (!isset(Session::$drivers[$driver])) {
+                throw new \Kohana\Exception(
+                    'Unknown session driver ":driver" for :class; registered drivers: :drivers',
+                    [':driver' => $type, ':class' => Session::class, ':drivers' => implode(', ', array_keys(Session::$drivers))]
+                );
+            }
+            $class = Session::$drivers[$driver];
 
             // Create a new session instance
             Session::$instances[$type] = $session = new $class($config, $id);
@@ -234,7 +251,7 @@ abstract class Kohana_Session
      * @param   mixed   $value  value
      * @return  $this
      */
-    public function set(string $key, $value): Kohana_Session
+    public function set(string $key, $value): Session
     {
         $this->_data[$key] = $value;
 
@@ -250,7 +267,7 @@ abstract class Kohana_Session
      * @param   mixed   $value  referenced value
      * @return  $this
      */
-    public function bind(string $key, &$value): Kohana_Session
+    public function bind(string $key, &$value): Session
     {
         $this->_data[$key] = &$value;
 
@@ -265,7 +282,7 @@ abstract class Kohana_Session
      * @param string ...$keys variable name
      * @return  $this
      */
-    public function delete(...$keys): Kohana_Session
+    public function delete(...$keys): Session
     {
         foreach ($keys as $key) {
             unset($this->_data[$key]);
@@ -298,9 +315,9 @@ abstract class Kohana_Session
                 // Unserialize the data
                 $data = $this->_unserialize($data);
             }
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // Error reading the session, usually a corrupt session.
-            throw new Session_Exception('Error reading session data.', null, Session_Exception::SESSION_CORRUPT);
+            throw new Session\Exception('Error reading session data.', null, Session\Exception::SESSION_CORRUPT);
         }
 
         if (is_array($data)) {
@@ -346,9 +363,9 @@ abstract class Kohana_Session
 
         try {
             return $this->_write();
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // Log & ignore all errors when a write fails
-            Kohana::$log->add(Log::ERROR, Kohana_Exception::text($e))->write();
+            Kohana::$log->add(Log::ERROR, Exception::text($e))->write();
 
             return false;
         }

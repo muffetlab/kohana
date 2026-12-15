@@ -39,11 +39,11 @@ abstract class Kohana_Image
     {
         if ($driver === null) {
             // Use the driver from configuration file
-            $driver = Kohana::$config->load('image.default_driver');
+            $driver = \Kohana\Kohana::$config->load('image.default_driver');
         }
 
         if (!isset($driver)) {
-            throw new Kohana_Exception('Image driver not defined');
+            throw new \Kohana\Exception('Image driver not defined');
         }
 
         // Set the class name
@@ -93,12 +93,12 @@ abstract class Kohana_Image
 
             // Get the image information
             $info = getimagesize($file);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // Ignore all errors while reading the image
         }
 
         if (empty($file) || empty($info)) {
-            throw new Kohana_Exception('Not an image or invalid image: :file', [':file' => Debug::path($file)]);
+            throw new \Kohana\Exception('Not an image or invalid image: :file', [':file' => \Kohana\Debug::path($file)]);
         }
 
         // Store the image information
@@ -124,13 +124,13 @@ abstract class Kohana_Image
         try {
             // Render the current image
             return $this->render();
-        } catch (Exception $e) {
-            if (is_object(Kohana::$log)) {
+        } catch (\Exception $e) {
+            if (is_object(\Kohana\Kohana::$log)) {
                 // Get the text of the exception
-                $error = Kohana_Exception::text($e);
+                $error = \Kohana\Exception::text($e);
 
                 // Add this exception to the log
-                Kohana::$log->add(Log::ERROR, $error);
+                \Kohana\Kohana::$log->add(\Kohana\Log::ERROR, $error);
             }
 
             // Showing any kind of error will be "inside" image data
@@ -549,14 +549,14 @@ abstract class Kohana_Image
 
         if (is_file($file)) {
             if (!is_writable($file)) {
-                throw new Kohana_Exception('File must be writable: :file', [':file' => Debug::path($file)]);
+                throw new \Kohana\Exception('File must be writable: :file', [':file' => \Kohana\Debug::path($file)]);
             }
         } else {
             // Get the directory of the file
             $directory = realpath(pathinfo($file, PATHINFO_DIRNAME));
 
             if (!is_dir($directory) || !is_writable($directory)) {
-                throw new Kohana_Exception('Directory must be writable: :directory', [':directory' => Debug::path($directory)]);
+                throw new \Kohana\Exception('Directory must be writable: :directory', [':directory' => \Kohana\Debug::path($directory)]);
             }
         }
 

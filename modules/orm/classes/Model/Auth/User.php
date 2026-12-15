@@ -130,7 +130,7 @@ class Model_Auth_User extends ORM
      */
     public function unique_key(string $value): string
     {
-        return Valid::email($value) ? 'email' : 'username';
+        return \Kohana\Valid::email($value) ? 'email' : 'username';
     }
 
     /**
@@ -139,9 +139,9 @@ class Model_Auth_User extends ORM
      * @param array $values
      * @return Validation
      */
-    public static function get_password_validation(array $values): Validation
+    public static function get_password_validation(array $values): \Kohana\Validation
     {
-        return Validation::factory($values)
+        return \Kohana\Validation::factory($values)
                 ->rule('password', 'min_length', [':value', 8])
                 ->rule('password_confirm', 'matches', [
                     ':validation',

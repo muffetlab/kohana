@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\HTTP\Exception;
+
 /**
  * Redirect HTTP exception class. Used for all [HTTP_Exception]'s where the status
  * code indicates a redirect.
@@ -12,7 +14,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_HTTP_Exception_Redirect extends HTTP_Exception_Expected
+abstract class Redirect extends Expected
 {
     /**
      * Specifies the URI to redirect to.
@@ -27,7 +29,7 @@ abstract class Kohana_HTTP_Exception_Redirect extends HTTP_Exception_Expected
 
         if (strpos($uri, '://') === false) {
             // Make the URI into a URL
-            $uri = URL::site($uri, true, !empty(Kohana::$index_file));
+            $uri = \Kohana\URL::site($uri, true, !empty(\Kohana\Kohana::$index_file));
         }
 
         $this->headers('Location', $uri);
@@ -44,7 +46,7 @@ abstract class Kohana_HTTP_Exception_Redirect extends HTTP_Exception_Expected
     public function check(): bool
     {
         if ($this->headers('location') === null)
-            throw new Kohana_Exception('A \'location\' must be specified for a redirect');
+            throw new \Kohana\Exception('A \'location\' must be specified for a redirect');
 
         return true;
     }

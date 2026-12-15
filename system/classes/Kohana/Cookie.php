@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Cookie helper.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Cookie
+class Cookie
 {
     /**
      * @var  string  Magic salt to add to the cookie
@@ -152,7 +154,7 @@ class Kohana_Cookie
     {
         // Require a valid salt
         if (!Cookie::$salt) {
-            throw new Kohana_Exception('A valid cookie salt is required. Please set Cookie::$salt in your bootstrap.php. For more information check the documentation');
+            throw new Exception('A valid cookie salt is required. Please set Cookie::$salt in your bootstrap.php. For more information check the documentation');
         }
 
         return hash_hmac('sha1', $name . $value . Cookie::$salt, Cookie::$salt);

@@ -23,19 +23,19 @@ class Kohana_Request_Client_ExternalTest extends Unittest_TestCase
      */
     public function provider_factory(): array
     {
-        Request_Client_External::$client = 'Request_Client_Stream';
+        \Kohana\Request\Client\External::$client = 'Kohana\Request\Client\Stream';
 
         $return = [
-            [[], null, 'Request_Client_Stream'],
-            [[], 'Request_Client_Stream', 'Request_Client_Stream'],
+            [[], null, 'Kohana\Request\Client\Stream'],
+            [[], 'Kohana\Request\Client\Stream', 'Kohana\Request\Client\Stream'],
         ];
 
         if (extension_loaded('curl')) {
-            $return[] = [[], 'Request_Client_Curl', 'Request_Client_Curl'];
+            $return[] = [[], 'Kohana\Request\Client\Curl', 'Kohana\Request\Client\Curl'];
         }
 
         if (extension_loaded('http')) {
-            $return[] = [[], 'Request_Client_HTTP', 'Request_Client_HTTP'];
+            $return[] = [[], 'Kohana\Request\Client\HTTP', 'Kohana\Request\Client\HTTP'];
         }
 
         return $return;
@@ -54,7 +54,7 @@ class Kohana_Request_Client_ExternalTest extends Unittest_TestCase
      */
     public function test_factory(array $params, ?string $client, string $expected)
     {
-        $this->assertInstanceOf($expected, Request_Client_External::factory($params, $client));
+        $this->assertInstanceOf($expected, \Kohana\Request\Client\External::factory($params, $client));
     }
 
     /**
@@ -101,7 +101,7 @@ class Kohana_Request_Client_ExternalTest extends Unittest_TestCase
     public function test_options($key, $value, array $expected)
     {
         // Create a mock external client
-        $client = new Request_Client_Stream;
+        $client = new \Kohana\Request\Client\Stream;
 
         $client->options($key, $value);
         $this->assertSame($expected, $client->options());
@@ -132,7 +132,7 @@ class Kohana_Request_Client_ExternalTest extends Unittest_TestCase
                 $json,
                 $post,
                 [
-                    'content-type' => 'application/x-www-form-urlencoded; charset=' . Kohana::$charset,
+                    'content-type' => 'application/x-www-form-urlencoded; charset=' . \Kohana\Kohana::$charset,
                     'body' => http_build_query($post, null, '&')
                 ]
             ],
@@ -155,29 +155,29 @@ class Kohana_Request_Client_ExternalTest extends Unittest_TestCase
      */
     public function test_execute($content_type, $body, $post, $expected)
     {
-        $old_request = Request::$initial;
-        Request::$initial = true;
+        $old_request = \Kohana\Request::$initial;
+        \Kohana\Request::$initial = true;
 
         // Create a mock Request
-        $request = new Request('https://kohana.top/');
-        $request->method(HTTP_Request::POST)
+        $request = new \Kohana\Request('https://kohana.top/');
+        $request->method(\Kohana\HTTP\Request::POST)
             ->headers('content-type', $content_type)
             ->body($body)
             ->post($post);
 
-        $client = $this->getMockForAbstractClass('Request_Client_External', [], '', true, true, true, ['_send_message']);
+        $client = $this->getMockForAbstractClass('Kohana\Request\Client\External', [], '', true, true, true, ['_send_message']);
         $client->expects($this->once())
             ->method('_send_message')
             ->with($request)
-            ->will($this->returnValue($this->createMock('Response')));
+            ->will($this->returnValue($this->createMock('Kohana\Response')));
 
         $request->client($client);
 
-        $this->assertInstanceOf('Response', $request->execute());
+        $this->assertInstanceOf('Kohana\Response', $request->execute());
         $this->assertSame($expected['body'], $request->body());
         $this->assertSame($expected['content-type'], (string) $request->headers('content-type'));
 
-        Request::$initial = $old_request;
+        \Kohana\Request::$initial = $old_request;
     }
 
 }

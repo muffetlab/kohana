@@ -1,7 +1,7 @@
 <h1>
     <?php echo $doc->modifiers, $doc->class->name ?>
     <?php foreach ($doc->parents as $parent): ?>
-        <br/><small>extends <?php echo HTML::anchor($route->uri(['class' => $parent->name]), $parent->name) ?></small>
+        <br/><small>extends <?php echo \Kohana\HTML::anchor($route->uri(['class' => $parent->name]), $parent->name) ?></small>
     <?php endforeach; ?>
 </h1>
 
@@ -10,7 +10,7 @@
             Implements:
             <?php
             for ($i = 0, $split = false, $count = count($interfaces); $i < $count; $i++, $split = " | ") {
-                echo $split . HTML::anchor($route->uri(['class' => $interfaces[$i]]), $interfaces[$i]);
+                echo $split . \Kohana\HTML::anchor($route->uri(['class' => $interfaces[$i]]), $interfaces[$i]);
             }
             ?></small>
     </p>
@@ -18,7 +18,7 @@
 
 <?php if ($child = $doc->is_transparent($doc->class->name)): ?>
     <p class="note">
-        This class is a transparent base class for <?php echo HTML::anchor($route->uri(['class' => $child]), $child) ?> and
+        This class is a transparent base class for <?php echo \Kohana\HTML::anchor($route->uri(['class' => $child]), $child) ?> and
         should not be accessed directly.
     </p>
 <?php endif; ?>
@@ -38,7 +38,7 @@
 
 <p class="note">
     <?php if ($path = $doc->class->getFilename()): ?>
-        Class declared in <samp><?php echo Debug::path($path) ?></samp> on line <?php echo $doc->class->getStartLine() ?>.
+        Class declared in <samp><?php echo \Kohana\Debug::path($path) ?></samp> on line <?php echo $doc->class->getStartLine() ?>.
 <?php else: ?>
     Class is not declared in a file, it is probably an internal <?php echo html::anchor('https://www.php.net/manual/en/class.' . strtolower($doc->class->name) . '.php', 'PHP class') ?>.
 <?php endif ?>
@@ -117,7 +117,7 @@
     <h1 id="methods"><?php echo 'Methods'; ?></h1>
     <div class="methods">
         <?php foreach ($methods as $method): ?>
-            <?php echo View::factory('userguide/api/method')->set('doc', $method)->set('route', $route) ?>
+            <?php echo \Kohana\View::factory('userguide/api/method')->set('doc', $method)->set('route', $route) ?>
         <?php endforeach ?>
     </div>
     <?php

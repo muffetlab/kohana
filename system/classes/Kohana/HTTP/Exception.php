@@ -1,6 +1,8 @@
 <?php
 
-abstract class Kohana_HTTP_Exception extends Kohana_Exception
+namespace Kohana\HTTP;
+
+abstract class Exception extends \Kohana\Exception
 {
     /**
      * Creates an HTTP_Exception of the specified type.
@@ -11,9 +13,9 @@ abstract class Kohana_HTTP_Exception extends Kohana_Exception
      * @param Exception|null $previous
      * @return  HTTP_Exception
      */
-    public static function factory(int $code, string $message = '', array $variables = null, Exception $previous = null): HTTP_Exception
+    public static function factory(int $code, string $message = '', array $variables = null, \Exception $previous = null): Exception
     {
-        $class = 'HTTP_Exception_' . $code;
+        $class = 'Kohana\HTTP\Exception\Status' . $code;
 
         return new $class($message, $variables, $previous);
     }
@@ -37,7 +39,7 @@ abstract class Kohana_HTTP_Exception extends Kohana_Exception
      * @param array|null $variables translation variables
      * @param Exception|null $previous
      */
-    public function __construct(string $message = '', array $variables = null, Exception $previous = null)
+    public function __construct(string $message = '', array $variables = null, \Exception $previous = null)
     {
         parent::__construct($message, $variables, $this->_code, $previous);
     }
@@ -48,7 +50,7 @@ abstract class Kohana_HTTP_Exception extends Kohana_Exception
      * @param Request|null $request Request object that triggered this exception.
      * @return  Kohana_HTTP_Exception|Request
      */
-    public function request(Request $request = null)
+    public function request(\Kohana\Request $request = null)
     {
         if ($request === null)
             return $this->_request;
@@ -65,9 +67,9 @@ abstract class Kohana_HTTP_Exception extends Kohana_Exception
      * @throws Kohana_Exception
      * @uses   Kohana_Exception::response()
      */
-    public function get_response(): Response
+    public function get_response(): \Kohana\Response
     {
-        return Kohana_Exception::response($this);
+        return \Kohana\Exception::response($this);
     }
 
 }

@@ -130,7 +130,7 @@ class Kohana_Cache_Memcache extends Cache implements Cache_Arithmetic
         $this->_memcache = new Memcache;
 
         // Load servers from configuration
-        $servers = Arr::get($this->_config, 'servers');
+        $servers = \Kohana\Arr::get($this->_config, 'servers');
 
         if (!$servers) {
             // Throw an exception if no server found
@@ -161,7 +161,7 @@ class Kohana_Cache_Memcache extends Cache implements Cache_Arithmetic
         }
 
         // Set up the flags
-        $this->_flags = Arr::get($this->_config, 'compression', false) ? MEMCACHE_COMPRESSED : false;
+        $this->_flags = \Kohana\Arr::get($this->_config, 'compression', false) ? MEMCACHE_COMPRESSED : false;
     }
 
     /**

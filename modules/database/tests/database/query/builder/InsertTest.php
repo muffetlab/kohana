@@ -19,7 +19,7 @@ class Kohana_Database_Query_Builder_InsertTest extends Kohana_Unittest_Database_
 
         try {
             $this->getConnection();
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             $this->markTestSkipped('Database connection failed: ' . $e->getMessage());
         }
     }

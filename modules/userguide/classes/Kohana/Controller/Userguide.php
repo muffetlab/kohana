@@ -9,7 +9,7 @@
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Controller_Userguide extends Controller_Template
+abstract class Kohana_Controller_Userguide extends \Kohana\Controller\Template
 {
     public $template = 'userguide/template';
     // Routes
@@ -26,16 +26,16 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
             $this->auto_render = false;
         } else {
             // Grab the necessary routes
-            $this->media = Route::get('docs/media');
-            $this->guide = Route::get('docs/guide');
+            $this->media = \Kohana\Route::get('docs/media');
+            $this->guide = \Kohana\Route::get('docs/guide');
 
             // Set the base URL for links and images
-            Kodoc_Markdown::$base_url = URL::site($this->guide->uri()) . '/';
-            Kodoc_Markdown::$image_url = URL::site($this->media->uri()) . '/';
+            Kodoc_Markdown::$base_url = \Kohana\URL::site($this->guide->uri()) . '/';
+            Kodoc_Markdown::$image_url = \Kohana\URL::site($this->media->uri()) . '/';
         }
 
         // Default show_comments to config value
-        $this->template->show_comments = Kohana::$config->load('userguide.show_comments');
+        $this->template->show_comments = \Kohana\Kohana::$config->load('userguide.show_comments');
     }
 
     // List all modules that have userguides
@@ -43,8 +43,8 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
     {
         $this->template->title = "Userguide";
         $this->template->breadcrumb = ['User Guide'];
-        $this->template->content = View::factory('userguide/index', ['modules' => $this->_modules()]);
-        $this->template->menu = View::factory('userguide/menu', ['modules' => $this->_modules()]);
+        $this->template->content = \Kohana\View::factory('userguide/index', ['modules' => $this->_modules()]);
+        $this->template->menu = \Kohana\View::factory('userguide/menu', ['modules' => $this->_modules()]);
 
         // Don't show disqus on the index page
         $this->template->show_comments = false;
@@ -55,26 +55,26 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
     {
         $this->response->status(404);
         $this->template->title = "Userguide - Error";
-        $this->template->content = View::factory('userguide/error', ['message' => $message]);
+        $this->template->content = \Kohana\View::factory('userguide/error', ['message' => $message]);
 
         // Don't show disqus on error pages
         $this->template->show_comments = false;
 
         // If we are in a module and that module has a menu, show that
-        if (($module = $this->request->param('module')) && $this->file($module . '/menu') && Kohana::$config->load('userguide.modules.' . $module . '.enabled')) {
+        if (($module = $this->request->param('module')) && $this->file($module . '/menu') && \Kohana\Kohana::$config->load('userguide.modules.' . $module . '.enabled')) {
             // Namespace the Markdown parser
-            Kodoc_Markdown::$base_url = URL::site($this->guide->uri()) . '/' . $module . '/';
-            Kodoc_Markdown::$image_url = URL::site($this->media->uri()) . '/' . $module . '/';
+            Kodoc_Markdown::$base_url = \Kohana\URL::site($this->guide->uri()) . '/' . $module . '/';
+            Kodoc_Markdown::$image_url = \Kohana\URL::site($this->media->uri()) . '/' . $module . '/';
 
             $this->template->menu = Kodoc_Markdown::markdown($this->_get_all_menu_markdown());
             $this->template->breadcrumb = [
                 $this->guide->uri() => 'User Guide',
-                $this->guide->uri(['module' => $module]) => Kohana::$config->load('userguide.modules.' . $module . '.name'),
+                $this->guide->uri(['module' => $module]) => \Kohana\Kohana::$config->load('userguide.modules.' . $module . '.name'),
                 'Error'
             ];
         }
         // If we are in the api browser, show the menu and show the api browser in the breadcrumbs
-        elseif (Route::name($this->request->route()) === 'docs/api') {
+        elseif (\Kohana\Route::name($this->request->route()) === 'docs/api') {
             $this->template->menu = Kodoc::menu();
 
             // Bind the breadcrumb
@@ -86,7 +86,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
         }
         // Otherwise, show the userguide module menu on the side
         else {
-            $this->template->menu = View::factory('userguide/menu', ['modules' => $this->_modules()]);
+            $this->template->menu = \Kohana\View::factory('userguide/menu', ['modules' => $this->_modules()]);
             $this->template->breadcrumb = [$this->request->route()->uri() => 'User Guide', 'Error'];
         }
     }
@@ -106,7 +106,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
         }
 
         // If this module's userguide pages are disabled, show the error page
-        if (!Kohana::$config->load('userguide.modules.' . $module . '.enabled')) {
+        if (!\Kohana\Kohana::$config->load('userguide.modules.' . $module . '.enabled')) {
             $this->error('That module doesn\'t exist, or has userguide pages disabled.');
             return;
         }
@@ -132,11 +132,11 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
         }
 
         // Namespace the Markdown parser
-        Kodoc_Markdown::$base_url = URL::site($this->guide->uri()) . '/' . $module . '/';
-        Kodoc_Markdown::$image_url = URL::site($this->media->uri()) . '/' . $module . '/';
+        Kodoc_Markdown::$base_url = \Kohana\URL::site($this->guide->uri()) . '/' . $module . '/';
+        Kodoc_Markdown::$image_url = \Kohana\URL::site($this->media->uri()) . '/' . $module . '/';
 
         // Set the page title
-        $this->template->title = $page === 'index' ? Kohana::$config->load('userguide.modules.' . $module . '.name') : $this->title($page);
+        $this->template->title = $page === 'index' ? \Kohana\Kohana::$config->load('userguide.modules.' . $module . '.name') : $this->title($page);
 
         // Parse the page contents into the template
         Kodoc_Markdown::$show_toc = true;
@@ -147,12 +147,12 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
         $this->template->menu = Kodoc_Markdown::markdown($this->_get_all_menu_markdown());
 
         // Bind the copyright
-        $this->template->copyright = Kohana::$config->load('userguide.modules.' . $module . '.copyright');
+        $this->template->copyright = \Kohana\Kohana::$config->load('userguide.modules.' . $module . '.copyright');
 
         // Add the breadcrumb trail
         $breadcrumb = [];
         $breadcrumb[$this->guide->uri()] = 'User Guide';
-        $breadcrumb[$this->guide->uri(['module' => $module])] = Kohana::$config->load('userguide.modules.' . $module . '.name');
+        $breadcrumb[$this->guide->uri(['module' => $module])] = \Kohana\Kohana::$config->load('userguide.modules.' . $module . '.name');
 
         // TODO try and get parent category names (from menu).  Regex magic or javascript dom stuff perhaps?
         // Only add the current page title to breadcrumbs if it isn't the index, otherwise we get repeats.
@@ -177,7 +177,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
         if (!$class) {
             $this->template->title = 'Table of Contents';
 
-            $this->template->content = View::factory('userguide/api/toc')
+            $this->template->content = \Kohana\View::factory('userguide/api/toc')
                 ->set('classes', Kodoc::class_methods())
                 ->set('route', $this->request->route());
         } else {
@@ -205,7 +205,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
             // Everything is fine, display the class.
             $this->template->title = $class;
 
-            $this->template->content = View::factory('userguide/api/class')
+            $this->template->content = \Kohana\View::factory('userguide/api/class')
                 ->set('doc', $_class)
                 ->set('route', $this->request->route());
         }
@@ -234,7 +234,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
         // Remove the extension from the filename
         $file = substr($file, 0, -(strlen($ext) + 1));
 
-        if ($file = Kohana::find_file('media/guide', $file, $ext)) {
+        if ($file = \Kohana\Kohana::find_file('media/guide', $file, $ext)) {
             // Check if the browser sent an "if-none-match: <etag>" header, and tell if the file hasn't changed
             $this->check_cache(sha1($this->request->uri()) . filemtime($file));
 
@@ -242,7 +242,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
             $this->response->body(file_get_contents($file));
 
             // Set the proper headers to allow caching
-            $this->response->headers('content-type', File::mime_by_ext($ext));
+            $this->response->headers('content-type', \Kohana\File::mime_by_ext($ext));
             $this->response->headers('last-modified', date('r', filemtime($file)));
         } else {
             // Return a 404 status
@@ -254,7 +254,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
     {
         if ($this->auto_render) {
             // Get the media route
-            $media = Route::get('docs/media');
+            $media = \Kohana\Route::get('docs/media');
 
             // Add styles
             $this->template->styles = [
@@ -275,7 +275,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
             ];
 
             // Add languages
-            $this->template->translations = Kohana::message('userguide', 'translations');
+            $this->template->translations = \Kohana\Kohana::message('userguide', 'translations');
         }
 
         parent::after();
@@ -303,7 +303,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
         if (isset($info['extension']) && (($info['extension'] === 'md') || ($info['extension'] === 'markdown'))) {
             $page = $info['dirname'] . DIRECTORY_SEPARATOR . $info['filename'];
         }
-        return Kohana::find_file('guide', $page, 'md');
+        return \Kohana\Kohana::find_file('guide', $page, 'md');
     }
 
     public function section($page): string
@@ -351,7 +351,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
     // Get the list of modules from the config, and reverses it, so it displays in the order the modules are added, but move Kohana to the top.
     protected function _modules()
     {
-        $modules = array_reverse(Kohana::$config->load('userguide.modules'));
+        $modules = array_reverse(\Kohana\Kohana::$config->load('userguide.modules'));
 
         if (isset($modules['kohana'])) {
             $kohana = $modules['kohana'];
@@ -361,7 +361,7 @@ abstract class Kohana_Controller_Userguide extends Controller_Template
 
         // Remove modules that have been disabled via config
         foreach ($modules as $key => $value) {
-            if (!Kohana::$config->load('userguide.modules.' . $key . '.enabled')) {
+            if (!\Kohana\Kohana::$config->load('userguide.modules.' . $key . '.enabled')) {
                 unset($modules[$key]);
             }
         }

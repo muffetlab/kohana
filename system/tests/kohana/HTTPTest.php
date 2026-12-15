@@ -25,11 +25,11 @@ class Kohana_HTTPTest extends Unittest_TestCase
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
-        Kohana::$config->load('url')->set('trusted_hosts', [
+        \Kohana\Kohana::$config->load('url')->set('trusted_hosts', [
             'www\.example\.com'
         ]);
-        $this->_initial_request = Request::$initial;
-        Request::$initial = new Request('/');
+        $this->_initial_request = \Kohana\Request::$initial;
+        \Kohana\Request::$initial = new \Kohana\Request('/');
     }
 
     /**
@@ -39,7 +39,7 @@ class Kohana_HTTPTest extends Unittest_TestCase
     public function tearDown()
     // @codingStandardsIgnoreEnd
     {
-        Request::$initial = $this->_initial_request;
+        \Kohana\Request::$initial = $this->_initial_request;
         parent::tearDown();
     }
 
@@ -50,8 +50,8 @@ class Kohana_HTTPTest extends Unittest_TestCase
      */
     // @codingStandardsIgnoreStart
     protected $environmentDefault = [
-        'Kohana::$base_url' => '/kohana/',
-        'Kohana::$index_file' => 'index.php',
+        'Kohana\Kohana::$base_url' => '/kohana/',
+        'Kohana\Kohana::$index_file' => 'index.php',
         'HTTP_HOST' => 'www.example.com',
     ];
 
@@ -67,19 +67,19 @@ class Kohana_HTTPTest extends Unittest_TestCase
             [
                 'http://www.example.org/',
                 301,
-                'HTTP_Exception_301',
+                'Kohana\HTTP\Exception\Status301',
                 'http://www.example.org/'
             ],
             [
                 '/page_one',
                 302,
-                'HTTP_Exception_302',
+                'Kohana\HTTP\Exception\Status302',
                 'http://www.example.com/kohana/index.php/page_one'
             ],
             [
                 'page_two',
                 303,
-                'HTTP_Exception_303',
+                'Kohana\HTTP\Exception\Status303',
                 'http://www.example.com/kohana/index.php/page_two'
             ],
         ];
@@ -99,8 +99,8 @@ class Kohana_HTTPTest extends Unittest_TestCase
     public function test_redirect(string $location, int $code, string $expected_exception, string $expected_location)
     {
         try {
-            HTTP::redirect($location, $code);
-        } catch (HTTP_Exception_Redirect $e) {
+            \Kohana\HTTP::redirect($location, $code);
+        } catch (\Kohana\HTTP\Exception\Redirect $e) {
             $response = $e->get_response();
 
             $this->assertInstanceOf($expected_exception, $e);
@@ -166,7 +166,7 @@ class Kohana_HTTPTest extends Unittest_TestCase
         $tmp_server = $_SERVER;
 
         $_SERVER = array_replace_recursive($_SERVER, $server_globals);
-        $headers = HTTP::request_headers();
+        $headers = \Kohana\HTTP::request_headers();
 
         $actual_headers = array_intersect_key($headers->getArrayCopy(), $expected_headers);
 

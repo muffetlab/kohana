@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Contains the most low-level helpers methods in Kohana:
  *
@@ -14,7 +16,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Core
+class Core
 {
     /** @var string Release version */
     const VERSION = '3.5.1';
@@ -44,6 +46,11 @@ class Kohana_Core
      * @var  string  Current environment name
      */
     public static $environment = Kohana::DEVELOPMENT;
+
+    /**
+     * @var \Composer\Autoload\ClassLoader|null Composer class loader instance
+     */
+    public static $loader;
 
     /**
      * @var bool True if Kohana is running on windows
@@ -219,14 +226,14 @@ class Kohana_Core
 
         if (Kohana::$errors === true) {
             // Enable Kohana exception handling, adds stack traces and error source.
-            set_exception_handler(['Kohana_Exception', 'handler']);
+            set_exception_handler([\Kohana\Exception::class, 'handler']);
 
             // Enable Kohana error handling, converts all PHP errors to exceptions.
-            set_error_handler(['Kohana', 'error_handler']);
+            set_error_handler([\Kohana\Kohana::class, 'error_handler']);
         }
 
         // Enable the Kohana shutdown handler, which catches E_FATAL errors.
-        register_shutdown_function(['Kohana', 'shutdown_handler']);
+        register_shutdown_function([\Kohana\Kohana::class, 'shutdown_handler']);
 
         if (ini_get('register_globals')) {
             // Reverse the effects of register_globals
@@ -251,8 +258,8 @@ class Kohana_Core
 
                     // Set permissions (must be manually set to fix umask issues)
                     chmod($settings['cache_dir'], 0755);
-                } catch (Exception $e) {
-                    throw new Kohana_Exception('Could not create cache directory :dir', [':dir' => Debug::path($settings['cache_dir'])]);
+                } catch (\Exception $e) {
+                    throw new Exception('Could not create cache directory :dir', [':dir' => Debug::path($settings['cache_dir'])]);
                 }
             }
 
@@ -264,7 +271,7 @@ class Kohana_Core
         }
 
         if (!is_writable(Kohana::$cache_dir)) {
-            throw new Kohana_Exception('Directory :dir must be writable', [':dir' => Debug::path(Kohana::$cache_dir)]);
+            throw new Exception('Directory :dir must be writable', [':dir' => Debug::path(Kohana::$cache_dir)]);
         }
 
         if (isset($settings['cache_life'])) {
@@ -335,7 +342,7 @@ class Kohana_Core
     {
         if (Kohana::$_init) {
             // Removed the autoloader
-            spl_autoload_unregister(['Kohana', 'auto_load']);
+            spl_autoload_unregister([\Kohana\Kohana::class, 'auto_load']);
 
             if (Kohana::$errors) {
                 // Go back to the previous error handler
@@ -488,33 +495,6 @@ class Kohana_Core
     }
 
     /**
-     * Provides autoloading support of classes that follow Kohana's old class
-     * naming conventions.
-     *
-     * This is included for compatibility purposes with older modules.
-     *
-     * @param string $class Class name
-     * @param string $directory Directory to load from
-     * @return  bool
-     */
-    public static function auto_load_lowercase(string $class, string $directory = 'classes'): bool
-    {
-        // Transform the class name into a path
-        $file = str_replace('_', DIRECTORY_SEPARATOR, strtolower($class));
-
-        if ($path = Kohana::find_file($directory, $file)) {
-            // Load the class file
-            require $path;
-
-            // Class has been found
-            return true;
-        }
-
-        // Class is not in the filesystem
-        return false;
-    }
-
-    /**
      * Changes the currently enabled modules. Module paths may be relative
      * or absolute, but must point to a directory:
      *
@@ -540,7 +520,7 @@ class Kohana_Core
                 $paths[] = $modules[$name] = realpath($path) . DIRECTORY_SEPARATOR;
             } else {
                 // This module is invalid, remove it
-                throw new Kohana_Exception('Attempted to load an invalid or missing module \':module\' at \':path\'', [
+                throw new Exception('Attempted to load an invalid or missing module \':module\' at \':path\'', [
                         ':module' => $name,
                         ':path' => Debug::path($path),
                 ]);
@@ -627,7 +607,7 @@ class Kohana_Core
             return Kohana::$_files[$path . ($array ? '_array' : '_path')];
         }
 
-        if (Kohana::$profiling === true && class_exists('Profiler', false)) {
+        if (Kohana::$profiling === true && class_exists(\Kohana\Profiler::class, false)) {
             // Start a new benchmark
             $benchmark = Profiler::start('Kohana', __FUNCTION__);
         }
@@ -706,7 +686,7 @@ class Kohana_Core
         foreach ($paths as $path) {
             if (is_dir($path . $directory)) {
                 // Create a new directory iterator
-                $dir = new DirectoryIterator($path . $directory);
+                $dir = new \DirectoryIterator($path . $directory);
 
                 foreach ($dir as $file) {
                     // Get the file name
@@ -800,14 +780,14 @@ class Kohana_Core
                     // Return the cache
                     try {
                         return unserialize(file_get_contents($dir . $file));
-                    } catch (Exception $e) {
+                    } catch (\Exception $e) {
                         // Cache is corrupt, let return happen normally.
                     }
                 } else {
                     try {
                         // Cache has expired
                         unlink($dir . $file);
-                    } catch (Exception $e) {
+                    } catch (\Exception $e) {
                         // Cache has mostly likely already been deleted,
                         // let return happen normally.
                     }
@@ -832,7 +812,7 @@ class Kohana_Core
         try {
             // Write the cache
             return (bool) file_put_contents($dir . $file, $data, LOCK_EX);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // Failed to write cache
             return false;
         }
@@ -891,7 +871,7 @@ class Kohana_Core
         if (error_reporting() & $code) {
             // This error is not suppressed by current error reporting settings
             // Convert the error into an ErrorException
-            throw new ErrorException($error, $code, 0, $file, $line);
+            throw new \ErrorException($error, $code, 0, $file, $line);
         }
 
         // Do not execute the PHP error handler
@@ -917,9 +897,9 @@ class Kohana_Core
                 // Write the file path cache
                 Kohana::cache('Kohana::find_file()', Kohana::$_files);
             }
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // Pass the exception to the handler
-            Kohana_Exception::handler($e);
+            Exception::handler($e);
         }
 
         if (Kohana::$errors && ($error = error_get_last()) && in_array($error['type'], Kohana::$shutdown_errors)) {
@@ -927,7 +907,7 @@ class Kohana_Core
             ob_get_level() and ob_clean();
 
             // Fake an exception for nice debugging
-            Kohana_Exception::handler(new ErrorException($error['message'], $error['type'], 0, $error['file'], $error['line']));
+            Exception::handler(new \ErrorException($error['message'], $error['type'], 0, $error['file'], $error['line']));
 
             // Shutdown now to avoid a "death loop"
             exit(1);

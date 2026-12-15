@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Acts as an object wrapper for HTML pages with embedded PHP, called "views".
  * Variables can be assigned with the view object and referenced locally within
@@ -11,7 +13,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_View
+class View
 {
     // Array of global variables
     protected static $_global_data = [];
@@ -60,7 +62,7 @@ class Kohana_View
         try {
             // Load the view within the current scope
             include $kohana_view_filename;
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // Delete the output buffer
             ob_end_clean();
 
@@ -92,7 +94,7 @@ class Kohana_View
      */
     public static function set_global($key, $value = null)
     {
-        if (is_array($key) || $key instanceof Traversable) {
+        if (is_array($key) || $key instanceof \Traversable) {
             foreach ($key as $name => $value) {
                 View::$_global_data[$name] = $value;
             }
@@ -163,7 +165,7 @@ class Kohana_View
         } elseif (array_key_exists($key, View::$_global_data)) {
             return View::$_global_data[$key];
         } else {
-            throw new Kohana_Exception('View variable is not set: :var', [':var' => $key]);
+            throw new Exception('View variable is not set: :var', [':var' => $key]);
         }
     }
 
@@ -219,14 +221,14 @@ class Kohana_View
     {
         try {
             return $this->render();
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             /**
              * Display the exception message.
              *
              * We use this method here because it's impossible to throw an
              * exception from __toString().
              */
-            $error_response = Kohana_Exception::_handler($e);
+            $error_response = Exception::_handler($e);
 
             return $error_response->body();
         }
@@ -241,10 +243,10 @@ class Kohana_View
      * @return  Kohana_View
      * @throws  View_Exception
      */
-    public function set_filename(string $file): Kohana_View
+    public function set_filename(string $file): View
     {
         if (!$path = Kohana::find_file('views', $file)) {
-            throw new View_Exception('The requested view :file could not be found', [':file' => $file]);
+            throw new View\Exception('The requested view :file could not be found', [':file' => $file]);
         }
 
         // Store the file path locally
@@ -272,9 +274,9 @@ class Kohana_View
      * @param   mixed                     $value  value
      * @return  $this
      */
-    public function set($key, $value = null): Kohana_View
+    public function set($key, $value = null): View
     {
-        if (is_array($key) || $key instanceof Traversable) {
+        if (is_array($key) || $key instanceof \Traversable) {
             foreach ($key as $name => $value) {
                 $this->_data[$name] = $value;
             }
@@ -298,7 +300,7 @@ class Kohana_View
      * @param   mixed   $value  referenced variable
      * @return  $this
      */
-    public function bind(string $key, &$value): Kohana_View
+    public function bind(string $key, &$value): View
     {
         $this->_data[$key] = &$value;
 
@@ -326,7 +328,7 @@ class Kohana_View
         }
 
         if (empty($this->_file)) {
-            throw new View_Exception('You must set the file to use within your view before rendering');
+            throw new View\Exception('You must set the file to use within your view before rendering');
         }
 
         // Combine local and global data and capture the output

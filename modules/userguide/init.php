@@ -1,7 +1,7 @@
 <?php
 
 // Static file serving (CSS, JS, images)
-Route::set('docs/media', 'guide-media(/<file>)', ['file' => '.+'])
+\Kohana\Route::set('docs/media', 'guide-media(/<file>)', ['file' => '.+'])
     ->defaults([
         'controller' => 'Userguide',
         'action' => 'media',
@@ -9,8 +9,8 @@ Route::set('docs/media', 'guide-media(/<file>)', ['file' => '.+'])
     ]);
 
 // API Browser, if enabled
-if (Kohana::$config->load('userguide.api_browser') === true) {
-    Route::set('docs/api', 'guide-api(/<class>)', ['class' => '[a-zA-Z0-9_]+'])
+if (\Kohana\Kohana::$config->load('userguide.api_browser') === true) {
+    \Kohana\Route::set('docs/api', 'guide-api(/<class>)', ['class' => '[a-zA-Z0-9_]+'])
         ->defaults([
             'controller' => 'Userguide',
             'action' => 'api',
@@ -19,7 +19,7 @@ if (Kohana::$config->load('userguide.api_browser') === true) {
 }
 
 // User guide pages, in modules
-Route::set('docs/guide', 'guide(/<module>(/<page>))', ['page' => '.+'])
+\Kohana\Route::set('docs/guide', 'guide(/<module>(/<page>))', ['page' => '.+'])
     ->defaults([
         'controller' => 'Userguide',
         'action' => 'docs',

@@ -21,7 +21,7 @@ class Bench_AutoLinkEmails extends Codebench
     {
         if (preg_match_all('~\b(?<!href="mailto:|">|58;)(?!\.)[-+_a-z0-9.]++(?<!\.)@(?![-.])[-a-z0-9.]+(?<!\.)\.[a-z]{2,6}\b~i', $subject, $matches)) {
             foreach ($matches[0] as $match) {
-                $subject = preg_replace('!\b' . preg_quote($match) . '\b!', HTML::mailto($match), $subject);
+                $subject = preg_replace('!\b' . preg_quote($match) . '\b!', \Kohana\HTML::mailto($match), $subject);
             }
         }
 
@@ -38,7 +38,7 @@ class Bench_AutoLinkEmails extends Codebench
 
     protected function _callback_external($matches): string
     {
-        return HTML::mailto($matches[0]);
+        return \Kohana\HTML::mailto($matches[0]);
     }
 
     // This one clearly is the ugliest, the slowest and consumes a lot of memory!
@@ -47,7 +47,7 @@ class Bench_AutoLinkEmails extends Codebench
         return preg_replace_callback(
             '~\b(?<!href="mailto:|">|58;)(?!\.)[-+_a-z0-9.]++(?<!\.)@(?![-.])[-a-z0-9.]+(?<!\.)\.[a-z]{2,6}\b~i',
             function ($matches) {
-                return HTML::mailto($matches[0]);
+                return \Kohana\HTML::mailto($matches[0]);
             }, // Yuck!
             $subject
         );

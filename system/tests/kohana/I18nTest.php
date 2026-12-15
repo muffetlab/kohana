@@ -22,7 +22,7 @@ class Kohana_I18nTest extends Unittest_TestCase
      */
     // @codingStandardsIgnoreStart
     protected $environmentDefault = [
-        'I18n::$lang' => 'en-us',
+        'Kohana\I18n::$lang' => 'en-us',
     ];
 
     // @codingStandardsIgnoreEnd
@@ -50,8 +50,8 @@ class Kohana_I18nTest extends Unittest_TestCase
      */
     public function test_lang(?string $input, string $expected)
     {
-        $this->assertSame($expected, I18n::lang($input));
-        $this->assertSame($expected, I18n::lang());
+        $this->assertSame($expected, \Kohana\I18n::lang($input));
+        $this->assertSame($expected, \Kohana\I18n::lang());
     }
 
     /**
@@ -80,12 +80,12 @@ class Kohana_I18nTest extends Unittest_TestCase
      */
     public function test_get(string $lang, string $input, string $expected)
     {
-        I18n::lang($lang);
-        $this->assertSame($expected, I18n::get($input));
+        \Kohana\I18n::lang($lang);
+        $this->assertSame($expected, \Kohana\I18n::get($input));
 
         // Test immediate translation, issue #3085
-        I18n::lang('en-us');
-        $this->assertSame($expected, I18n::get($input, $lang));
+        \Kohana\I18n::lang('en-us');
+        $this->assertSame($expected, \Kohana\I18n::get($input, $lang));
     }
 
 }

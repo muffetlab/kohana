@@ -9,7 +9,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Database_Result implements Countable, Iterator, SeekableIterator, ArrayAccess
+abstract class Kohana_Database_Result implements \Countable, \Iterator, \SeekableIterator, \ArrayAccess
 {
     // Executed SQL for this result
     protected $_query;
@@ -223,7 +223,7 @@ abstract class Kohana_Database_Result implements Countable, Iterator, SeekableIt
      */
     final public function offsetSet($offset, $value)
     {
-        throw new Kohana_Exception('Database results are read-only');
+        throw new \Kohana\Exception('Database results are read-only');
     }
 
     /**
@@ -237,7 +237,7 @@ abstract class Kohana_Database_Result implements Countable, Iterator, SeekableIt
      */
     final public function offsetUnset($offset)
     {
-        throw new Kohana_Exception('Database results are read-only');
+        throw new \Kohana\Exception('Database results are read-only');
     }
 
     /**

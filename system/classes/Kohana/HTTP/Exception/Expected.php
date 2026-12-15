@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\HTTP\Exception;
+
 /**
  * "Expected" HTTP exception class. Used for all [HTTP_Exception]'s where a standard
  * Kohana error page should never be shown.
@@ -12,7 +14,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_HTTP_Exception_Expected extends HTTP_Exception
+abstract class Expected extends \Kohana\HTTP\Exception
 {
     /**
      * @var  Response   Response Object
@@ -31,12 +33,12 @@ abstract class Kohana_HTTP_Exception_Expected extends HTTP_Exception
      * @param Exception|null $previous
      * @throws Kohana_Exception
      */
-    public function __construct(string $message = '', array $variables = null, Exception $previous = null)
+    public function __construct(string $message = '', array $variables = null, \Exception $previous = null)
     {
         parent::__construct($message, $variables, $previous);
 
         // Prepare our response object and set the correct status code.
-        $this->_response = Response::factory()
+        $this->_response = \Kohana\Response::factory()
             ->status($this->_code);
     }
 
@@ -52,7 +54,7 @@ abstract class Kohana_HTTP_Exception_Expected extends HTTP_Exception
     {
         $result = $this->_response->headers($key, $value);
 
-        if (!$result instanceof Response)
+        if (!$result instanceof \Kohana\Response)
             return $result;
 
         return $this;
@@ -74,7 +76,7 @@ abstract class Kohana_HTTP_Exception_Expected extends HTTP_Exception
      * @return Response
      * @uses   Kohana_Exception::response()
      */
-    public function get_response(): Response
+    public function get_response(): \Kohana\Response
     {
         $this->check();
 
