@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database\Query;
+
 /**
  * Database query builder. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Database_Query_Builder extends Database_Query
+abstract class Builder extends \Kohana\Database\Query
 {
     /**
      * Compiles an array of JOIN statements into an SQL partial.
@@ -18,7 +20,7 @@ abstract class Kohana_Database_Query_Builder extends Database_Query
      * @param array $joins join statements
      * @return  string
      */
-    protected function _compile_join(Database $db, array $joins): string
+    protected function _compile_join(\Kohana\Database $db, array $joins): string
     {
         $statements = [];
 
@@ -39,7 +41,7 @@ abstract class Kohana_Database_Query_Builder extends Database_Query
      * @return  string
      * @throws Kohana_Exception
      */
-    protected function _compile_conditions(Database $db, array $conditions): string
+    protected function _compile_conditions(\Kohana\Database $db, array $conditions): string
     {
         $last_condition = null;
 
@@ -128,7 +130,7 @@ abstract class Kohana_Database_Query_Builder extends Database_Query
      * @return  string
      * @throws Kohana_Exception
      */
-    protected function _compile_set(Database $db, array $values): string
+    protected function _compile_set(\Kohana\Database $db, array $values): string
     {
         $set = [];
         foreach ($values as $group) {
@@ -157,7 +159,7 @@ abstract class Kohana_Database_Query_Builder extends Database_Query
      * @return  string
      * @throws Kohana_Exception
      */
-    protected function _compile_group_by(Database $db, array $columns): string
+    protected function _compile_group_by(\Kohana\Database $db, array $columns): string
     {
         $group = [];
 
@@ -185,7 +187,7 @@ abstract class Kohana_Database_Query_Builder extends Database_Query
      * @throws Database_Exception
      * @throws Kohana_Exception
      */
-    protected function _compile_order_by(Database $db, array $columns): string
+    protected function _compile_order_by(\Kohana\Database $db, array $columns): string
     {
         $sort = [];
         foreach ($columns as $group) {
@@ -204,7 +206,7 @@ abstract class Kohana_Database_Query_Builder extends Database_Query
                 $direction = strtoupper($direction);
 
                 if (!in_array($direction, ['ASC', 'DESC'])) {
-                    throw new Database_Exception('Order direction must be "ASC" or "DESC".');
+                    throw new \Kohana\Database\Exception('Order direction must be "ASC" or "DESC".');
                 }
 
                 $direction = ' ' . $direction;

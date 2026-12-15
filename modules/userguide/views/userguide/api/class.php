@@ -16,13 +16,6 @@
     </p>
 <?php endif; ?>
 
-<?php if ($child = $doc->is_transparent($doc->class->name)): ?>
-    <p class="note">
-        This class is a transparent base class for <?php echo \Kohana\HTML::anchor($route->uri(['class' => $child]), $child) ?> and
-        should not be accessed directly.
-    </p>
-<?php endif; ?>
-
 <?php echo $doc->description() ?>
 
 <?php if ($doc->tags): ?>
@@ -40,7 +33,7 @@
     <?php if ($path = $doc->class->getFilename()): ?>
         Class declared in <samp><?php echo \Kohana\Debug::path($path) ?></samp> on line <?php echo $doc->class->getStartLine() ?>.
 <?php else: ?>
-    Class is not declared in a file, it is probably an internal <?php echo html::anchor('https://www.php.net/manual/en/class.' . strtolower($doc->class->name) . '.php', 'PHP class') ?>.
+    Class is not declared in a file, it is probably an internal <?php echo \Kohana\HTML::anchor('https://www.php.net/manual/en/class.' . strtolower($doc->class->name) . '.php', 'PHP class') ?>.
 <?php endif ?>
 </p>
 

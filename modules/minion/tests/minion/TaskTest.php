@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Test case for Minion_Util
+ * Test case for Minion Task
  *
  * @package    Kohana/Minion
  * @group      kohana
@@ -11,7 +11,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Minion_TaskTest extends Kohana_Unittest_TestCase
+class Minion_TaskTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides test data for test_convert_task_to_class_name()
@@ -21,8 +21,8 @@ class Minion_TaskTest extends Kohana_Unittest_TestCase
     public function provider_convert_task_to_class_name(): array
     {
         return [
-            ['Task_Db_Migrate', 'db:migrate'],
-            ['Task_Db_Status', 'db:status'],
+            ['Db\Migrate', 'db:migrate'],
+            ['Db\Status', 'db:status'],
             ['', ''],
         ];
     }
@@ -31,14 +31,14 @@ class Minion_TaskTest extends Kohana_Unittest_TestCase
      * Tests that a task can be converted to a class name
      *
      * @test
-     * @covers Minion_Task::convert_task_to_class_name
+     * @covers \Kohana\Minion\Task::convert_task_to_class_name
      * @dataProvider provider_convert_task_to_class_name
      * @param string $expected Expected class name
      * @param string $task_name Input task name
      */
     public function test_convert_task_to_class_name(string $expected, string $task_name)
     {
-        $this->assertSame($expected, Minion_Task::convert_task_to_class_name($task_name));
+        $this->assertSame($expected, \Kohana\Minion\Task::convert_task_to_class_name($task_name));
     }
 
     /**
@@ -49,7 +49,9 @@ class Minion_TaskTest extends Kohana_Unittest_TestCase
     public function provider_convert_class_to_task(): array
     {
         return [
-            ['db:migrate', 'Task_Db_Migrate'],
+            ['db:migrate', 'Kohana\Task\Db\Migrate'],
+            ['db:migrate', 'App\Task\Db\Migrate'],
+            ['help', 'Kohana\Task\Help'],
         ];
     }
 
@@ -57,14 +59,14 @@ class Minion_TaskTest extends Kohana_Unittest_TestCase
      * Tests that the task name can be found from a class name / object
      *
      * @test
-     * @covers Minion_Task::convert_class_to_task
+     * @covers \Kohana\Minion\Task::convert_class_to_task
      * @dataProvider provider_convert_class_to_task
      * @param string $expected Expected task name
      * @param mixed $class Input class
      */
     public function test_convert_class_to_task(string $expected, $class)
     {
-        $this->assertSame($expected, Minion_Task::convert_class_to_task($class));
+        $this->assertSame($expected, \Kohana\Minion\Task::convert_class_to_task($class));
     }
 
 }

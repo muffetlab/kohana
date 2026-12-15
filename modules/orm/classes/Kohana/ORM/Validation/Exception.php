@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\ORM\Validation;
+
 /**
  * ORM Validation exceptions.
  *
@@ -8,7 +10,7 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ORM_Validation_Exception extends \Kohana\Exception
+class Exception extends \Kohana\Exception
 {
     /**
      * Array of validation objects
@@ -60,7 +62,7 @@ class Kohana_ORM_Validation_Exception extends \Kohana\Exception
      * @param  mixed      $has_many The array key to use if this exception can be merged multiple times
      * @return Kohana_ORM_Validation_Exception
      */
-    public function add_object(string $alias, \Kohana\Validation $object, $has_many = false): Kohana_ORM_Validation_Exception
+    public function add_object(string $alias, \Kohana\Validation $object, $has_many = false): Exception
     {
         // We will need this when generating errors
         $this->_objects[$alias]['_has_many'] = $has_many !== false;
@@ -86,7 +88,7 @@ class Kohana_ORM_Validation_Exception extends \Kohana\Exception
      * @param  mixed                    $has_many The array key to use if this exception can be merged multiple times
      * @return Kohana_ORM_Validation_Exception
      */
-    public function merge(ORM_Validation_Exception $object, $has_many = false): Kohana_ORM_Validation_Exception
+    public function merge(\Exception $object, $has_many = false): Exception
     {
         $alias = $object->alias();
 

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Cache;
+
 /**
  * [Kohana Cache](api/Kohana_Cache) Memcache driver,
  *
@@ -85,7 +87,7 @@
  * @license    https://kohana.top/license
  * @deprecated 3.4.0
  */
-class Kohana_Cache_Memcache extends Cache implements Cache_Arithmetic
+class Memcache extends \Kohana\Cache implements Arithmetic
 {
     // Memcache has a maximum cache lifetime of 30 days
     const CACHE_CEILING = 2592000;
@@ -121,7 +123,7 @@ class Kohana_Cache_Memcache extends Cache implements Cache_Arithmetic
     {
         // Check for the memcache extension
         if (!extension_loaded('memcache')) {
-            throw new Cache_Exception('Memcache PHP extension not loaded');
+            throw new Exception('Memcache PHP extension not loaded');
         }
 
         parent::__construct($config);
@@ -134,7 +136,7 @@ class Kohana_Cache_Memcache extends Cache implements Cache_Arithmetic
 
         if (!$servers) {
             // Throw an exception if no server found
-            throw new Cache_Exception('No Memcache servers defined in configuration');
+            throw new Exception('No Memcache servers defined in configuration');
         }
 
         // Setup default server configuration
@@ -156,7 +158,7 @@ class Kohana_Cache_Memcache extends Cache implements Cache_Arithmetic
             $server += $this->_default_config;
 
             if (!$this->_memcache->addServer($server['host'], $server['port'], $server['persistent'], $server['weight'], $server['timeout'], $server['retry_interval'], $server['status'], $server['failure_callback'])) {
-                throw new Cache_Exception('Memcache could not connect to host \':host\' using port \':port\'', [':host' => $server['host'], ':port' => $server['port']]);
+                throw new Exception('Memcache could not connect to host \':host\' using port \':port\'', [':host' => $server['host'], ':port' => $server['port']]);
             }
         }
 
@@ -211,9 +213,9 @@ class Kohana_Cache_Memcache extends Cache implements Cache_Arithmetic
     public function set(string $id, $data, int $lifetime = 3600): bool
     {
         // If the lifetime is greater than the ceiling
-        if ($lifetime > Cache_Memcache::CACHE_CEILING) {
+        if ($lifetime > Memcache::CACHE_CEILING) {
             // Set the lifetime to maximum cache time
-            $lifetime = Cache_Memcache::CACHE_CEILING + time();
+            $lifetime = Memcache::CACHE_CEILING + time();
         }
         // Else if the lifetime is greater than zero
         elseif ($lifetime > 0) {

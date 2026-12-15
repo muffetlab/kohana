@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Kohana Cache provides a common interface to a variety of caching engines. Tags are
  * supported where available natively to the cache system. Kohana Cache supports multiple
@@ -80,9 +82,21 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Cache
+abstract class Cache
 {
     const DEFAULT_EXPIRE = 3600;
+
+    /**
+     * @var array Driver name (lowercase) => driver class FQCN
+     */
+    protected static $drivers = [
+        'file' => Cache\File::class,
+        'apcu' => Cache\Apcu::class,
+        'memcache' => Cache\Memcache::class,
+        'memcached' => Cache\Memcached::class,
+        'sqlite' => Cache\Sqlite::class,
+        'wincache' => Cache\Wincache::class,
+    ];
 
     /**
      * @var   string     default driver to use
@@ -128,14 +142,22 @@ abstract class Kohana_Cache
         $config = \Kohana\Kohana::$config->load('cache');
 
         if (!$config->offsetExists($group)) {
-            throw new Cache_Exception('Failed to load Kohana Cache group: :group', [':group' => $group]);
+            throw new Cache\Exception('Failed to load Kohana Cache group: :group', [':group' => $group]);
         }
 
         $config = $config->get($group);
 
-        // Create a new cache type instance
-        $cache_class = 'Cache_' . ucfirst($config['driver']);
-        Cache::$instances[$group] = new $cache_class($config);
+        // Create a new cache type instance (explicit map, no ucfirst fallback)
+        $driver = strtolower($config['driver']);
+        if (!isset(Cache::$drivers[$driver])) {
+            throw new \Kohana\Exception('Unknown cache driver ":driver" for :class; registered drivers: :drivers', [
+                ':driver' => $config['driver'],
+                ':class' => Cache::class,
+                ':drivers' => implode(', ', array_keys(Cache::$drivers))
+            ]);
+        }
+        $class = Cache::$drivers[$driver];
+        Cache::$instances[$group] = new $class($config);
 
         // Return the instance
         return Cache::$instances[$group];
@@ -199,7 +221,7 @@ abstract class Kohana_Cache
      */
     final public function __clone()
     {
-        throw new Cache_Exception('Cloning of Kohana_Cache objects is forbidden');
+        throw new Cache\Exception('Cloning of Kohana_Cache objects is forbidden');
     }
 
     /**

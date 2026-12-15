@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Config\Database;
+
 /**
  * Database reader for the kohana config system
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Config_Database_Reader implements \Kohana\Config\Reader
+class Reader implements \Kohana\Config\Reader
 {
     protected $_db_instance;
     protected $_table_name = 'config';
@@ -24,7 +26,7 @@ class Kohana_Config_Database_Reader implements \Kohana\Config\Reader
         if (isset($config['instance'])) {
             $this->_db_instance = $config['instance'];
         } elseif ($this->_db_instance === null) {
-            $this->_db_instance = Database::$default;
+            $this->_db_instance = \Kohana\Database::$default;
         }
 
         if (isset($config['table_name'])) {
@@ -52,7 +54,7 @@ class Kohana_Config_Database_Reader implements \Kohana\Config\Reader
         if ($group === 'database')
             return false;
 
-        $query = DB::select('config_key', 'config_value')
+        $query = \Kohana\DB::select('config_key', 'config_value')
             ->from($this->_table_name)
             ->where('group_name', '=', $group)
             ->execute($this->_db_instance);

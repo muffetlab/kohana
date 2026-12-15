@@ -49,7 +49,7 @@ class Kohana_CacheArithmeticMemcachedTest extends Kohana_CacheArithmeticMethodsT
             \Kohana\Kohana::$config->load('cache.memcached');
         }
 
-        $this->cache(Cache::instance('memcached'));
+        $this->cache(\Kohana\Cache::instance('memcached'));
     }
 
 }

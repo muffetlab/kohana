@@ -47,7 +47,7 @@ class Kohana_Cache_FileTest extends Kohana_CacheBasicMethodsTest
             );
         }
 
-        $this->cache(Cache::instance('file'));
+        $this->cache(\Kohana\Cache::instance('file'));
     }
 
     /**

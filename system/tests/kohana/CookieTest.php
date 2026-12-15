@@ -15,7 +15,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_CookieTest extends Unittest_TestCase
+class Kohana_CookieTest extends \Kohana\Unittest\TestCase
 {
     const UNIX_TIMESTAMP = 1411040141;
     const COOKIE_EXPIRATION = 60;

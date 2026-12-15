@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database\Query\Builder;
+
 /**
  * Database query builder for INSERT statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
+class Insert extends \Kohana\Database\Query\Builder
 {
     // INSERT INTO ...
     protected $_table;
@@ -38,7 +40,7 @@ class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
         }
 
         // Start the query with no SQL
-        parent::__construct(Database::INSERT, '');
+        parent::__construct(\Kohana\Database::INSERT, '');
     }
 
     /**
@@ -48,7 +50,7 @@ class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
      * @return  $this
      * @throws Kohana_Exception
      */
-    public function table(string $table): Kohana_Database_Query_Builder_Insert
+    public function table(string $table): Insert
     {
         if (!is_string($table))
             throw new \Kohana\Exception('INSERT INTO syntax does not allow table aliasing');
@@ -64,7 +66,7 @@ class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
      * @param   array  $columns  column names
      * @return  $this
      */
-    public function columns(array $columns): Kohana_Database_Query_Builder_Insert
+    public function columns(array $columns): Insert
     {
         $this->_columns = $columns;
 
@@ -78,7 +80,7 @@ class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
      * @return  $this
      * @throws Kohana_Exception
      */
-    public function values(array ...$values): Kohana_Database_Query_Builder_Insert
+    public function values(array ...$values): Insert
     {
         if (!is_array($this->_values)) {
             throw new \Kohana\Exception('INSERT INTO ... SELECT statements cannot be combined with INSERT INTO ... VALUES');
@@ -98,9 +100,9 @@ class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
      * @return  $this
      * @throws Kohana_Exception
      */
-    public function select(Database_Query $query): Kohana_Database_Query_Builder_Insert
+    public function select(\Kohana\Database\Query $query): Insert
     {
-        if ($query->type() !== Database::SELECT) {
+        if ($query->type() !== \Kohana\Database::SELECT) {
             throw new \Kohana\Exception('Only SELECT queries can be combined with INSERT queries');
         }
 
@@ -120,7 +122,7 @@ class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = Database::instance($db);
+            $db = \Kohana\Database::instance($db);
         }
 
         // Start an insertion query
@@ -158,7 +160,7 @@ class Kohana_Database_Query_Builder_Insert extends Database_Query_Builder
      * @return $this
      * @deprecated 3.5.0
      */
-    public function reset(): Kohana_Database_Query_Builder_Insert
+    public function reset(): Insert
     {
         $this->_table = null;
 

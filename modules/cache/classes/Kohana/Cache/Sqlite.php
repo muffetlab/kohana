@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Cache;
+
 /**
  * Kohana Cache Sqlite Driver
  *
@@ -11,7 +13,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageCollect
+class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
 {
     /**
      * Database resource
@@ -34,7 +36,7 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
         $database = \Kohana\Arr::get($this->_config, 'database');
 
         if ($database === null) {
-            throw new Cache_Exception('Database path not available in Kohana Cache configuration');
+            throw new Exception('Database path not available in Kohana Cache configuration');
         }
 
         // Load new Sqlite DB
@@ -48,14 +50,14 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
             $database_schema = \Kohana\Arr::get($this->_config, 'schema');
 
             if ($database_schema === null) {
-                throw new Cache_Exception('Database schema not found in Kohana Cache configuration');
+                throw new Exception('Database schema not found in Kohana Cache configuration');
             }
 
             try {
                 // Create the caches table
                 $this->_db->query(\Kohana\Arr::get($this->_config, 'schema'));
             } catch (\PDOException $e) {
-                throw new Cache_Exception('Failed to create new SQLite caches table with the following error : :error', [':error' => $e->getMessage()]);
+                throw new Exception('Failed to create new SQLite caches table with the following error : :error', [':error' => $e->getMessage()]);
             }
         }
     }
@@ -77,7 +79,7 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
         try {
             $statement->execute([':id' => $this->_sanitize_id($id)]);
         } catch (\PDOException $e) {
-            throw new Cache_Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
+            throw new Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
         }
 
         if (!$result = $statement->fetch(\PDO::FETCH_OBJ)) {
@@ -136,7 +138,7 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
         try {
             $statement->execute([':id' => $this->_sanitize_id($id)]);
         } catch (\PDOException $e) {
-            throw new Cache_Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
+            throw new Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
         }
 
         return (bool) $statement->rowCount();
@@ -157,7 +159,7 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
         try {
             $statement->execute();
         } catch (\PDOException $e) {
-            throw new Cache_Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
+            throw new Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
         }
 
         return (bool) $statement->rowCount();
@@ -183,7 +185,7 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
 
         // Setup lifetime
         if ($lifetime === null) {
-            $lifetime = 0 === \Kohana\Arr::get($this->_config, 'default_expire') ? 0 : \Kohana\Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE) + time();
+            $lifetime = 0 === \Kohana\Arr::get($this->_config, 'default_expire') ? 0 : \Kohana\Arr::get($this->_config, 'default_expire', \Kohana\Cache::DEFAULT_EXPIRE) + time();
         } else {
             $lifetime = 0 === $lifetime ? 0 : $lifetime + time();
         }
@@ -196,7 +198,7 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
         try {
             $statement->execute([':id' => $this->_sanitize_id($id), ':cache' => $data, ':expiration' => $lifetime, ':tags' => $tags]);
         } catch (\PDOException $e) {
-            throw new Cache_Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
+            throw new Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
         }
 
         return (bool) $statement->rowCount();
@@ -218,7 +220,7 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
         try {
             $statement->execute([':tag' => "%<$tag>%"]);
         } catch (\PDOException $e) {
-            throw new Cache_Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
+            throw new Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
         }
 
         return (bool) $statement->rowCount();
@@ -242,7 +244,7 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
                 return [];
             }
         } catch (\PDOException $e) {
-            throw new Cache_Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
+            throw new Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
         }
 
         $result = [];
@@ -275,7 +277,7 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
         try {
             $statement->execute([':expiration' => time()]);
         } catch (\PDOException $e) {
-            throw new Cache_Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
+            throw new Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
         }
     }
 
@@ -292,7 +294,7 @@ class Kohana_Cache_Sqlite extends Cache implements Cache_Tagging, Cache_GarbageC
         try {
             $statement->execute([':id' => $this->_sanitize_id($id)]);
         } catch (\PDOException $e) {
-            throw new Cache_Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
+            throw new Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
         }
 
         return (bool) $statement->fetchAll();

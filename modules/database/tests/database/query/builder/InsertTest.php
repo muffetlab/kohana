@@ -11,7 +11,7 @@
  * @copyright  (c) 2025 Kohana Group
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query_Builder_InsertTest extends Kohana_Unittest_Database_TestCase
+class Kohana_Database_Query_Builder_InsertTest extends \Kohana\Unittest\Database\TestCase
 {
     public function setUp()
     {
@@ -50,7 +50,7 @@ class Kohana_Database_Query_Builder_InsertTest extends Kohana_Unittest_Database_
      */
     public function test_insert_values(string $table, array $columns, array $values, string $expected)
     {
-        $query = DB::insert($table, $columns)->values($values);
+        $query = \Kohana\DB::insert($table, $columns)->values($values);
 
         $this->assertEquals($expected, $query->compile());
     }

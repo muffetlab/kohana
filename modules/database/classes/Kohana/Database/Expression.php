@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database;
+
 /**
  * Database expressions can be used to add unescaped SQL fragments to a
  * [Database_Query_Builder] object.
@@ -17,7 +19,7 @@
  * @copyright  (c) 2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Expression
+class Expression
 {
     // Unquoted parameters
     protected $_parameters;
@@ -47,7 +49,7 @@ class Kohana_Database_Expression
      * @param   mixed   $var    variable to use
      * @return  $this
      */
-    public function bind(string $param, &$var): Kohana_Database_Expression
+    public function bind(string $param, &$var): Expression
     {
         $this->_parameters[$param] = &$var;
 
@@ -61,7 +63,7 @@ class Kohana_Database_Expression
      * @param   mixed   $value  value to use
      * @return  $this
      */
-    public function param(string $param, $value): Kohana_Database_Expression
+    public function param(string $param, $value): Expression
     {
         $this->_parameters[$param] = $value;
 
@@ -74,7 +76,7 @@ class Kohana_Database_Expression
      * @param   array   $params list of parameter values
      * @return  $this
      */
-    public function parameters(array $params): Kohana_Database_Expression
+    public function parameters(array $params): Expression
     {
         $this->_parameters = $params + $this->_parameters;
 
@@ -118,7 +120,7 @@ class Kohana_Database_Expression
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = Database::instance($db);
+            $db = \Kohana\Database::instance($db);
         }
 
         $value = $this->value();

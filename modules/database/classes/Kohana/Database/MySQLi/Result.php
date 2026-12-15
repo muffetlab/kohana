@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database\MySQLi;
+
 /**
  * MySQLi database result.   See [Results](/database/results) for usage and examples.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Database_MySQLi_Result extends Database_Result
+class Result extends \Kohana\Database\Result
 {
     protected $_internal_row = 0;
 

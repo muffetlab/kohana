@@ -1,12 +1,14 @@
 <?php
 
+namespace Kohana\Unittest;
+
 /**
  * Unit testing helpers.
  *
  * @package    Kohana/UnitTest
  * @category   Base
  */
-class Kohana_Unittest_Helpers
+class Helpers
 {
     /**
      * Static variable used to work out whether we have an internet

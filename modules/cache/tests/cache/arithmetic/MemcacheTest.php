@@ -74,7 +74,7 @@ class Kohana_CacheArithmeticMemcacheTest extends Kohana_CacheArithmeticMethodsTe
 
         unset($memcache);
 
-        $this->cache(Cache::instance('memcache'));
+        $this->cache(\Kohana\Cache::instance('memcache'));
     }
 
     /**

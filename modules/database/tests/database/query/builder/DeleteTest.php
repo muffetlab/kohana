@@ -11,7 +11,7 @@
  * @copyright  (c) 2025 Kohana Group
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query_Builder_DeleteTest extends Kohana_Unittest_Database_TestCase
+class Kohana_Database_Query_Builder_DeleteTest extends \Kohana\Unittest\Database\TestCase
 {
     public function setUp()
     {
@@ -49,7 +49,7 @@ class Kohana_Database_Query_Builder_DeleteTest extends Kohana_Unittest_Database_
      */
     public function test_delete_where(string $table, array $whereConditions, string $expected)
     {
-        $query = DB::delete($table)->where(...$whereConditions);
+        $query = \Kohana\DB::delete($table)->where(...$whereConditions);
 
         $this->assertEquals($expected, $query->compile());
     }

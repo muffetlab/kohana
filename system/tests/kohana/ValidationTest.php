@@ -14,7 +14,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ValidationTest extends Unittest_TestCase
+class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Tests Validation::factory()

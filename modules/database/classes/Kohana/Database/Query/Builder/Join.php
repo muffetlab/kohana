@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database\Query\Builder;
+
 /**
  * Database query builder for JOIN statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query_Builder_Join extends Database_Query_Builder
+class Join extends \Kohana\Database\Query\Builder
 {
     // Type of JOIN
     protected $_type;
@@ -50,7 +52,7 @@ class Kohana_Database_Query_Builder_Join extends Database_Query_Builder
      * @return  $this
      * @throws Kohana_Exception
      */
-    public function on($c1, string $op, $c2): Kohana_Database_Query_Builder_Join
+    public function on($c1, string $op, $c2): Join
     {
         if (!empty($this->_using)) {
             throw new \Kohana\Exception('JOIN ... ON ... cannot be combined with JOIN ... USING ...');
@@ -68,7 +70,7 @@ class Kohana_Database_Query_Builder_Join extends Database_Query_Builder
      * @return  $this
      * @throws Kohana_Exception
      */
-    public function using(...$columns): Kohana_Database_Query_Builder_Join
+    public function using(...$columns): Join
     {
         if (!empty($this->_on)) {
             throw new \Kohana\Exception('JOIN ... ON ... cannot be combined with JOIN ... USING ...');
@@ -90,7 +92,7 @@ class Kohana_Database_Query_Builder_Join extends Database_Query_Builder
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = Database::instance($db);
+            $db = \Kohana\Database::instance($db);
         }
 
         if ($this->_type) {
@@ -131,7 +133,7 @@ class Kohana_Database_Query_Builder_Join extends Database_Query_Builder
      * @return $this
      * @deprecated 3.5.0
      */
-    public function reset(): Kohana_Database_Query_Builder_Join
+    public function reset(): Join
     {
         $this->_type = $this->_table = null;
 

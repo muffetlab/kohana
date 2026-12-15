@@ -14,7 +14,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_DebugTest extends Unittest_TestCase
+class Kohana_DebugTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides test data for test_debug()

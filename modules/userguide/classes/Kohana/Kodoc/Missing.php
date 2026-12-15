@@ -1,9 +1,10 @@
 <?php
 
+namespace Kohana\Kodoc;
+
 /**
- * Set Kodoc_Missing::create_class as an autoloading to prevent missing classes
- * from crashing the api browser.  Classes that are missing a parent will
- * extend this class, and get a warning in the API browser.
+ * Parent for classes that cannot be loaded while the API browser reflects them. Classes missing a parent will extend
+ * this class and get a warning in the API browser.
  *
  * @package    Kohana/Userguide
  * @category   Base
@@ -12,25 +13,35 @@
  * @license    https://kohana.top/license
  * @since      3.0.7
  */
-abstract class Kohana_Kodoc_Missing
+abstract class Missing
 {
     /**
-     * Creates classes when they are otherwise not found.
+     * Declares a stub for a class that cannot be found.
      *
-     *     Kodoc::create_class('ThisClassDoesNotExist');
+     *     Missing::create_class('Kohana\Uninstalled\Thing');
      *
-     * [!!] All classes created will extend [Kodoc_Missing].
+     * [!!] All classes created will extend [\Kohana\Kodoc\Missing].
      *
-     * @param string $class class name
-     * @return bool
+     * @param string $class Fully qualified class name
+     * @return bool Whether a stub was created
      * @since   3.0.7
      */
     public static function create_class(string $class): bool
     {
-        if (!class_exists($class)) {
-            // Create a new missing class
-            eval("class $class extends Kodoc_Missing {}");
+        $class = ltrim($class, '\\');
+
+        if ($class === '' || class_exists($class, false) || interface_exists($class, false)
+            || !preg_match('~^[A-Za-z_\x7f-\xff][A-Za-z0-9_\\\\\x7f-\xff]*$~', $class)) {
+            return false;
         }
+
+        $separator = strrpos($class, '\\');
+        $namespace = $separator === false ? '' : substr($class, 0, $separator);
+        $short = $separator === false ? $class : substr($class, $separator + 1);
+
+        $declaration = 'class ' . $short . ' extends \\Kohana\\Kodoc\\Missing {}';
+
+        eval($namespace === '' ? $declaration : 'namespace ' . $namespace . '; ' . $declaration);
 
         return true;
     }

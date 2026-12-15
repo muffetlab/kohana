@@ -1,5 +1,9 @@
 <?php
 
+use Kohana\Kodoc;
+use Kohana\Route;
+use Kohana\URL;
+
 /**
  * @group kohana
  * @group kohana.userguide
@@ -124,7 +128,7 @@ COMMENT
     }
 
     /**
-     * @covers          Kohana_Kodoc::parse
+     * @covers          \Kohana\Kodoc::parse
      *
      * @dataProvider    provider_parse_basic
      *
@@ -139,7 +143,7 @@ COMMENT
 
     public function provider_parse_tags(): array
     {
-        $route_api = \Kohana\Route::get('docs/api');
+        $route_api = Route::get('docs/api');
 
         return [
             [
@@ -216,7 +220,7 @@ COMMENT
                     '',
                     [
                         'see' => [
-                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'MyClass'])) . '">MyClass</a>',
+                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass'])) . '">MyClass</a>',
                         ],
                     ],
                 ],
@@ -232,7 +236,7 @@ COMMENT
                     '',
                     [
                         'see' => [
-                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
+                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
                         ],
                     ],
                 ],
@@ -248,7 +252,7 @@ COMMENT
                     '',
                     [
                         'throws' => [
-                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'Exception'])) . '">Exception</a>',
+                            '<a href="' . URL::site($route_api->uri(['class' => 'Exception'])) . '">Exception</a>',
                         ],
                     ],
                 ],
@@ -264,7 +268,23 @@ COMMENT
                     '',
                     [
                         'throws' => [
-                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'Exception'])) . '">Exception</a> During failure',
+                            '<a href="' . URL::site($route_api->uri(['class' => 'Exception'])) . '">Exception</a> During failure',
+                        ],
+                    ],
+                ],
+            ],
+            [
+                <<<'COMMENT'
+/**
+ * @throws Kohana\HTTP\Exception During failure
+ */
+COMMENT
+                ,
+                [
+                    '',
+                    [
+                        'throws' => [
+                            '<a href="' . URL::site($route_api->uri(['class' => 'Kohana\HTTP\Exception'])) . '">Kohana\HTTP\Exception</a> During failure',
                         ],
                     ],
                 ],
@@ -280,7 +300,7 @@ COMMENT
                     '',
                     [
                         'uses' => [
-                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'MyClass'])) . '">MyClass</a>',
+                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass'])) . '">MyClass</a>',
                         ],
                     ],
                 ],
@@ -296,7 +316,7 @@ COMMENT
                     '',
                     [
                         'uses' => [
-                            '<a href="' . \Kohana\URL::site($route_api->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
+                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
                         ],
                     ],
                 ],
@@ -305,8 +325,8 @@ COMMENT
     }
 
     /**
-     * @covers          Kohana_Kodoc::format_tag
-     * @covers          Kohana_Kodoc::parse
+     * @covers          \Kohana\Kodoc::format_tag
+     * @covers          \Kohana\Kodoc::parse
      *
      * @dataProvider    provider_parse_tags
      *
@@ -320,62 +340,45 @@ COMMENT
     }
 
     /**
-     * Provides test data for test_transparent_classes
-     * @return array
+     * The renamed Kodoc classes must be resolvable through Composer.
+     *
+     * @group kohana.userguide
      */
-    public function provider_transparent_classes(): array
+    public function testRenamedKodocClasses()
     {
-        return [
-            // Kohana_Core is a special case
-            [
-                'Kohana',
-                'Kohana_Core',
-                null
-            ],
-            [
-                'Controller_Template',
-                'Kohana_Controller_Template',
-                null
-            ],
-            [
-                'Controller_Template',
-                'Kohana_Controller_Template',
-                [
-                    'Kohana_Controller_Template' => 'Kohana_Controller_Template',
-                    'Controller_Template' => 'Controller_Template'
-                ]
-            ],
-            [
-                false,
-                'Kohana_Controller_Template',
-                [
-                    'Kohana_Controller_Template' => 'Kohana_Controller_Template'
-                ]
-            ],
-            [
-                false,
-                'Controller_Template',
-                null
-            ],
-        ];
+        $this->assertTrue(class_exists('Kohana\\Kodoc\\ClassDoc'));
+        $this->assertTrue(class_exists('Kohana\\Kodoc\\MethodParam'));
     }
 
     /**
-     * Tests Kodoc::is_transparent
+     * The class list is built from the Composer PSR-4 roots.
      *
-     * Checks that a selection of transparent and non-transparent classes give expected results
-     *
-     * @group kohana.userguide.3529-configurable-transparent-classes
-     * @dataProvider provider_transparent_classes
-     * @param mixed $expected
-     * @param string $class
-     * @param array|null $classes
-     * @throws Kohana_Exception
+     * @group kohana.userguide
      */
-    public function test_transparent_classes($expected, string $class, ?array $classes)
+    public function testClassesAreFullyQualified()
     {
-        $result = Kodoc::is_transparent($class, $classes);
-        $this->assertSame($expected, $result);
+        $classes = Kodoc::classes();
+
+        $this->assertArrayHasKey('Kohana\\Kodoc', $classes);
+        $this->assertArrayHasKey('Kohana\\Kodoc\\ClassDoc', $classes);
+        $this->assertSame('System', Kodoc::classSource('Kohana\\Arr'));
+        $this->assertSame('Userguide', Kodoc::classSource('Kohana\\Kodoc\\ClassDoc'));
     }
 
+    /**
+     * Namespace separators and the slash convention are both linkable.
+     *
+     * @group kohana.userguide
+     */
+    public function testLinkClassMemberWithNamespaces()
+    {
+        $routeApi = Route::get('docs/api');
+
+        foreach (['Kohana/Cache/File', 'Kohana\\Cache\\File'] as $class) {
+            $matches = [1 => $class . '::set', 2 => $class, 3 => 'set'];
+            $expected = '<a href="' . URL::site($routeApi->uri(['class' => $class])) . '#set">' . $class . '::set</a>';
+
+            $this->assertSame($expected, Kodoc::link_class_member($matches));
+        }
+    }
 }

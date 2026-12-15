@@ -13,7 +13,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_UTF8Test extends Unittest_TestCase
+class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides test data for test_clean()

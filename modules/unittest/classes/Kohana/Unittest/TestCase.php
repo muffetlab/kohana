@@ -1,12 +1,14 @@
 <?php
 
+namespace Kohana\Unittest;
+
 /**
  * A version of the stock PHPUnit testcase that includes some extra helpers and default settings.
  *
  * @package    Kohana/UnitTest
  * @category   Base
  */
-abstract class Kohana_Unittest_TestCase extends PHPUnit\Framework\DOMTestCase
+abstract class TestCase extends \PHPUnit\Framework\DOMTestCase
 {
     /**
      * Make sure PHPUnit backs up globals
@@ -35,7 +37,7 @@ abstract class Kohana_Unittest_TestCase extends PHPUnit\Framework\DOMTestCase
      */
     public function setUp()
     {
-        $this->_helpers = new Unittest_Helpers;
+        $this->_helpers = new Helpers;
 
         $this->setEnvironment($this->environmentDefault);
     }
@@ -58,7 +60,7 @@ abstract class Kohana_Unittest_TestCase extends PHPUnit\Framework\DOMTestCase
      */
     public function cleanCacheDir()
     {
-        Unittest_Helpers::clean_cache_dir();
+        Helpers::clean_cache_dir();
     }
 
     /**
@@ -70,7 +72,7 @@ abstract class Kohana_Unittest_TestCase extends PHPUnit\Framework\DOMTestCase
      */
     public function dirSeparator(string $path): string
     {
-        return Unittest_Helpers::dir_separator($path);
+        return Helpers::dir_separator($path);
     }
 
     /**
@@ -99,6 +101,6 @@ abstract class Kohana_Unittest_TestCase extends PHPUnit\Framework\DOMTestCase
      */
     public function hasInternet(): bool
     {
-        return Unittest_Helpers::has_internet();
+        return Helpers::has_internet();
     }
 }

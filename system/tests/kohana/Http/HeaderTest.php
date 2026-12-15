@@ -14,7 +14,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_HTTP_HeaderTest extends Unittest_TestCase
+class Kohana_HTTP_HeaderTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides data for test_accept_quality

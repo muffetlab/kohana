@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * User authorization library. Handles user login and logout, as well as secure
  * password hashing.
@@ -9,10 +11,18 @@
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Auth
+abstract class Auth
 {
     // Auth instances
     protected static $_instance;
+
+    /**
+     * @var array Driver name (lowercase) => driver class FQCN
+     */
+    protected static $drivers = [
+        'file' => Auth\File::class,
+        'orm' => Auth\ORM::class,
+    ];
 
     /**
      * Singleton pattern
@@ -30,8 +40,16 @@ abstract class Kohana_Auth
                 $type = 'file';
             }
 
-            // Set the authentication class name
-            $class = 'Auth_' . ucfirst($type);
+            // Set the authentication class name (explicit map, no ucfirst fallback)
+            $driver = strtolower($type);
+            if (!isset(Auth::$drivers[$driver])) {
+                throw new \Kohana\Exception('Unknown auth driver ":driver" for :class; registered drivers: :drivers', [
+                    ':driver' => $type,
+                    ':class' => Auth::class,
+                    ':drivers' => implode(', ', array_keys(Auth::$drivers))
+                ]);
+            }
+            $class = Auth::$drivers[$driver];
 
             // Create a new authentication instance
             Auth::$_instance = new $class($config->as_array());

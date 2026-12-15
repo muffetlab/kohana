@@ -14,7 +14,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_I18nTest extends Unittest_TestCase
+class Kohana_I18nTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Default values for the environment, see setEnvironment

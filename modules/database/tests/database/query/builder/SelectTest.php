@@ -11,7 +11,7 @@
  * @copyright  (c) 2025 Kohana Group
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query_Builder_SelectTest extends Kohana_Unittest_Database_TestCase
+class Kohana_Database_Query_Builder_SelectTest extends \Kohana\Unittest\Database\TestCase
 {
     public function setUp()
     {
@@ -53,7 +53,7 @@ class Kohana_Database_Query_Builder_SelectTest extends Kohana_Unittest_Database_
      */
     public function test_select(array $columns, ?array $modifiers, string $expected)
     {
-        $query = DB::select(...$columns);
+        $query = \Kohana\DB::select(...$columns);
 
         if ($modifiers) {
             foreach ($modifiers as $key => $value) {
@@ -103,7 +103,7 @@ class Kohana_Database_Query_Builder_SelectTest extends Kohana_Unittest_Database_
      */
     public function test_select_from(array $columns, array $tables, string $expected)
     {
-        $query = DB::select(...$columns)->from(...$tables);
+        $query = \Kohana\DB::select(...$columns)->from(...$tables);
 
         $this->assertEquals($expected, $query->compile());
     }
@@ -162,7 +162,7 @@ class Kohana_Database_Query_Builder_SelectTest extends Kohana_Unittest_Database_
      */
     public function test_select_from_where(array $tables, array $whereConditions, array $clauses, string $expected)
     {
-        $query = DB::select()->from(...$tables);
+        $query = \Kohana\DB::select()->from(...$tables);
 
         foreach ($whereConditions as $where) {
             if (isset($where[1])) {
@@ -229,7 +229,7 @@ class Kohana_Database_Query_Builder_SelectTest extends Kohana_Unittest_Database_
      */
     public function test_select_from_join(array $columns, array $tables, array $joins, string $expected)
     {
-        $query = DB::select(...$columns)->from(...$tables);
+        $query = \Kohana\DB::select(...$columns)->from(...$tables);
 
         foreach ($joins as $join) {
             $query->join($join[0]);

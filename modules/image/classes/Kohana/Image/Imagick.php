@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Image;
+
 /**
  * Support for image manipulation using [Imagick](https://www.php.net/Imagick).
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license.html
  */
-class Kohana_Image_Imagick extends Image
+class Imagick extends \Kohana\Image
 {
     /**
      * @var  Imagick  image magick object
@@ -28,7 +30,7 @@ class Kohana_Image_Imagick extends Image
             throw new \Kohana\Exception('Imagick is not installed, or the extension is not loaded');
         }
 
-        return Image_Imagick::$_checked = true;
+        return Imagick::$_checked = true;
     }
 
     /**
@@ -40,9 +42,9 @@ class Kohana_Image_Imagick extends Image
      */
     public function __construct($file)
     {
-        if (!Image_Imagick::$_checked) {
+        if (!Imagick::$_checked) {
             // Run the installation check
-            Image_Imagick::check();
+            Imagick::check();
         }
 
         parent::__construct($file);
@@ -97,7 +99,7 @@ class Kohana_Image_Imagick extends Image
 
     protected function _do_rotate(int $degrees): bool
     {
-        if ($this->im->rotateImage(new ImagickPixel('transparent'), $degrees)) {
+        if ($this->im->rotateImage(new \ImagickPixel('transparent'), $degrees)) {
             // Reset the width and height
             $this->width = $this->im->getImageWidth();
             $this->height = $this->im->getImageHeight();
@@ -113,7 +115,7 @@ class Kohana_Image_Imagick extends Image
 
     protected function _do_flip(int $direction)
     {
-        if ($direction === Image::HORIZONTAL) {
+        if ($direction === \Kohana\Image::HORIZONTAL) {
             return $this->im->flopImage();
         } else {
             return $this->im->flipImage();
@@ -161,13 +163,13 @@ class Kohana_Image_Imagick extends Image
 
         // Create a new container to hold the image and reflection
         $image = new Imagick;
-        $image->newImage($this->width, $this->height + $height, new ImagickPixel);
+        $image->newImage($this->width, $this->height + $height, new \ImagickPixel);
 
         // Force the image to have an alpha channel
         $image->setImageAlphaChannel(Imagick::ALPHACHANNEL_SET);
 
         // Force the background color to be transparent
-        // $image->setImageBackgroundColor(new ImagickPixel('transparent'));
+        // $image->setImageBackgroundColor(new \ImagickPixel('transparent'));
         // Match the colorspace between the two images before compositing
         $image->setColorspace($this->im->getColorspace());
 
@@ -187,7 +189,7 @@ class Kohana_Image_Imagick extends Image
         return false;
     }
 
-    protected function _do_watermark(Image $image, int $offset_x, int $offset_y, int $opacity)
+    protected function _do_watermark(\Kohana\Image $image, int $offset_x, int $offset_y, int $opacity)
     {
         // Convert the Image instance into an Imagick instance
         $watermark = new Imagick;
@@ -216,7 +218,7 @@ class Kohana_Image_Imagick extends Image
 
         // Create a new image for the background
         $background = new Imagick;
-        $background->newImage($this->width, $this->height, new ImagickPixel($color));
+        $background->newImage($this->width, $this->height, new \ImagickPixel($color));
 
         if (!$background->getImageAlphaChannel()) {
             // Force the image to have an alpha channel
@@ -224,7 +226,7 @@ class Kohana_Image_Imagick extends Image
         }
 
         // Clear the background image
-        $background->setImageBackgroundColor(new ImagickPixel('transparent'));
+        $background->setImageBackgroundColor(new \ImagickPixel('transparent'));
 
         // NOTE: Using setImageOpacity will destroy current alpha channels!
         $background->evaluateImage(Imagick::EVALUATE_MULTIPLY, $opacity / 100, Imagick::CHANNEL_ALPHA);

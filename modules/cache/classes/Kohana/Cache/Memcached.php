@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Cache;
+
 /**
  * [Kohana Cache](api/Kohana_Cache) Memcached driver. Provides a memcached based
  * driver for the Kohana Cache library.
@@ -74,7 +76,7 @@
  * @copyright  (c) 2018 Kohana Group
  * @license    https://kohana.top/license
  */
-class Kohana_Cache_Memcached extends Cache implements Cache_Arithmetic
+class Memcached extends \Kohana\Cache implements Arithmetic
 {
     // Memcached has a maximum cache lifetime of 30 days.
     const CACHE_CEILING = 2592000;
@@ -112,7 +114,7 @@ class Kohana_Cache_Memcached extends Cache implements Cache_Arithmetic
     {
         // Check for the memcached extension.
         if (!extension_loaded('memcached')) {
-            throw new Cache_Exception('Memcached PHP extension not loaded');
+            throw new Exception('Memcached PHP extension not loaded');
         }
 
         parent::__construct($config);
@@ -125,7 +127,7 @@ class Kohana_Cache_Memcached extends Cache implements Cache_Arithmetic
 
         if (!$servers) {
             // Throw an exception if no server found.
-            throw new Cache_Exception('No Memcached servers defined in configuration');
+            throw new Exception('No Memcached servers defined in configuration');
         }
 
         // Setup default server configuration.
@@ -142,7 +144,7 @@ class Kohana_Cache_Memcached extends Cache implements Cache_Arithmetic
             $server += $this->defaultConfig;
 
             if (!$this->memcached->addServer($server['host'], $server['port'], $server['weight'])) {
-                throw new Cache_Exception('Memcached could not connect to host \':host\' using port \':port\'', [
+                throw new Exception('Memcached could not connect to host \':host\' using port \':port\'', [
                 ':host' => $server['host'],
                 ':port' => $server['port']
                 ]);
@@ -202,13 +204,13 @@ class Kohana_Cache_Memcached extends Cache implements Cache_Arithmetic
     {
         // If lifetime is null, set to the default expiry.
         if ($lifetime === null) {
-            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
+            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', \Kohana\Cache::DEFAULT_EXPIRE);
         }
 
         // If the lifetime is greater than the ceiling.
-        if ($lifetime > Cache_Memcached::CACHE_CEILING) {
+        if ($lifetime > Memcached::CACHE_CEILING) {
             // Set the lifetime to maximum cache time.
-            $lifetime = Cache_Memcached::CACHE_CEILING + time();
+            $lifetime = Memcached::CACHE_CEILING + time();
         }
         // Else if the lifetime is greater than zero.
         elseif ($lifetime > 0) {

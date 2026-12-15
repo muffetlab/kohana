@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Database;
+
 /**
  * Database result wrapper.  See [Results](/database/results) for usage and examples.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Database_Result implements \Countable, \Iterator, \SeekableIterator, \ArrayAccess
+abstract class Result implements \Countable, \Iterator, \SeekableIterator, \ArrayAccess
 {
     // Executed SQL for this result
     protected $_query;
@@ -67,9 +69,9 @@ abstract class Kohana_Database_Result implements \Countable, \Iterator, \Seekabl
      * @return  Database_Result_Cached
      * @since   3.0.5
      */
-    public function cached(): Database_Result
+    public function cached(): Result
     {
-        return new Database_Result_Cached($this->as_array(), $this->_query, $this->_as_object);
+        return new Result\Cached($this->as_array(), $this->_query, $this->_as_object);
     }
 
     /**
@@ -259,7 +261,7 @@ abstract class Kohana_Database_Result implements \Countable, \Iterator, \Seekabl
      *
      * @return  $this
      */
-    public function next(): Kohana_Database_Result
+    public function next(): Result
     {
         ++$this->_current_row;
         return $this;
@@ -272,7 +274,7 @@ abstract class Kohana_Database_Result implements \Countable, \Iterator, \Seekabl
      *
      * @return  $this
      */
-    public function prev(): Kohana_Database_Result
+    public function prev(): Result
     {
         --$this->_current_row;
         return $this;
@@ -285,7 +287,7 @@ abstract class Kohana_Database_Result implements \Countable, \Iterator, \Seekabl
      *
      * @return  $this
      */
-    public function rewind(): Kohana_Database_Result
+    public function rewind(): Result
     {
         $this->_current_row = 0;
         return $this;

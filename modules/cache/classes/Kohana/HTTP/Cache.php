@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\HTTP;
+
 /**
  * HTTP Caching adaptor class that provides caching services to the
  * [Request_Client] class, using HTTP cache control logic as defined in
@@ -12,7 +14,7 @@
  * @license    https://kohana.top/license
  * @since      3.2.0
  */
-class Kohana_HTTP_Cache
+class Cache
 {
     const CACHE_STATUS_KEY = 'x-cache-status';
     const CACHE_STATUS_SAVED = 'SAVED';
@@ -37,15 +39,15 @@ class Kohana_HTTP_Cache
      * @throws Kohana_Exception
      * @uses    Cache
      */
-    public static function factory($cache, array $options = []): HTTP_Cache
+    public static function factory($cache, array $options = []): Cache
     {
-        if (!$cache instanceof Cache) {
-            $cache = Cache::instance($cache);
+        if (!$cache instanceof \Kohana\Cache) {
+            $cache = \Kohana\Cache::instance($cache);
         }
 
         $options['cache'] = $cache;
 
-        return new HTTP_Cache($options);
+        return new Cache($options);
     }
 
     /**
@@ -111,7 +113,7 @@ class Kohana_HTTP_Cache
         }
 
         if ($this->_cache_key_callback === null) {
-            $this->cache_key_callback('HTTP_Cache::basic_cache_key_generator');
+            $this->cache_key_callback('Kohana\HTTP\Cache::basic_cache_key_generator');
         }
     }
 
@@ -130,7 +132,7 @@ class Kohana_HTTP_Cache
      */
     public function execute(\Kohana\Request\Client $client, \Kohana\Request $request, \Kohana\Response $response)
     {
-        if (!$this->_cache instanceof Cache)
+        if (!$this->_cache instanceof \Kohana\Cache)
             return $client->execute_request($request, $response);
 
         // If this is a destructive request, by-pass cache completely
@@ -172,7 +174,7 @@ class Kohana_HTTP_Cache
         // Cache the response
         $this->cache_response($cache_key, $request, $response);
 
-        $response->headers(HTTP_Cache::CACHE_STATUS_KEY, HTTP_Cache::CACHE_STATUS_MISS);
+        $response->headers(Cache::CACHE_STATUS_KEY, Cache::CACHE_STATUS_MISS);
 
         return $response;
     }
@@ -187,7 +189,7 @@ class Kohana_HTTP_Cache
      */
     public function invalidate_cache(\Kohana\Request $request)
     {
-        if (($cache = $this->cache()) instanceof Cache) {
+        if (($cache = $this->cache()) instanceof \Kohana\Cache) {
             $cache->delete($this->create_cache_key($request, $this->_cache_key_callback));
         }
     }
@@ -199,7 +201,7 @@ class Kohana_HTTP_Cache
      * @param Cache|null $cache engine to use for caching
      * @return Kohana_Cache|Kohana_HTTP_Cache
      */
-    public function cache(Cache $cache = null)
+    public function cache(\Kohana\Cache $cache = null)
     {
         if ($cache === null)
             return $this->_cache;
@@ -280,7 +282,7 @@ class Kohana_HTTP_Cache
         if (is_callable($callback))
             return call_user_func($callback, $request);
         else
-            return HTTP_Cache::basic_cache_key_generator($request);
+            return Cache::basic_cache_key_generator($request);
     }
 
     /**
@@ -341,7 +343,7 @@ class Kohana_HTTP_Cache
      */
     public function cache_response(string $key, \Kohana\Request $request, \Kohana\Response $response = null)
     {
-        if (!$this->_cache instanceof Cache)
+        if (!$this->_cache instanceof \Kohana\Cache)
             return false;
 
         // Check for Pragma: no-cache
@@ -360,26 +362,26 @@ class Kohana_HTTP_Cache
                 return false;
 
             // Do cache hit arithmetic, using fast arithmetic if available
-            if ($this->_cache instanceof Cache_Arithmetic) {
-                $hit_count = $this->_cache->increment(HTTP_Cache::CACHE_HIT_KEY . $key);
+            if ($this->_cache instanceof \Kohana\Cache\Arithmetic) {
+                $hit_count = $this->_cache->increment(Cache::CACHE_HIT_KEY . $key);
             } else {
-                $hit_count = $this->_cache->get(HTTP_Cache::CACHE_HIT_KEY . $key);
-                $this->_cache->set(HTTP_Cache::CACHE_HIT_KEY . $key, ++$hit_count);
+                $hit_count = $this->_cache->get(Cache::CACHE_HIT_KEY . $key);
+                $this->_cache->set(Cache::CACHE_HIT_KEY . $key, ++$hit_count);
             }
 
             // Update the header to have correct HIT status and count
-            $response->headers(HTTP_Cache::CACHE_STATUS_KEY, HTTP_Cache::CACHE_STATUS_HIT)
-                ->headers(HTTP_Cache::CACHE_HIT_KEY, $hit_count);
+            $response->headers(Cache::CACHE_STATUS_KEY, Cache::CACHE_STATUS_HIT)
+                ->headers(Cache::CACHE_HIT_KEY, $hit_count);
 
             return $response;
         } else {
             if (($ttl = $this->cache_lifetime($response)) === false)
                 return false;
 
-            $response->headers(HTTP_Cache::CACHE_STATUS_KEY, HTTP_Cache::CACHE_STATUS_SAVED);
+            $response->headers(Cache::CACHE_STATUS_KEY, Cache::CACHE_STATUS_SAVED);
 
             // Set the hit count to zero
-            $this->_cache->set(HTTP_Cache::CACHE_HIT_KEY . $key, 0);
+            $this->_cache->set(Cache::CACHE_HIT_KEY . $key, 0);
 
             return $this->_cache->set($key, $response, $ttl);
         }

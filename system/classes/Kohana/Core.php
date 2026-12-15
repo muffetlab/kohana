@@ -2,6 +2,10 @@
 
 namespace Kohana;
 
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+
 /**
  * Contains the most low-level helpers methods in Kohana:
  *
@@ -721,6 +725,65 @@ class Core
         }
 
         // Sort the results alphabetically
+        ksort($found);
+
+        return $found;
+    }
+
+    /**
+     * Recursively lists the PHP files registered for the given PSR-4 namespace prefixes, keyed by the fully qualified
+     * class name they resolve to.
+     *
+     * Unlike [Kohana::list_files], this reads the Composer PSR-4 roots held by [Kohana::$loader] and never walks the
+     * cascading filesystem. Roots are visited in the order Composer registered them, so an earlier root wins when two
+     * roots declare the same class.
+     *
+     *     // All task classes under Kohana\Task\ and App\Task\
+     *     $tasks = Kohana::psr4Files('Task');
+     *
+     * @param string $subdirectory Optional subdirectory of each root, without a leading separator
+     * @param array|null $prefixes Namespace prefixes to scan, defaults to Kohana\ and App\
+     * @return array [string $class => string $file]
+     */
+    public static function psr4Files(string $subdirectory = '', array $prefixes = null): array
+    {
+        if ($prefixes === null) {
+            $prefixes = ['Kohana\\', 'App\\'];
+        }
+
+        $registered = Kohana::$loader->getPrefixesPsr4();
+        $found = [];
+
+        foreach ($prefixes as $prefix) {
+            foreach ($registered[$prefix] ?? [] as $root) {
+                $root = rtrim($root, DIRECTORY_SEPARATOR);
+                $path = $subdirectory === '' ? $root : $root . DIRECTORY_SEPARATOR . $subdirectory;
+
+                if (!is_dir($path)) {
+                    continue;
+                }
+
+                $files = new RecursiveIteratorIterator(
+                    new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS)
+                );
+
+                foreach ($files as $file) {
+                    $name = $file->getFilename();
+
+                    if (!$file->isFile() || substr($name, -4) !== '.php' || $name[0] === '.') {
+                        continue;
+                    }
+
+                    $relative = substr($file->getPathname(), strlen($root) + 1);
+                    $class = $prefix . str_replace(DIRECTORY_SEPARATOR, '\\', substr($relative, 0, -4));
+
+                    if (!isset($found[$class])) {
+                        $found[$class] = $file->getRealPath();
+                    }
+                }
+            }
+        }
+
         ksort($found);
 
         return $found;

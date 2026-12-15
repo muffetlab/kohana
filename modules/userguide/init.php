@@ -10,7 +10,7 @@
 
 // API Browser, if enabled
 if (\Kohana\Kohana::$config->load('userguide.api_browser') === true) {
-    \Kohana\Route::set('docs/api', 'guide-api(/<class>)', ['class' => '[a-zA-Z0-9_]+'])
+    \Kohana\Route::set('docs/api', 'guide-api(/<class>)', ['class' => '[\w\\\\\x2F]+'])
         ->defaults([
             'controller' => 'Userguide',
             'action' => 'api',

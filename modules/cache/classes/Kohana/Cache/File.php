@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Cache;
+
 /**
  * [Kohana Cache](api/Kohana_Cache) File driver. Provides a file based
  * driver for the Kohana Cache library. This is one of the slowest
@@ -42,7 +44,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
+class File extends \Kohana\Cache implements GarbageCollect
 {
     /**
      * Creates a hashed filename based on the string. This is used
@@ -85,17 +87,17 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
 
         // If the defined directory is a file, get out of here
         if ($this->_cache_dir->isFile()) {
-            throw new Cache_Exception('Unable to create cache directory as a file already exists : :resource', [':resource' => $this->_cache_dir->getRealPath()]);
+            throw new Exception('Unable to create cache directory as a file already exists : :resource', [':resource' => $this->_cache_dir->getRealPath()]);
         }
 
         // Check the read status of the directory
         if (!$this->_cache_dir->isReadable()) {
-            throw new Cache_Exception('Unable to read from the cache directory :resource', [':resource' => $this->_cache_dir->getRealPath()]);
+            throw new Exception('Unable to read from the cache directory :resource', [':resource' => $this->_cache_dir->getRealPath()]);
         }
 
         // Check the write status of the directory
         if (!$this->_cache_dir->isWritable()) {
-            throw new Cache_Exception('Unable to write to the cache directory :resource', [':resource' => $this->_cache_dir->getRealPath()]);
+            throw new Exception('Unable to write to the cache directory :resource', [':resource' => $this->_cache_dir->getRealPath()]);
         }
     }
 
@@ -116,7 +118,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
      */
     public function get(string $id, $default = null)
     {
-        $filename = Cache_File::filename($this->_sanitize_id($id));
+        $filename = File::filename($this->_sanitize_id($id));
         $directory = $this->_resolve_directory($filename);
 
         // Wrap operations in try/catch to handle notices
@@ -154,7 +156,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
         } catch (\ErrorException $e) {
             // Handle ErrorException caused by failed unserialization
             if ($e->getCode() === E_NOTICE) {
-                throw new Cache_Exception(__METHOD__ . ' failed to unserialize cached object with message : ' . $e->getMessage());
+                throw new Exception(__METHOD__ . ' failed to unserialize cached object with message : ' . $e->getMessage());
             }
 
             // Otherwise throw the exception
@@ -185,13 +187,13 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
      */
     public function set(string $id, $data, int $lifetime = null): bool
     {
-        $filename = Cache_File::filename($this->_sanitize_id($id));
+        $filename = File::filename($this->_sanitize_id($id));
         $directory = $this->_resolve_directory($filename);
 
         // If lifetime is null
         if ($lifetime === null) {
             // Set to the default expiry
-            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
+            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', \Kohana\Cache::DEFAULT_EXPIRE);
         }
 
         // Open directory
@@ -214,7 +216,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
             // If serialize through an error exception
             if ($e->getCode() === E_NOTICE) {
                 // Throw a caching error
-                throw new Cache_Exception(__METHOD__ . ' failed to serialize data for caching with message : ' . $e->getMessage());
+                throw new Exception(__METHOD__ . ' failed to serialize data for caching with message : ' . $e->getMessage());
             }
 
             // Else rethrow the error exception
@@ -234,7 +236,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
      */
     public function delete(string $id): bool
     {
-        $filename = Cache_File::filename($this->_sanitize_id($id));
+        $filename = File::filename($this->_sanitize_id($id));
         $directory = $this->_resolve_directory($filename);
 
         return $this->_delete_file(new \SplFileInfo($directory . $filename), false, true);
@@ -312,7 +314,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
                 } catch (\ErrorException $e) {
                     // Catch any delete file warnings
                     if ($e->getCode() === E_WARNING) {
-                        throw new Cache_Exception(__METHOD__ . ' failed to delete file : :file', [':file' => $file->getRealPath()]);
+                        throw new Exception(__METHOD__ . ' failed to delete file : :file', [':file' => $file->getRealPath()]);
                     }
                 }
             } elseif ($file->isDir()) {
@@ -351,7 +353,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
                 } catch (\ErrorException $e) {
                     // Catch any delete directory warnings
                     if ($e->getCode() === E_WARNING) {
-                        throw new Cache_Exception(__METHOD__ . ' failed to delete directory : :directory', [':directory' => $file->getRealPath()]);
+                        throw new Exception(__METHOD__ . ' failed to delete directory : :directory', [':directory' => $file->getRealPath()]);
                     }
                     throw $e;
                 }
@@ -409,7 +411,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
 
         // throw an exception if unsuccessful
         if (!$mkdir_result) {
-            throw new Cache_Exception('Failed to create the defined cache directory : :directory', [':directory' => $directory]);
+            throw new Exception('Failed to create the defined cache directory : :directory', [':directory' => $directory]);
         }
 
         // chmod to solve potential umask issues
@@ -434,7 +436,7 @@ class Kohana_Cache_File extends Cache implements Cache_GarbageCollect
 
         // If we're at the EOF at this point, corrupted!
         if ($data->eof()) {
-            throw new Cache_Exception(__METHOD__ . ' corrupted cache file!');
+            throw new Exception(__METHOD__ . ' corrupted cache file!');
         }
 
         //close file

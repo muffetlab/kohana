@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Cache;
+
 /**
  * Kohana Cache Exception
  * 
@@ -9,7 +11,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Cache_Exception extends \Kohana\Exception
+class Exception extends \Kohana\Exception
 {
     
 }

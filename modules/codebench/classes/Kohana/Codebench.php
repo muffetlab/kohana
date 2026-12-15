@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana;
+
 /**
  * Codebench — A benchmarking module.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2009 Kohana Team
  * @license    https://kohana.top/license.html
  */
-abstract class Kohana_Codebench
+abstract class Codebench
 {
     /**
      * @var  string  Some optional explanatory comments about the benchmark file.

@@ -5,7 +5,7 @@
     <ul>
         <?php foreach ($modules as $url => $options): ?>
 
-            <li><?php echo html::anchor(\Kohana\Route::get('docs/guide')->uri(['module' => $url]), $options['name']) ?></li>
+            <li><?php echo \Kohana\HTML::anchor(\Kohana\Route::get('docs/guide')->uri(['module' => $url]), $options['name']) ?></li>
 
         <?php endforeach; ?>
     </ul>

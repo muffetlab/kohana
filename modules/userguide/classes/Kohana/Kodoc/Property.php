@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Kodoc;
+
 /**
  * Class property documentation generator.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Kodoc_Property extends Kodoc
+class Property extends \Kohana\Kodoc
 {
     /**
      * @var  object  ReflectionProperty
@@ -45,7 +47,7 @@ class Kohana_Kodoc_Property extends Kodoc
     {
         $property = new \ReflectionProperty($class, $property);
 
-        list($description, $tags) = Kodoc::parse($property->getDocComment());
+        list($description, $tags) = \Kohana\Kodoc::parse($property->getDocComment());
 
         $this->description = $description;
 
@@ -58,7 +60,7 @@ class Kohana_Kodoc_Property extends Kodoc
                 $this->type = $matches[1];
 
                 if (isset($matches[2])) {
-                    $this->description = Kodoc_Markdown::markdown($matches[2]);
+                    $this->description = Markdown::markdown($matches[2]);
                 }
             }
         }

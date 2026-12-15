@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Model;
+
 /**
  * Database Model base class.
  *
@@ -9,7 +11,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_Model_Database extends \Kohana\Model
+abstract class Database extends \Kohana\Model
 {
     /**
      * Create a new model instance. A [Database] instance or configuration
@@ -49,12 +51,12 @@ abstract class Kohana_Model_Database extends \Kohana\Model
             $this->_db = $db;
         } elseif (!$this->_db) {
             // Use the default name
-            $this->_db = Database::$default;
+            $this->_db = \Kohana\Database::$default;
         }
 
         if (is_string($this->_db)) {
             // Load the database
-            $this->_db = Database::instance($this->_db);
+            $this->_db = \Kohana\Database::instance($this->_db);
         }
     }
 
