@@ -76,7 +76,7 @@ class PDO extends \Kohana\Database
      * @param int $arguments Number of arguments that the SQL function takes
      *
      * @return bool
-     * @throws Database_Exception
+     * @throws Exception
      */
     public function create_aggregate(string $name, callable $step, callable $final, int $arguments = -1): bool
     {
@@ -99,7 +99,7 @@ class PDO extends \Kohana\Database
      * @param int $arguments Number of arguments that the SQL function takes
      *
      * @return bool
-     * @throws Database_Exception
+     * @throws Exception
      */
     public function create_function(string $name, callable $callback, int $arguments = -1): bool
     {
@@ -130,12 +130,12 @@ class PDO extends \Kohana\Database
     /**
      * Perform an SQL query of the given type.
      *
-     * @param int $type Database::SELECT, Database::INSERT, etc.
+     * @param int $type \Kohana\Database::SELECT, \Kohana\Database::INSERT, etc.
      * @param string $sql SQL query
      * @param mixed $as_object result object class string, true for stdClass, false for assoc array
      * @param array|null $params object construct parameters for result class
-     * @return Database_Result|array|int Database_Result for SELECT queries, list (insert ID, row count) for INSERT queries, or number of affected rows for all other queries
-     * @throws Database_Exception
+     * @return Result|array|int \Kohana\Database\Result for SELECT queries, list (insert ID, row count) for INSERT queries, or number of affected rows for all other queries
+     * @throws Exception
      */
     public function query(int $type, string $sql, $as_object = false, array $params = null)
     {

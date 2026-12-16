@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Database\Exception;
+use Kohana\Exception as KohanaException;
+
 /**
  * @package    Kohana/Database
  * @group      kohana
@@ -41,15 +44,15 @@ class Kohana_Database_Query_Builder_SelectTest extends \Kohana\Unittest\Database
     }
 
     /**
-     * Tests Database_Query_Builder_Select::select().
+     * Tests \Kohana\Database\Query\Builder\Select::select().
      *
      * @test
      * @dataProvider provider_select
      * @param array $columns
      * @param array|null $modifiers
      * @param string $expected
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_select(array $columns, ?array $modifiers, string $expected)
     {
@@ -91,15 +94,15 @@ class Kohana_Database_Query_Builder_SelectTest extends \Kohana\Unittest\Database
     }
 
     /**
-     * Tests Database_Query_Builder_Select::from().
+     * Tests \Kohana\Database\Query\Builder\Select::from().
      *
      * @test
      * @dataProvider provider_select_from
      * @param array $columns
      * @param array $tables
      * @param string $expected
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_select_from(array $columns, array $tables, string $expected)
     {
@@ -149,7 +152,7 @@ class Kohana_Database_Query_Builder_SelectTest extends \Kohana\Unittest\Database
     }
 
     /**
-     * Tests Database_Query_Builder_Select::where().
+     * Tests \Kohana\Database\Query\Builder\Select::where().
      *
      * @test
      * @dataProvider provider_select_from_where
@@ -157,8 +160,8 @@ class Kohana_Database_Query_Builder_SelectTest extends \Kohana\Unittest\Database
      * @param array $whereConditions
      * @param array $clauses
      * @param string $expected
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_select_from_where(array $tables, array $whereConditions, array $clauses, string $expected)
     {
@@ -216,7 +219,7 @@ class Kohana_Database_Query_Builder_SelectTest extends \Kohana\Unittest\Database
     }
 
     /**
-     * Tests Database_Query_Builder_Select::join().
+     * Tests \Kohana\Database\Query\Builder\Select::join().
      *
      * @test
      * @dataProvider provider_select_from_join
@@ -224,8 +227,8 @@ class Kohana_Database_Query_Builder_SelectTest extends \Kohana\Unittest\Database
      * @param array $tables
      * @param array $joins
      * @param string $expected
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_select_from_join(array $columns, array $tables, array $joins, string $expected)
     {

@@ -2,6 +2,11 @@
 
 namespace Kohana\Minion;
 
+use Kohana\Minion\Exception\InvalidTask;
+use Kohana\Validation;
+use Kohana\View\Exception as ViewException;
+use ReflectionException;
+
 /**
  * Interface that all minion tasks must implement
  *
@@ -67,8 +72,8 @@ abstract class Task
      * Factory for loading minion tasks
      *
      * @param array $options An array of command line options. It should contain the 'task' key
-     * @return Minion_Task The Minion task
-     * @throws Minion_Exception_InvalidTask
+     * @return Task The Minion task
+     * @throws InvalidTask
      */
     public static function factory(array $options): Task
     {
@@ -133,7 +138,7 @@ abstract class Task
     }
 
     /**
-     * The file passed to Validation::errors() when validation fails
+     * The file passed to \Kohana\Validation::errors() when validation fails
      * @var string|null
      */
     protected $_errors_file = 'validation';
@@ -158,7 +163,7 @@ abstract class Task
      * Sets options for this task
      *
      * @param array $options The array of options to set
-     * @return Kohana_Minion_Task
+     * @return Task
      */
     public function set_options(array $options): Task
     {
@@ -227,7 +232,7 @@ abstract class Task
      *
      * @return void
      * @throws ReflectionException
-     * @throws View_Exception
+     * @throws ViewException
      */
     public function execute()
     {
@@ -254,7 +259,7 @@ abstract class Task
      * Outputs help for this task
      *
      * @return void
-     * @throws View_Exception
+     * @throws ViewException
      */
     protected function _help(array $params)
     {
@@ -282,7 +287,7 @@ abstract class Task
     /**
      * Parses a doc comment, extracting both the comment and any tags associated
      *
-     * Based on the code in Kodoc::parse()
+     * Based on the code in \Kohana\Kodoc::parse()
      *
      * @param string $comment The comment to parse
      * @return array First element is the comment, second is an array of tags

@@ -58,7 +58,7 @@ class Kohana_LogTest extends \Kohana\Unittest\TestCase
      * @TODO Is this test too specific?
      *
      * @test
-     * @covers Log::attach
+     * @covers \Kohana\Log::attach
      */
     public function test_attach_attaches_log_writer_and_returns_this()
     {
@@ -83,7 +83,7 @@ class Kohana_LogTest extends \Kohana\Unittest\TestCase
      *
      * @test
      * @requires OS Linux
-     * @covers Log::attach
+     * @covers \Kohana\Log::attach
      */
     public function test_attach_attaches_log_writer_min_max_and_returns_this()
     {
@@ -109,7 +109,7 @@ class Kohana_LogTest extends \Kohana\Unittest\TestCase
      * When we call detach() we expect the specified log writer to be removed
      *
      * @test
-     * @covers Log::detach
+     * @covers \Kohana\Log::detach
      */
     public function test_detach_removes_log_writer_and_returns_this()
     {

@@ -2,6 +2,9 @@
 
 namespace Kohana\Database;
 
+use Kohana\Database\Result\Cached;
+use Kohana\Exception;
+
 /**
  * Database result wrapper.  See [Results](/database/results) for usage and examples.
  *
@@ -66,7 +69,7 @@ abstract class Result implements \Countable, \Iterator, \SeekableIterator, \Arra
      *
      *     $cachable = serialize($result->cached());
      *
-     * @return  Database_Result_Cached
+     * @return  Cached
      * @since   3.0.5
      */
     public function cached(): Result
@@ -221,7 +224,7 @@ abstract class Result implements \Countable, \Iterator, \SeekableIterator, \Arra
      * @param   int     $offset
      * @param   mixed   $value
      * @return  void
-     * @throws  Kohana_Exception
+     * @throws  Exception
      */
     final public function offsetSet($offset, $value)
     {
@@ -235,7 +238,7 @@ abstract class Result implements \Countable, \Iterator, \SeekableIterator, \Arra
      *
      * @param   int     $offset
      * @return  void
-     * @throws  Kohana_Exception
+     * @throws  Exception
      */
     final public function offsetUnset($offset)
     {

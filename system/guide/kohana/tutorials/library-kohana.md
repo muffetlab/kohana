@@ -37,7 +37,7 @@ The following file will serve as our (insultingly simple) demo application for t
 
 Since `index.php` and `include.php` will duplicate a lot of code, we're going to move that code to a third file, `common.php`. The bulk of the code is unchanged; we've changed the installation check to exit rather than return after rendering, and removed the request execution.
 
-The new file creates the initial request object, rather than fully executing the request, so that, if you do define routes, the `Request::$initial` variable will be set up correctly.
+The new file creates the initial request object, rather than fully executing the request, so that, if you do define routes, the `\Kohana\Request::$initial` variable will be set up correctly.
 
 ### File: `kohana/public/common.php`
 
@@ -95,16 +95,16 @@ The new file creates the initial request object, rather than fully executing the
 
     if (PHP_SAPI === 'cli') {
         // Try and load minion
-        class_exists('Minion_Task') or die('Please enable the Minion module for CLI support.');
-        set_exception_handler(['Minion_Exception', 'handler']);
+        class_exists('\Kohana\Minion\Task') or die('Please enable the Minion module for CLI support.');
+        set_exception_handler(['\Kohana\Minion\Exception', 'handler']);
 
-        Minion_Task::factory(Minion_CLI::options())->execute();
+        \Kohana\Minion\Task::factory(\Kohana\Minion\CLI::options())->execute();
     } else {
         /**
          * Execute the main request. A source of the URI can be passed, e.g., $_SERVER['PATH_INFO'].
          * If no source is specified, the URI will be automatically detected.
          */
-        Request::factory(true, [], false); // Changes were made here
+        \Kohana\Request::factory(true, [], false); // Changes were made here
     }
 ~~~
 
@@ -123,14 +123,14 @@ Having moved most of the code from Kohana's `index.php` to `common.php`, the new
      * Execute the main request. A source of the URI can be passed, e.g., $_SERVER['PATH_INFO'].
      * If no source is specified, the URI will be automatically detected.
      */
-    Request::$initial->execute()
+    \Kohana\Request::$initial->execute()
         ->send_headers(true)
         ->body();
 ~~~
 
 ## Create the include file
 
-Our `include.php` file is also pretty simple. The try-catch clause is needed because if the request matches no routes Kohana will throw an `HTTP_Exception_404` exception.
+Our `include.php` file is also pretty simple. The try-catch clause is needed because if the request matches no routes Kohana will throw an `\Kohana\HTTP\Exception\404` exception.
 
 ### File: `kohana/include.php`
 
@@ -139,12 +139,12 @@ Our `include.php` file is also pretty simple. The try-catch clause is needed bec
 
     try {
         require_once 'common.php';
-    } catch (HTTP_Exception_404 $e) {
+    } catch (\Kohana\HTTP\Exception\404 $e) {
         // The request did not match any routes; ignore the 404 exception.
     }
 ~~~
 
-**NB:** Due to the way Kohana's routing  works, if the request matches no routes it will fail to instantiate an object, and `Request::$current` and `Request::$initial` will not be available.
+**NB:** Due to the way Kohana's routing  works, if the request matches no routes it will fail to instantiate an object, and `\Kohana\Request::$current` and `\Kohana\Request::$initial` will not be available.
 
 ## Integration
 
@@ -157,7 +157,7 @@ Now that we're set up, we can add Kohana into our application using a single inc
         require_once 'kohana/public/include.php';
 
         $content = 'Hello World';
-        $content = HTML::anchor('https://kohanaframework.org/', $content);
+        $content = \Kohana\HTML::anchor('https://kohanaframework.org/', $content);
     ?>
     <html>
         <head>
@@ -166,9 +166,9 @@ Now that we're set up, we can add Kohana into our application using a single inc
         <body>
             <?= $content ?>
             <hr>
-            <?= URL::base() ?>
+            <?= \Kohana\URL::base() ?>
             <hr>
-            <?= Debug::dump([1, 2, 3, 4, 5]) ?>
+            <?= \Kohana\Debug::dump([1, 2, 3, 4, 5]) ?>
         </body>
     </html>
 ~~~

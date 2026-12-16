@@ -18,11 +18,11 @@ class File
      * unreliable, due to PHP being horribly unreliable when it comes to
      * determining the mime type of a file.
      *
-     *     $mime = File::mime($file);
+     *     $mime = \Kohana\File::mime($file);
      *
      * @param string $filename file name or path
      * @return string|false MIME type on success or false on failure.
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function mime(string $filename)
     {
@@ -62,11 +62,11 @@ class File
     /**
      * Return the mime type of an extension.
      *
-     *     $mime = File::mime_by_ext('png'); // "image/png"
+     *     $mime = \Kohana\File::mime_by_ext('png'); // "image/png"
      *
      * @param string $extension php, pdf, txt, etc.
      * @return string|false MIME type on success or false on failure.
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function mime_by_ext(string $extension)
     {
@@ -81,8 +81,8 @@ class File
      *
      * @param string $extension Extension to lookup
      * @return array Array of MIMEs associated with the specified extension
-     * @throws Kohana_Exception
-     * @see Kohana_File::mime_by_ext()
+     * @throws Exception
+     * @see File::mime_by_ext()
      */
     public static function mimes_by_ext(string $extension): array
     {
@@ -97,7 +97,7 @@ class File
      *
      * @param string $type File MIME type
      * @return  array   File extensions matching MIME type
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function exts_by_mime(string $type): array
     {
@@ -129,7 +129,7 @@ class File
      *
      * @param string $type MIME type to lookup
      * @return  mixed          First file extension matching or false
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function ext_by_mime(string $type)
     {
@@ -140,7 +140,7 @@ class File
      * Split a file into pieces matching a specific size. Used when you need to
      * split large files into smaller pieces for easy transmission.
      *
-     *     $count = File::split($file);
+     *     $count = \Kohana\File::split($file);
      *
      * @param string $filename File to be split
      * @param int $piece_size Size in MB for each piece to be
@@ -190,9 +190,9 @@ class File
     }
 
     /**
-     * Join a split file into a whole file. Does the reverse of [File::split].
+     * Join a split file into a whole file. Does the reverse of [Kohana/File::split].
      *
-     *     $count = File::join($file);
+     *     $count = \Kohana\File::join($file);
      *
      * @param string $filename Split filename, without .000 extension
      * @return  int The number of pieces that were joined.

@@ -8,7 +8,7 @@ From Wikipedia:
 
 Creating a simple model:
 
-    class Model_Post extends Model
+    class Model_Post extends \Kohana\Model
     {
         public function do_stuff()
         {
@@ -16,9 +16,9 @@ Creating a simple model:
         }
     }
 
-If you want database access, have your model extend the Model_Database class:
+If you want database access, have your model extend the \Kohana\Model\Database class:
 
-    class Model_Post extends Model_Database
+    class Model_Post extends \Kohana\Model\Database
     {
         public function do_stuff()
         {

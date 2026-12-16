@@ -3,17 +3,17 @@
 namespace Kohana;
 
 /**
- * Upload helper class for working with uploaded files and [Validation].
+ * Upload helper class for working with uploaded files and [Kohana/Validation].
  *
- *     $array = Validation::factory($_FILES);
+ *     $array = \Kohana\Validation::factory($_FILES);
  *
  * [!!] Remember to define your form with "enctype=multipart/form-data" or file
  * uploading will not work!
  *
  * The following configuration properties can be set:
  *
- * - [Upload::$remove_spaces]
- * - [Upload::$default_directory]
+ * - [Kohana/Upload::$remove_spaces]
+ * - [Kohana/Upload::$default_directory]
  *
  * @package    Kohana
  * @category   Helpers
@@ -42,7 +42,7 @@ class Upload
      *     if ($array->check())
      *     {
      *         // Upload is valid, save it
-     *         Upload::save($array['file']);
+     *         \Kohana\Upload::save($array['file']);
      *     }
      *
      * @param array $file uploaded file data
@@ -50,7 +50,7 @@ class Upload
      * @param string|null $directory New directory
      * @param int|false $chmod chmod mask
      * @return string|false Full path to new file on success, false on failure.
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function save(array $file, string $filename = null, string $directory = null, $chmod = 0644)
     {
@@ -96,7 +96,7 @@ class Upload
 
     /**
      * Tests if upload data is valid, even if no file was uploaded. If you
-     * _do_ require a file to be uploaded, add the [Upload::not_empty] rule
+     * _do_ require a file to be uploaded, add the [Kohana/Upload::not_empty] rule
      * before this rule.
      *
      *     $array->rule('file', 'Kohana\Upload::valid')
@@ -116,7 +116,7 @@ class Upload
     /**
      * Tests if a successful upload has been made.
      *
-     *     $array->rule('file', 'Upload::not_empty');
+     *     $array->rule('file', '\Kohana\Upload::not_empty');
      *
      * @param   array   $file   $_FILES item
      * @return  bool
@@ -132,7 +132,7 @@ class Upload
     /**
      * Test if an uploaded file is an allowed file type, by extension.
      *
-     *     $array->rule('file', 'Upload::type', [':value', ['jpg', 'png', 'gif']]);
+     *     $array->rule('file', '\Kohana\Upload::type', [':value', ['jpg', 'png', 'gif']]);
      *
      * @param   array   $file       $_FILES item
      * @param   array   $allowed    allowed file extensions
@@ -152,15 +152,15 @@ class Upload
      * Validation rule to test if an uploaded file is allowed by file size.
      * File sizes are defined as: SB, where S is the size (1, 8.5, 300, etc.)
      * and B is the byte unit (K, MiB, GB, etc.). All valid byte units are
-     * defined in Num::$byte_units
+     * defined in \Kohana\Num::$byte_units
      *
-     *     $array->rule('file', 'Upload::size', [':value', '1M'])
-     *     $array->rule('file', 'Upload::size', [':value', '2.5KiB'])
+     *     $array->rule('file', '\Kohana\Upload::size', [':value', '1M'])
+     *     $array->rule('file', '\Kohana\Upload::size', [':value', '2.5KiB'])
      *
      * @param array $file $_FILES item
      * @param string $size maximum file size allowed
      * @return  bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function size(array $file, string $size): bool
     {
@@ -185,13 +185,13 @@ class Upload
      * Validation rule to test if an upload is an image and, optionally, is the correct size.
      *
      *     // The "image" file must be an image
-     *     $array->rule('image', 'Upload::image')
+     *     $array->rule('image', '\Kohana\Upload::image')
      *
      *     // The "photo" file has a maximum size of 640x480 pixels
-     *     $array->rule('photo', 'Upload::image', [':value', 640, 480]);
+     *     $array->rule('photo', '\Kohana\Upload::image', [':value', 640, 480]);
      *
      *     // The "image" file must be exactly 100x100 pixels
-     *     $array->rule('image', 'Upload::image', [':value', 100, 100, true]);
+     *     $array->rule('image', '\Kohana\Upload::image', [':value', 100, 100, true]);
      *
      *
      * @param   array   $file       $_FILES item

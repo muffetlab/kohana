@@ -2,6 +2,8 @@
 
 namespace Kohana\Database\Query\Builder;
 
+use Kohana\Exception;
+
 /**
  * Database query builder for JOIN statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -50,7 +52,7 @@ class Join extends \Kohana\Database\Query\Builder
      * @param string $op logic operator
      * @param mixed $c2 column name or [$column, $alias] or object
      * @return  $this
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function on($c1, string $op, $c2): Join
     {
@@ -68,7 +70,7 @@ class Join extends \Kohana\Database\Query\Builder
      *
      * @param string ...$columns column name
      * @return  $this
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function using(...$columns): Join
     {
@@ -86,7 +88,7 @@ class Join extends \Kohana\Database\Query\Builder
      *
      * @param mixed $db Database instance or name of instance
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function compile($db = null): string
     {

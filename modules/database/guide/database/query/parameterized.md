@@ -2,29 +2,29 @@
 
 Using parameterized statements allows you to write SQL queries manually while still escaping the query values automatically to prevent [SQL injection](https://en.wikipedia.org/wiki/SQL_injection). Creating a query is simple:
 
-    $query = DB::query(Database::SELECT, 'SELECT * FROM users WHERE username = :user');
+    $query = \Kohana\DB::query(\Kohana\Database::SELECT, 'SELECT * FROM users WHERE username = :user');
 
-The [DB::query] method is just a shortcut that creates a new [Database_Query] class for us, to allow method chaining. The query contains a `:user` parameter, which we will get to in a second.
+The [Kohana/DB::query] method is just a shortcut that creates a new [Kohana/Database/Query] class for us, to allow method chaining. The query contains a `:user` parameter, which we will get to in a second.
 
-The first parameter of [DB::query] is the type of query. It should be `Database::SELECT`, `Database::INSERT`, `Database::UPDATE`, or `Database::DELETE`. This is done for compatibility reasons for drivers, and to easily determine what `execute()` should return.
+The first parameter of [Kohana/DB::query] is the type of query. It should be `\Kohana\Database::SELECT`, `\Kohana\Database::INSERT`, `\Kohana\Database::UPDATE`, or `\Kohana\Database::DELETE`. This is done for compatibility reasons for drivers, and to easily determine what `execute()` should return.
 
-The second parameter is the query itself. Rather than trying to concatenate your query and variables together, you should make use of [Database_Query::param]. This will make your queries much easier to maintain, and will escape the values to prevent [SQL injection](https://en.wikipedia.org/wiki/SQL_injection).
+The second parameter is the query itself. Rather than trying to concatenate your query and variables together, you should make use of [Kohana/Database/Query::param]. This will make your queries much easier to maintain, and will escape the values to prevent [SQL injection](https://en.wikipedia.org/wiki/SQL_injection).
 
 ## Parameters
 
-Our example query earlier contains a `:user` parameter, which we can assign to a value using [Database_Query::param] like so:
+Our example query earlier contains a `:user` parameter, which we can assign to a value using [Kohana/Database/Query::param] like so:
 
     $query->param(':user', 'john');
 
 [!!] Parameter names can be any unique string, as they are replaced using [strtr](https://www.php.net/strtr). It is highly recommended to **not** use dollars signs as parameter names to prevent confusion. Colons are commonly used.
 
-You can also update the `:user` parameter by calling [Database_Query::param] again:
+You can also update the `:user` parameter by calling [Kohana/Database/Query::param] again:
 
     $query->param(':user', $_GET['search']);
 
-If you want to set multiple parameters at once, you can use [Database_Query::parameters].
+If you want to set multiple parameters at once, you can use [Kohana/Database/Query::parameters].
 
-    $query = DB::query(Database::SELECT, 'SELECT * FROM users WHERE username = :user AND status = :status');
+    $query = \Kohana\DB::query(\Kohana\Database::SELECT, 'SELECT * FROM users WHERE username = :user AND status = :status');
 
     $query->parameters([
         ':user' => 'john',
@@ -33,7 +33,7 @@ If you want to set multiple parameters at once, you can use [Database_Query::par
 
 It is also possible to bind a parameter to a variable, using a [variable reference](https://www.php.net/language.references.whatdo). This can be extremely useful when running the same query many times:
 
-    $query = DB::query(Database::INSERT, 'INSERT INTO users (username, password) VALUES (:user, :pass)')
+    $query = \Kohana\DB::query(\Kohana\Database::INSERT, 'INSERT INTO users (username, password) VALUES (:user, :pass)')
         ->bind(':user', $username)
         ->bind(':pass', $password);
 

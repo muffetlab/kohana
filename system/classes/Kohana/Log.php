@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use Kohana\Log\Writer;
+
 /**
  * Message logging with observer-based log writing.
  *
@@ -38,7 +40,7 @@ class Log
     /**
      * Get the singleton instance of this class and enable writing at shutdown.
      *
-     *     $log = Log::instance();
+     *     $log = \Kohana\Log::instance();
      *
      * @return  Log
      */
@@ -71,10 +73,10 @@ class Log
      *
      *     $log->attach($writer);
      *
-     * @param   Log_Writer  $writer     instance
+     * @param   Writer  $writer     instance
      * @param   mixed       $levels     array of messages levels to write OR max level to write
      * @param int $min_level Min level to write IF $levels is not an array
-     * @return  Kohana_Log
+     * @return  Log
      */
     public function attach(Log\Writer $writer, $levels = [], int $min_level = 0): Log
     {
@@ -95,8 +97,8 @@ class Log
      *
      *     $log->detach($writer);
      *
-     * @param   Log_Writer  $writer instance
-     * @return  Kohana_Log
+     * @param   Writer  $writer instance
+     * @return  Log
      */
     public function detach(Log\Writer $writer): Log
     {
@@ -110,7 +112,7 @@ class Log
      * Adds a message to the log. Replacement values must be passed in to be
      * replaced using [strtr](https://www.php.net/strtr).
      *
-     *     $log->add(Log::ERROR, 'Could not locate user: :user', [
+     *     $log->add(\Kohana\Log::ERROR, 'Could not locate user: :user', [
      *         ':user' => $username,
      *     ]);
      *
@@ -118,7 +120,7 @@ class Log
      * @param string $message message body
      * @param array|null $values values to replace in the message
      * @param array|null $additional additional custom parameters to supply to the log writer
-     * @return  Kohana_Log
+     * @return  Log
      */
     public function add(string $level, string $message, array $values = null, array $additional = null): Log
     {

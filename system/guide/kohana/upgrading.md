@@ -16,13 +16,13 @@ The global `EXT` constant has been removed. Explicitly specify `.php` or another
 
 ## Arr
 
-The `Arr::callback()` method now guarantees that the second element of the returned array (`$params`) is always an
+The `\Kohana\Arr::callback()` method now guarantees that the second element of the returned array (`$params`) is always an
 array, even when no parameters are provided. You can safely remove null checks for `$params` in your code.
 
 ## Core
 
-- The `Kohana::CODENAME` constant has been removed.
-- The static property `Kohana::$magic_quotes` was deprecated.
+- The `\Kohana\Kohana::CODENAME` constant has been removed.
+- The static property `\Kohana\Kohana::$magic_quotes` was deprecated.
 
 ## Encrypt
 
@@ -30,7 +30,7 @@ The `Mcrypt` driver has been removed. Use the `OpenSSL` driver instead.
 
 ## Request
 
-The `Request::accept_encoding()`, `Request::accept_lang()`, and `Request::accept_type()` methods have been removed. Use
+The `\Kohana\Request::accept_encoding()`, `\Kohana\Request::accept_lang()`, and `\Kohana\Request::accept_type()` methods have been removed. Use
 the header helper methods instead:
 
 - `$request->headers()->accepts_encoding_at_quality()` — returns the quality for a specific encoding. Retrieving the

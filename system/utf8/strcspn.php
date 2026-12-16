@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UTF8::strcspn
+ * \Kohana\UTF8::strcspn
  *
  * @package    Kohana
  * @author     Kohana Team

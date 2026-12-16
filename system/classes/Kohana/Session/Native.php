@@ -29,7 +29,7 @@ class Native extends \Kohana\Session
     {
         /**
          * session_set_cookie_params will override php ini settings
-         * If Cookie::$domain is null or empty and is passed, PHP
+         * If \Kohana\Cookie::$domain is null or empty and is passed, PHP
          * will override ini and sent cookies with the host name
          * of the server which generated the cookie
          *
@@ -38,7 +38,7 @@ class Native extends \Kohana\Session
          * see https://www.php.net/function.session-set-cookie-params
          * see https://www.php.net/session.configuration#ini.session.cookie-domain
          *
-         * set to Cookie::$domain if available, otherwise default to ini setting
+         * set to \Kohana\Cookie::$domain if available, otherwise default to ini setting
          */
         $session_cookie_domain = empty(\Kohana\Cookie::$domain) ? ini_get('session.cookie_domain') : \Kohana\Cookie::$domain;
 

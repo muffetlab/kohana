@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Cache\Exception;
+use Kohana\Exception as KohanaException;
+
 /**
  * @package    Kohana/Cache
  * @group      kohana
@@ -18,8 +21,8 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
      * Data provider for test_instance
      *
      * @return  array
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function provider_instance(): array
     {
@@ -47,15 +50,15 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * Tests the [Cache::factory()] method behaves as expected
+     * Tests the [Kohana/Cache::factory()] method behaves as expected
      *
      * @dataProvider provider_instance
      *
      * @param $group
      * @param $expected
      * @return  void
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_instance($group, $expected)
     {
@@ -82,7 +85,7 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
     public function test_cloning_fails()
     {
         $this->expectException(\Kohana\Cache\Exception::class);
-        $this->expectExceptionMessage('Cloning of Kohana_Cache objects is forbidden');
+        $this->expectExceptionMessage('Cloning of Kohana\Cache objects is forbidden');
 
         $cache = $this->getMockBuilder('Kohana\Cache')
             ->disableOriginalConstructor()
@@ -143,7 +146,7 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
      *
      * @param mixed $key key value to set or get
      * @param mixed $value value to set to key
-     * @param mixed $expected_result expected result from [Cache::config()]
+     * @param mixed $expected_result expected result from [Kohana/Cache::config()]
      * @param array $expected_config expected config within cache
      * @return  void
      */
@@ -198,7 +201,7 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * Tests the [Cache::_sanitize_id()] method works as expected.
+     * Tests the [Kohana/Cache::_sanitize_id()] method works as expected.
      * This uses some nasty reflection techniques to access a protected
      * method.
      *

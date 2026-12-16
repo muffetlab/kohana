@@ -2,9 +2,16 @@
 
 namespace Kohana\Request;
 
+use Kohana\Exception;
+use Kohana\HTTP\Cache;
+use Kohana\Kohana;
+use Kohana\Profiler;
+use Kohana\Request;
+use Kohana\Response;
+
 /**
- * Request Client. Processes a [Request] and handles [HTTP_Caching] if
- * available. Will usually return a [Response] object as a result of the
+ * Request Client. Processes a [Kohana/Request] and handles [Kohana/HTTP/Cache] if
+ * available. Will usually return a [Kohana/Response] object as a result of the
  * request unless an unexpected error occurs.
  *
  * @package    Kohana
@@ -17,7 +24,7 @@ namespace Kohana\Request;
 abstract class Client
 {
     /**
-     * @var HTTP_Cache Caching library for request caching
+     * @var Cache Caching library for request caching
      */
     protected $_cache;
 
@@ -54,12 +61,12 @@ abstract class Client
     protected $_callback_depth = 1;
 
     /**
-     * @var array  Arbitrary parameters that are shared with header callbacks through their Request_Client object
+     * @var array  Arbitrary parameters that are shared with header callbacks through their \Kohana\Request\Client object
      */
     protected $_callback_params = [];
 
     /**
-     * Creates a new `Request_Client` object,
+     * Creates a new `\Kohana\Request\Client` object,
      * allows for dependency injection.
      *
      * @param   array    $params Params
@@ -75,12 +82,12 @@ abstract class Client
 
     /**
      * Processes the request, executing the controller action that handles this
-     * request, determined by the [Route].
+     * request, determined by the [Kohana/Route].
      *
-     * 1. Before the controller action is called, the [Controller::before] method
+     * 1. Before the controller action is called, the [Kohana/Controller::before] method
      * will be called.
      * 2. Next the controller action will be called.
-     * 3. After the controller action is called, the [Controller::after] method
+     * 3. After the controller action is called, the [Kohana/Controller::after] method
      * will be called.
      *
      * By default, the output from the controller is captured and returned, and
@@ -90,9 +97,9 @@ abstract class Client
      *
      * @param   Request   $request
      * @return  Response
-     * @throws  Kohana_Exception
-     * @uses    [Kohana::$profiling]
-     * @uses    [Profiler]
+     * @throws  Exception
+     * @uses    Kohana::$profiling
+     * @uses    Profiler
      */
     public function execute(\Kohana\Request $request): \Kohana\Response
     {
@@ -154,8 +161,8 @@ abstract class Client
      * Getter and setter for the internal caching engine,
      * used to cache responses if available and valid.
      *
-     * @param HTTP_Cache|null $cache engine to use for caching
-     * @return HTTP_Cache|Kohana_Request_Client
+     * @param Cache|null $cache engine to use for caching
+     * @return Cache|Client
      */
     public function cache(\Kohana\HTTP\Cache $cache = null)
     {
@@ -171,7 +178,7 @@ abstract class Client
      * setting.
      *
      * @param bool|null $follow Boolean indicating if redirects should be followed
-     * @return bool|Kohana_Request_Client
+     * @return bool|Client
      */
     public function follow(bool $follow = null)
     {
@@ -188,7 +195,7 @@ abstract class Client
      * headers array.
      *
      * @param array|null $follow_headers Array of headers to be re-used when following a Location header
-     * @return array|Kohana_Request_Client
+     * @return array|Client
      */
     public function follow_headers(array $follow_headers = null)
     {
@@ -211,7 +218,7 @@ abstract class Client
      * false to force the client to switch to GET following a 302 response.
      *
      * @param bool|null $strict_redirect Boolean indicating if 302 redirects should be followed with the original method
-     * @return bool|Kohana_Request_Client
+     * @return bool|Client
      */
     public function strict_redirect(bool $strict_redirect = null)
     {
@@ -231,7 +238,7 @@ abstract class Client
      * the given header and can either issue a subsequent request or manipulate
      * the response as required.
      *
-     * By default, the [Kohana\Request\Client::on_header_location] callback is assigned
+     * By default, the [Kohana/Request/Client::on_header_location] callback is assigned
      * to the Location header to support automatic redirect following.
      *
      *     $client->header_callbacks([
@@ -242,7 +249,7 @@ abstract class Client
      *     ];
      *
      * @param array|null $header_callbacks Array of callbacks to trigger on presence of given headers
-     * @return array|Kohana_Request_Client|string[]
+     * @return array|Kohana\Request\Client|string[]
      */
     public function header_callbacks(array $header_callbacks = null)
     {
@@ -260,10 +267,10 @@ abstract class Client
      * This protects the main execution from recursive callback execution (e.g.,
      * following infinite redirects, and conflicts between callbacks causing loops).
      * Requests will only be allowed to nest to the level set by this
-     * param before execution is aborted with a Request_Client_Recursion_Exception.
+     * param before execution is aborted with a \Kohana\Request\Client\Recursion\Exception.
      *
      * @param int|null $depth Maximum number of callback requests to execute before aborting
-     * @return int|Kohana_Request_Client
+     * @return int|Client
      */
     public function max_callback_depth(int $depth = null)
     {
@@ -280,7 +287,7 @@ abstract class Client
      * how many recursions have been executed within the current request execution.
      *
      * @param int|null $depth Current recursion depth
-     * @return int|Kohana_Request_Client
+     * @return int|Client
      */
     public function callback_depth(int $depth = null)
     {
@@ -312,7 +319,7 @@ abstract class Client
      *
      * @param string|array $param
      * @param mixed $value
-     * @return Request_Client|mixed
+     * @return Client|mixed
      */
     public function callback_params($param = null, $value = null)
     {
@@ -337,10 +344,10 @@ abstract class Client
     }
 
     /**
-     * Assigns the properties of the current Request_Client to another
-     * Request_Client instance - used when setting up a subsequent request.
+     * Assigns the properties of the current \Kohana\Request\Client to another
+     * \Kohana\Request\Client instance - used when setting up a subsequent request.
      *
-     * @param Request_Client $client
+     * @param Client $client
      */
     public function assign_client_properties(Client $client)
     {
@@ -361,10 +368,10 @@ abstract class Client
      *
      * @param Request $request
      * @param Response $response
-     * @param Request_Client $client
+     * @param Client $client
      * @return null
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws Exception
+     * @throws Exception
      */
     public static function on_header_location(\Kohana\Request $request, \Kohana\Response $response, Client $client)
     {

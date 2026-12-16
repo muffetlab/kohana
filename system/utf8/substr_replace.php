@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UTF8::substr_replace
+ * \Kohana\UTF8::substr_replace
  *
  * @package    Kohana
  * @author     Kohana Team

@@ -2,6 +2,8 @@
 
 namespace Kohana\Encrypt;
 
+use Kohana\Exception;
+
 /**
  * [Kohana Encrypt](api/Kohana_Encrypt) OpenSSL driver. Provides two-way
  * encryption of text and binary strings using the [OpenSSL](https://www.php.net/openssl)
@@ -60,7 +62,7 @@ class Openssl extends \Kohana\Encrypt
      *
      * @param string $name configuration group name
      * @param array $config configuration options
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function __construct(string $name, array $config)
     {

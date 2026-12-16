@@ -2,6 +2,9 @@
 
 namespace Kohana\Image;
 
+use ImagickException;
+use Kohana\Exception;
+
 /**
  * Support for image manipulation using [Imagick](https://www.php.net/Imagick).
  *
@@ -21,7 +24,7 @@ class Imagick extends \Kohana\Image
     /**
      * Checks if ImageMagick is enabled.
      *
-     * @throws  Kohana_Exception
+     * @throws  Exception
      * @return  bool
      */
     public static function check(): bool
@@ -34,11 +37,11 @@ class Imagick extends \Kohana\Image
     }
 
     /**
-     * Runs [Image_Imagick::check] and loads the image.
+     * Runs [Kohana/Image/Imagick::check] and loads the image.
      *
      * @param $file
      * @throws ImagickException
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function __construct($file)
     {
@@ -289,7 +292,7 @@ class Imagick extends \Kohana\Image
      *
      * @param string $extension Image extension: png, jpg, etc.
      * @return array Array with normalized format and IMAGETYPE_* constant.
-     * @throws  Kohana_Exception
+     * @throws  Exception
      */
     protected function _get_imagetype(string $extension): array
     {

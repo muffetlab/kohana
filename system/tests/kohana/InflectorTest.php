@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests Kohana inflector class
  *
@@ -34,13 +36,13 @@ class Kohana_InflectorTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Inflector::uncountable
+     * Tests \Kohana\Inflector::uncountable
      *
      * @test
      * @dataProvider provider_uncountable
-     * @param string $input Input for Inflector::uncountable
-     * @param bool $expected Output for Inflector::uncountable
-     * @throws Kohana_Exception
+     * @param string $input Input for \Kohana\Inflector::uncountable
+     * @param bool $expected Output for \Kohana\Inflector::uncountable
+     * @throws Exception
      */
     public function test_uncountable(string $input, bool $expected)
     {
@@ -71,14 +73,14 @@ class Kohana_InflectorTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Inflector::singular
+     * Tests \Kohana\Inflector::singular
      *
      * @test
      * @dataProvider provider_singular
-     * @param string $input Input for Inflector::singular
+     * @param string $input Input for \Kohana\Inflector::singular
      * @param int|float $count Optional count to determine inflection logic
-     * @param string $expected Output for Inflector::mime
-     * @throws Kohana_Exception
+     * @param string $expected Output for \Kohana\Inflector::mime
+     * @throws Exception
      */
     public function test_singular(string $input, $count, string $expected)
     {
@@ -109,14 +111,14 @@ class Kohana_InflectorTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Inflector::plural
+     * Tests \Kohana\Inflector::plural
      *
      * @test
      * @dataProvider provider_plural
-     * @param string $input Input for Inflector::plural
+     * @param string $input Input for \Kohana\Inflector::plural
      * @param int|float $count Optional count to determine inflection logic
-     * @param string $expected Output for Inflector::plural
-     * @throws Kohana_Exception
+     * @param string $expected Output for \Kohana\Inflector::plural
+     * @throws Exception
      */
     public function test_plural(string $input, $count, string $expected)
     {
@@ -177,7 +179,7 @@ class Kohana_InflectorTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Inflector::decamelize()
+     * Tests \Kohana\Inflector::decamelize()
      *
      * @test
      * @dataProvider provider_decamelize

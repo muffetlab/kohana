@@ -234,7 +234,7 @@ class Valid
      * @param string $number credit card number
      * @param string|array $type card type, or an array of card types
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Valid::luhn
      */
     public static function credit_card(string $number, $type = null): bool

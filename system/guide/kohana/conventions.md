@@ -18,11 +18,11 @@ Remember that in a class, an underscore means a new directory. Consider the foll
 
 | Class Name          | File Path                       |
 |---------------------|---------------------------------|
-| Controller_Template | classes/Controller/Template.php |
-| Model_User          | classes/Model/User.php          |
+| \Kohana\Controller\Template | classes/Controller/Template.php |
+| \Kohana\Model\User          | classes/Model/User.php          |
 | Model_BlogPost      | classes/Model/BlogPost.php      |
 | Database            | classes/Database.php            |
-| Database_Query      | classes/Database/Query.php      |
+| \Kohana\Database\Query      | classes/Database/Query.php      |
 | Form                | classes/Form.php                |
 
 ## Coding Style
@@ -36,12 +36,12 @@ Kohana uses under_score naming, not camelCase naming.
 #### Classes
 
     // Controller class, uses Controller_ prefix
-    class Controller_Apple extends Controller
+    class Controller_Apple extends \Kohana\Controller
     {
     }
 
     // Model class, uses Model_ prefix
-    class Model_Cheese extends Model
+    class Model_Cheese extends \Kohana\Model
     {
     }
 

@@ -2,6 +2,8 @@
 
 namespace Kohana\Unittest;
 
+use Kohana\Exception;
+
 /**
  * PHPUnit testsuite for kohana application
  *
@@ -51,8 +53,8 @@ class Tests
     /**
      * Creates the test suite for kohana
      *
-     * @return Unittest_TestSuite
-     * @throws Kohana_Exception
+     * @return TestSuite
+     * @throws Exception
      */
     static function suite()
     {
@@ -89,7 +91,7 @@ class Tests
      *
      * Uses recursion to scan subdirectories
      *
-     * @param Unittest_TestSuite  $suite   The test suite to add to
+     * @param TestSuite  $suite   The test suite to add to
      * @param array                        $files   Array of files to test
      */
     static function addTests(TestSuite $suite, array $files)
@@ -120,7 +122,7 @@ class Tests
      * Blacklist a set of files in PHPUnit code coverage
      *
      * @param array $blacklist_items A set of files to blacklist
-     * @param Unittest_TestSuite|null $suite The test suite
+     * @param TestSuite|null $suite The test suite
      */
     static public function blacklist(array $blacklist_items, TestSuite $suite = null)
     {
@@ -140,7 +142,7 @@ class Tests
      * set in the config file
      *
      * @param array|null $directories Optional directories to whitelist
-     * @param Unittest_TestSuite|null $suite Suite to load the whitelist into
+     * @param TestSuite|null $suite Suite to load the whitelist into
      */
     static public function whitelist(array $directories = null, TestSuite $suite = null)
     {
@@ -203,7 +205,7 @@ class Tests
      * Whitelists the PHP files registered for the PSR-4 roots.
      *
      * @param array $files [class => file] map
-     * @param Unittest_TestSuite|null $suite Suite to load the whitelist into
+     * @param TestSuite|null $suite Suite to load the whitelist into
      * @param array|null $directories Optional directories to restrict the whitelist to
      */
     static protected function set_whitelist(array $files, TestSuite $suite = null, array $directories = null)

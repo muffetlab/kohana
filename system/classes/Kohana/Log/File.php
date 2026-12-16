@@ -2,6 +2,9 @@
 
 namespace Kohana\Log;
 
+use Exception;
+use Kohana\Exception as KohanaException;
+
 /**
  * File log writer. Writes out messages and stores them in a YYYY/MM directory.
  *
@@ -22,11 +25,11 @@ class File extends Writer
      * Creates a new file logger. Checks that the directory exists and
      * is writable.
      *
-     *     $writer = new Log_File($directory);
+     *     $writer = new \Kohana\Log\File($directory);
      *
      * @param string $directory log directory
      * @return  void
-     * @throws Kohana_Exception
+     * @throws KohanaException
      */
     public function __construct(string $directory)
     {

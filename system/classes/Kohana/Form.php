@@ -4,7 +4,7 @@ namespace Kohana;
 
 /**
  * Form helper class. Unless otherwise noted, all generated HTML will be made
- * safe using the [HTML::chars] method. This prevents against simple XSS
+ * safe using the [Kohana/HTML::chars] method. This prevents against simple XSS
  * attacks that could otherwise be triggered by inserting HTML characters into
  * form fields.
  *
@@ -20,18 +20,18 @@ class Form
      * Generates an opening HTML form tag.
      *
      *     // Form will submit back to the current page using POST
-     *     echo Form::open();
+     *     echo \Kohana\Form::open();
      *
      *     // Form will submit to 'search' using GET
-     *     echo Form::open('search', ['method' => 'get']);
+     *     echo \Kohana\Form::open('search', ['method' => 'get']);
      *
      *     // When "file" inputs are present, you must include the "enctype"
-     *     echo Form::open(null, ['enctype' => 'multipart/form-data']);
+     *     echo \Kohana\Form::open(null, ['enctype' => 'multipart/form-data']);
      *
-     * @param mixed $action form action, defaults to the current request URI, or [Request] class to use
+     * @param mixed $action form action, defaults to the current request URI, or [Kohana/Request] class to use
      * @param array|null $attributes HTML attributes
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    URL::site
      * @uses    HTML::attributes
      * @uses    Request
@@ -68,7 +68,7 @@ class Form
     /**
      * Creates the closing form tag.
      *
-     *     echo Form::close();
+     *     echo \Kohana\Form::close();
      *
      * @return  string
      */
@@ -81,7 +81,7 @@ class Form
      * Creates a form input. If no type is specified, a "text" type input will
      * be returned.
      *
-     *     echo Form::input('username', $username);
+     *     echo \Kohana\Form::input('username', $username);
      *
      * @param string $name input name
      * @param string|null $value input value
@@ -108,7 +108,7 @@ class Form
     /**
      * Creates a hidden form input.
      *
-     *     echo Form::hidden('csrf', $token);
+     *     echo \Kohana\Form::hidden('csrf', $token);
      *
      * @param string $name input name
      * @param string|null $value input value
@@ -126,7 +126,7 @@ class Form
     /**
      * Creates a password form input.
      *
-     *     echo Form::password('password');
+     *     echo \Kohana\Form::password('password');
      *
      * @param string $name input name
      * @param string|null $value input value
@@ -144,7 +144,7 @@ class Form
     /**
      * Creates a file upload form input. No input value can be specified.
      *
-     *     echo Form::file('image');
+     *     echo \Kohana\Form::file('image');
      *
      * @param string $name input name
      * @param array|null $attributes HTML attributes
@@ -161,7 +161,7 @@ class Form
     /**
      * Creates a checkbox form input.
      *
-     *     echo Form::checkbox('remember_me', 1, (bool) $remember);
+     *     echo \Kohana\Form::checkbox('remember_me', 1, (bool) $remember);
      *
      * @param string $name input name
      * @param string|null $value input value
@@ -185,8 +185,8 @@ class Form
     /**
      * Creates a radio form input.
      *
-     *     echo Form::radio('like_cats', 1, $cats);
-     *     echo Form::radio('like_cats', 0, !$cats);
+     *     echo \Kohana\Form::radio('like_cats', 1, $cats);
+     *     echo \Kohana\Form::radio('like_cats', 0, !$cats);
      *
      * @param string $name input name
      * @param string|null $value input value
@@ -210,7 +210,7 @@ class Form
     /**
      * Creates a textarea form input.
      *
-     *     echo Form::textarea('about', $about);
+     *     echo \Kohana\Form::textarea('about', $about);
      *
      * @param string $name textarea name
      * @param string $body textarea body
@@ -234,7 +234,7 @@ class Form
     /**
      * Creates a select form input.
      *
-     *     echo Form::select('country', $countries, $country);
+     *     echo \Kohana\Form::select('country', $countries, $country);
      *
      * [!!] Support for multiple selected options was added in v3.0.7.
      *
@@ -324,7 +324,7 @@ class Form
     /**
      * Creates a submit form input.
      *
-     *     echo Form::submit(null, 'Login');
+     *     echo \Kohana\Form::submit(null, 'Login');
      *
      * @param string $name input name
      * @param string $value input value
@@ -342,14 +342,14 @@ class Form
     /**
      * Creates an image form input.
      *
-     *     echo Form::image(null, null, ['src' => 'media/img/login.png']);
+     *     echo \Kohana\Form::image(null, null, ['src' => 'media/img/login.png']);
      *
      * @param string $name input name
      * @param string $value input value
      * @param array|null $attributes HTML attributes
      * @param bool $index add index file to URL?
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Form::input
      */
     public static function image(string $name, string $value, array $attributes = null, bool $index = false): string
@@ -370,7 +370,7 @@ class Form
      * Creates a button form input. Note that the body of a button is NOT escaped,
      * to allow images and other HTML to be used.
      *
-     *     echo Form::button('save', 'Save Profile', ['type' => 'submit']);
+     *     echo \Kohana\Form::button('save', 'Save Profile', ['type' => 'submit']);
      *
      * @param string $name input name
      * @param string $body input value
@@ -389,7 +389,7 @@ class Form
     /**
      * Creates a form label. Label text is not automatically translated.
      *
-     *     echo Form::label('username', 'Username');
+     *     echo \Kohana\Form::label('username', 'Username');
      *
      * @param string $input target input
      * @param string|null $text label text

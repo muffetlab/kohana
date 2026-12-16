@@ -2,7 +2,7 @@
 
 A Controller is a class file that stands in between the models and the views in an application. It passes information on to the model when data needs to be changed, and it requests information from the model when data needs to be loaded. Controllers then pass on the information of the model to the views where the final output can be rendered for the users. Controllers essentially control the flow of the application.
 
-Controllers are called by the [Request::execute()] function based on the [Route] that the URL matched. Be sure to read the [routing](routing) page to understand how to use routes to map URLs to your controllers.
+Controllers are called by the [Kohana/Request::execute()] function based on the [Kohana/Route] that the URL matched. Be sure to read the [routing](routing) page to understand how to use routes to map URLs to your controllers.
 
 ## Creating Controllers
 
@@ -16,35 +16,35 @@ In order to function, a controller must do the following:
 Some examples of controller names and file locations:
 
     // classes/Controller/Foobar.php
-    class Controller_Foobar extends Controller
+    class Controller_Foobar extends \Kohana\Controller
 
     // classes/Controller/Admin.php
-    class Controller_Admin extends Controller
+    class Controller_Admin extends \Kohana\Controller
 
 Controllers can be in sub-folders:
 
     // classes/Controller/Baz/Bar.php
-    class Controller_Baz_Bar extends Controller
+    class Controller_Baz_Bar extends \Kohana\Controller
 
     // classes/Controller/Product/Category.php
-    class Controller_Product_Category extends Controller
+    class Controller_Product_Category extends \Kohana\Controller
 
 [!!] Note that controllers in sub-folders can not be called by the default route, you will need to define a route that has a [directory](routing#directory) param or sets a default value for directory.
 
 Controllers can extend other controllers.
 
     // classes/Controller/Users.php
-    class Controller_Users extends Controller_Template
+    class Controller_Users extends \Kohana\Controller\Template
 
     // classes/Controller/Api.php
     class Controller_Api extends Controller_REST
 
-[!!] [Controller_Template] is an example controller provided in Kohana.
+[!!] [Kohana/Controller/Template] is an example controller provided in Kohana.
 
 You can also have a controller extend another controller to share common things, such as requiring you to be logged in to use all of those controllers.
 
     // classes/Controller/Admin.php
-    class Controller_Admin extends Controller
+    class Controller_Admin extends \Kohana\Controller
     {
         // This controller would have a before() that checks if the user is logged in
 
@@ -55,13 +55,13 @@ You can also have a controller extend another controller to share common things,
 
 ## $this->request
 
-Every controller has the `$this->request` property which is the [Request] object that called the controller. You can use this to get information about the current request, as well as set the response body via `$this->response->body($ouput)`.
+Every controller has the `$this->request` property which is the [Kohana/Request] object that called the controller. You can use this to get information about the current request, as well as set the response body via `$this->response->body($ouput)`.
 
-Here is a partial list of the properties and methods available to `$this->request`. See the [Request] class for more information on any of these.
+Here is a partial list of the properties and methods available to `$this->request`. See the [Kohana/Request] class for more information on any of these.
 
 | Property/method                                                                                                                                                                                            | What it does                                                            |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| [$this->request->route()](../api/Request#property:route)                                                                                                                                                   | The [Route] that matched the current request URL                        |
+| [$this->request->route()](../api/Request#property:route)                                                                                                                                                   | The [Kohana/Route] that matched the current request URL                        |
 | [$this->request->directory()](../api/Request#property:directory), <br /> [$this->request->controller](../api/Request#property:controller), <br /> [$this->request->action](../api/Request#property:action) | The directory, controller and action that matched for the current route |
 | [$this->request->param()](../api/Request#param)                                                                                                                                                            | Any other params defined in your route                                  |
 
@@ -81,14 +81,14 @@ A very basic action method that simply loads a [view](mvc/views) file.
 
     public function action_hello()
     {
-        $this->response->body(View::factory('hello/world')); // This will load views/hello/world.php
+        $this->response->body(\Kohana\View::factory('hello/world')); // This will load views/hello/world.php
     }
 
 ### Parameters
 
 Parameters are accessed by calling `$this->request->param('name')` where `name` is the name defined in the route.
 
-    // Assuming Route::set('example','<controller>(/<action>(/<id>(/<new>)))');
+    // Assuming \Kohana\Route::set('example','<controller>(/<action>(/<id>(/<new>)))');
 
     public function action_foobar()
     {
@@ -111,10 +111,10 @@ A view action for a product page.
         $product = new Model_Product($this->request->param('id'));
 
         if (!$product->loaded()) {
-            throw HTTP_Exception::factory(404, 'Product not found!');
+            throw \Kohana\HTTP\Exception::factory(404, 'Product not found!');
         }
 
-        $this->response->body(View::factory('product/view')
+        $this->response->body(\Kohana\View::factory('product/view')
                 ->set('product', $product));
     }
 
@@ -122,11 +122,11 @@ A user login action.
 
     public function action_login()
     {
-        $view = View::factory('user/login');
+        $view = \Kohana\View::factory('user/login');
 
         if ($this->request->post()) {
             // Try to login
-            if (Auth::instance()->login($this->request->post('username'), $this->request->post('password'))) {
+            if (\Kohana\Auth::instance()->login($this->request->post('username'), $this->request->post('password'))) {
                 $this->redirect('home', 303);
             }
 
@@ -140,18 +140,18 @@ A user login action.
 
 You can use the `before()` and `after()` functions to have code executed before or after the action is executed. For example, you could check if the user is logged in, set a template view, loading a required file, etc.
 
-For example, if you look in `Controller_Template` you can see that in the `before()` function.
+For example, if you look in `\Kohana\Controller\Template` you can see that in the `before()` function.
 
 You can check what action has been requested (via `$this->request->action`) and do something based on that, such as requiring the user to be logged in to use a controller, unless they are using the login action.
 
     // Checking auth/login in before, and redirecting if necessary:
 
-    Controller_Admin extends Controller
+    Controller_Admin extends \Kohana\Controller
     {
         public function before()
         {
             // If this user doesn't have the admin role, and is not trying to login, redirect to login
-            if (!Auth::instance()->logged_in('admin') && $this->request->action !== 'login') {
+            if (!\Kohana\Auth::instance()->logged_in('admin') && $this->request->action !== 'login') {
                 $this->redirect('admin/login', 302);
             }
         }
@@ -166,7 +166,7 @@ In general, you should not have to change the `__construct()` function, as anyth
 
     // You should almost never need to do this, use before() instead!
 
-    // Be sure Kohana_Request is in the params
+    // Be sure \Kohana\Request is in the params
     public function __construct(Request $request, Response $response)
     {
         // You must call parent::__construct at some point in your function

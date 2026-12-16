@@ -1,4 +1,4 @@
-## [Database]()
+## [Kohana/Database]()
 - [Configuration](config)
 - [Querying](query)
    - [Parameterized Statements](query/parameterized)

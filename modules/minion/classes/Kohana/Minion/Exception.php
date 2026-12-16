@@ -2,6 +2,9 @@
 
 namespace Kohana\Minion;
 
+use Kohana\Exception as KohanaException;
+use Throwable;
+
 /**
  * Minion exception
  *
@@ -21,7 +24,7 @@ class Exception extends \Kohana\Exception
      *
      * @param Throwable $e
      * @return  void
-     * @uses    Kohana_Exception::text
+     * @uses    KohanaException::text
      */
     public static function handler(\Throwable $e)
     {

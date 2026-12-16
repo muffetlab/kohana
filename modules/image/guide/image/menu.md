@@ -1,4 +1,4 @@
-## [Image]()
+## [Kohana/Image]()
 - [Using](using)
 - [Examples](examples)
     - [Upload Image](examples/upload)

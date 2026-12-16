@@ -2,6 +2,12 @@
 
 namespace Kohana\Model\Auth;
 
+use Kohana\Exception;
+use Kohana\ORM;
+use Kohana\ORM\Validation\Exception as ValidationException;
+use Kohana\Validation;
+use ReflectionException;
+
 /**
  * Default auth user
  *
@@ -54,7 +60,7 @@ class User extends \Kohana\ORM
      * automatically hashes the password when it's set in the model.
      *
      * @return array Filters
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function filters(): array
     {
@@ -83,8 +89,8 @@ class User extends \Kohana\ORM
      * Complete the login for a user by incrementing the logins and saving login timestamp
      *
      * @return void
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @throws Exception
+     * @throws ValidationException
      * @throws ReflectionException
      */
     public function complete_login()
@@ -107,7 +113,7 @@ class User extends \Kohana\ORM
      * @param mixed $value the value to test
      * @param string|null $field Field name
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function unique_key_exists($value, string $field = null): bool
     {
@@ -156,7 +162,7 @@ class User extends \Kohana\ORM
      *
      * Example usage:
      * ~~~
-     * $user = ORM::factory('User')->create_user($_POST, [
+     * $user = \Kohana\ORM::factory('User')->create_user($_POST, [
      *     'username',
      *     'password',
      *     'email',
@@ -166,8 +172,8 @@ class User extends \Kohana\ORM
      * @param array $values
      * @param array $expected
      * @return ORM
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @throws Exception
+     * @throws ValidationException
      * @throws ReflectionException
      */
     public function create_user(array $values, array $expected): \Kohana\ORM
@@ -186,7 +192,7 @@ class User extends \Kohana\ORM
      *
      * Example usage:
      * ~~~
-     * $user = ORM::factory('User')
+     * $user = \Kohana\ORM::factory('User')
      *     ->where('username', '=', 'kiall')
      *     ->find()
      *     ->update_user($_POST, [
@@ -199,8 +205,8 @@ class User extends \Kohana\ORM
      * @param array $values
      * @param array|null $expected
      * @return ORM
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @throws Exception
+     * @throws ValidationException
      * @throws ReflectionException
      */
     public function update_user(array $values, array $expected = null): \Kohana\ORM

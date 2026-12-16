@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Tests the kohana text class (Kohana_Text)
+ * Tests the kohana text class (\Kohana\Text)
  *
  * @group kohana
  * @group kohana.core
@@ -29,7 +29,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
      * an empty input was provided
      *
      * @test
-     * @covers Text::auto_p
+     * @covers \Kohana\Text::auto_p
      */
     function test_auto_para_returns_empty_string_on_empty_input()
     {
@@ -53,7 +53,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
      * in paragraphs
      *
      * @test
-     * @covers Text::auto_p
+     * @covers \Kohana\Text::auto_p
      * @dataProvider provider_auto_para_does_not_enclose_html_tags_in_paragraphs
      */
     function test_auto_para_does_not_enclose_html_tags_in_paragraphs($text)
@@ -68,7 +68,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
      * with paragraph tags
      *
      * @test
-     * @covers Text::auto_p
+     * @covers \Kohana\Text::auto_p
      */
     function test_auto_para_encloses_slot_in_paragraph()
     {
@@ -81,7 +81,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
      * Make sure that multiple new lines are replaced with paragraph tags
      *
      * @test
-     * @covers Text::auto_p
+     * @covers \Kohana\Text::auto_p
      */
     public function test_auto_para_replaces_multiple_newlines_with_paragraph()
     {
@@ -191,7 +191,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::limit_chars()
+     * Tests \Kohana\Text::limit_chars()
      *
      * @test
      * @dataProvider provider_limit_chars
@@ -202,7 +202,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Test Text::alternate()
+     * Test \Kohana\Text::alternate()
      *
      * @test
      */
@@ -218,10 +218,10 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::alternate()
+     * Tests \Kohana\Text::alternate()
      *
      * @test
-     * @covers Text::alternate
+     * @covers \Kohana\Text::alternate
      */
     function test_alternate_resets_when_called_with_no_params_and_returns_empty_string()
     {
@@ -248,7 +248,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Covers Text::ucfirst()
+     * Covers \Kohana\Text::ucfirst()
      *
      * @test
      * @dataProvider provider_ucfirst
@@ -272,7 +272,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Covers Text::reduce_slashes()
+     * Covers \Kohana\Text::reduce_slashes()
      *
      * @test
      * @dataProvider provider_reduce_slashes
@@ -324,7 +324,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::censor
+     * Tests \Kohana\Text::censor
      *
      * @test
      * @dataProvider provider_censor
@@ -355,7 +355,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::random() as well as possible
+     * Tests \Kohana\Text::random() as well as possible
      *
      * Obviously you can't compare a randomly generated string against a
      * pre-generated one and check that they are the same as this goes
@@ -413,11 +413,11 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::similar()
+     * Tests \Kohana\Text::similar()
      *
      * @test
      * @dataProvider provider_similar
-     * @covers Text::similar
+     * @covers \Kohana\Text::similar
      */
     function test_similar($expected, $words)
     {
@@ -443,7 +443,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::bytes()
+     * Tests \Kohana\Text::bytes()
      *
      * @test
      * @dataProvider provider_bytes
@@ -549,7 +549,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::widont()
+     * Tests \Kohana\Text::widont()
      *
      * @test
      * @dataProvider provider_widont
@@ -569,7 +569,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
      * It was updated in 6c199366efc1115545ba13108b876acc66c54b2d to respect word boundaries
      *
      * @test
-     * @covers Text::auto_link_emails
+     * @covers \Kohana\Text::auto_link_emails
      * @ticket 2772
      */
     function test_auto_link_emails_respects_word_boundaries()
@@ -602,7 +602,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Checks that Text::number formats a number into english text
+     * Checks that \Kohana\Text::number formats a number into english text
      *
      * @test
      * @dataProvider provider_number
@@ -738,7 +738,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
      */
     public function test_auto_link_emails($expected, $text)
     {
-        // Use html_entity_decode because emails will be randomly encoded by HTML::mailto
+        // Use html_entity_decode because emails will be randomly encoded by \Kohana\HTML::mailto
         $this->assertSame($expected, html_entity_decode(\Kohana\Text::auto_link_emails($text)));
     }
 
@@ -763,7 +763,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::auto_link()
+     * Tests \Kohana\Text::auto_link()
      *
      * @test
      * @dataProvider provider_auto_link
@@ -825,7 +825,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::user_agent
+     * Tests \Kohana\Text::user_agent
      *
      * @dataProvider provider_user_agents
      * @group current
@@ -838,7 +838,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::user_agent
+     * Tests \Kohana\Text::user_agent
      *
      * @dataProvider provider_user_agents
      * @test
@@ -851,7 +851,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::user_agent
+     * Tests \Kohana\Text::user_agent
      * @test
      */
     public function test_user_agent_recognizes_robots()
@@ -862,7 +862,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::user_agent
+     * Tests \Kohana\Text::user_agent
      *
      * @dataProvider provider_user_agents
      * @test
@@ -875,7 +875,7 @@ class Kohana_TextTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Text::user_agent
+     * Tests \Kohana\Text::user_agent
      * @test
      */
     public function test_user_agent_accepts_array()

@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests Kohana File helper
  *
@@ -33,17 +35,17 @@ class Kohana_FileTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests File::mime()
+     * Tests \Kohana\File::mime()
      *
      * @test
      * @dataProvider provider_mime
-     * @param mixed $input Input for File::mime
-     * @param string $expected Output for File::mime
-     * @throws Kohana_Exception
+     * @param mixed $input Input for \Kohana\File::mime
+     * @param string $expected Output for \Kohana\File::mime
+     * @throws Exception
      */
     public function test_mime($input, string $expected)
     {
-        //@todo: File::mime coverage needs significant improvement or to be dropped for a composer package - it's a "horribly unreliable" method with very little testing
+        //@todo: \Kohana\File::mime coverage needs significant improvement or to be dropped for a composer package - it's a "horribly unreliable" method with very little testing
         $this->assertSame($expected, \Kohana\File::mime($input));
     }
 
@@ -61,13 +63,13 @@ class Kohana_FileTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests File::mime()
+     * Tests \Kohana\File::mime()
      *
      * @test
      * @dataProvider provider_split_join
-     * @param array|string $input Input for File::split
-     * @param int $peices Input for File::split
-     * @param int $expected Output for File::split
+     * @param array|string $input Input for \Kohana\File::split
+     * @param int $peices Input for \Kohana\File::split
+     * @param int $expected Output for \Kohana\File::split
      */
     public function test_split_join($input, int $peices, int $expected)
     {

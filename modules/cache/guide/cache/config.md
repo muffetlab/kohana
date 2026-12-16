@@ -2,13 +2,13 @@
 
 Kohana Cache uses configuration groups to create cache instances. A configuration group can use any supported driver, with successive groups using multiple instances of the same driver type.
 
-The default cache group is loaded based on the `Cache::$default` setting. It is set to the `file` driver as standard, however this can be changed within the `/application/boostrap.php` file.
+The default cache group is loaded based on the `\Kohana\Cache::$default` setting. It is set to the `file` driver as standard, however this can be changed within the `/application/boostrap.php` file.
 
     // Change the default cache driver to memcached
-    Cache::$default = 'memcached';
+    \Kohana\Cache::$default = 'memcached';
 
     // Load the memcached cache driver using default setting
-    $memcached = Cache::instance();
+    $memcached = \Kohana\Cache::instance();
 
 ## Group settings
 

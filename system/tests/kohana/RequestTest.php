@@ -1,5 +1,10 @@
 <?php
 
+use Kohana\Exception;
+use Kohana\Request;
+use Kohana\Request\Client;
+use Kohana\Request\Exception as RequestException;
+
 /**
  * Unit tests for request class
  *
@@ -78,9 +83,9 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * Tests that the allow_external flag prevents an external request.
      *
      * @return void
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
-     * @throws Request_Exception
+     * @throws RequestException
      */
     public function test_disable_external_tests()
     {
@@ -165,7 +170,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Request::method()
+     * Tests \Kohana\Request::method()
      *
      * @test
      */
@@ -179,7 +184,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Request::route()
+     * Tests \Kohana\Request::route()
      *
      * @test
      */
@@ -197,7 +202,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Request::route()
+     * Tests \Kohana\Request::route()
      *
      * @test
      */
@@ -209,7 +214,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Provides test data for Request::url()
+     * Provides test data for \Kohana\Request::url()
      * @return array
      */
     public function provider_url(): array
@@ -223,17 +228,17 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Request::url()
+     * Tests \Kohana\Request::url()
      *
      * @test
      * @dataProvider provider_url
-     * @covers       Request::url
+     * @covers       \Kohana\Request::url
      * @param string $uri the URI to use
      * @param string $protocol the protocol to use
      * @param string $expected The string we expect
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
-     * @throws Request_Exception
+     * @throws RequestException
      */
     public function test_url(string $uri, string $protocol, string $expected)
     {
@@ -282,8 +287,8 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * @param $protocol
      * @param $expected
      * @return void
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws Exception
+     * @throws RequestException
      */
     public function test_set_protocol($protocol, $expected)
     {
@@ -303,7 +308,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * Provides data for test_post_max_size_exceeded()
      *
      * @return  array
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function provider_post_max_size_exceeded(): array
     {
@@ -325,7 +330,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * @param int $content_length content_length
      * @param bool $expected expected
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_post_max_size_exceeded(int $content_length, bool $expected)
     {
@@ -343,7 +348,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * Provides data for test_uri_only_trimed_on_internal()
      *
      * @return  array
-     * @throws Request_Exception
+     * @throws RequestException
      */
     public function provider_uri_only_trimed_on_internal(): array
     {
@@ -409,7 +414,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Test for Request_Client_External::options() to ensure options
+     * Test for \Kohana\Request\Client\External::options() to ensure options
      * can be set to the external client (for cURL and PECL_HTTP)
      *
      * @dataProvider provider_options_set_to_external_client
@@ -417,7 +422,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * @param array $settings settings
      * @param array $expected expected
      * @return void
-     * @throws Request_Exception
+     * @throws RequestException
      */
     public function test_options_set_to_external_client(array $settings, array $expected)
     {
@@ -439,7 +444,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * Provides data for test_headers_get()
      *
      * @return  array
-     * @throws Request_Exception
+     * @throws RequestException
      */
     public function provider_headers_get(): array
     {
@@ -510,7 +515,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * @param array $headers header(s) to set to the request object
      * @param string $expected expected http header
      * @return  void
-     * @throws Request_Exception
+     * @throws RequestException
      */
     public function test_headers_set(array $headers, string $expected)
     {
@@ -567,7 +572,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * @param array $query query
      * @param array $expected expected
      * @return  void
-     * @throws Request_Exception
+     * @throws RequestException
      */
     public function test_query_parameter_parsing(string $url, array $query, array $expected)
     {
@@ -591,7 +596,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * @param array $query query
      * @param array $expected expected
      * @return  void
-     * @throws Request_Exception
+     * @throws RequestException
      */
     public function test_query_parameter_parsing_in_subrequest(string $url, array $query, array $expected)
     {
@@ -636,8 +641,8 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
      * @dataProvider provider_client
      *
      * @param   Request $request
-     * @param   Request_Client $client
-     * @param   Request_Client $expected
+     * @param   Client $client
+     * @param   Client $expected
      * @return  void
      */
     public function test_client(\Kohana\Request $request, \Kohana\Request\Client $client, \Kohana\Request\Client $expected)
@@ -648,7 +653,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
 
     /**
      * Tests that the Request constructor passes client params on to the
-     * Request_Client once created.
+     * \Kohana\Request\Client once created.
      */
     public function test_passes_client_params()
     {
@@ -709,7 +714,7 @@ class Kohana_RequestTest extends \Kohana\Unittest\TestCase
 // End Kohana_RequestTest
 
 /**
- * A dummy Request_Client_External implementation, that spies on the headers
+ * A dummy \Kohana\Request\Client\External implementation, that spies on the headers
  * of the request
  */
 class Kohana_RequestTest_Header_Spying_Request_Client_External extends \Kohana\Request\Client\External
@@ -748,3 +753,6 @@ class Controller_Kohana_RequestTest_Dummy extends \Kohana\Controller
 }
 
 // End Kohana_RequestTest
+
+// Transitional alias until the test layer moves to App\Controller
+class_alias('Controller_Kohana_RequestTest_Dummy', 'App\\Controller\\Kohana_requesttest_dummy');

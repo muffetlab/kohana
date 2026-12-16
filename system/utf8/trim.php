@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UTF8::trim
+ * \Kohana\UTF8::trim
  *
  * @package    Kohana
  * @author     Kohana Team

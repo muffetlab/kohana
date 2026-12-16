@@ -1,6 +1,6 @@
 # Fragments
 
-Fragments are a quick and simple way to cache HTML or other output. Fragments are not useful for caching objects or raw database results, in which case you should use a more robust caching method, which can be achieved with the [Cache module](../cache). Fragments use [Kohana::cache()] and will be placed in the cache directory (`application/cache` by default).
+Fragments are a quick and simple way to cache HTML or other output. Fragments are not useful for caching objects or raw database results, in which case you should use a more robust caching method, which can be achieved with the [Cache module](../cache). Fragments use [Kohana/Kohana::cache()] and will be placed in the cache directory (`application/cache` by default).
 
 You should use Fragment (or any caching solution) when reading the cache is faster than reprocessing the result. Reading and parsing a remote file, parsing a complicated template, calculating something, etc.
 
@@ -8,19 +8,19 @@ Fragments are typically used in view files.
 
 ## Usage
 
-Fragments are used by calling [Fragment::load()] in an `if` statement at the beginning of what you want cached, and [Fragment::save()] at the end. They use [output buffering](https://www.php.net/manual/en/function.ob-start.php) to capture the output between the two function calls.
+Fragments are used by calling [Kohana/Fragment::load()] in an `if` statement at the beginning of what you want cached, and [Kohana/Fragment::save()] at the end. They use [output buffering](https://www.php.net/manual/en/function.ob-start.php) to capture the output between the two function calls.
 
-You can specify the lifetime (in seconds) of the Fragment using the second parameter of [Fragment::load()]. The default lifetime is 30 seconds. You can use the [Date] helper to make more readable times.
+You can specify the lifetime (in seconds) of the Fragment using the second parameter of [Kohana/Fragment::load()]. The default lifetime is 30 seconds. You can use the [Kohana/Date] helper to make more readable times.
 
-Fragments will store a different cache for each language (using [I18n]) if you pass `true` as the third parameter to [Fragment::load()];
+Fragments will store a different cache for each language (using [Kohana/I18n]) if you pass `true` as the third parameter to [Kohana/Fragment::load()];
 
-You can force the deletion of a Fragment using [Fragment::delete()], or specify a lifetime of 0.
+You can force the deletion of a Fragment using [Kohana/Fragment::delete()], or specify a lifetime of 0.
 
 ~~~
 // Cache for 5 minutes, and cache each language
-if (!Fragment::load('foobar', Date::MINUTE * 5, true)) {
+if (!\Kohana\Fragment::load('foobar', \Kohana\Date::MINUTE * 5, true)) {
     // Anything that is echo'ed here will be saved
-    Fragment::save();
+    \Kohana\Fragment::save();
 }
 ~~~
 
@@ -29,7 +29,7 @@ if (!Fragment::load('foobar', Date::MINUTE * 5, true)) {
 In this example we will calculate pi to 1000 places, and cache the result using a fragment. The first time you run this it will probably take a few seconds, but subsequent loads will be much faster, until the fragment lifetime runs out.
 
 ~~~
-if (!Fragment::load('pi1000', Date::HOUR * 4)) {
+if (!\Kohana\Fragment::load('pi1000', \Kohana\Date::HOUR * 4)) {
     // Change function nesting limit
     ini_set('xdebug.max_nesting_level', 1000);
     // Source: http://mgccl.com/2007/01/22/php-calculate-pi-revisited
@@ -53,32 +53,32 @@ if (!Fragment::load('pi1000', Date::HOUR * 4)) {
 
     echo bcpi(1000);
 
-    Fragment::save();
+    \Kohana\Fragment::save();
 }
 
-echo View::factory('profiler/stats');
+echo \Kohana\View::factory('profiler/stats');
 
 ?>
 ~~~
 
 ## Example: Recent Wikipedia edits
 
-In this example we will use the [Feed] class to retrieve and parse an RSS feed of recent edits to [https://en.wikipedia.org](https://en.wikipedia.org), then use Fragment to cache the results.
+In this example we will use the [Kohana/Feed] class to retrieve and parse an RSS feed of recent edits to [https://en.wikipedia.org](https://en.wikipedia.org), then use Fragment to cache the results.
 
 ~~~
 $feed = "https://en.wikipedia.org/w/api.php?hidebots=1&hidecategorization=1&hideWikibase=1&urlversion=1&days=7&limit=50&action=feedrecentchanges&feedformat=rss";
 $limit = 50;
 
 // Displayed feeds are cached for 30 seconds (default)
-if (!Fragment::load('rss:' . $feed)):
+if (!\Kohana\Fragment::load('rss:' . $feed)):
     // Parse the feed
-    $items = Feed::parse($feed, $limit);
+    $items = \Kohana\Feed::parse($feed, $limit);
 
     foreach ($items as $item):
         // Convert $item to object
         $item = (object) $item;
 
-        echo HTML::anchor($item->link, $item->title);
+        echo \Kohana\HTML::anchor($item->link, $item->title);
         ?>
         <blockquote>
             <p>author: <?php echo $item->creator ?></p>
@@ -87,10 +87,10 @@ if (!Fragment::load('rss:' . $feed)):
         <?php
     endforeach;
 
-    Fragment::save();
+    \Kohana\Fragment::save();
 endif;
 
-echo View::factory('profiler/stats');
+echo \Kohana\View::factory('profiler/stats');
 ~~~
 
 ## Example: Nested Fragments
@@ -101,26 +101,26 @@ You can nest fragments with different lifetimes to provide more specific control
 
 ~~~
 // Cache homepage for five minutes
-if (!Fragment::load('homepage', Date::MINUTE * 5)):
+if (!\Kohana\Fragment::load('homepage', \Kohana\Date::MINUTE * 5)):
     echo "<p>Home page stuff</p>";
 
     // Pretend like we are actually doing something :)
     sleep(2);
 
     // Cache this every hour since it doesn't change as often
-    if (!Fragment::load('homepage-subfragment', Date::HOUR)):
+    if (!\Kohana\Fragment::load('homepage-subfragment', \Kohana\Date::HOUR)):
         echo "<p>Home page special thingy</p>";
 
         // Pretend like this takes a long time
         sleep(5);
 
-        Fragment::save();
+        \Kohana\Fragment::save();
     endif;
 
     echo "<p>More home page stuff</p>";
 
-    Fragment::save();
+    \Kohana\Fragment::save();
 endif;
 
-echo View::factory('profiler/stats');
+echo \Kohana\View::factory('profiler/stats');
 ~~~

@@ -2,8 +2,10 @@
 
 namespace Kohana\Log;
 
+use Exception;
+
 /**
- * Log writer abstract class. All [Log] writers must extend this class.
+ * Log writer abstract class. All [Kohana/Log] writers must extend this class.
  *
  * @package    Kohana
  * @category   Logging
@@ -16,14 +18,14 @@ abstract class Writer
     /**
      * @var  string  timestamp format for log entries.
      *
-     * Defaults to Date::$timestamp_format
+     * Defaults to \Kohana\Date::$timestamp_format
      */
     public static $timestamp;
 
     /**
      * @var  string  timezone for log entries
      *
-     * Defaults to Date::$timezone, which defaults to date_default_timezone_get()
+     * Defaults to \Kohana\Date::$timezone, which defaults to date_default_timezone_get()
      */
     public static $timezone;
 

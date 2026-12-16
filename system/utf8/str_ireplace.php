@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UTF8::str_ireplace
+ * \Kohana\UTF8::str_ireplace
  *
  * @package    Kohana
  * @author     Kohana Team

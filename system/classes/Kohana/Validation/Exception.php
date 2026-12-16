@@ -2,6 +2,9 @@
 
 namespace Kohana\Validation;
 
+use Exception as PhpException;
+use Kohana\Validation;
+
 /**
  * @package    Kohana
  * @category   Exceptions
@@ -21,7 +24,7 @@ class Exception extends \Kohana\Exception
      * @param string $message error message
      * @param array|null $values translation variables
      * @param int $code the exception code
-     * @param Exception|null $previous
+     * @param PhpException|null $previous
      */
     public function __construct(\Kohana\Validation $array, $message = 'Failed to validate array', array $values = null, $code = 0, \Exception $previous = null)
     {

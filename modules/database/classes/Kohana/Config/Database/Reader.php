@@ -2,6 +2,8 @@
 
 namespace Kohana\Config\Database;
 
+use Kohana\Exception;
+
 /**
  * Database reader for the kohana config system
  *
@@ -41,7 +43,7 @@ class Reader implements \Kohana\Config\Reader
      *
      * @param string $group Configuration group
      * @return bool|array
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function load(string $group)
     {

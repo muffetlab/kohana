@@ -2,6 +2,8 @@
 
 namespace Kohana\Minion;
 
+use Kohana\Exception;
+
 /**
  * Minion CLI helper class for command-line interaction utilities.
  *
@@ -52,7 +54,7 @@ class CLI
      *     php public/index.php --username=john.smith --password=secret --var="some value with spaces"
      *
      *     // Get the values of "username" and "password"
-     *     $auth = Minion_CLI::options('username', 'password');
+     *     $auth = \Kohana\Minion\CLI::options('username', 'password');
      *
      * @param string ...$options Option name
      * @return array|string|null All parsed options (array), the value of a single requested option (string), or null
@@ -113,13 +115,13 @@ class CLI
      * Usage:
      *
      * // Waits for any key press
-     * Minion_CLI::read();
+     * \Kohana\Minion\CLI::read();
      *
      * // Takes any input
-     * $color = Minion_CLI::read('What is your favorite color?');
+     * $color = \Kohana\Minion\CLI::read('What is your favorite color?');
      *
      * // Will only accept the options in the array
-     * $ready = Minion_CLI::read('Are you ready?', ['y','n']);
+     * $ready = \Kohana\Minion\CLI::read('Are you ready?', ['y','n']);
      *
      * @param string $text text to show user before waiting for input
      * @param array|null $options array of options the user is shown
@@ -156,7 +158,7 @@ class CLI
      *
      * Usage:
      *
-     * $password = Minion_CLI::password('Enter your password');
+     * $password = \Kohana\Minion\CLI::password('Enter your password');
      *
      * @param string $text
      * @return string
@@ -208,12 +210,12 @@ class CLI
      * you are done modifying the line.
      *
      *     // Sample progress indicator
-     *     Minion_CLI::write_replace('0%');
-     *     Minion_CLI::write_replace('25%');
-     *     Minion_CLI::write_replace('50%');
-     *     Minion_CLI::write_replace('75%');
+     *     \Kohana\Minion\CLI::write_replace('0%');
+     *     \Kohana\Minion\CLI::write_replace('25%');
+     *     \Kohana\Minion\CLI::write_replace('50%');
+     *     \Kohana\Minion\CLI::write_replace('75%');
      *     // Done writing this line
-     *     Minion_CLI::write_replace('100%', true);
+     *     \Kohana\Minion\CLI::write_replace('100%', true);
      *
      * @param string $text The text to output
      * @param bool $end_line whether the line is done being replaced
@@ -266,7 +268,7 @@ class CLI
      * @param string $foreground the foreground color
      * @param string|null $background The background color
      * @return string the color coded string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @license    MIT License
      * @copyright  2010 - 2011 Fuel Development Team
      * @link       http://fuelphp.com

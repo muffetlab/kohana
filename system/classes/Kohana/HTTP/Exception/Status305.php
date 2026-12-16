@@ -2,6 +2,8 @@
 
 namespace Kohana\HTTP\Exception;
 
+use Kohana\Exception;
+
 class Status305 extends Expected
 {
     /**
@@ -27,7 +29,7 @@ class Status305 extends Expected
     /**
      * Validate this exception contains everything needed to continue.
      *
-     * @throws Kohana_Exception
+     * @throws Exception
      * @return bool
      */
     public function check(): bool

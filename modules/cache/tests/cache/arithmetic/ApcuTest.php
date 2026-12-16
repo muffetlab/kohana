@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Cache\Exception;
+use Kohana\Exception as KohanaException;
+
 include_once(\Kohana\Kohana::find_file('tests/cache/arithmetic', 'CacheArithmeticMethods'));
 
 /**
@@ -24,8 +27,8 @@ class Kohana_ApcuTest extends Kohana_CacheArithmeticMethodsTest
      *  - Call the parent setup method, `parent::setUp()`
      *
      * @return  void
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function setUp()
     {
@@ -54,7 +57,7 @@ class Kohana_ApcuTest extends Kohana_CacheArithmeticMethodsTest
     }
 
     /**
-     * Tests the [Cache::set()] method, testing;
+     * Tests the [Kohana/Cache::set()] method, testing;
      *
      *  - The value is cached
      *  - The lifetime is respected
@@ -71,7 +74,7 @@ class Kohana_ApcuTest extends Kohana_CacheArithmeticMethodsTest
      * @param array $data data
      * @param mixed $expected expected
      * @return  void
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function test_set_get(array $data, $expected)
     {

@@ -2,6 +2,9 @@
 
 namespace Kohana\Database\Query\Builder;
 
+use Kohana\Database\Exception;
+use Kohana\Exception as KohanaException;
+
 /**
  * Database query builder for DELETE statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -51,8 +54,8 @@ class Delete extends Where
      *
      * @param mixed $db Database instance or name of instance
      * @return  string
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function compile($db = null): string
     {

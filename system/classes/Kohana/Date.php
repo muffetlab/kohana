@@ -20,7 +20,7 @@ class Date
     const DAY = 86400;
     const HOUR = 3600;
     const MINUTE = 60;
-    // Available formats for Date::months()
+    // Available formats for \Kohana\Date::months()
     const MONTHS_LONG = '%B';
     const MONTHS_SHORT = '%b';
 
@@ -41,7 +41,7 @@ class Date
      * Returns the offset (in seconds) between two time zones. Use this to
      * display dates to users in different time zones.
      *
-     *     $seconds = Date::offset('America/Chicago', 'GMT');
+     *     $seconds = \Kohana\Date::offset('America/Chicago', 'GMT');
      *
      * [!!] A list of time zones that PHP supports can be found at
      * <https://www.php.net/timezones>.
@@ -80,7 +80,7 @@ class Date
      * Number of seconds in a minute, incrementing by a step. Typically used as
      * a shortcut for generating a list that can used in a form.
      *
-     *     $seconds = Date::seconds(); // 01, 02, 03, ..., 58, 59, 60
+     *     $seconds = \Kohana\Date::seconds(); // 01, 02, 03, ..., 58, 59, 60
      *
      * @param int $step Amount to increment each step by, 1 to 30
      * @param int $start Start value
@@ -102,7 +102,7 @@ class Date
      * Number of minutes in an hour, incrementing by a step. Typically used as
      * a shortcut for generating a list that can be used in a form.
      *
-     *     $minutes = Date::minutes(); // 05, 10, 15, ..., 50, 55, 60
+     *     $minutes = \Kohana\Date::minutes(); // 05, 10, 15, ..., 50, 55, 60
      *
      * @param   int $step amount to increment each step by, 1 to 30
      * @return  array   A mirrored (foo => foo) array from 1-60.
@@ -121,7 +121,7 @@ class Date
      * Number of hours in a day. Typically used as a shortcut for generating a
      * list that can be used in a form.
      *
-     *     $hours = Date::hours(); // 01, 02, 03, ..., 10, 11, 12
+     *     $hours = \Kohana\Date::hours(); // 01, 02, 03, ..., 10, 11, 12
      *
      * @param int $step Amount to increment each step by
      * @param bool $long Use 24-hour time
@@ -150,8 +150,8 @@ class Date
     /**
      * Returns AM or PM, based on a given hour (in 24-hour format).
      *
-     *     $type = Date::ampm(12); // PM
-     *     $type = Date::ampm(1);  // AM
+     *     $type = \Kohana\Date::ampm(12); // PM
+     *     $type = \Kohana\Date::ampm(1);  // AM
      *
      * @param int $hour Number of the hour
      * @return  string
@@ -164,7 +164,7 @@ class Date
     /**
      * Adjusts a non-24-hour number into a 24-hour number.
      *
-     *     $hour = Date::adjust(3, 'pm'); // 15
+     *     $hour = \Kohana\Date::adjust(3, 'pm'); // 15
      *
      * @param int $hour Hour to adjust
      * @param string $ampm AM or PM
@@ -194,7 +194,7 @@ class Date
      * Number of days in a given month and year. Typically used as a shortcut
      * for generating a list that can be used in a form.
      *
-     *     Date::days(4, 2010); // 1, 2, 3, ..., 28, 29, 30
+     *     \Kohana\Date::days(4, 2010); // 1, 2, 3, ..., 28, 29, 30
      *
      * @param int $month Number of month
      * @param   int $year   number of year to check month, defaults to the current year
@@ -233,17 +233,17 @@ class Date
      *
      * By default, a mirrored array of $month_number => $month_number is returned
      *
-     *     Date::months();
+     *     \Kohana\Date::months();
      *     // [1 => 1, 2 => 2, 3 => 3, ..., 12 => 12]
      *
-     * But you can customise this by passing in either Date::MONTHS_LONG
+     * But you can customise this by passing in either \Kohana\Date::MONTHS_LONG
      *
-     *     Date::months(Date::MONTHS_LONG);
+     *     \Kohana\Date::months(\Kohana\Date::MONTHS_LONG);
      *     // [1 => 'January', 2 => 'February', ..., 12 => 'December']
      *
-     * Or Date::MONTHS_SHORT
+     * Or \Kohana\Date::MONTHS_SHORT
      *
-     *     Date::months(Date::MONTHS_SHORT);
+     *     \Kohana\Date::months(\Kohana\Date::MONTHS_SHORT);
      *     // [1 => 'Jan', 2 => 'Feb', ..., 12 => 'Dec']
      *
      * @param   string|null  $format The format to use for months
@@ -270,7 +270,7 @@ class Date
      * the current year - 5 and current year + 5 will be used. Typically used
      * as a shortcut for generating a list that can be used in a form.
      *
-     *     $years = Date::years(2000, 2010); // 2000, 2001, ..., 2009, 2010
+     *     $years = \Kohana\Date::years(2000, 2010); // 2000, 2001, ..., 2009, 2010
      *
      * @param   int $start  starting year (default is current year - 5)
      * @param   int $end    ending year (default is current year + 5)
@@ -294,10 +294,10 @@ class Date
     /**
      * Returns the time difference between two timestamps in a human-readable format.
      * If the second timestamp is not given, the current time will be used.
-     * Also consider using [Date::fuzzy_span] when displaying a span.
+     * Also consider using [Kohana/Date::fuzzy_span] when displaying a span.
      *
-     *     $span = Date::span(60, 182, 'minutes,seconds'); // ['minutes' => 2, 'seconds' => 2]
-     *     $span = Date::span(60, 182, 'minutes'); // 2
+     *     $span = \Kohana\Date::span(60, 182, 'minutes,seconds'); // ['minutes' => 2, 'seconds' => 2]
+     *     $span = \Kohana\Date::span(60, 182, 'minutes'); // 2
      *
      * @param int $remote Timestamp to find the span of
      * @param int|null $local Timestamp to use as the baseline
@@ -373,8 +373,8 @@ class Date
      * Returns the difference between a time and now in a "fuzzy" way.
      * Displaying a fuzzy time instead of a date is usually faster to read and understand.
      *
-     *     $span = Date::fuzzy_span(time() - 10); // "moments ago"
-     *     $span = Date::fuzzy_span(time() + 20); // "in moments"
+     *     $span = \Kohana\Date::fuzzy_span(time() - 10); // "moments ago"
+     *     $span = \Kohana\Date::fuzzy_span(time() + 20); // "in moments"
      *
      * A second parameter is available to manually set the "local" timestamp,
      * however this parameter shouldn't be needed in normal usage and is only
@@ -445,9 +445,9 @@ class Date
     /**
      * Converts a UNIX timestamp to DOS format. There are very few cases where
      * this is needed, but some binary formats use it (e.g., zip files).
-     * Converting the other direction is done using {@link Date::dos2unix}.
+     * Converting the other direction is done using {@link \Kohana\Date::dos2unix}.
      *
-     *     $dos = Date::unix2dos($unix);
+     *     $dos = \Kohana\Date::unix2dos($unix);
      *
      * @param   int $timestamp UNIX timestamp
      * @return  int
@@ -472,9 +472,9 @@ class Date
     /**
      * Converts a DOS timestamp to UNIX format.There are very few cases where
      * this is needed, but some binary formats use it (e.g., zip files).
-     * Converting the other direction is done using {@link Date::unix2dos}.
+     * Converting the other direction is done using {@link \Kohana\Date::unix2dos}.
      *
-     *     $unix = Date::dos2unix($dos);
+     *     $unix = \Kohana\Date::dos2unix($dos);
      *
      * @param   int $timestamp DOS timestamp
      * @return  int
@@ -494,7 +494,7 @@ class Date
     /**
      * Returns a date/time string with the specified timestamp format
      *
-     *     $time = Date::formatted_time('5 minutes ago');
+     *     $time = \Kohana\Date::formatted_time('5 minutes ago');
      *
      * @link    https://www.php.net/datetime.construct
      * @param string $datetime_str datetime string

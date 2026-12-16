@@ -2,11 +2,15 @@
 
 namespace Kohana\HTTP\Exception;
 
+use Exception;
+use Kohana\Exception as KohanaException;
+use Kohana\Response;
+
 /**
- * "Expected" HTTP exception class. Used for all [HTTP_Exception]'s where a standard
+ * "Expected" HTTP exception class. Used for all [Kohana/HTTP/Exception]'s where a standard
  * Kohana error page should never be shown.
  *
- * E.g. [HTTP_Exception_301], [HTTP_Exception_302].
+ * E.g. [Kohana/HTTP/Exception/Status301], [Kohana/HTTP/Exception/Status302].
  *
  * @package    Kohana
  * @category   Exceptions
@@ -24,14 +28,14 @@ abstract class Expected extends \Kohana\HTTP\Exception
     /**
      * Creates a new translated exception.
      *
-     *     throw new Kohana_Exception('Something went terrible wrong, :user', [
+     *     throw new \Kohana\Exception('Something went terrible wrong, :user', [
      *         ':user' => $user
      *     ]);
      *
      * @param string $message Status message, custom content to display with error
      * @param array|null $variables translation variables
      * @param Exception|null $previous
-     * @throws Kohana_Exception
+     * @throws KohanaException
      */
     public function __construct(string $message = '', array $variables = null, \Exception $previous = null)
     {
@@ -43,12 +47,12 @@ abstract class Expected extends \Kohana\HTTP\Exception
     }
 
     /**
-     * Gets and sets headers to the [Response].
+     * Gets and sets headers to the [Kohana/Response].
      *
      * @param   mixed   $key
      * @param   string|null $value
      * @return  mixed
-     * @see     [Response::headers]
+     * @see     Response::headers
      */
     public function headers($key = null, string $value = null)
     {
@@ -74,7 +78,7 @@ abstract class Expected extends \Kohana\HTTP\Exception
      * Generate a Response for the current Exception
      *
      * @return Response
-     * @uses   Kohana_Exception::response()
+     * @uses   KohanaException::response()
      */
     public function get_response(): \Kohana\Response
     {

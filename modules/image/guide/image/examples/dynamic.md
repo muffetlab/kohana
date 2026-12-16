@@ -4,17 +4,17 @@ In this example, we have images under `/uploads` under the webroot directory. We
 
 ## Route
 
-First, we need a [Route]. This [Route] is based on this URL pattern:
+First, we need a [Kohana/Route]. This [Kohana/Route] is based on this URL pattern:
 
 `/imagefly/filename/width/height` - where filename is the name of the image without the extension. This assumes that all images are in `jpg` and all filenames uses numbers, letters, dash and underscores only.
 
-This is our [Route] definition:
+This is our [Kohana/Route] definition:
 
 ~~~
 /**
  * Set route for image fly
  */
-Route::set('imagefly', 'imagefly/<image>/<width>/<height>', ['image' => '[-09a-zA-Z_]+', 'width' => '[0-9]+', 'height' => '[0-9]+'])
+\Kohana\Route::set('imagefly', 'imagefly/<image>/<width>/<height>', ['image' => '[-09a-zA-Z_]+', 'width' => '[0-9]+', 'height' => '[0-9]+'])
     ->defaults([
         'controller' => 'imagefly',
         'action' => 'index'
@@ -25,7 +25,7 @@ We ensure that the filename is only composed of letters, numbers and underscores
 
 ## Controller
 
-Our controller simply accepts the request and capture the following parameters as defined by the [Route]:
+Our controller simply accepts the request and capture the following parameters as defined by the [Kohana/Route]:
 
 * `filename` - without the filename extension (and without dot)
 * `width`
@@ -36,7 +36,7 @@ Then it finds the image file and when found, render it on the browser. Additiona
 ~~~
 <?php
 
-class Controller_Imagefly extends Controller
+class Controller_Imagefly extends \Kohana\Controller
 {
     public function action_index()
     {
@@ -66,8 +66,8 @@ class Controller_Imagefly extends Controller
 
         // Render as image and cache for 1 hour
         $this->response->headers('Content-Type', 'image/jpeg')
-            ->headers('Cache-Control', 'max-age=' . Date::HOUR . ', public, must-revalidate')
-            ->headers('Expires', gmdate('D, d M Y H:i:s', time() + Date::HOUR) . ' GMT')
+            ->headers('Cache-Control', 'max-age=' . \Kohana\Date::HOUR . ', public, must-revalidate')
+            ->headers('Expires', gmdate('D, d M Y H:i:s', time() + \Kohana\Date::HOUR) . ' GMT')
             ->headers('Last-Modified', date('r', filemtime($filename)))
             ->headers('ETag', $etag_sum);
 
@@ -77,7 +77,7 @@ class Controller_Imagefly extends Controller
         ) {
             $this->response->status(304)->headers('Content-Length', '0');
         } else {
-            $result = Image::factory($filename)
+            $result = \Kohana\Image::factory($filename)
                 ->resize($width, $height)
                 ->render('jpg');
 

@@ -28,7 +28,7 @@ abstract class Auth
      * Singleton pattern
      *
      * @return Auth
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function instance(): Auth
     {
@@ -66,7 +66,7 @@ abstract class Auth
      *
      * @param array $config Config Options
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function __construct(array $config = [])
     {
@@ -148,7 +148,7 @@ abstract class Auth
      *
      * @param string $str string to hash
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function hash(string $str): string
     {

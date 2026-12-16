@@ -49,12 +49,12 @@ class Cookie
      * will be deleted.
      *
      *     // Get the "theme" cookie, or use "blue" if the cookie does not exist
-     *     $theme = Cookie::get('theme', 'blue');
+     *     $theme = \Kohana\Cookie::get('theme', 'blue');
      *
      * @param string $key cookie name
      * @param mixed $default default value to return
      * @return string|null
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function get(string $key, $default = null): ?string
     {
@@ -89,19 +89,19 @@ class Cookie
      * Sets a signed cookie. Note that all cookie values must be strings and no
      * automatic serialization will be performed!
      *
-     * [!!] By default, Cookie::$expiration is 0 - if you skip/pass null for the optional
+     * [!!] By default, \Kohana\Cookie::$expiration is 0 - if you skip/pass null for the optional
      *      lifetime argument your cookies will expire immediately unless you have separately
-     *      configured Cookie::$expiration.
+     *      configured \Kohana\Cookie::$expiration.
      *
      *
      *     // Set the "theme" cookie.
-     *     Cookie::set('theme', 'red');
+     *     \Kohana\Cookie::set('theme', 'red');
      *
      * @param string $name name of cookie
      * @param string $value value of cookie
      * @param int|null $lifetime Lifetime in seconds
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Cookie::salt
      */
     public static function set(string $name, string $value, int $lifetime = null): bool
@@ -125,7 +125,7 @@ class Cookie
     /**
      * Deletes a cookie by making the value null and expiring it.
      *
-     *     Cookie::delete('theme');
+     *     \Kohana\Cookie::delete('theme');
      *
      * @param string $name Cookie name
      * @return  bool
@@ -142,13 +142,13 @@ class Cookie
     /**
      * Generates a salt string for a cookie based on the name and value.
      *
-     *     $salt = Cookie::salt('theme', 'red');
+     *     $salt = \Kohana\Cookie::salt('theme', 'red');
      *
      * @param string $name Name of cookie
      * @param string $value Value of cookie
      *
      * @return  string
-     * @throws Kohana_Exception if Cookie::$salt is not configured.
+     * @throws Exception if \Kohana\Cookie::$salt is not configured.
      */
     public static function salt(string $name, string $value): string
     {

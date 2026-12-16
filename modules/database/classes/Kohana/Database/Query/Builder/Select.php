@@ -2,6 +2,9 @@
 
 namespace Kohana\Database\Query\Builder;
 
+use Kohana\Database\Exception;
+use Kohana\Exception as KohanaException;
+
 /**
  * Database query builder for SELECT statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -270,10 +273,10 @@ class Select extends Where
      * Adds a UNION clause.
      *
      * @param mixed $select If a string, it must be the name of a table.
-     * Otherwise, it must be an instance of Database_Query_Builder_Select.
+     * Otherwise, it must be an instance of \Kohana\Database\Query\Builder\Select.
      * @param bool $all Determines if it's a UNION or UNION ALL clause.
      * @return $this
-     * @throws Kohana_Exception
+     * @throws KohanaException
      */
     public function union($select, bool $all = true): Select
     {
@@ -281,7 +284,7 @@ class Select extends Where
             $select = \Kohana\DB::select()->from($select);
         }
         if (!$select instanceof Select)
-            throw new \Kohana\Exception('first parameter must be a string or an instance of Database_Query_Builder_Select');
+            throw new \Kohana\Exception('first parameter must be a string or an instance of Kohana\Database\Query\Builder\Select');
         $this->_union [] = ['select' => $select, 'all' => $all];
         return $this;
     }
@@ -304,8 +307,8 @@ class Select extends Where
      *
      * @param mixed $db Database instance or name of instance
      * @return  string
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function compile($db = null): string
     {

@@ -2,11 +2,13 @@
 
 namespace Kohana\HTTP\Exception;
 
+use Kohana\Exception;
+
 /**
- * Redirect HTTP exception class. Used for all [HTTP_Exception]'s where the status
+ * Redirect HTTP exception class. Used for all [Kohana/HTTP/Exception]'s where the status
  * code indicates a redirect.
  *
- * E.g. [HTTP_Exception_301], [HTTP_Exception_302] and most of the other 30x's
+ * E.g. [Kohana/HTTP/Exception/Status301], [Kohana/HTTP/Exception/Status302] and most of the other 30x's
  *
  * @package    Kohana
  * @category   Exceptions
@@ -20,7 +22,7 @@ abstract class Redirect extends Expected
      * Specifies the URI to redirect to.
      *
      * @param string|null $uri URI of the proxy
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function location(string $uri = null)
     {
@@ -40,7 +42,7 @@ abstract class Redirect extends Expected
     /**
      * Validate this exception contains everything needed to continue.
      *
-     * @throws Kohana_Exception
+     * @throws Exception
      * @return bool
      */
     public function check(): bool

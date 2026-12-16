@@ -63,7 +63,7 @@ class HTML
      * Convert special characters to HTML entities. All untrusted content
      * should be passed through this method to prevent XSS injections.
      *
-     *     echo HTML::chars($username);
+     *     echo \Kohana\HTML::chars($username);
      *
      * @param string $value String to convert
      * @param bool $double_encode Encode existing entities
@@ -79,7 +79,7 @@ class HTML
      * that cannot be represented in HTML with the current character set
      * will be converted to entities.
      *
-     *     echo HTML::entities($username);
+     *     echo \Kohana\HTML::entities($username);
      *
      * @param string $value String to convert
      * @param bool $double_encode Encode existing entities
@@ -94,15 +94,15 @@ class HTML
      * Create HTML link anchors. Note that the title is not escaped, to allow
      * HTML elements within links (images, etc.).
      *
-     *     echo HTML::anchor('/user/profile', 'My Profile');
+     *     echo \Kohana\HTML::anchor('/user/profile', 'My Profile');
      *
      * @param string $uri URL or URI string
      * @param string|null $title link text
      * @param array|null $attributes HTML anchor attributes
-     * @param mixed $protocol protocol to pass to URL::base()
+     * @param mixed $protocol protocol to pass to \Kohana\URL::base()
      * @param bool $index include the index page
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    URL::base
      * @uses    URL::site
      * @uses    HTML::attributes
@@ -139,15 +139,15 @@ class HTML
      * Creates an HTML anchor to a file. Note that the title is not escaped,
      * to allow HTML elements within links (images, etc.).
      *
-     *     echo HTML::file_anchor('media/doc/user_guide.pdf', 'User Guide');
+     *     echo \Kohana\HTML::file_anchor('media/doc/user_guide.pdf', 'User Guide');
      *
      * @param string $file name of file to link to
      * @param string|null $title link text
      * @param array|null $attributes HTML anchor attributes
-     * @param mixed $protocol protocol to pass to URL::base()
+     * @param mixed $protocol protocol to pass to \Kohana\URL::base()
      * @param bool $index include the index page
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    HTML::attributes
      * @uses    URL::base
      */
@@ -168,7 +168,7 @@ class HTML
      * Creates an email (mailto:) anchor. Note that the title is not escaped,
      * to allow HTML elements within links (images, etc.).
      *
-     *     echo HTML::mailto($address);
+     *     echo \Kohana\HTML::mailto($address);
      *
      * @param string $email email address to send to
      * @param string|null $title link text
@@ -189,14 +189,14 @@ class HTML
     /**
      * Creates a style sheet link element.
      *
-     *     echo HTML::style('media/css/screen.css');
+     *     echo \Kohana\HTML::style('media/css/screen.css');
      *
      * @param string $file file name
      * @param array|null $attributes default attributes
-     * @param mixed $protocol protocol to pass to URL::base()
+     * @param mixed $protocol protocol to pass to \Kohana\URL::base()
      * @param bool $index include the index page
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    HTML::attributes
      * @uses    URL::base
      */
@@ -222,14 +222,14 @@ class HTML
     /**
      * Creates a script link.
      *
-     *     echo HTML::script('media/js/jquery.min.js');
+     *     echo \Kohana\HTML::script('media/js/jquery.min.js');
      *
      * @param string $file file name
      * @param array|null $attributes default attributes
-     * @param mixed $protocol protocol to pass to URL::base()
+     * @param mixed $protocol protocol to pass to \Kohana\URL::base()
      * @param bool $index include the index page
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    HTML::attributes
      * @uses    URL::base
      */
@@ -252,14 +252,14 @@ class HTML
     /**
      * Creates an image link.
      *
-     *     echo HTML::image('media/img/logo.png', ['alt' => 'My Company']);
+     *     echo \Kohana\HTML::image('media/img/logo.png', ['alt' => 'My Company']);
      *
      * @param string $file file name
      * @param array|null $attributes default attributes
-     * @param mixed $protocol protocol to pass to URL::base()
+     * @param mixed $protocol protocol to pass to \Kohana\URL::base()
      * @param bool $index include the index page
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    HTML::attributes
      * @uses    URL::base
      */
@@ -278,9 +278,9 @@ class HTML
 
     /**
      * Compiles an array of HTML attributes into an attribute string.
-     * Attributes will be sorted using HTML::$attribute_order for consistency.
+     * Attributes will be sorted using \Kohana\HTML::$attribute_order for consistency.
      *
-     *     echo '<div'.HTML::attributes($attrs).'>'.$content.'</div>';
+     *     echo '<div'.\Kohana\HTML::attributes($attrs).'>'.$content.'</div>';
      *
      * @param array|null $attributes attribute list
      * @return  string

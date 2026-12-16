@@ -33,13 +33,13 @@ class Kohana_DebugTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Debug::vars()
+     * Tests \Kohana\Debug::vars()
      *
      * @test
      * @dataProvider provider_vars
-     * @covers Debug::vars
+     * @covers \Kohana\Debug::vars
      * @param mixed $thing The thing to debug
-     * @param string $expected Output for Debug::vars
+     * @param string $expected Output for \Kohana\Debug::vars
      */
     public function test_var($thing, string $expected)
     {
@@ -66,13 +66,13 @@ class Kohana_DebugTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Debug::path()
+     * Tests \Kohana\Debug::path()
      *
      * @test
      * @dataProvider provider_debug_path
-     * @covers Debug::path
-     * @param string $path Input for Debug::path
-     * @param string $expected Output for Debug::path
+     * @covers \Kohana\Debug::path
+     * @param string $path Input for \Kohana\Debug::path
+     * @param string $expected Output for \Kohana\Debug::path
      */
     public function test_debug_path(string $path, string $expected)
     {
@@ -149,12 +149,12 @@ class Kohana_DebugTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Debug::dump()
+     * Tests \Kohana\Debug::dump()
      *
      * @test
      * @dataProvider provider_dump
-     * @covers Debug::dump
-     * @covers Debug::_dump
+     * @covers \Kohana\Debug::dump
+     * @covers \Kohana\Debug::_dump
      * @param mixed $input
      * @param int $length
      * @param int $limit

@@ -66,7 +66,7 @@ class Kohana_ResponseTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Test that Response::body() handles numerics correctly
+     * Test that \Kohana\Response::body() handles numerics correctly
      *
      * @test
      * @dataProvider provider_body_string_zero
@@ -121,7 +121,7 @@ class Kohana_ResponseTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests the Response::cookie() method, ensures
+     * Tests the \Kohana\Response::cookie() method, ensures
      * correct values are set, including defaults
      *
      * @test
@@ -146,7 +146,7 @@ class Kohana_ResponseTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests the Response::cookie() get functionality
+     * Tests the \Kohana\Response::cookie() get functionality
      *
      * @return void
      */

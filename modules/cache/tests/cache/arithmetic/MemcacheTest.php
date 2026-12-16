@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Cache\Exception;
+use Kohana\Exception as KohanaException;
+
 include_once(\Kohana\Kohana::find_file('tests/cache/arithmetic', 'CacheArithmeticMethods'));
 
 /**
@@ -24,8 +27,8 @@ class Kohana_CacheArithmeticMemcacheTest extends Kohana_CacheArithmeticMethodsTe
      *  - Call the parent setup method, `parent::setUp()`
      *
      * @return  void
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function setUp()
     {
@@ -86,7 +89,7 @@ class Kohana_CacheArithmeticMemcacheTest extends Kohana_CacheArithmeticMethodsTe
      *
      * @link    http://dev.kohanaframework.org/issues/4110
      * @return  void
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function test_multiple_set()
     {

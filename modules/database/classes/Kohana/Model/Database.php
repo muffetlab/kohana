@@ -2,6 +2,9 @@
 
 namespace Kohana\Model;
 
+use Kohana\Exception;
+use Kohana\Model;
+
 /**
  * Database Model base class.
  *
@@ -14,11 +17,11 @@ namespace Kohana\Model;
 abstract class Database extends \Kohana\Model
 {
     /**
-     * Create a new model instance. A [Database] instance or configuration
+     * Create a new model instance. A [Kohana/Database] instance or configuration
      * group name can be passed to the model. If no database is defined, the
      * "default" database group will be used.
      *
-     *     $model = Model::factory($name);
+     *     $model = \Kohana\Model::factory($name);
      *
      * @param string $name Model name
      * @param   mixed    $db    Database instance object or string
@@ -42,7 +45,7 @@ abstract class Database extends \Kohana\Model
      *
      * @param mixed $db Database instance object or string
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function __construct($db = null)
     {

@@ -2,8 +2,12 @@
 
 namespace Kohana;
 
+use Kohana\HTTP\Exception;
+use Kohana\HTTP\Exception\Redirect;
+use Kohana\Request\Exception as RequestException;
+
 /**
- * Abstract controller class. Controllers should only be created using a [Request].
+ * Abstract controller class. Controllers should only be created using a [Kohana/Request].
  *
  * Controllers methods will be automatically called in the following order by
  * the request:
@@ -14,7 +18,7 @@ namespace Kohana;
  *     $controller->after();
  *
  * The controller action should add the output it creates to
- * `$this->response->body($output)`, typically in the form of a [View], during the
+ * `$this->response->body($output)`, typically in the form of a [Kohana/View], during the
  * "action" part of execution.
  *
  * @package    Kohana
@@ -53,18 +57,18 @@ abstract class Controller
     }
 
     /**
-     * Executes the given action and calls the [Controller::before] and [Controller::after] methods.
+     * Executes the given action and calls the [Kohana/Controller::before] and [Kohana/Controller::after] methods.
      *
      * Can also be used to catch exceptions from actions in a single place.
      *
-     * 1. Before the controller action is called, the [Controller::before] method
+     * 1. Before the controller action is called, the [Kohana/Controller::before] method
      * will be called.
      * 2. Next the controller action will be called.
-     * 3. After the controller action is called, the [Controller::after] method
+     * 3. After the controller action is called, the [Kohana/Controller::after] method
      * will be called.
      *
      * @return  Response
-     * @throws Kohana_HTTP_Exception
+     * @throws Exception
      */
     public function execute(): Response
     {
@@ -115,13 +119,13 @@ abstract class Controller
     /**
      * Issues an HTTP redirect.
      *
-     * Proxies to the [HTTP::redirect] method.
+     * Proxies to the [Kohana/HTTP::redirect] method.
      *
      * @param string $uri URI to redirect to
      * @param int $code HTTP Status code to use for the redirect
      * @return mixed
-     * @throws HTTP_Exception_Redirect
-     * @throws Kohana_Exception
+     * @throws Redirect
+     * @throws Exception
      */
     public static function redirect(string $uri = '', int $code = 302)
     {
@@ -137,7 +141,7 @@ abstract class Controller
      *
      * @param string|null $etag Resource Etag
      * @return Response
-     * @throws Request_Exception
+     * @throws RequestException
      */
     protected function check_cache(string $etag = null): Response
     {

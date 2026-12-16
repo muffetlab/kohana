@@ -4,9 +4,9 @@ namespace Kohana;
 
 /**
  * Provides simple benchmarking and profiling. To display the statistics that
- * have been collected, load the `profiler/stats` [View]:
+ * have been collected, load the `profiler/stats` [Kohana/View]:
  *
- *     echo View::factory('profiler/stats');
+ *     echo \Kohana\View::factory('profiler/stats');
  *
  * @package    Kohana
  * @category   Helpers
@@ -30,7 +30,7 @@ class Profiler
      * Starts a new benchmark and returns a unique token. The returned token
      * _must_ be used when stopping the benchmark.
      *
-     *     $token = Profiler::start('test', 'profiler');
+     *     $token = \Kohana\Profiler::start('test', 'profiler');
      *
      * @param string $group Group name
      * @param string $name Benchmark name
@@ -60,7 +60,7 @@ class Profiler
     /**
      * Stops a benchmark.
      *
-     *     Profiler::stop($token);
+     *     \Kohana\Profiler::stop($token);
      *
      * @param string $token
      * @return  void
@@ -77,7 +77,7 @@ class Profiler
      * recommended to delete the benchmark to prevent statistics from being
      * adversely affected.
      *
-     *     Profiler::delete($token);
+     *     \Kohana\Profiler::delete($token);
      *
      * @param string $token
      * @return  void
@@ -91,7 +91,7 @@ class Profiler
     /**
      * Returns all the benchmark tokens by group and name as an array.
      *
-     *     $groups = Profiler::groups();
+     *     $groups = \Kohana\Profiler::groups();
      *
      * @return  array
      */
@@ -110,7 +110,7 @@ class Profiler
     /**
      * Gets the min, max, average and total of a set of tokens as an array.
      *
-     *     $stats = Profiler::stats($tokens);
+     *     $stats = \Kohana\Profiler::stats($tokens);
      *
      * @param   array   $tokens profiler tokens
      * @return  array   min, max, average, total
@@ -181,7 +181,7 @@ class Profiler
     /**
      * Gets the min, max, average and total of profiler groups as an array.
      *
-     *     $stats = Profiler::group_stats('test');
+     *     $stats = \Kohana\Profiler::group_stats('test');
      *
      * @param   mixed   $groups single group name string, or array with group names; all groups by default
      * @return  array   min, max, average, total
@@ -259,7 +259,7 @@ class Profiler
     /**
      * Gets the total execution time and memory usage of a benchmark as a list.
      *
-     *     list($time, $memory) = Profiler::total($token);
+     *     list($time, $memory) = \Kohana\Profiler::total($token);
      *
      * @param string $token
      * @return  array   execution time, memory
@@ -287,7 +287,7 @@ class Profiler
      * Gets the total application run time and memory usage. Caches the result
      * so that it can be compared between requests.
      *
-     *     list($time, $memory) = Profiler::application();
+     *     list($time, $memory) = \Kohana\Profiler::application();
      *
      * @return  array  execution time, memory
      * @uses    Kohana::cache

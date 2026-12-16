@@ -2,8 +2,14 @@
 
 namespace Kohana\Request\Client;
 
+use Kohana\Kohana;
+use Kohana\Profiler;
+use Kohana\Request;
+use Kohana\Request\Exception;
+use Kohana\Response;
+
 /**
- * [Request_Client_External] provides a wrapper for all external request
+ * [Kohana/Request/Client/External] provides a wrapper for all external request
  * processing. This class should be extended by all drivers handling external
  * requests.
  *
@@ -19,11 +25,11 @@ namespace Kohana\Request\Client;
  * @example
  *
  *       // In application bootstrap
- *       Request_Client_External::$client = 'Request_Client_Stream';
+ *       \Kohana\Request\Client\External::$client = '\Kohana\Request\Client\Stream';
  *
  *       // Add client to request
- *       $request = Request::factory('http://some.host.tld/foo/bar')
- *           ->client(Request_Client_External::factory('Request_Client_HTTP'));
+ *       $request = \Kohana\Request::factory('http://some.host.tld/foo/bar')
+ *           ->client(\Kohana\Request\Client\External::factory('\Kohana\Request\Client\HTTP'));
  *
  * @package    Kohana
  * @category   Base
@@ -36,25 +42,25 @@ abstract class External extends \Kohana\Request\Client
 {
     /**
      * Use:
-     *  - Request_Client_Curl (default)
-     *  - Request_Client_HTTP
-     *  - Request_Client_Stream
+     *  - \Kohana\Request\Client\Curl (default)
+     *  - \Kohana\Request\Client\HTTP
+     *  - \Kohana\Request\Client\Stream
      *
      * @var     string    defines the external client to use by default
      */
     public static $client = 'Kohana\Request\Client\Curl';
 
     /**
-     * Factory method to create a new Request_Client_External object based on
-     * the client name passed, or defaulting to Request_Client_External::$client
+     * Factory method to create a new \Kohana\Request\Client\External object based on
+     * the client name passed, or defaulting to \Kohana\Request\Client\External::$client
      * by default.
      *
-     * Request_Client_External::$client can be set in the application bootstrap.
+     * \Kohana\Request\Client\External::$client can be set in the application bootstrap.
      *
      * @param   array   $params parameters to pass to the client
      * @param string|null $client External client to use
-     * @return  Request_Client_External
-     * @throws  Request_Exception
+     * @return  External
+     * @throws  Exception
      */
     public static function factory(array $params = [], ?string $client = null): External
     {
@@ -65,7 +71,7 @@ abstract class External extends \Kohana\Request\Client
         $client = new $client($params);
 
         if (!$client instanceof External) {
-            throw new \Kohana\Request\Exception('Selected client is not a Request_Client_External object.');
+            throw new \Kohana\Request\Exception('Selected client is not a Kohana\Request\Client\External object.');
         }
 
         return $client;
@@ -79,12 +85,12 @@ abstract class External extends \Kohana\Request\Client
 
     /**
      * Processes the request, executing the controller action that handles this
-     * request, determined by the [Route].
+     * request, determined by the [Kohana/Route].
      *
-     * 1. Before the controller action is called, the [Controller::before] method
+     * 1. Before the controller action is called, the [Kohana/Controller::before] method
      * will be called.
      * 2. Next the controller action will be called.
-     * 3. After the controller action is called, the [Controller::after] method
+     * 3. After the controller action is called, the [Kohana/Controller::after] method
      * will be called.
      *
      * By default, the output from the controller is captured and returned, and
@@ -95,8 +101,8 @@ abstract class External extends \Kohana\Request\Client
      * @param   Request   $request   A request object
      * @param   Response  $response  A response object
      * @return  Response
-     * @uses    [Kohana::$profiling]
-     * @uses    [Profiler]
+     * @uses    Kohana::$profiling
+     * @uses    Profiler
      */
     public function execute_request(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
     {
@@ -162,7 +168,7 @@ abstract class External extends \Kohana\Request\Client
      *
      * @param   mixed    $key    Option name, or array of options
      * @param   mixed    $value  Option value
-     * @return  mixed|array|Request_Client_External
+     * @return  mixed|array|External
      */
     public function options($key = null, $value = null)
     {
@@ -181,7 +187,7 @@ abstract class External extends \Kohana\Request\Client
     }
 
     /**
-     * Sends the HTTP message [Request] to a remote server and processes
+     * Sends the HTTP message [Kohana/Request] to a remote server and processes
      * the response.
      *
      * @param   Request   $request    Request to send

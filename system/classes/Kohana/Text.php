@@ -53,7 +53,7 @@ class Text
     /**
      * Limits a phrase to a given number of words.
      *
-     *     $text = Text::limit_words($text);
+     *     $text = \Kohana\Text::limit_words($text);
      *
      * @param string $str Phrase to limit words of
      * @param int $limit Number of words to limit to
@@ -80,7 +80,7 @@ class Text
     /**
      * Limits a phrase to a given number of characters.
      *
-     *     $text = Text::limit_chars($text);
+     *     $text = \Kohana\Text::limit_chars($text);
      *
      * @param string $str Phrase to limit characters of
      * @param int $limit Number of characters to limit to
@@ -113,9 +113,9 @@ class Text
     /**
      * Alternates between two or more strings.
      *
-     *     echo Text::alternate('one', 'two'); // "one"
-     *     echo Text::alternate('one', 'two'); // "two"
-     *     echo Text::alternate('one', 'two'); // "one"
+     *     echo \Kohana\Text::alternate('one', 'two'); // "one"
+     *     echo \Kohana\Text::alternate('one', 'two'); // "two"
+     *     echo \Kohana\Text::alternate('one', 'two'); // "one"
      *
      * Note that using multiple iterations of different strings may produce
      * unexpected results.
@@ -139,7 +139,7 @@ class Text
      * Generates a random string of a given type and length.
      *
      *
-     *     $str = Text::random(); // 8 character random string
+     *     $str = \Kohana\Text::random(); // 8 character random string
      *
      * The following types are supported:
      *
@@ -227,12 +227,12 @@ class Text
      * Uppercase words that are not separated by spaces, using a custom
      * delimiter or the default.
      *
-     *      $str = Text::ucfirst('content-type'); // returns "Content-Type"
+     *      $str = \Kohana\Text::ucfirst('content-type'); // returns "Content-Type"
      *
      * @param string $string String to transform
      * @param string $delimiter Delimiter to use
      * @return  string
-     * @uses    Kohana\UTF8::ucfirst
+     * @uses    UTF8::ucfirst
      */
     public static function ucfirst(string $string, string $delimiter = '-'): string
     {
@@ -243,7 +243,7 @@ class Text
     /**
      * Reduces multiple slashes in a string to single slashes.
      *
-     *     $str = Text::reduce_slashes('foo//bar/baz'); // "foo/bar/baz"
+     *     $str = \Kohana\Text::reduce_slashes('foo//bar/baz'); // "foo/bar/baz"
      *
      * @param string $str String to reduce slashes of
      * @return  string
@@ -257,7 +257,7 @@ class Text
      * Replaces the given words with a string.
      *
      *     // Displays "What the #####, man!"
-     *     echo Text::censor('What the frick, man!', [
+     *     echo \Kohana\Text::censor('What the frick, man!', [
      *         'frick' => '#####',
      *     ]);
      *
@@ -297,7 +297,7 @@ class Text
     /**
      * Finds the text that is similar between a set of words.
      *
-     *     $match = Text::similar(['fred', 'fran', 'free']); // "fr"
+     *     $match = \Kohana\Text::similar(['fred', 'fran', 'free']); // "fr"
      *
      * @param   array   $words  words to find similar text of
      * @return  string
@@ -323,7 +323,7 @@ class Text
      * Converts text email addresses and anchors into links. Existing links
      * will not be altered.
      *
-     *     echo Text::auto_link($text);
+     *     echo \Kohana\Text::auto_link($text);
      *
      * [!!] This method is not foolproof since it uses regex to parse HTML.
      *
@@ -341,7 +341,7 @@ class Text
     /**
      * Converts text anchors into links. Existing links will not be altered.
      *
-     *     echo Text::auto_link_urls($text);
+     *     echo \Kohana\Text::auto_link_urls($text);
      *
      * [!!] This method is not foolproof since it uses regex to parse HTML.
      *
@@ -372,7 +372,7 @@ class Text
      * Converts text email addresses into links. Existing links will not
      * be altered.
      *
-     *     echo Text::auto_link_emails($text);
+     *     echo \Kohana\Text::auto_link_emails($text);
      *
      * [!!] This method is not foolproof since it uses regex to parse HTML.
      *
@@ -397,7 +397,7 @@ class Text
      * Automatically applies "p" and "br" markup to text.
      * Basically [nl2br](https://www.php.net/nl2br) on steroids.
      *
-     *     echo Text::auto_p($text);
+     *     echo \Kohana\Text::auto_p($text);
      *
      * [!!] This method is not foolproof since it uses regex to parse HTML.
      *
@@ -452,7 +452,7 @@ class Text
      * [Aidan Lister](http://aidanlister.com/repos/v/function.size_readable.php)
      * and [Quentin Zervaas](http://www.phpriot.com/d/code/strings/filesize-format/).
      *
-     *     echo Text::bytes(filesize($file));
+     *     echo \Kohana\Text::bytes(filesize($file));
      *
      * @param int $bytes Size in bytes
      * @param string|null $force_unit A definitive unit
@@ -488,10 +488,10 @@ class Text
      * Format a number to human-readable text.
      *
      *     // Display: one thousand and twenty-four
-     *     echo Text::number(1024);
+     *     echo \Kohana\Text::number(1024);
      *
      *     // Display: five million, six hundred and thirty-two
-     *     echo Text::number(5000632);
+     *     echo \Kohana\Text::number(5000632);
      *
      * @param int $number Number to format
      * @return  string
@@ -555,7 +555,7 @@ class Text
      * Prevents [widow words](http://www.shauninman.com/archive/2006/08/22/widont_wordpress_plugin)
      * by inserting a non-breaking space between the last two words.
      *
-     *     echo Text::widont($text);
+     *     echo \Kohana\Text::widont($text);
      *
      * regex courtesy of the Typogrify project
      * @link http://code.google.com/p/typogrify/
@@ -581,19 +581,19 @@ class Text
      * Returns information about the client user agent.
      *
      *     // Returns "Chrome" when using Google Chrome
-     *     $browser = Text::user_agent($agent, 'browser');
+     *     $browser = \Kohana\Text::user_agent($agent, 'browser');
      *
      * Multiple values can be returned at once by using an array:
      *
      *     // Get the browser and platform with a single call
-     *     $info = Text::user_agent($agent, ['browser', 'platform']);
+     *     $info = \Kohana\Text::user_agent($agent, ['browser', 'platform']);
      *
      * When using an array for the value, an associative array will be returned.
      *
      * @param string $agent user_agent
      * @param mixed $value array or string to return: browser, version, robot, mobile, platform
      * @return  mixed   requested information, false if nothing is found
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Kohana::$config
      */
     public static function user_agent(string $agent, $value)

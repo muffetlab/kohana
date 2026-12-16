@@ -45,10 +45,10 @@ class Apcu extends \Kohana\Cache implements Arithmetic
 {
     /**
      * Check for existence of the APCu extension This method cannot be invoked externally. The driver must
-     * be instantiated using the `Cache::instance()` method.
+     * be instantiated using the `\Kohana\Cache::instance()` method.
      *
      * @param  array  $config  configuration
-     * @throws Cache_Exception
+     * @throws Exception
      */
     protected function __construct(array $config)
     {
@@ -63,10 +63,10 @@ class Apcu extends \Kohana\Cache implements Arithmetic
      * Retrieve a cached value entry by id.
      *
      *     // Retrieve cache entry from apcu group
-     *     $data = Cache::instance('apcu')->get('foo');
+     *     $data = \Kohana\Cache::instance('apcu')->get('foo');
      *
      *     // Retrieve cache entry from apcu group and return 'bar' if missing
-     *     $data = Cache::instance('apcu')->get('foo', 'bar');
+     *     $data = \Kohana\Cache::instance('apcu')->get('foo', 'bar');
      *
      * @param string $id ID of cache entry
      * @param mixed $default Default value to return if cache miss
@@ -85,10 +85,10 @@ class Apcu extends \Kohana\Cache implements Arithmetic
      *     $data = 'bar';
      *
      *     // Set 'bar' to 'foo' in apcu group, using default expiry
-     *     Cache::instance('apcu')->set('foo', $data);
+     *     \Kohana\Cache::instance('apcu')->set('foo', $data);
      *
      *     // Set 'bar' to 'foo' in apcu group for 30 seconds
-     *     Cache::instance('apcu')->set('foo', $data, 30);
+     *     \Kohana\Cache::instance('apcu')->set('foo', $data, 30);
      *
      * @param string $id ID of cache entry
      * @param mixed $data Data to set to cache
@@ -108,7 +108,7 @@ class Apcu extends \Kohana\Cache implements Arithmetic
      * Delete a cache entry based on id
      *
      *     // Delete 'foo' entry from the apcu group
-     *     Cache::instance('apcu')->delete('foo');
+     *     \Kohana\Cache::instance('apcu')->delete('foo');
      *
      * @param string $id ID to remove from cache
      * @return  bool
@@ -126,7 +126,7 @@ class Apcu extends \Kohana\Cache implements Arithmetic
      * entry within the system for all clients.
      *
      *     // Delete all cache entries in the apcu group
-     *     Cache::instance('apcu')->delete_all();
+     *     \Kohana\Cache::instance('apcu')->delete_all();
      *
      * @return bool
      */

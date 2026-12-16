@@ -47,7 +47,10 @@ class Property extends \Kohana\Kodoc
     {
         $property = new \ReflectionProperty($class, $property);
 
-        list($description, $tags) = \Kohana\Kodoc::parse($property->getDocComment());
+        $declaring = $property->getDeclaringClass();
+        list($description, $tags) = \Kohana\Kodoc::parse(
+            $property->getDocComment(), true, $declaring->getNamespaceName(), \Kohana\Kodoc::nameContext($declaring)
+        );
 
         $this->description = $description;
 

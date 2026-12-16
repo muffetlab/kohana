@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use Kohana\Session\Exception as SessionException;
+
 /**
  * Base session class.
  *
@@ -36,14 +38,14 @@ abstract class Session
      * (native, database) also support restarting a session by passing a
      * session id as the second parameter.
      *
-     *     $session = Session::instance();
+     *     $session = \Kohana\Session::instance();
      *
-     * [!!] [Session::write] will automatically be called when the request ends.
+     * [!!] [Kohana/Session::write] will automatically be called when the request ends.
      *
      * @param string|null $type Type of session (native, cookie, etc.)
      * @param string|null $id Session identifier
      * @return  Session
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Kohana::$config
      */
     public static function instance(string $type = null, string $id = null): Session
@@ -105,11 +107,11 @@ abstract class Session
     /**
      * Overloads the name, lifetime, and encrypted session settings.
      *
-     * [!!] Sessions can only be created using the [Session::instance] method.
+     * [!!] Sessions can only be created using the [Kohana/Session::instance] method.
      *
      * @param array|null $config configuration
      * @param string|null $id session id
-     * @throws Session_Exception
+     * @throws SessionException
      * @uses    Session::read
      */
     public function __construct(array $config = null, string $id = null)
@@ -146,7 +148,7 @@ abstract class Session
      *     echo $session;
      *
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Encrypt::encode
      */
     public function __toString()
@@ -298,7 +300,7 @@ abstract class Session
      *
      * @param string|null $id Session ID
      * @return  void
-     * @throws Session_Exception
+     * @throws SessionException
      */
     public function read(string $id = null)
     {

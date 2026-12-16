@@ -1,6 +1,6 @@
 # File Driver
 
-The [Auth::File] driver is included with the auth module.
+The [Kohana/Auth/File] driver is included with the auth module.
 
 Below are additional configuration options that can be set for this driver.
 
@@ -10,10 +10,10 @@ Below are additional configuration options that can be set for this driver.
 
 ## Forcing Login
 
-[Auth_File::force_login] allows you to force a user login without a password.
+[Kohana/Auth/File::force_login] allows you to force a user login without a password.
 
 ~~~
 // Force the user with a username of admin to be logged into your application
-Auth::instance()->force_login('admin');
-$user = Auth::instance()->get_user();
+\Kohana\Auth::instance()->force_login('admin');
+$user = \Kohana\Auth::instance()->get_user();
 ~~~

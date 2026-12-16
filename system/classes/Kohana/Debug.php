@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use ReflectionException;
+
 /**
  * Contains debugging and dumping tools.
  *
@@ -18,7 +20,7 @@ class Debug
      * variables, each wrapped in a "pre" tag:
      *
      *     // Displays the type and value of each variable
-     *     echo Debug::vars($foo, $bar, $baz);
+     *     echo \Kohana\Debug::vars($foo, $bar, $baz);
      *
      * @param mixed ...$variables variable to debug
      * @return  string
@@ -53,7 +55,7 @@ class Debug
     }
 
     /**
-     * Helper for Debug::dump(), handles recursion in arrays and objects.
+     * Helper for \Kohana\Debug::dump(), handles recursion in arrays and objects.
      *
      * @param   mixed   $var    variable to dump
      * @param int $length Maximum length of strings
@@ -209,7 +211,7 @@ class Debug
      * when you want to display a shorter path.
      *
      *     // Displays SYSPATH/config/session.php
-     *     echo Debug::path(Kohana::find_file('config', 'session'));
+     *     echo \Kohana\Debug::path(\Kohana\Kohana::find_file('config', 'session'));
      *
      * @param string $file Path to debug
      * @return  string
@@ -236,7 +238,7 @@ class Debug
      * number of lines padded above and below.
      *
      *     // Highlights the current line of the current file
-     *     echo Debug::source(__FILE__, __LINE__);
+     *     echo \Kohana\Debug::source(__FILE__, __LINE__);
      *
      * @param string $file File to open
      * @param int $line_number Line number to highlight
@@ -295,7 +297,7 @@ class Debug
      * Returns an array of HTML strings that represent each step in the backtrace.
      *
      *     // Displays the entire current backtrace
-     *     echo implode('<br/>', Debug::trace());
+     *     echo implode('<br/>', \Kohana\Debug::trace());
      *
      * @param array|null $trace
      * @return array

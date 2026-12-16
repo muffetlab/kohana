@@ -38,12 +38,12 @@ abstract class Image
     /**
      * Loads an image and prepares it for manipulation.
      *
-     *     $image = Image::factory('upload/test.jpg');
+     *     $image = \Kohana\Image::factory('upload/test.jpg');
      *
      * @param string $file image file path
      * @param string|null $driver Driver type: GD, ImageMagick, etc.
      * @return  Image
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function factory(string $file, string $driver = null): Image
     {
@@ -101,7 +101,7 @@ abstract class Image
      *
      * @param string $file Image file path
      * @return  void
-     * @throws  Kohana_Exception
+     * @throws  Exception
      */
     public function __construct(string $file)
     {
@@ -164,7 +164,7 @@ abstract class Image
      *     $image->resize(200, 200);
      *
      *     // Resize to 200x200 pixels, keeping aspect ratio
-     *     $image->resize(200, 200, Image::INVERSE);
+     *     $image->resize(200, 200, \Kohana\Image::INVERSE);
      *
      *     // Resize to 500 pixel width, keeping aspect ratio
      *     $image->resize(500, null);
@@ -173,7 +173,7 @@ abstract class Image
      *     $image->resize(null, 500);
      *
      *     // Resize to 200x500 pixels, ignoring aspect ratio
-     *     $image->resize(200, 500, Image::NONE);
+     *     $image->resize(200, 500, \Kohana\Image::NONE);
      *
      * @param int|null $width   New width
      * @param int|null $height  New height
@@ -187,7 +187,7 @@ abstract class Image
             // Choose the master dimension automatically
             $master = Image::AUTO;
         }
-        // Image::WIDTH and Image::HEIGHT deprecated. You can use it in old projects,
+        // \Kohana\Image::WIDTH and \Kohana\Image::HEIGHT deprecated. You can use it in old projects,
         // but in new you must pass empty value for non-master dimension
         elseif ($master === Image::WIDTH && !empty($width)) {
             $master = Image::AUTO;
@@ -370,12 +370,12 @@ abstract class Image
      * Flip the image along the horizontal or vertical axis.
      *
      *     // Flip the image from top to bottom
-     *     $image->flip(Image::HORIZONTAL);
+     *     $image->flip(\Kohana\Image::HORIZONTAL);
      *
      *     // Flip the image from left to right
-     *     $image->flip(Image::VERTICAL);
+     *     $image->flip(\Kohana\Image::VERTICAL);
      *
-     * @param int $direction Direction: Image::HORIZONTAL, Image::VERTICAL
+     * @param int $direction Direction: \Kohana\Image::HORIZONTAL, \Kohana\Image::VERTICAL
      * @return  $this
      * @uses    Image::_do_flip
      */
@@ -457,7 +457,7 @@ abstract class Image
      * If an offset of true is specified, the bottom of the axis will be used.
      *
      *     // Add a watermark to the bottom right of the image
-     *     $mark = Image::factory('upload/watermark.png');
+     *     $mark = \Kohana\Image::factory('upload/watermark.png');
      *     $image->watermark($mark, true, true);
      *
      * @param   Image    $watermark  watermark Image instance
@@ -555,7 +555,7 @@ abstract class Image
      * @param string|null $file New image path
      * @param int $quality Quality of image: 1-100
      * @return  bool
-     * @throws  Kohana_Exception
+     * @throws  Exception
      * @uses    Image::_save
      */
     public function save(string $file = null, int $quality = 100): bool

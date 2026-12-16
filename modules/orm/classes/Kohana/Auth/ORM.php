@@ -2,6 +2,10 @@
 
 namespace Kohana\Auth;
 
+use Kohana\Exception;
+use Kohana\ORM\Validation\Exception as ValidationException;
+use ReflectionException;
+
 /**
  * ORM Auth driver.
  *
@@ -17,8 +21,8 @@ class ORM extends \Kohana\Auth
      *
      * @param string|null $role Role name string, role ORM object, or array with role names
      * @return bool
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @throws Exception
+     * @throws ValidationException
      * @throws ReflectionException
      */
     public function logged_in(string $role = null): bool
@@ -71,8 +75,8 @@ class ORM extends \Kohana\Auth
      * @param string $password
      * @param bool $remember enable autologin
      * @return bool
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @throws Exception
+     * @throws ValidationException
      * @throws ReflectionException
      */
     protected function _login($user, $password, $remember): bool
@@ -125,7 +129,7 @@ class ORM extends \Kohana\Auth
      * @param mixed $user username string, or user ORM object
      * @param bool $mark_session_as_forced mark the session as forced
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function force_login($user, bool $mark_session_as_forced = false)
     {
@@ -150,8 +154,8 @@ class ORM extends \Kohana\Auth
      * Logs a user in, based on the authautologin cookie.
      *
      * @return  mixed
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @throws Exception
+     * @throws ValidationException
      * @throws ReflectionException
      */
     public function auto_login()
@@ -189,8 +193,8 @@ class ORM extends \Kohana\Auth
      *
      * @param mixed $default to return in case user isn't logged in
      * @return  mixed
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @throws Exception
+     * @throws ValidationException
      * @throws ReflectionException
      */
     public function get_user($default = null)
@@ -212,7 +216,7 @@ class ORM extends \Kohana\Auth
      * @param bool $destroy completely destroy the session
      * @param bool $logout_all remove all tokens for user
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function logout(bool $destroy = false, bool $logout_all = false): bool
     {
@@ -246,7 +250,7 @@ class ORM extends \Kohana\Auth
      *
      * @param mixed $user username string, or user ORM object
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function password($user): string
     {
@@ -280,8 +284,8 @@ class ORM extends \Kohana\Auth
      *
      * @param string $password
      * @return bool
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @throws Exception
+     * @throws ValidationException
      * @throws ReflectionException
      */
     public function check_password($password): bool

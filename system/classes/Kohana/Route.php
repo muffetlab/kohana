@@ -13,19 +13,19 @@ namespace Kohana;
  * a pattern for the key:
  *
  *     // This route will only match when <id> is a digit
- *     Route::set('user', 'user/<action>/<id>', ['id' => '\d+']);
+ *     \Kohana\Route::set('user', 'user/<action>/<id>', ['id' => '\d+']);
  *
  *     // This route will match when <path> is anything
- *     Route::set('file', '<path>', ['path' => '.*']);
+ *     \Kohana\Route::set('file', '<path>', ['path' => '.*']);
  *
  * It is also possible to create optional segments by using parentheses in
  * the URI definition:
  *
  *     // This is the standard default route, and no keys are required
- *     Route::set('default', '(<controller>(/<action>(/<id>)))');
+ *     \Kohana\Route::set('default', '(<controller>(/<action>(/<id>)))');
  *
  *     // This route only requires the <file> key
- *     Route::set('file', '(<path>/)<file>(.<format>)', ['path' => '.*', 'format' => '\w+']);
+ *     \Kohana\Route::set('file', '(<path>/)<file>(.<format>)', ['path' => '.*', 'format' => '\w+']);
  *
  * Routes also provide a way to generate URIs (called "reverse routing"), which
  * makes them an extremely powerful and flexible way to generate internal links.
@@ -78,7 +78,7 @@ class Route
      * Stores a named route and returns it. The "action" will always be set to
      * "index" if it is not defined.
      *
-     *     Route::set('default', '(<controller>(/<action>(/<id>)))')
+     *     \Kohana\Route::set('default', '(<controller>(/<action>(/<id>)))')
      *         ->defaults([
      *             'controller' => 'welcome',
      *         ]);
@@ -96,11 +96,11 @@ class Route
     /**
      * Retrieves a named route.
      *
-     *     $route = Route::get('default');
+     *     $route = \Kohana\Route::get('default');
      *
      * @param string $name Route name
      * @return  Route
-     * @throws  Kohana_Exception
+     * @throws  Exception
      */
     public static function get(string $name): Route
     {
@@ -114,7 +114,7 @@ class Route
     /**
      * Retrieves all named routes.
      *
-     *     $routes = Route::all();
+     *     $routes = \Kohana\Route::all();
      *
      * @return  array  routes by name
      */
@@ -126,7 +126,7 @@ class Route
     /**
      * Get the name of a route.
      *
-     *     $name = Route::name($route)
+     *     $name = \Kohana\Route::name($route)
      *
      * @param   Route   $route  instance
      * @return int|string|false
@@ -141,15 +141,15 @@ class Route
      * a long period of time, use this to reload the routes from the cache
      * rather than redefining them on every page load.
      *
-     *     if (! Route::cache()) {
+     *     if (! \Kohana\Route::cache()) {
      *         // Set routes here
-     *         Route::cache(true);
+     *         \Kohana\Route::cache(true);
      *     }
      *
      * @param bool $save cache the current routes
      * @param bool $append append, rather than replace, cached routes when loading
      * @return void|bool Returns void when saving routes, or bool when loading routes.
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Kohana::cache
      */
     public static function cache(bool $save = false, bool $append = false)
@@ -186,13 +186,13 @@ class Route
     /**
      * Create a URL from a route name. This is a shortcut for:
      *
-     *     echo URL::site(Route::get($name)->uri($params), $protocol);
+     *     echo \Kohana\URL::site(\Kohana\Route::get($name)->uri($params), $protocol);
      *
      * @param string $name route name
      * @param array|null $params URI parameters
      * @param mixed $protocol protocol string or boolean, adds protocol and domain
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    URL::site
      * @since   3.0.7
      */
@@ -211,7 +211,7 @@ class Route
      * Returns the compiled regular expression for the route. This translates
      * keys and optional groups to a proper PCRE regular expression.
      *
-     *     $compiled = Route::compile('<controller>(/<action>(/<id>))', [
+     *     $compiled = \Kohana\Route::compile('<controller>(/<action>(/<id>))', [
      *           'controller' => '[a-z]+',
      *           'id' => '\d+',
      *         ]
@@ -278,10 +278,10 @@ class Route
 
     /**
      * Creates a new route. Sets the URI and regular expressions for keys.
-     * Routes should always be created with [Route::set] or they will not
+     * Routes should always be created with [Kohana/Route::set] or they will not
      * be properly stored.
      *
-     *     $route = new Route($uri, $regex);
+     *     $route = new \Kohana\Route($uri, $regex);
      *
      * The $uri parameter should be a string for basic regex matching.
      *
@@ -322,7 +322,7 @@ class Route
      * If no parameter is passed, this method will act as a getter.
      *
      * @param array|null $defaults key values
-     * @return array|Kohana_Route
+     * @return array|Route
      */
     public function defaults(array $defaults = null)
     {
@@ -340,7 +340,7 @@ class Route
      *
      *     $route->filter(function(Route $route, $params, Request $request) {
      *         // This route only matches POST requests
-     *         if ($request->method() !== HTTP_Request::POST) {
+     *         if ($request->method() !== \Kohana\HTTP\Request::POST) {
      *             return false;
      *         }
      *         if ($params && $params['controller'] === 'welcome') {
@@ -357,7 +357,7 @@ class Route
      *
      * @param   array   $callback   callback string, array, or closure
      * @return  $this
-     * @throws  Kohana_Exception
+     * @throws  Exception
      */
     public function filter(array $callback): Route
     {
@@ -376,7 +376,7 @@ class Route
      * boolean false.
      *
      *     // Params: controller = users, action = edit, id = 10
-     *     $params = $route->matches(Request::factory('users/edit/10'));
+     *     $params = $route->matches(\Kohana\Request::factory('users/edit/10'));
      *
      * This method should almost always be used within an if/else block:
      *
@@ -464,7 +464,7 @@ class Route
      *
      * @param array|null $params URI parameters
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Route::REGEX_GROUP
      * @uses    Route::REGEX_KEY
      */
@@ -486,7 +486,7 @@ class Route
          * @param string $portion Part of the URI specification
          * @param bool $required Whether parameters are required (initially)
          * @return  array   Tuple of the compiled portion and whether it contained specified parameters
-         * @throws Kohana_Exception
+         * @throws Exception
          */
         $compile = function (string $portion, bool $required) use (&$compile, $defaults, $params) {
             $missing = [];

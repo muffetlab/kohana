@@ -30,10 +30,10 @@
         "ext-openssl": "*",
         "ext-pdo": "*",
         "ext-simplexml": "*",
-        "michelf/php-markdown": "^1.9"
+        "michelf/php-markdown": "^1.9",
+        "nikic/php-parser": "^4.19"
     },
     "require-dev": {
-        "nikic/php-parser": "^4.19",
         "phpunit/phpunit": "^7.5",
         "phpunit/phpunit-dom-assertions": "^2.6.0"
     },

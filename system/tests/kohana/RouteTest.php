@@ -16,6 +16,7 @@
  */
 
 use PHPUnit\Framework\MockObject\MockObject;
+use Kohana\Exception;
 
 include \Kohana\Kohana::find_file('tests', 'test_data/callback_routes');
 
@@ -50,11 +51,11 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * If Route::get() is asked for a route that does not exist then
-     * it should throw a Kohana_Exception
+     * If \Kohana\Route::get() is asked for a route that does not exist then
+     * it should throw a \Kohana\Exception
      *
      * @test
-     * @covers Route::get
+     * @covers \Kohana\Route::get
      */
     public function test_get_throws_exception_if_route_dnx()
     {
@@ -64,10 +65,10 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Route::all() should return the same routes as stored in Route::$_routes property.
+     * \Kohana\Route::all() should return the same routes as stored in \Kohana\Route::$_routes property.
      *
      * @test
-     * @covers Route::all
+     * @covers \Kohana\Route::all
      */
     public function test_all_returns_all_defined_routes()
     {
@@ -79,12 +80,12 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Route::name() should fetch the name of a passed route
+     * \Kohana\Route::name() should fetch the name of a passed route
      * If route is not found then it should return false
      *
-     * @TODO: This test needs to segregate the Route::$_routes singleton
+     * @TODO: This test needs to segregate the \Kohana\Route::$_routes singleton
      * @test
-     * @covers Route::name
+     * @covers \Kohana\Route::name
      */
     public function test_name_returns_routes_name_or_false_if_dnx()
     {
@@ -98,11 +99,11 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * If Route::cache() was able to restore routes from the cache then
+     * If \Kohana\Route::cache() was able to restore routes from the cache then
      * it should return true and load the cached routes
      *
      * @test
-     * @covers Route::cache
+     * @covers \Kohana\Route::cache
      */
     public function test_cache_stores_route_objects()
     {
@@ -128,7 +129,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * Check appending cached routes.
      *
      * @test
-     * @covers Route::cache
+     * @covers \Kohana\Route::cache
      */
     public function test_cache_append_routes()
     {
@@ -153,13 +154,13 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Route::cache() should return false if cached routes could not be found
+     * \Kohana\Route::cache() should return false if cached routes could not be found
      *
      * The cache is cleared before and after each test in setUp tearDown
      * by cleanCacheDir()
      *
      * @test
-     * @covers Route::cache
+     * @covers \Kohana\Route::cache
      */
     public function test_cache_returns_false_if_cache_dnx()
     {
@@ -174,7 +175,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * being loaded from the cache & therefore shouldn't override the cached attributes
      *
      * @test
-     * @covers Route::__construct
+     * @covers \Kohana\Route::__construct
      * @throws ReflectionException
      */
     public function test_constructor_returns_if_uri_is_null()
@@ -229,7 +230,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * @dataProvider provider_constructor_only_changes_custom_regex_if_passed
      *
      * @test
-     * @covers Route::__construct
+     * @covers \Kohana\Route::__construct
      */
     public function test_constructor_only_changes_custom_regex_if_passed($uri, $uri2)
     {
@@ -254,8 +255,8 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * in leu of the default. This does not apply to callback/lambda routes
      *
      * @test
-     * @covers Route::__construct
-     * @covers Route::compile
+     * @covers \Kohana\Route::__construct
+     * @covers \Kohana\Route::compile
      */
     public function test_route_uses_custom_regex_passed_to_constructor()
     {
@@ -292,12 +293,12 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Route::matches() should return false if the route doesn't match against a URI
+     * \Kohana\Route::matches() should return false if the route doesn't match against a URI
      *
      * @dataProvider provider_matches_returns_false_on_failure
      *
      * @test
-     * @covers Route::matches
+     * @covers \Kohana\Route::matches
      */
     public function test_matches_returns_false_on_failure($uri, $match)
     {
@@ -327,13 +328,13 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Route::matches() should return an array of parameters when a match is made
+     * \Kohana\Route::matches() should return an array of parameters when a match is made
      * An parameters that are not matched should not be present in the array of matches
      *
      * @dataProvider provider_matches_returns_array_of_parameters_on_successful_match
      *
      * @test
-     * @covers Route::matches
+     * @covers \Kohana\Route::matches
      */
     public function test_matches_returns_array_of_parameters_on_successful_match($uri, $m, $c, $a)
     {
@@ -391,7 +392,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * @dataProvider provider_defaults_are_used_if_params_arent_specified
      *
      * @test
-     * @covers Route::matches
+     * @covers \Kohana\Route::matches
      */
     public function test_defaults_are_used_if_params_arent_specified($uri, $regex, $defaults, $c, $a, $test_uri, $test_uri_array, $default_uri)
     {
@@ -524,7 +525,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * refs #4116
      *
      * @test
-     * @covers Route::uri
+     * @covers \Kohana\Route::uri
      */
     public function test_defaults_are_not_used_if_param_is_identical()
     {
@@ -560,7 +561,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * @dataProvider provider_required_parameters_are_needed
      *
      * @test
-     * @covers Route::matches
+     * @covers \Kohana\Route::matches
      */
     public function test_required_parameters_are_needed($uri, $matches_route1, $matches_route2)
     {
@@ -615,7 +616,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * @dataProvider provider_reverse_routing_returns_routes_uri_if_route_is_static
      *
      * @test
-     * @covers Route::uri
+     * @covers \Kohana\Route::uri
      */
     public function test_reverse_routing_returns_routes_uri_if_route_is_static($uri, $regex, $target_uri, $uri_params)
     {
@@ -650,14 +651,14 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * When Route::uri is working on a URI that requires certain parameters to be present
+     * When \Kohana\Route::uri is working on a URI that requires certain parameters to be present
      * (i.e. <controller> in '<controller(/<action)') then it should throw an exception
      * if the param was not provided
      *
      * @dataProvider provider_uri_throws_exception_if_required_params_are_missing
      *
      * @test
-     * @covers Route::uri
+     * @covers \Kohana\Route::uri
      */
     public function test_uri_throws_exception_if_required_params_are_missing($uri, $regex, $uri_array)
     {
@@ -691,13 +692,13 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * The logic for replacing required segments is separate (but similar) to that for
      * replacing optional segments.
      *
-     * This test asserts that Route::uri will replace required segments with provided
+     * This test asserts that \Kohana\Route::uri will replace required segments with provided
      * params
      *
      * @dataProvider provider_uri_fills_required_uri_segments_from_params
      *
      * @test
-     * @covers Route::uri
+     * @covers \Kohana\Route::uri
      */
     public function test_uri_fills_required_uri_segments_from_params($uri, $regex, $uri_string1, $uri_array1, $uri_string2, $uri_array2)
     {
@@ -735,16 +736,16 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Route::url()
+     * Tests \Kohana\Route::url()
      *
-     * Checks the URL composing from specific route via Route::url() shortcut
+     * Checks the URL composing from specific route via \Kohana\Route::url() shortcut
      *
      * @test
      * @dataProvider provider_composing_url_from_route
      * @param string $expected
      * @param array|null $params
      * @param mixed $protocol
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function test_composing_url_from_route(string $expected, array $params = null, $protocol = null)
@@ -762,12 +763,12 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Route::compile()
+     * Tests \Kohana\Route::compile()
      *
      * Makes sure that compile will use custom regex if specified
      *
      * @test
-     * @covers Route::compile
+     * @covers \Kohana\Route::compile
      */
     public function test_compile_uses_custom_regex_if_specificed()
     {
@@ -780,7 +781,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Route::is_external(), ensuring the host can return
+     * Tests \Kohana\Route::is_external(), ensuring the host can return
      * whether internal or external host
      */
     public function test_is_external_route_from_host()
@@ -885,7 +886,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
     /**
      * Tests that route filters can modify parameters
      *
-     * @covers Route::filter
+     * @covers \Kohana\Route::filter
      * @dataProvider provider_route_filter_modify_params
      */
     public function test_route_filter_modify_params($route, $defaults, $filter, $uri, $expected_params)
@@ -923,7 +924,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * http://dev.kohanaframework.org/issues/4079
      *
      * @test
-     * @covers Route::get
+     * @covers \Kohana\Route::get
      * @ticket 4079
      * @dataProvider provider_route_uri_encode_parameters
      */
@@ -943,7 +944,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * in order to avoid the fatal errors
      *
      * @param string $uri
-     * @return PHPUnit_Framework_MockObject_MockObject|(Request&MockObject)
+     * @return PHPUnit_Framework_MockObject_MockObject|(Kohana\Request&MockObject)
      */
     public function get_request_mock(string $uri)
     {
@@ -956,7 +957,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
         // mock `uri` method
         $request->expects($this->any())
             ->method('uri')
-            // Request::uri() called by Route::matches() in the tests will return $uri
+            // \Kohana\Request::uri() called by \Kohana\Route::matches() in the tests will return $uri
             ->will($this->returnValue($uri));
 
         // also mock `method` method

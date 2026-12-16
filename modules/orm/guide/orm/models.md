@@ -2,7 +2,7 @@
 
 To create a model for the table `members` in your database, create the file `application/classes/model/member.php` with the following syntax:
 
-    class Model_Member extends ORM
+    class Model_Member extends \Kohana\ORM
     {
         // ...
     }

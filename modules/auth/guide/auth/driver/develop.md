@@ -2,7 +2,7 @@
 
 ## Real World Example
 
-Sometimes the best way to learn is to jump right in and read the code from another module. The [ORM](../orm) module comes with an [auth driver](../../guide-api/Auth_ORM) you can learn from.
+Sometimes the best way to learn is to jump right in and read the code from another module. The [Kohana/ORM](../orm) module comes with an [auth driver](../../guide-api/Auth_ORM) you can learn from.
 
 [!!] We will be developing an `example` driver. In your own driver you will substitute `example` with your driver name.
 
@@ -15,7 +15,7 @@ This example file would be saved at `APPPATH/classes/auth/example.php` (or `MODP
 First we will show you a quick example and then break down what is going on.
 
 ~~~
-class Auth_Example extends Auth
+class Auth_Example extends \Kohana\Auth
 {
     protected function _login($username, $password, $remember)
     {
@@ -46,9 +46,9 @@ class Auth_Example extends Auth
 
 ## Extending Auth
 
-All drivers must extend the [Auth] class.
+All drivers must extend the [Kohana/Auth] class.
 
-    class Auth_Example extends Auth
+    class Auth_Example extends \Kohana\Auth
 
 ## Abstract Methods
 

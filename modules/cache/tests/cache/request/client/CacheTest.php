@@ -1,5 +1,9 @@
 <?php
 
+use Kohana\Cache\Exception;
+use Kohana\Exception as KohanaException;
+use Kohana\Request\Exception as RequestException;
+
 /**
  * Unit tests for request client cache logic
  *
@@ -37,8 +41,8 @@ class Kohana_Request_Client_CacheTest extends \Kohana\Unittest\TestCase
      * is present
      *
      * @return void
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws KohanaException
+     * @throws RequestException
      */
     public function test_cache_not_called_with_no_cache()
     {
@@ -62,9 +66,9 @@ class Kohana_Request_Client_CacheTest extends \Kohana\Unittest\TestCase
      * cache library, but fails.
      *
      * @return void
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws Exception
+     * @throws KohanaException
+     * @throws RequestException
      */
     public function test_cache_miss()
     {
@@ -93,8 +97,8 @@ class Kohana_Request_Client_CacheTest extends \Kohana\Unittest\TestCase
      * Tests the client saves a response if the correct headers are set
      *
      * @return void
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_cache_save()
     {
@@ -130,8 +134,8 @@ class Kohana_Request_Client_CacheTest extends \Kohana\Unittest\TestCase
      * Tests the client handles a cache HIT event correctly
      *
      * @return void
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_cache_hit()
     {
@@ -249,3 +253,6 @@ class Controller_Kohana_Request_CacheTest_Dummy extends \Kohana\Controller
     }
 
 }
+
+// Transitional alias until the test layer moves to App\Controller
+class_alias('Controller_Kohana_Request_CacheTest_Dummy', 'App\\Controller\\Kohana_Request_CacheTest_Dummy');

@@ -2,6 +2,8 @@
 
 namespace Kohana\Session;
 
+use Kohana\Exception;
+
 /**
  * Cookie-based session class.
  *
@@ -16,7 +18,7 @@ class Cookie extends \Kohana\Session
     /**
      * @param string|null $id Session ID
      * @return string|null
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     protected function _read(string $id = null): ?string
     {
@@ -34,7 +36,7 @@ class Cookie extends \Kohana\Session
 
     /**
      * @return  bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     protected function _write(): bool
     {

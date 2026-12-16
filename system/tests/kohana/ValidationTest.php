@@ -17,7 +17,7 @@
 class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
 {
     /**
-     * Tests Validation::factory()
+     * Tests \Kohana\Validation::factory()
      *
      * Makes sure that the factory method returns an instance of Validation lib
      * and that it uses the variables passed
@@ -47,7 +47,7 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
      * same as the array we pass to copy()
      *
      * @test
-     * @covers Validation::copy
+     * @covers \Kohana\Validation::copy
      */
     public function test_copy_copies_all_attributes_except_data()
     {
@@ -102,7 +102,7 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
      * In both cases the function should return a reference to $this
      *
      * @test
-     * @covers Validation::label
+     * @covers \Kohana\Validation::label
      */
     public function test_label_adds_and_overwrites_label_and_returns_this()
     {
@@ -129,7 +129,7 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
      * The function should also return $this for chaining purposes
      *
      * @test
-     * @covers Validation::labels
+     * @covers \Kohana\Validation::labels
      */
     public function test_labels_adds_and_overwrites_multiple_labels_and_returns_this()
     {
@@ -157,7 +157,7 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
      * The function should also return $this for chaining purposes
      *
      * @test
-     * @covers Validation::bind
+     * @covers \Kohana\Validation::bind
      */
     public function test_bind_adds_and_overwrites_multiple_variables_and_returns_this()
     {
@@ -182,7 +182,7 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
      * We should be able to used bound variables in callbacks
      *
      * @test
-     * @covers Validation::check
+     * @covers \Kohana\Validation::check
      */
     public function test_bound_callback()
     {
@@ -279,14 +279,14 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Validation::check()
+     * Tests \Kohana\Validation::check()
      *
      * @test
-     * @covers       Validation::check
-     * @covers       Validation::rule
-     * @covers       Validation::rules
-     * @covers       Validation::errors
-     * @covers       Validation::error
+     * @covers       \Kohana\Validation::check
+     * @covers       \Kohana\Validation::rule
+     * @covers       \Kohana\Validation::rules
+     * @covers       \Kohana\Validation::errors
+     * @covers       \Kohana\Validation::error
      * @dataProvider provider_check
      * @param array $array The array of data
      * @param array $rules The array of rules
@@ -323,10 +323,10 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Validation::check()
+     * Tests \Kohana\Validation::check()
      *
      * @test
-     * @covers Validation::check
+     * @covers \Kohana\Validation::check
      */
     public function test_check_stops_when_error_added_by_callback()
     {
@@ -384,10 +384,10 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Validation::errors()
+     * Tests \Kohana\Validation::errors()
      *
      * @test
-     * @covers       Validation::errors
+     * @covers       \Kohana\Validation::errors
      * @dataProvider provider_errors
      * @param array $array The array of data
      * @param array $rules The array of rules
@@ -432,10 +432,10 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Validation::errors()
+     * Tests \Kohana\Validation::errors()
      *
      * @test
-     * @covers       Validation::errors
+     * @covers       \Kohana\Validation::errors
      * @dataProvider provider_translated_errors
      * @param array $data The array of data to test
      * @param array $rules The array of rules to add
@@ -469,10 +469,10 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Validation::errors()
+     * Tests \Kohana\Validation::errors()
      *
      * @test
-     * @covers Validation::errors
+     * @covers \Kohana\Validation::errors
      */
     public function test_parameter_labels()
     {
@@ -501,10 +501,10 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Validation::errors()
+     * Tests \Kohana\Validation::errors()
      *
      * @test
-     * @covers Validation::errors
+     * @covers \Kohana\Validation::errors
      */
     public function test_arrays_in_parameters()
     {
@@ -519,10 +519,10 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Validation::check()
+     * Tests \Kohana\Validation::check()
      *
      * @test
-     * @covers Validation::check
+     * @covers \Kohana\Validation::check
      */
     public function test_data_stays_unaltered()
     {
@@ -540,10 +540,10 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Validation::errors()
+     * Tests \Kohana\Validation::errors()
      *
      * @test
-     * @covers Validation::errors
+     * @covers \Kohana\Validation::errors
      */
     public function test_object_parameters_not_in_messages()
     {
@@ -558,10 +558,10 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Validation::data()
+     * Tests \Kohana\Validation::data()
      *
      * @test
-     * @covers Validation::data
+     * @covers \Kohana\Validation::data
      */
     public function test_data_returns_original_array()
     {
@@ -626,7 +626,7 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
      * http://dev.kohanaframework.org/issues/4365
      *
      * @test
-     * @covers Validation::errors
+     * @covers \Kohana\Validation::errors
      */
     public function test_error_type_check()
     {
@@ -666,7 +666,7 @@ class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
      *
      * @test
      * @ticket 4201
-     * @covers Validation::rule
+     * @covers \Kohana\Validation::rule
      * @dataProvider provider_rule_label_regex
      */
     public function test_rule_label_regex($data, $field, $rules, $expected)

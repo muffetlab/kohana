@@ -2,6 +2,8 @@
 
 namespace Kohana\Controller;
 
+use Kohana\View;
+
 /**
  * Abstract controller class for automatic templating.
  *
@@ -24,7 +26,7 @@ abstract class Template extends \Kohana\Controller
     public $auto_render = true;
 
     /**
-     * Loads the template [View] object.
+     * Loads the template [Kohana/View] object.
      */
     public function before()
     {
@@ -37,7 +39,7 @@ abstract class Template extends \Kohana\Controller
     }
 
     /**
-     * Assigns the template [View] as the request response.
+     * Assigns the template [Kohana/View] as the request response.
      */
     public function after()
     {

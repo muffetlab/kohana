@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests Kohana Form helper
  *
@@ -56,13 +58,13 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Form::open()
+     * Tests \Kohana\Form::open()
      *
      * @test
      * @dataProvider provider_open
-     * @param array $input Input for Form::open
-     * @param array $expected Output for Form::open
-     * @throws Kohana_Exception
+     * @param array $input Input for \Kohana\Form::open
+     * @param array $expected Output for \Kohana\Form::open
+     * @throws Exception
      */
     public function test_open(array $input, array $expected)
     {
@@ -85,7 +87,7 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Form::close()
+     * Tests \Kohana\Form::close()
      *
      * @test
      */
@@ -110,7 +112,7 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Form::input()
+     * Tests \Kohana\Form::input()
      *
      * @test
      * @dataProvider provider_input
@@ -123,7 +125,7 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     {
         $matcher = ['name' => $name, 'type' => $type];
 
-        // Form::input creates a text input
+        // \Kohana\Form::input creates a text input
         if ($type === 'input') {
             $matcher['type'] = 'text';
         }
@@ -162,13 +164,13 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Form::file()
+     * Tests \Kohana\Form::file()
      *
      * @test
      * @dataProvider provider_file
      * @param string $name
      * @param array|null $attributes
-     * @param string $expected Output for Form::file
+     * @param string $expected Output for \Kohana\Form::file
      */
     public function test_file(string $name, ?array $attributes, string $expected)
     {
@@ -194,7 +196,7 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Form::check()
+     * Tests \Kohana\Form::check()
      *
      * @test
      * @dataProvider provider_check
@@ -247,7 +249,7 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Form::textarea()
+     * Tests \Kohana\Form::textarea()
      *
      * @test
      * @dataProvider provider_text
@@ -324,14 +326,14 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Form::select()
+     * Tests \Kohana\Form::select()
      *
      * @test
      * @dataProvider provider_select
      * @param string $name
      * @param array|null $options
      * @param mixed $selected
-     * @param string $expected Output for Form::select
+     * @param string $expected Output for \Kohana\Form::select
      */
     public function test_select(string $name, ?array $options, $selected, string $expected)
     {
@@ -352,7 +354,7 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Form::submit()
+     * Tests \Kohana\Form::submit()
      *
      * @test
      * @dataProvider provider_submit
@@ -394,15 +396,15 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Form::image()
+     * Tests \Kohana\Form::image()
      *
      * @test
      * @dataProvider provider_image
      * @param string $name The name attribute for the image input.
      * @param string $value The value attribute for the image input.
      * @param array $attributes Additional HTML attributes for the image input.
-     * @param string $expected The expected output from Form::image().
-     * @throws Kohana_Exception
+     * @param string $expected The expected output from \Kohana\Form::image().
+     * @throws Exception
      */
     public function test_image(string $name, string $value, array $attributes, string $expected)
     {
@@ -461,14 +463,14 @@ class Kohana_FormTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Form::label()
+     * Tests \Kohana\Form::label()
      *
      * @test
      * @dataProvider provider_label
      * @param string $for The "for" attribute of the label.
      * @param string|null $text The text content of the label.
      * @param array|null $attributes Additional HTML attributes for the label.
-     * @param string $expected The expected output from Form::label().
+     * @param string $expected The expected output from \Kohana\Form::label().
      */
     function test_label(string $for, ?string $text, ?array $attributes, string $expected)
     {

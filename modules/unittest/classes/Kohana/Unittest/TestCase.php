@@ -2,6 +2,9 @@
 
 namespace Kohana\Unittest;
 
+use Kohana\Exception;
+use ReflectionException;
+
 /**
  * A version of the stock PHPUnit testcase that includes some extra helpers and default settings.
  *
@@ -19,7 +22,7 @@ abstract class TestCase extends \PHPUnit\Framework\DOMTestCase
     /**
      * A set of unittest helpers that are shared between normal / database
      * testcases
-     * @var Kohana_Unittest_Helpers
+     * @var Helpers
      */
     protected $_helpers = null;
 
@@ -86,7 +89,7 @@ abstract class TestCase extends \PHPUnit\Framework\DOMTestCase
      *
      * @param array $environment List of environment to set
      * @return false|null
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function setEnvironment(array $environment): ?bool

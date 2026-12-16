@@ -1,7 +1,9 @@
 <?php
 
+use Kohana\Exception;
+
 /**
- * Tests Kohana_Security
+ * Tests \Kohana\Security
  *
  * @group kohana
  * @group kohana.core
@@ -25,11 +27,11 @@ class Kohana_SecurityTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Security::encode_php_tags()
+     * Tests \Kohana\Security::encode_php_tags()
      *
      * @test
      * @dataProvider provider_encode_php_tags
-     * @covers Security::encode_php_tags
+     * @covers \Kohana\Security::encode_php_tags
      */
     public function test_encode_php_tags($expected, $input)
     {
@@ -37,10 +39,10 @@ class Kohana_SecurityTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Provides test data for Security::token()
+     * Provides test data for \Kohana\Security::token()
      *
      * @return array Test data sets
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function provider_csrf_token(): array
     {
@@ -56,15 +58,15 @@ class Kohana_SecurityTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Security::token()
+     * Tests \Kohana\Security::token()
      *
      * @test
      * @dataProvider provider_csrf_token
-     * @covers Security::token
+     * @covers \Kohana\Security::token
      */
     public function test_csrf_token($expected, $input, $iteration)
     {
-        //@todo: the Security::token tests need to be reviewed to check how much of the logic they're actually covering
+        //@todo: the \Kohana\Security::token tests need to be reviewed to check how much of the logic they're actually covering
         \Kohana\Security::$token_name = 'token_' . $iteration;
         $this->assertSame(true, $input);
         $this->assertSame($expected, \Kohana\Security::token());

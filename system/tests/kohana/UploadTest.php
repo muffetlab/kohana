@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests Kohana upload class
  *
@@ -84,7 +86,7 @@ class Kohana_UploadTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Upload::size
+     * Tests \Kohana\Upload::size
      *
      * @test
      * @dataProvider provider_size
@@ -93,7 +95,7 @@ class Kohana_UploadTest extends \Kohana\Unittest\TestCase
      * @param string $bytes valid bite size
      * @param array $environment set the $_FILES array
      * @param bool $expected what to expect
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function test_size(string $field, string $bytes, array $environment, bool $expected)
@@ -195,11 +197,11 @@ class Kohana_UploadTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Test Upload::valid
+     * Test \Kohana\Upload::valid
      *
      * @test
      * @dataProvider provider_valid
-     * @covers Upload::valid
+     * @covers \Kohana\Upload::valid
      */
     public function test_valid($expected, $file)
     {
@@ -213,10 +215,10 @@ class Kohana_UploadTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Upload::type
+     * Tests \Kohana\Upload::type
      *
      * @test
-     * @covers Upload::type
+     * @covers \Kohana\Upload::type
      */
     public function test_type()
     {

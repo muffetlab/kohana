@@ -2,6 +2,9 @@
 
 namespace Kohana\ORM\Validation;
 
+use Exception as PhpException;
+use Kohana\Validation;
+
 /**
  * ORM Validation exceptions.
  *
@@ -32,7 +35,7 @@ class Exception extends \Kohana\Exception
      * @param string $message The error message
      * @param array|null $values The array of values for the error message
      * @param int $code The error code for the exception
-     * @param Exception|null $previous
+     * @param PhpException|null $previous
      */
     public function __construct($alias, \Kohana\Validation $object, $message = 'Failed to validate array', array $values = null, int $code = 0, \Exception $previous = null)
     {
@@ -60,7 +63,7 @@ class Exception extends \Kohana\Exception
      * @param string $alias The relationship alias from the model
      * @param  Validation $object   The Validation object to merge
      * @param  mixed      $has_many The array key to use if this exception can be merged multiple times
-     * @return Kohana_ORM_Validation_Exception
+     * @return Exception
      */
     public function add_object(string $alias, \Kohana\Validation $object, $has_many = false): Exception
     {
@@ -81,12 +84,12 @@ class Exception extends \Kohana\Exception
     }
 
     /**
-     * Merges an ORM_Validation_Exception object into the current exception
+     * Merges an \Kohana\ORM\Validation\Exception object into the current exception
      * Useful when you want to combine errors into one array
      *
-     * @param  ORM_Validation_Exception $object   The exception to merge
+     * @param  PhpException $object The exception to merge
      * @param  mixed                    $has_many The array key to use if this exception can be merged multiple times
-     * @return Kohana_ORM_Validation_Exception
+     * @return Exception
      */
     public function merge(\Exception $object, $has_many = false): Exception
     {
@@ -111,7 +114,7 @@ class Exception extends \Kohana\Exception
     /**
      * Returns a merged array of the errors from all the Validation objects in this exception
      *
-     *     // Will load Model_User errors from messages/orm-validation/user.php
+     *     // Will load \Kohana\Model\User errors from messages/orm-validation/user.php
      *     $e->errors('orm-validation');
      *
      * @param string|null $directory Directory to load error messages from

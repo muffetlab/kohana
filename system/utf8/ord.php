@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UTF8::ord
+ * \Kohana\UTF8::ord
  *
  * @package    Kohana
  * @author     Kohana Team

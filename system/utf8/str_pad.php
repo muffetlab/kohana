@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UTF8::str_pad
+ * \Kohana\UTF8::str_pad
  *
  * @package    Kohana
  * @author     Kohana Team

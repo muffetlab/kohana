@@ -2,15 +2,19 @@
 
 namespace Kohana\Request\Client;
 
+use Kohana\Exception;
+use Kohana\Request;
+use Kohana\Response;
+
 /**
- * [Request_Client_External] Stream driver performs external requests using php
+ * [Kohana/Request/Client/External] Stream driver performs external requests using php
  * sockets. To use this driver, ensure the following is completed
  * before executing an external request—ideally in the application bootstrap.
  *
  * @example
  *
  *       // In application bootstrap
- *       Request_Client_External::$client = 'Request_Client_Stream';
+ *       \Kohana\Request\Client\External::$client = '\Kohana\Request\Client\Stream';
  *
  * @package    Kohana
  * @category   Base
@@ -22,13 +26,13 @@ namespace Kohana\Request\Client;
 class Stream extends External
 {
     /**
-     * Sends the HTTP message [Request] to a remote server and processes
+     * Sends the HTTP message [Kohana/Request] to a remote server and processes
      * the response.
      *
      * @param Request $request request to send
      * @param Response $response response to send
      * @return  Response
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    [PHP cURL](https://www.php.net/manual/en/book.curl.php)
      */
     public function _send_message(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
