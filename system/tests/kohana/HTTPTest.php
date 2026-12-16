@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests HTTP
  *
@@ -86,7 +88,7 @@ class Kohana_HTTPTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests HTTP::redirect()
+     * Tests \Kohana\HTTP::redirect()
      *
      * @test
      * @dataProvider provider_redirect
@@ -94,7 +96,7 @@ class Kohana_HTTPTest extends \Kohana\Unittest\TestCase
      * @param int $code HTTP Code to use for the redirect
      * @param string $expected_exception Expected exception
      * @param string $expected_location Expected exception
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_redirect(string $location, int $code, string $expected_exception, string $expected_location)
     {
@@ -146,9 +148,9 @@ class Kohana_HTTPTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests HTTP::request_headers()
+     * Tests \Kohana\HTTP::request_headers()
      *
-     * HTTP::request_headers relies on the $_SERVER superglobal if the function
+     * \Kohana\HTTP::request_headers relies on the $_SERVER superglobal if the function
      * `apache_request_headers` or the PECL `http` extension are not available.
      *
      * The test feeds the $_SERVER superglobal with the test cases' datasets

@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Cache\Exception;
+use Kohana\Exception as KohanaException;
+
 /**
  * @package    Kohana/Cache/Memcached
  * @group      kohana
@@ -23,8 +26,8 @@ class Kohana_CacheArithmeticMemcachedTest extends Kohana_CacheArithmeticMethodsT
      *  - Call the parent setup method, `parent::setUp()`
      *
      * @return  void
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function setUp()
     {

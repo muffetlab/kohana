@@ -4,7 +4,7 @@ namespace Kohana\HTTP;
 
 /**
  * An HTTP Request specific interface that adds the methods required
- * by HTTP requests. Over and above [Kohana_HTTP_Interaction], this
+ * by HTTP requests. Over and above [Kohana/HTTP/Message], this
  * interface provides method, uri, get and post methods.
  *
  * @package    Kohana
@@ -38,7 +38,7 @@ interface Request extends Message
     /**
      * Gets the URI of this request.
      *
-     * @return string|HTTP_Request
+     * @return string|Request
      */
     public function uri();
     /**

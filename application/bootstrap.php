@@ -60,10 +60,10 @@ if (isset($_SERVER['SERVER_PROTOCOL'])) {
 }
 
 /**
- * Set Kohana::$environment if a 'KOHANA_ENV' environment variable has been supplied.
+ * Set \Kohana\Kohana::$environment if a 'KOHANA_ENV' environment variable has been supplied.
  *
  * Note: If you supply an invalid environment name, a PHP warning will be thrown
- * saying "Couldn't find constant Kohana::<INVALID_ENV_NAME>"
+ * saying "Couldn't find constant \Kohana\Kohana::<INVALID_ENV_NAME>"
  */
 if (isset($_SERVER['KOHANA_ENV'])) {
     Kohana::$environment = constant('Kohana\\Kohana::' . strtoupper($_SERVER['KOHANA_ENV']));

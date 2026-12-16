@@ -2,6 +2,9 @@
 
 namespace Kohana\Kodoc;
 
+use ReflectionClass;
+use ReflectionMethod;
+
 /**
  * Class method documentation generator.
  *
@@ -70,7 +73,12 @@ class Method extends \Kohana\Kodoc
             }
         } while ($parent = $parent->getParentClass());
 
-        list($this->description, $tags) = \Kohana\Kodoc::parse($comment);
+        // The comment may come from a parent method; its imports belong to $parent.
+        // The walk ends with $parent === false when no ancestor has a DocBlock.
+        $comment_class = $parent ?: $this->class;
+        list($this->description, $tags) = \Kohana\Kodoc::parse(
+            $comment, true, $comment_class->getNamespaceName(), \Kohana\Kodoc::nameContext($comment_class)
+        );
 
         if ($file = $this->class->getFileName()) {
             $this->source = \Kohana\Kodoc::source($file, $this->method->getStartLine(), $this->method->getEndLine());

@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Exception;
+use Kohana\Request\Exception as RequestException;
+
 /**
  * Tests URL
  *
@@ -48,8 +51,8 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
      * Provides test data for test_base()
      *
      * @return array
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws Exception
+     * @throws RequestException
      */
     public function provider_base(): array
     {
@@ -152,7 +155,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests URL::base()
+     * Tests \Kohana\URL::base()
      *
      * @test
      * @dataProvider provider_base
@@ -160,7 +163,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
      * @param bool $index Parameter for Url::base()
      * @param string $expected Expected URL
      * @param array $enviroment Array of environment vars to change @see Kohana_URLTest::setEnvironment()
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function test_base($protocol, bool $index, string $expected, array $enviroment = [])
@@ -265,7 +268,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests URL::site()
+     * Tests \Kohana\URL::site()
      *
      * @test
      * @dataProvider provider_site
@@ -273,7 +276,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
      * @param mixed $protocol Protocol to use
      * @param string $expected Expected result
      * @param array $enviroment Array of environment vars to set
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function test_site(string $uri, $protocol, string $expected, array $enviroment = [])
@@ -314,7 +317,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests URL::site for proper URL encoding when working with non-ASCII characters.
+     * Tests \Kohana\URL::site for proper URL encoding when working with non-ASCII characters.
      *
      * @test
      * @dataProvider provider_site_url_encode_uri
@@ -405,7 +408,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests URL::title()
+     * Tests \Kohana\URL::title()
      *
      * @test
      * @dataProvider provider_title
@@ -421,7 +424,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Provides test data for URL::query()
+     * Provides test data for \Kohana\URL::query()
      * @return array
      */
     public function provider_query(): array
@@ -494,7 +497,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests URL::query()
+     * Tests \Kohana\URL::query()
      *
      * @test
      * @dataProvider provider_query
@@ -502,7 +505,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
      * @param string $expected Expected result
      * @param array|null $params Query string
      * @param bool $use_get Combine with GET parameters
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function test_query(array $enviroment, string $expected, ?array $params, bool $use_get = true)
@@ -515,7 +518,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Provides test data for URL::is_trusted_host()
+     * Provides test data for \Kohana\URL::is_trusted_host()
      * @return array
      */
     public function provider_is_trusted_host(): array
@@ -549,14 +552,14 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests URL::is_trusted_hosts()
+     * Tests \Kohana\URL::is_trusted_hosts()
      *
      * @test
      * @dataProvider provider_is_trusted_host
      * @param string $host the given host
      * @param array $trusted_hosts list of trusted hosts
      * @param bool $expected true if host is trusted, false otherwise
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_is_trusted_host(string $host, array $trusted_hosts, bool $expected)
     {

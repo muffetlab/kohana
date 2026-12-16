@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests Kohana Core
  *
@@ -22,7 +24,7 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
      * Captures the module list as it was before this test
      *
      * @return void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     // @codingStandardsIgnoreStart
     public function setUp()
@@ -36,7 +38,7 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
      * Restores the module list
      *
      * @return void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     // @codingStandardsIgnoreStart
     public function tearDown()
@@ -62,14 +64,14 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Kohana::sanitize()
+     * Tests \Kohana\Kohana::sanitize()
      *
      * @test
      * @dataProvider provider_sanitize
-     * @covers       Kohana::sanitize
-     * @param string $value Input for Kohana::sanitize
-     * @param string $result Output for Kohana::sanitize
-     * @throws Kohana_Exception
+     * @covers       \Kohana\Kohana::sanitize
+     * @param string $value Input for \Kohana\Kohana::sanitize
+     * @param string $result Output for \Kohana\Kohana::sanitize
+     * @throws Exception
      * @throws ReflectionException
      */
     public function test_sanitize(string $value, string $result)
@@ -84,7 +86,7 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
      * See issue #3214
      *
      * @test
-     * @covers  Kohana::find_file
+     * @covers  \Kohana\Kohana::find_file
      */
     public function test_find_file_no_extension()
     {
@@ -102,7 +104,7 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
      * (i.e. configuration files) were requested
      *
      * @test
-     * @covers Kohana::find_file
+     * @covers \Kohana\Kohana::find_file
      */
     public function test_find_file_returns_false_or_array_on_failure()
     {
@@ -112,10 +114,10 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Kohana::list_files() should return an array on success and an empty array on failure
+     * \Kohana\Kohana::list_files() should return an array on success and an empty array on failure
      *
      * @test
-     * @covers Kohana::list_files
+     * @covers \Kohana\Kohana::list_files
      */
     public function test_list_files_returns_array_on_success_and_failure()
     {
@@ -128,10 +130,10 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Kohana::globals()
+     * Tests \Kohana\Kohana::globals()
      *
      * @test
-     * @covers Kohana::globals
+     * @covers \Kohana\Kohana::globals
      */
     public function test_globals_removes_user_def_globals()
     {
@@ -162,14 +164,14 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Kohana::cache()
+     * Tests \Kohana\Kohana::cache()
      *
      * @test
      * @dataProvider provider_cache
-     * @covers       Kohana::cache
-     * @param string $key Key to cache/get for Kohana::cache
-     * @param mixed $value Output from Kohana::cache
-     * @param int $lifetime Lifetime for Kohana::cache
+     * @covers       \Kohana\Kohana::cache
+     * @param string $key Key to cache/get for \Kohana\Kohana::cache
+     * @param mixed $value Output from \Kohana\Kohana::cache
+     * @param int $lifetime Lifetime for \Kohana\Kohana::cache
      */
     public function test_cache(string $key, $value, int $lifetime)
     {
@@ -235,16 +237,16 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Kohana::message()
+     * Tests \Kohana\Kohana::message()
      *
      * @test
      * @dataProvider provider_message
-     * @covers       Kohana::message
-     * @param string $file to pass to Kohana::message
-     * @param string|null $key to pass to Kohana::message
-     * @param string $default to pass to Kohana::message
-     * @param mixed $expected Output for Kohana::message
-     * @throws Kohana_Exception
+     * @covers       \Kohana\Kohana::message
+     * @param string $file to pass to \Kohana\Kohana::message
+     * @param string|null $key to pass to \Kohana\Kohana::message
+     * @param string $default to pass to \Kohana\Kohana::message
+     * @param mixed $expected Output for \Kohana\Kohana::message
+     * @throws Exception
      */
     public function test_message(string $file, ?string $key, string $default, $expected)
     {
@@ -270,11 +272,11 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Kohana::error_handler()
+     * Tests \Kohana\Kohana::error_handler()
      *
      * @test
      * @dataProvider provider_error_handler
-     * @covers Kohana::error_handler
+     * @covers \Kohana\Kohana::error_handler
      * @param int $code The Exception code.
      * @param string $error The Exception message to throw.
      * @param string $file The filename where the exception is thrown.
@@ -316,12 +318,12 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Kohana::modules()
+     * Tests \Kohana\Kohana::modules()
      *
      * @test
      * @dataProvider provider_modules_detects_invalid_modules
-     * @param array $source Input for Kohana::modules
-     * @throws Kohana_Exception
+     * @param array $source Input for \Kohana\Kohana::modules
+     * @throws Exception
      */
     public function test_modules_detects_invalid_modules(array $source)
     {
@@ -355,13 +357,13 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Kohana::modules()
+     * Tests \Kohana\Kohana::modules()
      *
      * @test
      * @dataProvider provider_modules_sets_and_returns_valid_modules
-     * @param array $source Input for Kohana::modules
-     * @param array $expected Output for Kohana::modules
-     * @throws Kohana_Exception
+     * @param array $source Input for \Kohana\Kohana::modules
+     * @param array $expected Output for \Kohana\Kohana::modules
+     * @throws Exception
      */
     public function test_modules_sets_and_returns_valid_modules(array $source, array $expected)
     {
@@ -380,11 +382,11 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
 
     /**
      * To make the tests as portable as possible this just tests that
-     * you get an array of modules when you can Kohana::modules() and that
+     * you get an array of modules when you can \Kohana\Kohana::modules() and that
      * said array contains unittest
      *
      * @test
-     * @covers Kohana::modules
+     * @covers \Kohana\Kohana::modules
      */
     public function test_modules_returns_array_of_modules()
     {
@@ -396,11 +398,11 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Kohana::include_paths()
+     * Tests \Kohana\Kohana::include_paths()
      *
      * The include paths must contain the apppath and syspath
      * @test
-     * @covers Kohana::include_paths
+     * @covers \Kohana\Kohana::include_paths
      */
     public function test_include_paths()
     {

@@ -45,7 +45,7 @@ class Markdown extends MarkdownExtra
     public static $show_toc = false;
 
     /**
-     * Transform some text using [Kodoc_Markdown]
+     * Transform some text using [Kohana/Kodoc/Markdown]
      *
      * @param string $text Text to parse
      * @return  string  Transformed text

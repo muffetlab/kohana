@@ -2,6 +2,9 @@
 
 namespace Kohana;
 
+use Kohana\View\Exception as ViewException;
+use Traversable;
+
 /**
  * Acts as an object wrapper for HTML pages with embedded PHP, called "views".
  * Variables can be assigned with the view object and referenced locally within
@@ -19,15 +22,15 @@ class View
     protected static $_global_data = [];
 
     /**
-     * Returns a new View object. If you do not define the "file" parameter,
-     * you must call [View::set_filename].
+     * Returns a new \Kohana\View object. If you do not define the "file" parameter,
+     * you must call [Kohana/View::set_filename].
      *
-     *     $view = View::factory($file);
+     *     $view = \Kohana\View::factory($file);
      *
      * @param string|null $file view filename
      * @param array|null $data array of values
      * @return  View
-     * @throws View_Exception
+     * @throws ViewException
      */
     public static function factory(string $file = null, array $data = null): View
     {
@@ -39,7 +42,7 @@ class View
      * The view data will be extracted to make local variables. This method
      * is static to prevent object scope resolution.
      *
-     *     $output = View::capture($file, $data);
+     *     $output = \Kohana\View::capture($file, $data);
      *
      * @param string $kohana_view_filename Filename
      * @param   array   $kohana_view_data       variables
@@ -75,15 +78,15 @@ class View
     }
 
     /**
-     * Sets a global variable, similar to [View::set], except that the
+     * Sets a global variable, similar to [Kohana/View::set], except that the
      * variable will be accessible to all views.
      *
-     *     View::set_global($name, $value);
+     *     \Kohana\View::set_global($name, $value);
      *
      * You can also use an array or Traversable object to set several values at once:
      *
      *     // Create the values $food and $beverage in the view
-     *     View::set_global(['food' => 'bread', 'beverage' => 'water']);
+     *     \Kohana\View::set_global(['food' => 'bread', 'beverage' => 'water']);
      *
      * [!!] Note: When setting with using Traversable object we're not attaching the whole object to the view,
      * i.e. the object's standard properties will not be available in the view context.
@@ -104,10 +107,10 @@ class View
     }
 
     /**
-     * Assigns a global variable by reference, similar to [View::bind], except
+     * Assigns a global variable by reference, similar to [Kohana/View::bind], except
      * that the variable will be accessible to all views.
      *
-     *     View::bind_global($key, $value);
+     *     \Kohana\View::bind_global($key, $value);
      *
      * @param string $key Variable name
      * @param   mixed   $value  referenced variable
@@ -125,13 +128,13 @@ class View
 
     /**
      * Sets the initial view filename and local data. Views should almost
-     * always only be created using [View::factory].
+     * always only be created using [Kohana/View::factory].
      *
-     *     $view = new View($file);
+     *     $view = new \Kohana\View($file);
      *
      * @param string|null $file view filename
      * @param array|null $data array of values
-     * @throws View_Exception
+     * @throws ViewException
      * @uses    View::set_filename
      */
     public function __construct(string $file = null, array $data = null)
@@ -156,7 +159,7 @@ class View
      *
      * @param string $key Variable name
      * @return  mixed
-     * @throws  Kohana_Exception
+     * @throws  Exception
      */
     public function & __get(string $key)
     {
@@ -170,7 +173,7 @@ class View
     }
 
     /**
-     * Magic method, calls [View::set] with the same parameters.
+     * Magic method, calls [Kohana/View::set] with the same parameters.
      *
      *     $view->foo = 'something';
      *
@@ -212,7 +215,7 @@ class View
     }
 
     /**
-     * Magic method, returns the output of [View::render].
+     * Magic method, returns the output of [Kohana/View::render].
      *
      * @return  string
      * @uses    View::render
@@ -240,8 +243,8 @@ class View
      *     $view->set_filename($file);
      *
      * @param string $file View filename
-     * @return  Kohana_View
-     * @throws  View_Exception
+     * @return  View
+     * @throws  ViewException
      */
     public function set_filename(string $file): View
     {
@@ -318,7 +321,7 @@ class View
      *
      * @param string|null $file View filename
      * @return  string
-     * @throws  View_Exception
+     * @throws  ViewException
      * @uses    View::capture
      */
     public function render(string $file = null): string

@@ -20,7 +20,7 @@ class Kohana_Config_File_ReaderTest extends \Kohana\Unittest\TestCase
      * that we want to search the dir 'config' by default
      *
      * @test
-     * @covers Kohana_Config_File_Reader
+     * @covers \Kohana\Config\File\Reader
      */
     public function test_default_search_dir_is_config()
     {
@@ -38,7 +38,7 @@ class Kohana_Config_File_ReaderTest extends \Kohana\Unittest\TestCase
      * should change the search directory
      *
      * @test
-     * @covers Kohana_Config_File_Reader
+     * @covers \Kohana\Config\File\Reader
      */
     public function test_constructor_sets_search_dir_from_param()
     {
@@ -56,7 +56,7 @@ class Kohana_Config_File_ReaderTest extends \Kohana\Unittest\TestCase
      * return an empty array
      *
      * @test
-     * @covers Kohana_Config_File_Reader::load
+     * @covers \Kohana\Config\File\Reader::load
      */
     public function test_load_returns_empty_array_if_conf_dir_dnx()
     {
@@ -70,7 +70,7 @@ class Kohana_Config_File_ReaderTest extends \Kohana\Unittest\TestCase
      * should return an empty array
      *
      * @test
-     * @covers Kohana_Config_File_Reader::load
+     * @covers \Kohana\Config\File\Reader::load
      */
     public function test_load_returns_empty_array_if_conf_dnx()
     {
@@ -84,7 +84,7 @@ class Kohana_Config_File_ReaderTest extends \Kohana\Unittest\TestCase
      * configuration from the files.
      *
      * @test
-     * @covers Kohana_Config_File_Reader::load
+     * @covers \Kohana\Config\File\Reader::load
      */
     public function test_loads_config_from_files()
     {

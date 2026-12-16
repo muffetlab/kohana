@@ -2,6 +2,8 @@
 
 namespace Kohana\Cache;
 
+use PDO;
+
 /**
  * Kohana Cache Sqlite Driver
  *
@@ -27,7 +29,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
      * initialises the PDO connection
      *
      * @param  array  $config  configuration
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     protected function __construct(array $config)
     {
@@ -68,7 +70,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
      * @param string $id ID of cache entry.
      * @param mixed $default Default value to return if ID not found
      * @return  mixed
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     public function get(string $id, $default = null)
     {
@@ -115,7 +117,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
      * @param mixed $data Data to set to cache
      * @param int|null $lifetime Lifetime in seconds
      * @return bool
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function set(string $id, $data, int $lifetime = null): bool
     {
@@ -127,7 +129,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
      *
      * @param string $id ID of cache entry to delete.
      * @return  bool
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     public function delete(string $id): bool
     {
@@ -148,7 +150,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
      * Delete all cache entries
      *
      * @return bool
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function delete_all(): bool
     {
@@ -173,7 +175,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
      * @param int|null $lifetime Lifetime in seconds
      * @param array|null $tags Tags to associate with the cache entry
      * @return  bool
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function set_with_tags(string $id, $data, int $lifetime = null, array $tags = null): bool
     {
@@ -191,7 +193,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
         }
 
         // Prepare statement
-        // $this->exists() may throw Cache_Exception, no need to catch/rethrow
+        // $this->exists() may throw \Kohana\Cache\Exception, no need to catch/rethrow
         $statement = $this->exists($id) ? $this->_db->prepare('UPDATE caches SET expiration = :expiration, cache = :cache, tags = :tags WHERE id = :id') : $this->_db->prepare('INSERT INTO caches (id, cache, expiration, tags) VALUES (:id, :cache, :expiration, :tags)');
 
         // Try to insert
@@ -209,7 +211,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
      *
      * @param string $tag Tag label identifying cache entries to be deleted.
      * @return  bool
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     public function delete_tag(string $tag): bool
     {
@@ -231,7 +233,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
      *
      * @param string $tag Tag label used to find associated cache entries.
      * @return  array
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     public function find(string $tag): array
     {
@@ -267,7 +269,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
      * cache entries from the cache.
      *
      * @return  void
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function garbage_collect()
     {
@@ -286,7 +288,7 @@ class Sqlite extends \Kohana\Cache implements Tagging, GarbageCollect
      *
      * @param string $id ID
      * @return  bool
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     protected function exists(string $id): bool
     {

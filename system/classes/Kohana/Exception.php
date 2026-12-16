@@ -2,8 +2,11 @@
 
 namespace Kohana;
 
+use Exception as PhpException;
+use Throwable;
+
 /**
- * Kohana exception class. Translates exceptions using the [I18n] class.
+ * Kohana exception class. Translates exceptions using the [Kohana/I18n] class.
  *
  * @package    Kohana
  * @category   Exceptions
@@ -41,12 +44,12 @@ class Exception extends \Exception
     /**
      * Creates a new translated exception.
      *
-     *     throw new Kohana_Exception('Something went terrible wrong, :user', [':user' => $user]);
+     *     throw new \Kohana\Exception('Something went terrible wrong, :user', [':user' => $user]);
      *
      * @param string $message error message
      * @param array|null $variables translation variables
      * @param int|string $code the exception code
-     * @param Exception|null $previous Previous exception
+     * @param PhpException|null $previous Previous exception
      */
     public function __construct(string $message = '', array $variables = null, $code = 0, \Exception $previous = null)
     {
@@ -67,7 +70,7 @@ class Exception extends \Exception
      *     echo $exception;
      *
      * @return  string
-     * @uses    Kohana_Exception::text
+     * @uses    Exception::text
      */
     public function __toString()
     {
@@ -80,8 +83,8 @@ class Exception extends \Exception
      *
      * @param Throwable $e
      * @return  void
-     * @throws Kohana_Exception
-     * @uses    Kohana_Exception::response
+     * @throws Exception
+     * @uses    Exception::response
      */
     public static function handler(\Throwable $e)
     {
@@ -99,7 +102,7 @@ class Exception extends \Exception
      *
      * @param Throwable $e
      * @return  Response
-     * @uses    Kohana_Exception::response
+     * @uses    Exception::response
      */
     public static function _handler(\Throwable $e): Response
     {
@@ -132,7 +135,7 @@ class Exception extends \Exception
      * @param Throwable $e
      * @param int $level
      * @return  void
-     * @uses    Kohana_Exception::text
+     * @uses    Exception::text
      */
     public static function log(\Throwable $e, int $level = Log::EMERGENCY)
     {
@@ -166,8 +169,8 @@ class Exception extends \Exception
      *
      * @param Throwable $e
      * @return  Response
-     * @throws Kohana_Exception
-     * @uses    Kohana_Exception::text
+     * @throws Exception
+     * @uses    Exception::text
      */
     public static function response(\Throwable $e): Response
     {
@@ -181,7 +184,7 @@ class Exception extends \Exception
             $trace = $e->getTrace();
 
             /**
-             * HTTP_Exceptions are constructed in the HTTP_Exception::factory()
+             * HTTP_Exceptions are constructed in the \Kohana\HTTP\Exception::factory()
              * method. We need to remove that entry from the trace and overwrite
              * the variables from above.
              */

@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests the Valid class
  *
@@ -36,7 +38,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::alpha()
+     * Tests \Kohana\Valid::alpha()
      *
      * Checks whether a string consists of alphabetical characters only.
      *
@@ -73,7 +75,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::alpha_numeric()
+     * Tests \Kohana\Valid::alpha_numeric()
      *
      * Checks whether a string consists of alphabetical characters and numbers only.
      *
@@ -107,7 +109,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::alpha_dash()
+     * Tests \Kohana\Valid::alpha_dash()
      *
      * Checks whether a string consists of alphabetical characters, numbers, underscores and dashes only.
      *
@@ -152,7 +154,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::date()
+     * Tests \Kohana\Valid::date()
      *
      * @test
      * @dataProvider provider_date
@@ -184,7 +186,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::decimal()
+     * Tests \Kohana\Valid::decimal()
      *
      * @test
      * @dataProvider provider_decimal
@@ -221,7 +223,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::digit()
+     * Tests \Kohana\Valid::digit()
      *
      * @test
      * @dataProvider provider_digit
@@ -264,7 +266,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::color()
+     * Tests \Kohana\Valid::color()
      *
      * @test
      * @dataProvider provider_color
@@ -299,15 +301,15 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::credit_card()
+     * Tests \Kohana\Valid::credit_card()
      *
      * @test
-     * @covers        Valid::credit_card
+     * @covers        \Kohana\Valid::credit_card
      * @dataProvider  provider_credit_card()
      * @param string $number Credit card number
      * @param string|array $type Credit card type
      * @param bool $expected
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_credit_card(string $number, $type, bool $expected)
     {
@@ -339,10 +341,10 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::luhn()
+     * Tests \Kohana\Valid::luhn()
      *
      * @test
-     * @covers Valid::luhn
+     * @covers \Kohana\Valid::luhn
      * @dataProvider  provider_luhn()
      * @param mixed $number Credit card number
      * @param bool $expected
@@ -381,7 +383,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::email()
+     * Tests \Kohana\Valid::email()
      *
      * Check an email address for correct format.
      *
@@ -415,7 +417,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::email_domain()
+     * Tests \Kohana\Valid::email_domain()
      *
      * Validate the domain of an email address by checking if the domain has a
      * valid MX record.
@@ -458,7 +460,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
 
     /**
      *
-     * Tests Valid::exact_length()
+     * Tests \Kohana\Valid::exact_length()
      *
      * Checks that a field is exactly the right length.
      *
@@ -498,7 +500,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::equals()
+     * Tests \Kohana\Valid::equals()
      *
      * @test
      * @dataProvider provider_equals
@@ -531,7 +533,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::ip()
+     * Tests \Kohana\Valid::ip()
      *
      * @test
      * @dataProvider  provider_ip
@@ -566,7 +568,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::max_length()
+     * Tests \Kohana\Valid::max_length()
      *
      * Checks that a field is short enough.
      *
@@ -600,7 +602,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::min_length()
+     * Tests \Kohana\Valid::min_length()
      *
      * Checks that a field is long enough.
      *
@@ -645,7 +647,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::not_empty()
+     * Tests \Kohana\Valid::not_empty()
      *
      * Checks if a field is not empty.
      *
@@ -661,7 +663,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * DataProvider for the Valid::numeric() test
+     * DataProvider for the \Kohana\Valid::numeric() test
      */
     public function provider_numeric(): array
     {
@@ -691,7 +693,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::numeric()
+     * Tests \Kohana\Valid::numeric()
      *
      * @test
      * @dataProvider provider_numeric
@@ -728,7 +730,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::phone()
+     * Tests \Kohana\Valid::phone()
      *
      * @test
      * @dataProvider  provider_phone
@@ -760,7 +762,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::range()
+     * Tests \Kohana\Valid::range()
      *
      * Tests if a number is within a range.
      *
@@ -805,7 +807,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::range()
+     * Tests \Kohana\Valid::range()
      *
      * Tests if a number is within a range.
      *
@@ -866,7 +868,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::url()
+     * Tests \Kohana\Valid::url()
      *
      * @test
      * @dataProvider provider_url
@@ -897,7 +899,7 @@ class Kohana_ValidTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Valid::matches()
+     * Tests \Kohana\Valid::matches()
      *
      * Tests if a field matches another from an array of data
      *

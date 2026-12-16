@@ -35,8 +35,8 @@ class Inflector
      * Checks if a word is defined as uncountable. An uncountable word has a
      * single form. For instance, one "fish" and many "fish", not "fishes".
      *
-     *     Inflector::uncountable('fish'); // true
-     *     Inflector::uncountable('cat');  // false
+     *     \Kohana\Inflector::uncountable('fish'); // true
+     *     \Kohana\Inflector::uncountable('cat');  // false
      *
      * If you find a word is being pluralized improperly, it has probably not
      * been defined as uncountable in `config/inflector.php`. If this is the
@@ -44,7 +44,7 @@ class Inflector
      *
      * @param string $str word to check
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function uncountable(string $str): bool
     {
@@ -62,21 +62,21 @@ class Inflector
     /**
      * Makes a plural word singular.
      *
-     *     echo Inflector::singular('cats'); // "cat"
-     *     echo Inflector::singular('fish'); // "fish", uncountable
+     *     echo \Kohana\Inflector::singular('cats'); // "cat"
+     *     echo \Kohana\Inflector::singular('fish'); // "fish", uncountable
      *
      * You can also provide the count to make inflection more intelligent.
      * In this case, it will only return the singular value if the count is
      * greater than one and not zero.
      *
-     *     echo Inflector::singular('cats', 2); // "cats"
+     *     echo \Kohana\Inflector::singular('cats', 2); // "cats"
      *
      * [!!] Special inflections are defined in `config/inflector.php`.
      *
      * @param string $str word to make singular
      * @param int|float $count Count of thing
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Inflector::uncountable
      */
     public static function singular(string $str, $count = null): string
@@ -127,21 +127,21 @@ class Inflector
     /**
      * Makes a singular word plural.
      *
-     *     echo Inflector::plural('fish'); // "fish", uncountable
-     *     echo Inflector::plural('cat');  // "cats"
+     *     echo \Kohana\Inflector::plural('fish'); // "fish", uncountable
+     *     echo \Kohana\Inflector::plural('cat');  // "cats"
      *
      * You can also provide the count to make inflection more intelligent.
      * In this case, it will only return the plural value if the count is
      * not one.
      *
-     *     echo Inflector::singular('cats', 3); // "cats"
+     *     echo \Kohana\Inflector::singular('cats', 3); // "cats"
      *
      * [!!] Special inflections are defined in `config/inflector.php`.
      *
      * @param string $str word to pluralize
      * @param int|float $count Count of thing
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Inflector::uncountable
      */
     public static function plural(string $str, $count = null): string
@@ -198,8 +198,8 @@ class Inflector
     /**
      * Makes a phrase camel case. Spaces and underscores will be removed.
      *
-     *     $str = Inflector::camelize('mother cat');     // "motherCat"
-     *     $str = Inflector::camelize('kittens in bed'); // "kittensInBed"
+     *     $str = \Kohana\Inflector::camelize('mother cat');     // "motherCat"
+     *     $str = \Kohana\Inflector::camelize('kittens in bed'); // "kittensInBed"
      *
      * @param string $str Phrase to camelize
      * @return  string
@@ -215,8 +215,8 @@ class Inflector
     /**
      * Converts a camel case phrase into a spaced phrase.
      *
-     *     $str = Inflector::decamelize('houseCat');    // "house cat"
-     *     $str = Inflector::decamelize('kingAllyCat'); // "king ally cat"
+     *     $str = \Kohana\Inflector::decamelize('houseCat');    // "house cat"
+     *     $str = \Kohana\Inflector::decamelize('kingAllyCat'); // "king ally cat"
      *
      * @param string $str    Phrase to camelize
      * @param string $sep    Word separator
@@ -230,7 +230,7 @@ class Inflector
     /**
      * Makes a phrase underscored instead of spaced.
      *
-     *     $str = Inflector::underscore('five cats'); // "five_cats";
+     *     $str = \Kohana\Inflector::underscore('five cats'); // "five_cats";
      *
      * @param string $str Phrase to underscore
      * @return  string
@@ -243,8 +243,8 @@ class Inflector
     /**
      * Makes an underscored or dashed phrase human-readable.
      *
-     *     $str = Inflector::humanize('kittens-are-cats'); // "kittens are cats"
-     *     $str = Inflector::humanize('dogs_as_well');     // "dogs as well"
+     *     $str = \Kohana\Inflector::humanize('kittens-are-cats'); // "kittens are cats"
+     *     $str = \Kohana\Inflector::humanize('dogs_as_well');     // "dogs as well"
      *
      * @param string $str Phrase to make human-readable
      * @return  string

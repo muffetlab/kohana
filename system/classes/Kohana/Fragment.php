@@ -40,7 +40,7 @@ class Fragment
     /**
      * Generate the cache key name for a fragment.
      *
-     *     $key = Fragment::_cache_key('footer', true);
+     *     $key = \Kohana\Fragment::_cache_key('footer', true);
      *
      * @param string $name Fragment name
      * @param bool|null $i18n Multilingual fragment support
@@ -66,9 +66,9 @@ class Fragment
      * Load a fragment from cache and display it. Multiple fragments can
      * be nested with different life times.
      *
-     *     if ( ! Fragment::load('footer')) {
+     *     if ( ! \Kohana\Fragment::load('footer')) {
      *         // Anything that is echo'ed here will be saved
-     *         Fragment::save();
+     *         \Kohana\Fragment::save();
      *     }
      *
      * @param string $name fragment name
@@ -103,7 +103,7 @@ class Fragment
     /**
      * Saves the currently open fragment in the cache.
      *
-     *     Fragment::save();
+     *     \Kohana\Fragment::save();
      *
      * @return  void
      */
@@ -130,7 +130,7 @@ class Fragment
     /**
      * Delete a cached fragment.
      *
-     *     Fragment::delete($key);
+     *     \Kohana\Fragment::delete($key);
      *
      * @param string $name fragment name
      * @param bool|null $i18n Multilingual fragment support

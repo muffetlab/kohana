@@ -2,6 +2,9 @@
 
 namespace Kohana\Database\Query\Builder;
 
+use Kohana\Database\Query;
+use Kohana\Exception;
+
 /**
  * Database query builder for INSERT statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -25,7 +28,7 @@ class Insert extends \Kohana\Database\Query\Builder
      *
      * @param mixed $table table name or [$table, $alias] or object
      * @param array|null $columns column names
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function __construct($table = null, array $columns = null)
     {
@@ -48,7 +51,7 @@ class Insert extends \Kohana\Database\Query\Builder
      *
      * @param string $table table name
      * @return  $this
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function table(string $table): Insert
     {
@@ -78,7 +81,7 @@ class Insert extends \Kohana\Database\Query\Builder
      *
      * @param array ...$values values list
      * @return  $this
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function values(array ...$values): Insert
     {
@@ -96,9 +99,9 @@ class Insert extends \Kohana\Database\Query\Builder
     /**
      * Use a sub-query to for the inserted values.
      *
-     * @param Database_Query $query Database_Query of SELECT type
+     * @param Query $query \Kohana\Database\Query of SELECT type
      * @return  $this
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function select(\Kohana\Database\Query $query): Insert
     {
@@ -116,7 +119,7 @@ class Insert extends \Kohana\Database\Query\Builder
      *
      * @param mixed $db Database instance or name of instance
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function compile($db = null): string
     {

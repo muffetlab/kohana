@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UTF8::str_split
+ * \Kohana\UTF8::str_split
  *
  * @package    Kohana
  * @author     Kohana Team

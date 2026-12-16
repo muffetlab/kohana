@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use ReflectionException;
+
 /**
  * Array and variable validation.
  *
@@ -14,7 +16,7 @@ namespace Kohana;
 class Validation implements \ArrayAccess
 {
     /**
-     * Creates a new Validation instance.
+     * Creates a new \Kohana\Validation instance.
      *
      * @param   array   $array  array to use for validation
      * @return  Validation
@@ -53,7 +55,7 @@ class Validation implements \ArrayAccess
      * Throws an exception because Validation is read-only.
      * Implements ArrayAccess method.
      *
-     * @throws  Kohana_Exception
+     * @throws  Exception
      * @param   string   $offset    key to set
      * @param   mixed    $value     value to set
      * @return  void
@@ -79,7 +81,7 @@ class Validation implements \ArrayAccess
      * Throws an exception because Validation is read-only.
      * Implements ArrayAccess method.
      *
-     * @throws  Kohana_Exception
+     * @throws  Exception
      * @param   string  $offset key to unset
      * @return  void
      */
@@ -106,7 +108,7 @@ class Validation implements \ArrayAccess
      *     $copy = $array->copy($new_data);
      *
      * @param   array   $array  new data set
-     * @return  Kohana_Validation
+     * @return  Validation
      * @since   3.0.5
      */
     public function copy(array $array): Validation

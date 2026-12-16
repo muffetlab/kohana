@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Cache\Exception;
+use Kohana\Exception as KohanaException;
+
 include_once(\Kohana\Kohana::find_file('tests/cache', 'CacheBasicMethodsTest'));
 
 /**
@@ -24,8 +27,8 @@ class Kohana_SqliteTest extends Kohana_CacheBasicMethodsTest
      *  - Call the parent setup method, `parent::setUp()`
      *
      * @return  void
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function setUp()
     {

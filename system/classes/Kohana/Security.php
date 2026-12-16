@@ -22,13 +22,13 @@ class Security
      * Generate and store a unique token which can be used to help prevent
      * [CSRF](https://en.wikipedia.org/wiki/Cross-site_request_forgery) attacks.
      *
-     *     $token = Security::token();
+     *     $token = \Kohana\Security::token();
      *
      * You can insert this token into your forms as a hidden field:
      *
-     *     echo Form::hidden('csrf', Security::token());
+     *     echo \Kohana\Form::hidden('csrf', \Kohana\Security::token());
      *
-     * And then check it when using [Validation]:
+     * And then check it when using [Kohana/Validation]:
      *
      *     $array->rules('csrf', [
      *         ['not_empty'],
@@ -39,7 +39,7 @@ class Security
      *
      * @param bool $new force a new token to be generated?
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Session::instance
      */
     public static function token(bool $new = false): string
@@ -77,7 +77,7 @@ class Security
      *
      * @param string $token token to check
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Security::token
      */
     public static function check(string $token): bool
@@ -105,7 +105,7 @@ class Security
     /**
      * Encodes PHP tags in a string.
      *
-     *     $str = Security::encode_php_tags($str);
+     *     $str = \Kohana\Security::encode_php_tags($str);
      *
      * @param string $str String to sanitize
      * @return  string

@@ -43,7 +43,7 @@ Creating your own benchmarks is just a matter of creating a class that extends t
 Here is another short example with some extra explanations.
 
     // classes/bench/ltrimdigits.php
-    class Bench_LtrimDigits extends Codebench
+    class \Kohana\Bench\LtrimDigits extends \Kohana\Codebench
     {
         /**
          * Some optional explanatory comments about the benchmark file.

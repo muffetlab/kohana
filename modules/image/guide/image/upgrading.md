@@ -2,5 +2,5 @@
 
 ## Default Image Driver
 
-The static property `Image::$default_driver` has been removed. To configure the default driver, refer to
+The static property `\Kohana\Image::$default_driver` has been removed. To configure the default driver, refer to
   the [Image driver configuration](../../guide/image/#drivers).

@@ -2,14 +2,16 @@
 
 namespace Kohana\Database;
 
+use Kohana\Exception;
+
 /**
  * Database expressions can be used to add unescaped SQL fragments to a
- * [Database_Query_Builder] object.
+ * [Kohana/Database/Query/Builder] object.
  *
  * For example, you can use an expression to generate a column alias:
  *
  *     // SELECT CONCAT(first_name, last_name) AS full_name
- *     $query = DB::select([DB::expr('CONCAT(first_name, last_name)'), 'full_name']);
+ *     $query = \Kohana\DB::select([\Kohana\DB::expr('CONCAT(first_name, last_name)'), 'full_name']);
  *
  * More examples are available on the [Query Builder](database/query/builder#database-expressions) page
  *
@@ -29,7 +31,7 @@ class Expression
     /**
      * Sets the expression string.
      *
-     *     $expression = new Database_Expression('COUNT(users.id)');
+     *     $expression = new \Kohana\Database\Expression('COUNT(users.id)');
      *
      * @param string $value Raw SQL expression string
      * @param array $parameters Unquoted parameter values
@@ -101,7 +103,7 @@ class Expression
      *     echo $expression;
      *
      * @return  string
-     * @uses    Database_Expression::value
+     * @uses    Expression::value
      */
     public function __toString()
     {
@@ -114,7 +116,7 @@ class Expression
      *
      * @param mixed $db Database instance or name of instance
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function compile($db = null): string
     {

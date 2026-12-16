@@ -42,13 +42,13 @@ end of a line.
 
 ## Links
 ~~~
-This is a normal link: [Kohana](https://kohanaframework.org).
+This is a normal link: [Kohana/Kohana](https://kohanaframework.org).
 
-This link has a title: [Kohana](https://kohanaframework.org "The swift PHP framework")
+This link has a title: [Kohana/Kohana](https://kohanaframework.org "The swift PHP framework")
 ~~~
-This is a normal link: [Kohana](https://kohanaframework.org)
+This is a normal link: [Kohana/Kohana](https://kohanaframework.org)
 
-This link has a title: [Kohana](https://kohanaframework.org "The swift PHP framework")
+This link has a title: [Kohana/Kohana](https://kohanaframework.org "The swift PHP framework")
 
 ## Code blocks
 
@@ -186,7 +186,7 @@ In addition to the features and syntax of [Markdown](https://daringfireball.net/
 
 The first thing to note is that all links are "namespaced" to the current module. For example, from anywhere within the Kohana core docs you do not need to include `kohana` at the beginning of a link URL. For example: `[Hello World Tutorial](tutorials/hello-world)` rather than `(kohana/tutorials/hello-world)`.
 
-To link to a modules index page, have an empty URL like: `[Kohana]()`.
+To link to a modules index page, have an empty URL like: `[Kohana/Kohana]()`.
 
 To link to page in a different module, prefix your URL with `../` and the module name. For example: `[Kohana Routes](../kohana/routing)`
 
@@ -198,21 +198,21 @@ To link to page in a different module, prefix your URL with `../` and the module
 
 You can make links to the api browser by wrapping any class name in brackets. You may also include a function name, or property name to link to that specifically. All the following will link to the API browser:
 
-    [Request]
-    [Request::execute]
-    [Request::execute()]
-    [Request::$status]
+    [Kohana/Request]
+    [Kohana/Request::execute]
+    [Kohana/Request::execute()]
+    [Kohana/Request::$status]
 
-[Request]
-[Request::execute]
-[Request::execute()]
-[Request::$status]
+[Kohana/Request]
+[Kohana/Request::execute]
+[Kohana/Request::execute()]
+[Kohana/Request::$status]
 
 If you want to have parameters and have the function be clickable, only put the brackets around the class and function (not the params), and put a backslash in front of the opening parenthesis.
 
-    [Kohana::$config]\('foobar','baz')
+    [Kohana/Kohana::$config]\('foobar','baz')
 
-[Kohana::$config]\('foobar','baz')
+[Kohana/Kohana::$config]\('foobar','baz')
 
 ## Notes
 

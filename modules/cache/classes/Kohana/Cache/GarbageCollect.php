@@ -4,7 +4,7 @@ namespace Kohana\Cache;
 
 /**
  * Garbage Collection interface for caches that have no GC methods
- * of their own, such as [Cache_File] and [Cache_Sqlite]. Memory based
+ * of their own, such as [Kohana/Cache/File] and [Kohana/Cache/Sqlite]. Memory based
  * cache systems clean their own caches periodically.
  *
  * @package    Kohana/Cache

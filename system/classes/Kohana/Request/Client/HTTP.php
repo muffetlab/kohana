@@ -2,15 +2,20 @@
 
 namespace Kohana\Request\Client;
 
+use Kohana\Exception;
+use Kohana\Request;
+use Kohana\Request\Exception as RequestException;
+use Kohana\Response;
+
 /**
- * [Request_Client_External] HTTP driver performs external requests using the
+ * [Kohana/Request/Client/External] HTTP driver performs external requests using the
  * php-http extension. To use this driver, ensure the following is completed
  * before executing an external request—ideally in the application bootstrap.
  *
  * @example
  *
  *       // In application bootstrap
- *       Request_Client_External::$client = 'Request_Client_HTTP';
+ *       \Kohana\Request\Client\External::$client = '\Kohana\Request\Client\HTTP';
  *
  * @package    Kohana
  * @category   Base
@@ -22,11 +27,11 @@ namespace Kohana\Request\Client;
 class HTTP extends External
 {
     /**
-     * Creates a new `Request_Client` object,
+     * Creates a new `\Kohana\Request\Client` object,
      * allows for dependency injection.
      *
      * @param   array    $params Params
-     * @throws  Request_Exception
+     * @throws  RequestException
      */
     public function __construct(array $params = [])
     {
@@ -46,14 +51,14 @@ class HTTP extends External
     protected $_options = [];
 
     /**
-     * Sends the HTTP message [Request] to a remote server and processes
+     * Sends the HTTP message [Kohana/Request] to a remote server and processes
      * the response.
      *
      * @param Request $request response to send
      * @param Response $response
      * @return  Response
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws Exception
+     * @throws RequestException
      */
     public function _send_message(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
     {

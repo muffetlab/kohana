@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Exception;
+use Kohana\View\Exception as ViewException;
+
 /**
  * Tests the View class
  *
@@ -21,7 +24,7 @@ class Kohana_ViewTest extends \Kohana\Unittest\TestCase
      * Setups the filesystem for test view files
      *
      * @return void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     // @codingStandardsIgnoreStart
     public static function setupBeforeClass()
@@ -39,7 +42,7 @@ class Kohana_ViewTest extends \Kohana\Unittest\TestCase
      * Restores the module list
      *
      * @return void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     // @codingStandardsIgnoreStart
     public static function teardownAfterClass()
@@ -99,7 +102,7 @@ class Kohana_ViewTest extends \Kohana\Unittest\TestCase
      * @test
      * @dataProvider provider_set
      * @return void
-     * @throws View_Exception
+     * @throws ViewException
      */
     public function test_set($data_key, $value, $test_key, $expected)
     {
@@ -113,7 +116,7 @@ class Kohana_ViewTest extends \Kohana\Unittest\TestCase
      * @test
      * @dataProvider provider_set
      * @return void
-     * @throws View_Exception
+     * @throws ViewException
      */
     public function test_set_global($data_key, $value, $test_key, $expected)
     {

@@ -2,30 +2,30 @@
 
 Kohana provides a very simple way to display statistics about your application:
 
-1. Common [Kohana] method calls, such as [Kohana::find_file()].
+1. Common [Kohana/Kohana] method calls, such as [Kohana/Kohana::find_file()].
 2. Requests. Including the main request, as well as any sub-requests.
-3. [Database] queries
+3. [Kohana/Database] queries
 4. Average execution times for your application
 
-[!!] In order for profiling to work, the `profile` setting must be `true` in your [Kohana::init()] call in your bootstrap.
+[!!] In order for profiling to work, the `profile` setting must be `true` in your [Kohana/Kohana::init()] call in your bootstrap.
 
 ## Profiling your code
 
-You can easily add profiling to your own functions and code. This is done using the [Profiler::start()] function. The first parameter is the group, the second parameter is the name of the benchmark.
+You can easily add profiling to your own functions and code. This is done using the [Kohana/Profiler::start()] function. The first parameter is the group, the second parameter is the name of the benchmark.
 
     public function foobar($input)
     {
         // Be sure to only profile if it's enabled
-        if (Kohana::$profiling === true) {
+        if (\Kohana\Kohana::$profiling === true) {
             // Start a new benchmark
-            $benchmark = Profiler::start('Your Category', __FUNCTION__);
+            $benchmark = \Kohana\Profiler::start('Your Category', __FUNCTION__);
         }
 
         // Do some stuff
 
         if (isset($benchmark)) {
             // Stop the benchmark
-            Profiler::stop($benchmark);
+            \Kohana\Profiler::stop($benchmark);
         }
 
         return $something;
@@ -43,7 +43,7 @@ At the very end is a group called "Application Execution". This keeps track of h
 
 You can display or collect the current [profiler] statistics at any time:
 
-    <?php echo View::factory('profiler/stats') ?>
+    <?php echo \Kohana\View::factory('profiler/stats') ?>
 
 ## Preview
 

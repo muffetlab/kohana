@@ -17,7 +17,7 @@ This is a simple example of a single ORM model, that has no relationships, but u
 
     <?php
 
-    class Model_Member extends ORM
+    class Model_Member extends \Kohana\ORM
     {
         public function rules()
         {
@@ -50,7 +50,7 @@ This is a simple example of a single ORM model, that has no relationships, but u
         }
     }
 
-[!!] The array returned by `ORM::rules()` will be passed to a [Validation] object and tested when you call `ORM::save()`.
+[!!] The array returned by `\Kohana\ORM::rules()` will be passed to a [Kohana/Validation] object and tested when you call `\Kohana\ORM::save()`.
 
 [!!] Please notice that defining the primary key "id" in the model is not necessary. Also, the table name in the database is plural and the model name is singular.
 
@@ -58,7 +58,7 @@ This is a simple example of a single ORM model, that has no relationships, but u
 
     <?php
 
-    class Controller_Member extends Controller_Template
+    class Controller_Member extends \Kohana\Controller\Template
     {
         public function action_index()
         {
@@ -66,7 +66,7 @@ This is a simple example of a single ORM model, that has no relationships, but u
              * Example 1
              */
             // Create an instance of a model
-            $members = ORM::factory('Member');
+            $members = \Kohana\ORM::factory('Member');
 
             // Get all members with the first name "Peter" find_all()
             // means we get all records matching the query.
@@ -79,7 +79,7 @@ This is a simple example of a single ORM model, that has no relationships, but u
              * Example 2
              */
             // Create an instance of a model
-            $member = ORM::factory('Member');
+            $member = \Kohana\ORM::factory('Member');
 
             // Get a member with the user name "bongo" find() means
             // we only want the first record matching the query.
@@ -89,7 +89,7 @@ This is a simple example of a single ORM model, that has no relationships, but u
              * Example 3
              */
             // Create an instance of a model
-            $member = ORM::factory('Member');
+            $member = \Kohana\ORM::factory('Member');
 
             // Do an INSERT query
             $member->username = 'bongo';
@@ -102,7 +102,7 @@ This is a simple example of a single ORM model, that has no relationships, but u
              */
             // Create an instance of a model where the
             // table field "id" is "1"
-            $member = ORM::factory('Member', 1);
+            $member = \Kohana\ORM::factory('Member', 1);
 
             // Do an UPDATE query
             $member->username = 'bongo';

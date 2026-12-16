@@ -17,9 +17,9 @@ Click any of the links to toggle the display of additional information:
 
 ## Disabling Error/Exception Handling
 
-If you do not want to use the internal error handling, you can disable it (highly discouraged) when calling [Kohana::init]:
+If you do not want to use the internal error handling, you can disable it (highly discouraged) when calling [Kohana/Kohana::init]:
 
-    Kohana::init(['errors' => false]);
+    \Kohana\Kohana::init(['errors' => false]);
 
 ## Error Reporting
 
@@ -41,17 +41,17 @@ Errors should **always** be displayed, even in production, because it allows you
 
 Kohana comes with a robust system for handing http errors. It includes exception classes for each http status code. To trigger a 404 in your application (the most common scenario):
 
-    throw HTTP_Exception::factory(404, 'File not found!');
+    throw \Kohana\HTTP\Exception::factory(404, 'File not found!');
 
 To register error pages for these, using 404 as an example:
 
-    class HTTP_Exception_404 extends Kohana_HTTP_Exception_404
+    class \Kohana\HTTP\Exception\404 extends \Kohana\HTTP\Exception\Status404
     {
         public function get_response()
         {
-            $response = Response::factory();
+            $response = \Kohana\Response::factory();
 
-            $view = View::factory('errors/404');
+            $view = \Kohana\View::factory('errors/404');
 
             // We're inside an instance of Exception here, all the normal stuff is available.
             $view->message = $this->getMessage();

@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Database\Exception;
+use Kohana\Exception as KohanaException;
+
 /**
  * @package    Kohana/Database
  * @group      kohana
@@ -37,15 +40,15 @@ class Kohana_Database_Query_Builder_UpdateTest extends \Kohana\Unittest\Database
     }
 
     /**
-     * Tests Database_Query_Builder_Update::set().
+     * Tests \Kohana\Database\Query\Builder\Update::set().
      *
      * @test
      * @dataProvider provider_update_set
      * @param string $table
      * @param array $assignments
      * @param string $expected
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_update_set(string $table, array $assignments, string $expected)
     {
@@ -67,7 +70,7 @@ class Kohana_Database_Query_Builder_UpdateTest extends \Kohana\Unittest\Database
     }
 
     /**
-     * Tests Database_Query_Builder_Update::where().
+     * Tests \Kohana\Database\Query\Builder\Update::where().
      *
      * @test
      * @dataProvider provider_update_set_where
@@ -75,8 +78,8 @@ class Kohana_Database_Query_Builder_UpdateTest extends \Kohana\Unittest\Database
      * @param array $assignments
      * @param array $whereCondition
      * @param string $expected
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_update_set_where(string $table, array $assignments, array $whereCondition, string $expected)
     {

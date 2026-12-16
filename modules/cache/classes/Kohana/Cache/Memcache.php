@@ -114,10 +114,10 @@ class Memcache extends \Kohana\Cache implements Arithmetic
     protected $_default_config = [];
 
     /**
-     * Constructs the memcache Kohana_Cache object
+     * Constructs the memcache \Kohana\Cache object
      *
      * @param   array  $config  configuration
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     protected function __construct(array $config)
     {
@@ -170,10 +170,10 @@ class Memcache extends \Kohana\Cache implements Arithmetic
      * Retrieve a cached value entry by id.
      *
      *     // Retrieve cache entry from memcache group
-     *     $data = Cache::instance('memcache')->get('foo');
+     *     $data = \Kohana\Cache::instance('memcache')->get('foo');
      *
      *     // Retrieve cache entry from memcache group and return 'bar' if missing
-     *     $data = Cache::instance('memcache')->get('foo', 'bar');
+     *     $data = \Kohana\Cache::instance('memcache')->get('foo', 'bar');
      *
      * @param string $id ID of cache entry
      * @param mixed $default Default value to return if cache miss
@@ -199,7 +199,7 @@ class Memcache extends \Kohana\Cache implements Arithmetic
      *     $data = 'bar';
      *
      *     // Set 'bar' to 'foo' in memcache group for 10 minutes
-     *     if (Cache::instance('memcache')->set('foo', $data, 600))
+     *     if (\Kohana\Cache::instance('memcache')->set('foo', $data, 600))
      *     {
      *          // Cache was set successfully
      *          return
@@ -235,10 +235,10 @@ class Memcache extends \Kohana\Cache implements Arithmetic
      * Delete a cache entry based on id
      *
      *     // Delete the 'foo' cache entry immediately
-     *     Cache::instance('memcache')->delete('foo');
+     *     \Kohana\Cache::instance('memcache')->delete('foo');
      *
      *     // Delete the 'bar' cache entry after 30 seconds
-     *     Cache::instance('memcache')->delete('bar', 30);
+     *     \Kohana\Cache::instance('memcache')->delete('bar', 30);
      *
      * @param string $id ID of entry to delete
      * @param int $timeout Timeout of entry, if zero item is deleted immediately, otherwise the item will delete after the specified value in seconds
@@ -258,7 +258,7 @@ class Memcache extends \Kohana\Cache implements Arithmetic
      * entry within the system for all clients.
      *
      *     // Delete all cache entries in the default group
-     *     Cache::instance('memcache')->delete_all();
+     *     \Kohana\Cache::instance('memcache')->delete_all();
      *
      * @return bool
      */

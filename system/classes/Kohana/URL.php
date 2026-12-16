@@ -24,18 +24,18 @@ class URL
      * in the `url.php` config file.
      *
      *     // Absolute URL path with no host or protocol
-     *     echo URL::base();
+     *     echo \Kohana\URL::base();
      *
      *     // Absolute URL path with host, https protocol and index.php if set
-     *     echo URL::base('https', true);
+     *     echo \Kohana\URL::base('https', true);
      *
      *     // Absolute URL path with host and protocol from $request
-     *     echo URL::base($request);
+     *     echo \Kohana\URL::base($request);
      *
-     * @param mixed $protocol Protocol string, [Request], or boolean
+     * @param mixed $protocol Protocol string, [Kohana/Request], or boolean
      * @param bool $index Add index file to URL?
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Request::protocol()
      * @uses    Kohana::$index_file
      */
@@ -106,13 +106,13 @@ class URL
     /**
      * Fetches an absolute site URL based on a URI segment.
      *
-     *     echo URL::site('foo/bar');
+     *     echo \Kohana\URL::site('foo/bar');
      *
      * @param string $uri Site URI to convert
-     * @param mixed $protocol Protocol string or [Request] class to use protocol from
+     * @param mixed $protocol Protocol string or [Kohana/Request] class to use protocol from
      * @param bool $index Include the index_page in the URL
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    URL::base
      */
     public static function site(string $uri = '', $protocol = null, bool $index = true): string
@@ -136,7 +136,7 @@ class URL
      * parameters and returns the resulting query string.
      *
      *     // Returns "?sort=title&limit=10" combined with any existing GET values
-     *     $query = URL::query(['sort' => 'title', 'limit' => 10]);
+     *     $query = \Kohana\URL::query(['sort' => 'title', 'limit' => 10]);
      *
      * Typically, you would use this when you are sorting query results,
      * or something similar.
@@ -174,7 +174,7 @@ class URL
     /**
      * Convert a phrase to a URL-safe title.
      *
-     *     echo URL::title('My Blog Post'); // "my-blog-post"
+     *     echo \Kohana\URL::title('My Blog Post'); // "my-blog-post"
      *
      * @param string $title Phrase to convert
      * @param string $separator Word separator (any single character)
@@ -211,7 +211,7 @@ class URL
      * @param string $host
      * @param array|null $trusted_hosts
      * @return bool true if $host is trustworthy.
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function is_trusted_host(string $host, array $trusted_hosts = null): bool
     {

@@ -1,5 +1,9 @@
 <?php
 
+use Kohana\Exception;
+use Kohana\HTTP\Exception\Status404;
+use Kohana\Request\Exception as RequestException;
+
 /**
  * Test for feed helper
  *
@@ -53,16 +57,16 @@ class Kohana_FeedTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests that Feed::parse gets the correct number of elements
+     * Tests that \Kohana\Feed::parse gets the correct number of elements
      *
      * @test
      * @dataProvider provider_parse
      * @covers       feed::parse
      * @param string $source URL to test
      * @param $expected_titles
-     * @throws HTTP_Exception_404
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws Status404
+     * @throws Exception
+     * @throws RequestException
      */
     public function test_parse(string $source, $expected_titles)
     {
@@ -133,7 +137,7 @@ class Kohana_FeedTest extends \Kohana\Unittest\TestCase
      * @param array $enviroment Server environment data.
      * @param array $matcher_item XML matcher structure for the main item.
      * @param array $matchers_image Array of XML matcher structures for image elements.
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function test_create(array $info, array $items, array $enviroment, array $matcher_item, array $matchers_image)

@@ -42,10 +42,10 @@ class I18n
      * Get and set the target language.
      *
      *     // Get the current language
-     *     $lang = I18n::lang();
+     *     $lang = \Kohana\I18n::lang();
      *
      *     // Change the current language to Spanish
-     *     I18n::lang('es-es');
+     *     \Kohana\I18n::lang('es-es');
      *
      * @param string|null $lang New language setting
      * @return  string
@@ -65,7 +65,7 @@ class I18n
      * Returns translation of a string. If no translation exists, the original
      * string will be returned. No parameters are replaced.
      *
-     *     $hello = I18n::get('Hello friends, my name is :name');
+     *     $hello = \Kohana\I18n::get('Hello friends, my name is :name');
      *
      * @param string $string Text to translate
      * @param string|null $lang Target language
@@ -89,7 +89,7 @@ class I18n
      * Returns the translation table for a given language.
      *
      *     // Get all defined Spanish messages
-     *     $messages = I18n::load('es-es');
+     *     $messages = \Kohana\I18n::load('es-es');
      *
      * @param string $lang Language to load
      * @return  array

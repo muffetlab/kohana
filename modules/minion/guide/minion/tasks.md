@@ -4,7 +4,7 @@ Writing a task in minion is very easy. Simply create a new class called `Task_<T
 
     <?php
 
-    class Task_Demo extends Minion_Task
+    class Task_Demo extends \Kohana\Minion\Task
     {
         protected $_options = [
             'foo' => 'bar',
@@ -66,6 +66,6 @@ Tasks can have built-in help. Minion will read class docblocks that you specify:
      * @copyright  (c) 2009-2011 Kohana Team
      * @license    http://kohanaframework.org/license
      */
-    class Minion_Task_Demo extends Minion_Task
+    class Minion_Task_Demo extends \Kohana\Minion\Task
 
 The `@` tags in the class comments will also be displayed in a human-readable format. When writing your task comments, you should specify how to use it, and any parameters it accepts.

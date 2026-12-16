@@ -1,4 +1,4 @@
-## [Kohana]()
+## [Kohana/Kohana]()
 
 - [Installation](install)
 - Getting Started
@@ -30,11 +30,11 @@
    - [Cookies](cookies)
    - [Fragments](fragments)
    - [Profiling](profiling)
-- [Security](security)
+- [Kohana/Security](security)
    - [XSS](security/xss)
-   - [Validation](security/validation)
+   - [Kohana/Validation](security/validation)
    - [Cookies](security/cookies)
-   - [Database](security/database)
+   - [Kohana/Database](security/database)
    - [Encryption](security/encryption)
    - [Deploying](security/deploying)
 - Tutorials

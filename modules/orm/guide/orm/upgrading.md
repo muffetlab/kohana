@@ -1,12 +1,12 @@
 # Upgrading from 3.4 to 3.5
 
-## ORM::changed()
+## \Kohana\ORM::changed()
 
-The `ORM::changed()` method now returns a strict boolean (`true` or `false`) indicating whether the model has any
+The `\Kohana\ORM::changed()` method now returns a strict boolean (`true` or `false`) indicating whether the model has any
 changes. Use when you need a simple check:
 
 ~~~
-$user = ORM::factory('User');
+$user = \Kohana\ORM::factory('User');
 
 $user->username = 'admin';
 $user->logins++;
@@ -17,13 +17,13 @@ $user->changed('username'); // true
 $user->changed('logins'); // true
 ~~~
 
-## ORM::changes()
+## \Kohana\ORM::changes()
 
-A new `ORM::changes()` method was added to retrieve an array of changed fields and their current values.
+A new `\Kohana\ORM::changes()` method was added to retrieve an array of changed fields and their current values.
 
 ## Mass Assignment
 
-The second parameter of the `ORM::values()` method is now required and must explicitly list assignable fields to prevent
+The second parameter of the `\Kohana\ORM::values()` method is now required and must explicitly list assignable fields to prevent
 mass assignment vulnerabilities.
 
 ~~~
@@ -33,11 +33,11 @@ $user->values($data, ['username', 'logins']);
 ## Non-existent Property Access
 
 In Kohana 3.5, the ORM class now allows accessing and setting non-existent properties without throwing exceptions.
-Previously, attempting to access or set a property that didn't exist on the model would result in a Kohana_Exception
+Previously, attempting to access or set a property that didn't exist on the model would result in a \Kohana\Exception
 being thrown. This behavior has been changed to provide more flexibility when working with dynamic properties.
 
 ~~~
-$user = ORM::factory('User');
+$user = \Kohana\ORM::factory('User');
 echo $user->nonexistent_field; // Returns null
 $user->nonexistent_field = 'value'; // Sets the property without exception
 ~~~

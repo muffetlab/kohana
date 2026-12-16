@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Cache;
+use Kohana\Cache\Exception;
+
 /**
  * @package    Kohana/Cache
  * @group      kohana
@@ -233,7 +236,7 @@ TESTTEXT;
     }
 
     /**
-     * Tests the [Cache::set()] method, testing;
+     * Tests the [Kohana/Cache::set()] method, testing;
      *
      *  - The value is cached
      *  - The lifetime is respected
@@ -245,7 +248,7 @@ TESTTEXT;
      * @param array $data data
      * @param mixed $expected expected
      * @return  void
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function test_set_get(array $data, $expected)
     {
@@ -267,14 +270,14 @@ TESTTEXT;
     }
 
     /**
-     * Tests the [Cache::delete()] method, testing;
+     * Tests the [Kohana/Cache::delete()] method, testing;
      *
      *  - A cached value is deleted from cache
      *  - The cache returns a true value upon deletion
      *  - The cache returns a false value if no value exists to delete
      *
      * @return  void
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function test_delete()
     {
@@ -296,10 +299,10 @@ TESTTEXT;
     }
 
     /**
-     * Tests [Cache::delete_all()] works as specified
+     * Tests [Kohana/Cache::delete_all()] works as specified
      *
      * @return  void
-     * @throws Cache_Exception
+     * @throws Exception
      * @uses    Kohana_CacheBasicMethodsTest::provider_set_get()
      */
     public function test_delete_all()

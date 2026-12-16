@@ -22,10 +22,10 @@ class Arr
      * Tests if an array is associative or not.
      *
      *     // Returns true
-     *     Arr::is_assoc(['username' => 'john.doe']);
+     *     \Kohana\Arr::is_assoc(['username' => 'john.doe']);
      *
      *     // Returns false
-     *     Arr::is_assoc('foo', 'bar');
+     *     \Kohana\Arr::is_assoc('foo', 'bar');
      *
      * @param   array   $array  array to check
      * @return  bool
@@ -44,13 +44,13 @@ class Arr
      * Test if a value is an array with an additional check for array-like objects.
      *
      *     // Returns true
-     *     Arr::is_array([]);
-     *     Arr::is_array(new ArrayObject);
+     *     \Kohana\Arr::is_array([]);
+     *     \Kohana\Arr::is_array(new ArrayObject);
      *
      *     // Returns false
-     *     Arr::is_array(false);
-     *     Arr::is_array('not an array!');
-     *     Arr::is_array(Database::instance());
+     *     \Kohana\Arr::is_array(false);
+     *     \Kohana\Arr::is_array('not an array!');
+     *     \Kohana\Arr::is_array(\Kohana\Database::instance());
      *
      * @param   mixed   $value  value to check
      * @return  bool
@@ -70,15 +70,15 @@ class Arr
      * Gets a value from an array using a dot separated path.
      *
      *     // Get the value of $array['foo']['bar']
-     *     $value = Arr::path($array, 'foo.bar');
+     *     $value = \Kohana\Arr::path($array, 'foo.bar');
      *
      * Using a wildcard "*" will search intermediate arrays and return an array.
      *
      *     // Get the values of "color" in theme
-     *     $colors = Arr::path($array, 'theme.*.color');
+     *     $colors = \Kohana\Arr::path($array, 'theme.*.color');
      *
      *     // Using an array of keys
-     *     $colors = Arr::path($array, ['theme', '*', 'color']);
+     *     $colors = \Kohana\Arr::path($array, ['theme', '*', 'color']);
      *
      * @param mixed $array Array to search
      * @param   mixed   $path       key path string (delimiter separated) or array of keys
@@ -174,7 +174,7 @@ class Arr
      * @param string|array $path Path
      * @param mixed $value Value to set
      * @param string|null $delimiter Path delimiter
-     * @throws Kohana_Exception
+     * @throws Exception
      * @see Arr::path()
      */
     public static function set_path(array &$array, $path, $value, string $delimiter = null)
@@ -218,7 +218,7 @@ class Arr
      * Fill an array with a range of numbers.
      *
      *     // Fill an array with values 5, 10, 15, 20
-     *     $values = Arr::range(5, 20);
+     *     $values = \Kohana\Arr::range(5, 20);
      *
      * @param int $step   Stepping
      * @param int $max    Ending number
@@ -242,10 +242,10 @@ class Arr
      * array, the default value will be returned instead.
      *
      *     // Get the value "username" from $_POST, if it exists
-     *     $username = Arr::get($_POST, 'username');
+     *     $username = \Kohana\Arr::get($_POST, 'username');
      *
      *     // Get the value "sorting" from $_GET, if it exists
-     *     $sorting = Arr::get($_GET, 'sorting');
+     *     $sorting = \Kohana\Arr::get($_GET, 'sorting');
      *
      * @param mixed $array Array to extract from
      * @param string $key Key name
@@ -262,17 +262,17 @@ class Arr
      * array, the default value will be added instead.
      *
      *     // Get the values "username", "password" from $_POST
-     *     $auth = Arr::extract($_POST, ['username', 'password']);
+     *     $auth = \Kohana\Arr::extract($_POST, ['username', 'password']);
      *
      *     // Get the value "level1.level2a" from $data
      *     $data = ['level1' => ['level2a' => 'value 1', 'level2b' => 'value 2']];
-     *     Arr::extract($data, ['level1.level2a', 'password']);
+     *     \Kohana\Arr::extract($data, ['level1.level2a', 'password']);
      *
      * @param array $array Array to extract paths from
      * @param array $paths List of path
      * @param mixed $default Default value
      * @return  array
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function extract(array $array, array $paths, $default = null): array
     {
@@ -288,7 +288,7 @@ class Arr
      * Retrieves multiple single-key values from a list of arrays.
      *
      *     // Get all the "id" values from a result
-     *     $ids = Arr::pluck($result, 'id');
+     *     $ids = \Kohana\Arr::pluck($result, 'id');
      *
      * [!!] A list of arrays is an array that contains arrays, e.g., [array $a, array $b, array $c, ...]
      *
@@ -314,7 +314,7 @@ class Arr
      * Adds a value to the beginning of an associative array.
      *
      *     // Add an empty value to the start of a select list
-     *     Arr::unshift($array, 'none', 'Select a value');
+     *     \Kohana\Arr::unshift($array, 'none', 'Select a value');
      *
      * @param   array   $array  array to modify
      * @param string $key Array key name
@@ -335,16 +335,16 @@ class Arr
      * callbacks to all elements in an array, including sub-arrays.
      *
      *     // Apply "strip_tags" to every element in the array
-     *     $array = Arr::map('strip_tags', $array);
+     *     $array = \Kohana\Arr::map('strip_tags', $array);
      *
      *     // Apply $this->filter to every element in the array
-     *     $array = Arr::map([[$this, 'filter']], $array);
+     *     $array = \Kohana\Arr::map([[$this, 'filter']], $array);
      *
      *     // Apply strip_tags and $this->filter to every element
-     *     $array = Arr::map(['strip_tags', [$this,'filter']], $array);
+     *     $array = \Kohana\Arr::map(['strip_tags', [$this,'filter']], $array);
      *
      * [!!] Because you can pass an array of callbacks, if you wish to use an array-form callback
-     * you must nest it in an additional array as above. Calling Arr::map([$this,'filter'], $array)
+     * you must nest it in an additional array as above. Calling \Kohana\Arr::map([$this,'filter'], $array)
      * will cause an error.
      * [!!] Unlike `array_map`, this method requires a callback and will only map
      * a single array.
@@ -384,7 +384,7 @@ class Arr
      *     $mary = ['name' => 'mary', 'children' => ['jane']];
      *
      *     // John and Mary are married, merge them together
-     *     $john = Arr::merge($john, $mary);
+     *     $john = \Kohana\Arr::merge($john, $mary);
      *
      *     // The output of $john will now be:
      *     ['name' => 'mary', 'children' => ['fred', 'paul', 'sally', 'jane']]
@@ -424,7 +424,7 @@ class Arr
      *     $a2 = ['name' => 'jack', 'food' => 'tacos', 'drink' => 'beer'];
      *
      *     // Overwrite the values of $a1 with $a2
-     *     $array = Arr::overwrite($a1, $a2);
+     *     $array = \Kohana\Arr::overwrite($a1, $a2);
      *
      *     // The output of $array will now be:
      *     ['name' => 'jack', 'mood' => 'happy', 'food' => 'tacos']
@@ -449,7 +449,7 @@ class Arr
      * Note that this function does not validate the callback string.
      *
      *     // Get the callback function and parameters
-     *     list($func, $params) = Arr::callback('Foo::bar(apple,orange)');
+     *     list($func, $params) = \Kohana\Arr::callback('Foo::bar(apple,orange)');
      *
      *     // Get the result of the callback
      *     $result = call_user_func_array($func, $params);
@@ -490,7 +490,7 @@ class Arr
      *     $array = ['set' => ['one' => 'something'], 'two' => 'other'];
      *
      *     // Flatten the array
-     *     $array = Arr::flatten($array);
+     *     $array = \Kohana\Arr::flatten($array);
      *
      *     // The array will now be
      *     ['one' => 'something', 'two' => 'other'];

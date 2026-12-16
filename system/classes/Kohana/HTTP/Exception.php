@@ -2,16 +2,21 @@
 
 namespace Kohana\HTTP;
 
+use Exception as PhpException;
+use Kohana\Exception as KohanaException;
+use Kohana\Request;
+use Kohana\Response;
+
 abstract class Exception extends \Kohana\Exception
 {
     /**
-     * Creates an HTTP_Exception of the specified type.
+     * Creates an \Kohana\HTTP\Exception of the specified type.
      *
      * @param int $code the http status code
      * @param string $message Status message, custom content to display with error
      * @param array|null $variables translation variables
-     * @param Exception|null $previous
-     * @return  HTTP_Exception
+     * @param PhpException|null $previous
+     * @return  Exception
      */
     public static function factory(int $code, string $message = '', array $variables = null, \Exception $previous = null): Exception
     {
@@ -33,11 +38,11 @@ abstract class Exception extends \Kohana\Exception
     /**
      * Creates a new translated exception.
      *
-     *     throw new Kohana_Exception('Something went terrible wrong, :user', [':user' => $user]);
+     *     throw new \Kohana\Exception('Something went terrible wrong, :user', [':user' => $user]);
      *
      * @param string $message status message, custom content to display with error
      * @param array|null $variables translation variables
-     * @param Exception|null $previous
+     * @param PhpException|null $previous
      */
     public function __construct(string $message = '', array $variables = null, \Exception $previous = null)
     {
@@ -48,7 +53,7 @@ abstract class Exception extends \Kohana\Exception
      * Store the Request that triggered this exception.
      *
      * @param Request|null $request Request object that triggered this exception.
-     * @return  Kohana_HTTP_Exception|Request
+     * @return  Exception|Request
      */
     public function request(\Kohana\Request $request = null)
     {
@@ -64,8 +69,8 @@ abstract class Exception extends \Kohana\Exception
      * Generate a Response for the current Exception
      *
      * @return Response
-     * @throws Kohana_Exception
-     * @uses   Kohana_Exception::response()
+     * @throws KohanaException
+     * @uses   KohanaException::response()
      */
     public function get_response(): \Kohana\Response
     {

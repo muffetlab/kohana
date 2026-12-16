@@ -38,7 +38,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * adds the specified reader to the config object
      *
      * @test
-     * @covers Config::attach
+     * @covers \Kohana\Config::attach
      */
     public function test_attach_adds_reader_and_returns_this()
     {
@@ -59,7 +59,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * should add the reader to the front of the queue of readers.
      *
      * @test
-     * @covers Config::attach
+     * @covers \Kohana\Config::attach
      */
     public function test_attach_adds_reader_to_front_of_queue()
     {
@@ -85,7 +85,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * phpunit to append the reader rather than prepend
      *
      * @test
-     * @covers Config::attach
+     * @covers \Kohana\Config::attach
      */
     public function test_attach_can_add_reader_to_end_of_queue()
     {
@@ -107,7 +107,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * Calling detach() on a config object should remove it from the queue of readers
      *
      * @test
-     * @covers Config::detach
+     * @covers \Kohana\Config::detach
      */
     public function test_detach_removes_reader_and_returns_this()
     {
@@ -142,7 +142,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * detach() should return $this even if the specified reader does not exist
      *
      * @test
-     * @covers Config::detach
+     * @covers \Kohana\Config::detach
      */
     public function test_detach_returns_this_even_when_reader_dnx()
     {
@@ -154,10 +154,10 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
 
     /**
      * If we request a config variable with a dot path then
-     * Config::load() should load the group and return the requested variable
+     * \Kohana\Config::load() should load the group and return the requested variable
      *
      * @test
-     * @covers Config::load
+     * @covers \Kohana\Config::load
      */
     public function test_load_can_get_var_from_dot_path()
     {
@@ -184,7 +184,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * a var
      *
      * @test
-     * @covers Config::load
+     * @covers \Kohana\Config::load
      */
     public function test_load_can_get_var_from_dot_path_for_loaded_group()
     {
@@ -211,7 +211,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * a kohana exception
      *
      * @test
-     * @covers Config::load
+     * @covers \Kohana\Config::load
      */
     public function test_load_throws_exception_if_there_are_no_sources()
     {
@@ -227,7 +227,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * If an empty group name is specified then an exception should be thrown.
      *
      * @test
-     * @covers Config::load
+     * @covers \Kohana\Config::load
      */
     public function test_load_throws_exception_if_empty_group()
     {
@@ -247,7 +247,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * writers in the queue
      *
      * @test
-     * @covers Kohana_Config
+     * @covers \Kohana\Config
      */
     public function test_write_config_passes_changed_config_to_all_writers()
     {
@@ -279,7 +279,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * of the stack is overridden by config at the top
      *
      * @test
-     * @covers Config::load
+     * @covers \Kohana\Config::load
      */
     public function test_config_is_loaded_from_top_to_bottom_of_stack()
     {
@@ -330,7 +330,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      * a group is requested more than once the first instance should be returned
      *
      * @test
-     * @covers Config::load
+     * @covers \Kohana\Config::load
      */
     public function test_load_reuses_config_groups()
     {
@@ -357,7 +357,7 @@ class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
      *
      * @TODO This test sucks due to limitations in the phpunit mock generator.  MAKE THIS AWESOME AGAIN!
      * @test
-     * @covers Kohana_Config::copy
+     * @covers \Kohana\Config::copy
      */
     public function test_copy_copies_merged_config_to_all_writers()
     {

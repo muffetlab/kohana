@@ -2,6 +2,10 @@
 
 namespace Kohana\Database\Query;
 
+use Kohana\Database;
+use Kohana\Database\Exception;
+use Kohana\Exception as KohanaException;
+
 /**
  * Database query builder. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -39,7 +43,7 @@ abstract class Builder extends \Kohana\Database\Query
      * @param Database $db Database instance
      * @param array $conditions condition statements
      * @return  string
-     * @throws Kohana_Exception
+     * @throws KohanaException
      */
     protected function _compile_conditions(\Kohana\Database $db, array $conditions): string
     {
@@ -128,7 +132,7 @@ abstract class Builder extends \Kohana\Database\Query
      * @param Database $db Database instance
      * @param array $values updated values
      * @return  string
-     * @throws Kohana_Exception
+     * @throws KohanaException
      */
     protected function _compile_set(\Kohana\Database $db, array $values): string
     {
@@ -157,7 +161,7 @@ abstract class Builder extends \Kohana\Database\Query
      * @param Database $db Database instance
      * @param array $columns
      * @return  string
-     * @throws Kohana_Exception
+     * @throws KohanaException
      */
     protected function _compile_group_by(\Kohana\Database $db, array $columns): string
     {
@@ -184,8 +188,8 @@ abstract class Builder extends \Kohana\Database\Query
      * @param Database $db Database instance
      * @param array $columns sorting columns
      * @return  string
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     protected function _compile_order_by(\Kohana\Database $db, array $columns): string
     {

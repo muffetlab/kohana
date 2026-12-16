@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UTF8::transliterate_to_ascii
+ * \Kohana\UTF8::transliterate_to_ascii
  *
  * @package    Kohana
  * @author     Kohana Team

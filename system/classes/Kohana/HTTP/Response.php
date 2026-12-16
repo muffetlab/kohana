@@ -4,7 +4,7 @@ namespace Kohana\HTTP;
 
 /**
  * An HTTP Response specific interface that adds the methods required
- * by HTTP responses. Over and above [Kohana_HTTP_Interaction], this
+ * by HTTP responses. Over and above [Kohana/HTTP/Message], this
  * interface provides status.
  *
  * @package    Kohana
@@ -20,7 +20,7 @@ interface Response extends Message
      * Sets or gets the HTTP status from this response.
      *
      *      // Set the HTTP status to 404 Not Found
-     *      $response = Response::factory()
+     *      $response = \Kohana\Response::factory()
      *              ->status(404);
      *
      *      // Get the current status

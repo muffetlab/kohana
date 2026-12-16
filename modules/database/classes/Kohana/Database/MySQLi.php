@@ -134,12 +134,12 @@ class MySQLi extends \Kohana\Database
     /**
      * Perform an SQL query of the given type.
      *
-     * @param int $type Database::SELECT, Database::INSERT, etc.
+     * @param int $type \Kohana\Database::SELECT, \Kohana\Database::INSERT, etc.
      * @param string $sql SQL query
      * @param mixed $as_object result object class string, true for stdClass, false for assoc array
      * @param array|null $params object construct parameters for result class
-     * @return Database_Result|array|int Database_Result for SELECT queries, list (insert ID, row count) for INSERT queries, or number of affected rows for all other queries
-     * @throws Database_Exception
+     * @return Result|array|int \Kohana\Database\Result for SELECT queries, list (insert ID, row count) for INSERT queries, or number of affected rows for all other queries
+     * @throws Exception
      */
     public function query(int $type, string $sql, $as_object = false, array $params = null)
     {
@@ -246,7 +246,7 @@ class MySQLi extends \Kohana\Database
      *
      * @param string|null $mode Isolation level
      * @return bool
-     * @throws Database_Exception
+     * @throws Exception
      */
     public function begin(string $mode = null): bool
     {
@@ -264,7 +264,7 @@ class MySQLi extends \Kohana\Database
      * Commit a SQL transaction
      *
      * @return bool
-     * @throws Database_Exception
+     * @throws Exception
      */
     public function commit(): bool
     {
@@ -278,7 +278,7 @@ class MySQLi extends \Kohana\Database
      * Rollback a SQL transaction
      *
      * @return bool
-     * @throws Database_Exception
+     * @throws Exception
      */
     public function rollback(): bool
     {

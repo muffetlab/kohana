@@ -1,13 +1,13 @@
 # About Kohana Cache
 
-[Kohana_Cache] provides a common interface to a variety of caching engines. [Cache_Tagging] is supported where available natively to the cache system. Kohana Cache supports multiple instances of cache engines through a grouped singleton pattern.
+[Kohana/Cache] provides a common interface to a variety of caching engines. [Kohana/Cache/Tagging] is supported where available natively to the cache system. Kohana Cache supports multiple instances of cache engines through a grouped singleton pattern.
 
 ## Supported cache engines
 
- *  APCu ([Cache_Apcu])
- *  File ([Cache_File])
- *  Memcached ([Cache_Memcached])
- *  SQLite ([Cache_Sqlite])
+ *  APCu ([Kohana/Cache/Apcu])
+ *  File ([Kohana/Cache/File])
+ *  Memcached ([Kohana/Cache/Memcached])
+ *  SQLite ([Kohana/Cache/Sqlite])
  *  Wincache
 
 ## Introduction to caching

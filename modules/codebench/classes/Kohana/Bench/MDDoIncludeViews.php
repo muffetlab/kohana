@@ -9,7 +9,7 @@ namespace Kohana\Bench;
  */
 class MDDoIncludeViews extends \Kohana\Codebench
 {
-    public $description = 'Optimization for the <code>doIncludeViews()</code> method of <code>Kohana_Kodoc_Markdown</code>
+    public $description = 'Optimization for the <code>doIncludeViews()</code> method of <code>Kohana\Kodoc\Markdown</code>
 		 for the Kohana Userguide.';
     public $loops = 10000;
     public $subjects = [

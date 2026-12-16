@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests Num
  *
@@ -58,14 +60,14 @@ class Kohana_NumTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Num::bytes()
+     * Tests \Kohana\Num::bytes()
      *
      * @test
-     * @covers       Num::bytes
+     * @covers       \Kohana\Num::bytes
      * @dataProvider provider_bytes
      * @param float $expected Expected Value
      * @param string $size Input value
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_bytes(float $expected, string $size)
     {

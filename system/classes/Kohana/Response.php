@@ -2,8 +2,11 @@
 
 namespace Kohana;
 
+use Kohana\HTTP\Header;
+use Kohana\Request\Exception as RequestException;
+
 /**
- * Response wrapper. Created as the result of any [Request] execution
+ * Response wrapper. Created as the result of any [Kohana/Request] execution
  * or utility method (i.e. Redirect). Implements standard HTTP
  * response format.
  *
@@ -17,14 +20,14 @@ namespace Kohana;
 class Response implements HTTP\Response
 {
     /**
-     * Factory method to create a new [Response]. Pass properties
+     * Factory method to create a new [Kohana/Response]. Pass properties
      * in using an associative array.
      *
      *      // Create a new response
-     *      $response = Response::factory();
+     *      $response = \Kohana\Response::factory();
      *
      *      // Create a new response with headers
-     *      $response = Response::factory(['status' => 200]);
+     *      $response = \Kohana\Response::factory(['status' => 200]);
      *
      * @param   array    $config Set up the response object
      * @return  Response
@@ -91,7 +94,7 @@ class Response implements HTTP\Response
     protected $_status = 200;
 
     /**
-     * @var  HTTP_Header  Headers returned in the response
+     * @var  Header  Headers returned in the response
      */
     protected $_header;
 
@@ -144,7 +147,7 @@ class Response implements HTTP\Response
     /**
      * Gets or sets the body of the response
      *
-     * @return Kohana_Response|string
+     * @return Response|string
      */
     public function body(string $content = null)
     {
@@ -160,7 +163,7 @@ class Response implements HTTP\Response
      * is `HTTP/1.1`.
      *
      * @param string|null $protocol Protocol to set to the request/response
-     * @return  Kohana_Response|string
+     * @return  Response|string
      */
     public function protocol(string $protocol = null)
     {
@@ -180,15 +183,15 @@ class Response implements HTTP\Response
      * Sets or gets the HTTP status from this response.
      *
      *      // Set the HTTP status to 404 Not Found
-     *      $response = Response::factory()
+     *      $response = \Kohana\Response::factory()
      *              ->status(404);
      *
      *      // Get the current status
      *      $status = $response->status();
      *
      * @param int|null $code Status to set to this response
-     * @return int|Kohana_Response
-     * @throws Kohana_Exception
+     * @return int|Response
+     * @throws Exception
      */
     public function status(int $code = null)
     {
@@ -203,7 +206,7 @@ class Response implements HTTP\Response
     }
 
     /**
-     * Gets and sets headers to the [Response], allowing chaining
+     * Gets and sets headers to the [Kohana/Response], allowing chaining
      * of response methods. If chaining isn't required, direct
      * access to the property should be used instead.
      *
@@ -263,7 +266,7 @@ class Response implements HTTP\Response
      *
      * @param   mixed   $key    cookie name, or array of cookie values
      * @param mixed $value Value to set to cookie
-     * @return array|string|Kohana_Response
+     * @return array|string|Response
      */
     public function cookie($key = null, $value = null)
     {
@@ -298,7 +301,7 @@ class Response implements HTTP\Response
      * Deletes a cookie set to the response
      *
      * @param string $name
-     * @return  Kohana_Response
+     * @return  Response
      */
     public function delete_cookie(string $name): Response
     {
@@ -309,7 +312,7 @@ class Response implements HTTP\Response
     /**
      * Deletes all cookies from this response
      *
-     * @return Kohana_Response
+     * @return Response
      */
     public function delete_cookies(): Response
     {
@@ -323,7 +326,7 @@ class Response implements HTTP\Response
      * @param bool $replace replace existing headers
      * @param callable|null $callback Function to handle header output
      * @return  mixed
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function send_headers(bool $replace = false, callable $callback = null)
     {
@@ -357,7 +360,7 @@ class Response implements HTTP\Response
      * @param string|null $download downloaded file name
      * @param array|null $options additional options
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    File::mime_by_ext
      * @uses    File::mime
      * @uses    Request::send_headers
@@ -567,7 +570,7 @@ class Response implements HTTP\Response
      * Generate ETag
      * Generates an ETag from the response ready to be returned
      *
-     * @throws Request_Exception
+     * @throws RequestException
      * @return String Generated ETag
      */
     public function generate_etag(): string

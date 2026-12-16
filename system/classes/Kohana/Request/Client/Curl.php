@@ -2,8 +2,13 @@
 
 namespace Kohana\Request\Client;
 
+use Kohana\Exception;
+use Kohana\Request;
+use Kohana\Request\Exception as RequestException;
+use Kohana\Response;
+
 /**
- * [Request_Client_External] Curl driver performs external requests using the
+ * [Kohana/Request/Client/External] Curl driver performs external requests using the
  * php-curl extension. This is the default driver for all external requests.
  *
  * @package    Kohana
@@ -16,14 +21,14 @@ namespace Kohana\Request\Client;
 class Curl extends External
 {
     /**
-     * Sends the HTTP message [Request] to a remote server and processes
+     * Sends the HTTP message [Kohana/Request] to a remote server and processes
      * the response.
      *
      * @param Request $request response to send
      * @param Response $response
      * @return  Response
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws Exception
+     * @throws RequestException
      */
     public function _send_message(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
     {

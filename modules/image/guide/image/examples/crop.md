@@ -9,21 +9,21 @@ We name our new controller as `Controller_Crop` and accessible through `/crop` U
 ~~~
 <?php
 
-class Controller_Crop extends Controller
+class Controller_Crop extends \Kohana\Controller
 {
     public function action_index()
     {
-        $view = View::factory('crop/index');
+        $view = \Kohana\View::factory('crop/index');
         $this->response->body($view);
     }
 
     public function action_do()
     {
-        $view = View::factory('crop/do');
+        $view = \Kohana\View::factory('crop/do');
         $error_message = null;
         $filename = null;
 
-        if ($this->request->method() === Request::POST) {
+        if ($this->request->method() === \Kohana\Request::POST) {
             if (isset($_FILES['avatar'])) {
                 $filename = $this->_save_image($_FILES['avatar']);
             }
@@ -42,19 +42,19 @@ class Controller_Crop extends Controller
     protected function _save_image($image)
     {
         if (
-            !Upload::valid($image)
-            || !Upload::not_empty($image)
-            || !Upload::type($image, ['jpg', 'jpeg', 'png', 'gif'])
+            !\Kohana\Upload::valid($image)
+            || !\Kohana\Upload::not_empty($image)
+            || !\Kohana\Upload::type($image, ['jpg', 'jpeg', 'png', 'gif'])
         ) {
             return false;
         }
 
         $directory = DOCROOT . 'uploads/';
 
-        if ($file = Upload::save($image, null, $directory)) {
-            $filename = strtolower(Text::random('alnum', 20)) . '.jpg';
+        if ($file = \Kohana\Upload::save($image, null, $directory)) {
+            $filename = strtolower(\Kohana\Text::random('alnum', 20)) . '.jpg';
 
-            $img = Image::factory($file);
+            $img = \Kohana\Image::factory($file);
 
             // Crop the image square half the height and crop from center
             $new_height = (int) $img->height / 2;
@@ -88,7 +88,7 @@ For the upload form (the `index` action), the view is located at `views/crop/ind
     </head>
     <body>
         <h1>Upload your profile image</h1>
-        <form id="upload-form" action="<?php echo URL::site('crop/do') ?>" method="post" enctype="multipart/form-data">
+        <form id="upload-form" action="<?php echo \Kohana\URL::site('crop/do') ?>" method="post" enctype="multipart/form-data">
             <p>Choose file:</p>
             <p><input type="file" name="avatar" id="avatar" /></p>
             <p><input type="submit" name="submit" id="submit" value="Upload and crop" /></p>
@@ -109,7 +109,7 @@ View for `crop/do` action goes to `views/crop/do.php`.
         <h1>Upload success</h1>
         <p>
             Here is your uploaded and cropped avatar:
-            <img src="<?php echo URL::site("/uploads/$uploaded_file") ?>" alt="Uploaded avatar" />
+            <img src="<?php echo \Kohana\URL::site("/uploads/$uploaded_file") ?>" alt="Uploaded avatar" />
         </p>
         <?php else: ?>
         <h1>Something went wrong with the upload</h1>

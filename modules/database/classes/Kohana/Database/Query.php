@@ -2,6 +2,9 @@
 
 namespace Kohana\Database;
 
+use Kohana\Exception;
+use Kohana\Kohana;
+
 /**
  * Database query wrapper.  See [Parameterized Statements](database/query/parameterized) for usage and examples.
  *
@@ -31,7 +34,7 @@ class Query
     /**
      * Creates a new SQL query of the specified type.
      *
-     * @param int|null $type Query type: Database::SELECT, Database::INSERT, etc.
+     * @param int|null $type Query type: \Kohana\Database::SELECT, \Kohana\Database::INSERT, etc.
      * @param string|null $sql Query string
      */
     public function __construct(?int $type, ?string $sql)
@@ -169,7 +172,7 @@ class Query
      *
      * @param mixed $db Database instance or name of instance
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function compile($db = null): string
     {
@@ -198,8 +201,8 @@ class Query
      * @param mixed $db Database instance or name of instance
      * @param string|null $as_object Result object classname, true for stdClass or false for array
      * @param array|null $object_params Result object constructor arguments
-     * @return Database_Result|array|int Database_Result for SELECT queries, insert ID for INSERT queries, number of affected rows for all other queries.
-     * @throws Kohana_Exception
+     * @return Result|array|int \Kohana\Database\Result for SELECT queries, insert ID for INSERT queries, number of affected rows for all other queries.
+     * @throws Exception
      */
     public function execute($db = null, string $as_object = null, array $object_params = null)
     {

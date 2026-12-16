@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * @package    Kohana/Image
  * @group      kohana
@@ -19,10 +21,10 @@ class Kohana_ImageTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * Tests the Image::save() method for files that don't have extensions
+     * Tests the \Kohana\Image::save() method for files that don't have extensions
      *
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_save_without_extension()
     {

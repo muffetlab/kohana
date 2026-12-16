@@ -2,9 +2,14 @@
 
 namespace Kohana;
 
+use Kohana\HTTP\Header;
+use Kohana\HTTP\Request as HttpRequest;
+use Kohana\Request\Client;
+use Kohana\Request\Exception as RequestException;
+
 /**
- * Request. Uses the [Route] class to determine what
- * [Controller] to send the request to.
+ * Request. Uses the [Kohana/Route] class to determine what
+ * [Kohana/Controller] to send the request to.
  *
  * @package    Kohana
  * @category   Base
@@ -46,9 +51,9 @@ class Request implements HTTP\Request
 
     /**
      * Creates a new request object for the given URI. New requests should be
-     * Created using the [Request::factory] method.
+     * Created using the [Kohana/Request::factory] method.
      *
-     *     $request = Request::factory($uri);
+     *     $request = \Kohana\Request::factory($uri);
      *
      * If $cache parameter is set, the response for the request will attempt to
      * be retrieved from the cache.
@@ -58,8 +63,8 @@ class Request implements HTTP\Request
      * @param bool $allow_external Allow external requests? (deprecated in 3.3)
      * @param array $injected_routes An array of routes to use, for testing
      * @return Request
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws Exception
+     * @throws RequestException
      * @uses    Route::all
      * @uses    Route::matches
      */
@@ -187,10 +192,10 @@ class Request implements HTTP\Request
      * Automatically detects the URI of the main request using PATH_INFO,
      * REQUEST_URI, PHP_SELF or REDIRECT_URL.
      *
-     *     $uri = Request::detect_uri();
+     *     $uri = \Kohana\Request::detect_uri();
      *
      * @return  string  URI of the main request
-     * @throws  Kohana_Exception
+     * @throws  Exception
      * @since   3.0.8
      */
     public static function detect_uri(): string
@@ -249,10 +254,10 @@ class Request implements HTTP\Request
 
     /**
      * Return the currently executing request. This is changed to the current
-     * request when [Request::execute] is called and restored when the request
+     * request when [Kohana/Request::execute] is called and restored when the request
      * is completed.
      *
-     *     $request = Request::current();
+     *     $request = \Kohana\Request::current();
      *
      * @return  Request
      * @since   3.0.5
@@ -264,13 +269,13 @@ class Request implements HTTP\Request
 
     /**
      * Returns the first request encountered by this framework. This will should
-     * only be set once during the first [Request::factory] invocation.
+     * only be set once during the first [Kohana/Request::factory] invocation.
      *
      *     // Get the first request
-     *     $request = Request::initial();
+     *     $request = \Kohana\Request::initial();
      *
      *     // Test whether the current request is the first request
-     *     if (Request::initial() === Request::current())
+     *     if (\Kohana\Request::initial() === \Kohana\Request::current())
      *          // Do something useful
      *
      * @return  Request|null
@@ -286,7 +291,7 @@ class Request implements HTTP\Request
      *
      * @param mixed $value array or string to return: browser, version, robot, mobile, platform
      * @return  mixed   requested information, false if nothing is found
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Text::user_agent
      * @uses    Request::$user_agent
      */
@@ -301,7 +306,7 @@ class Request implements HTTP\Request
      * helps to solve that problem.
      *
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Arr::get
      * @uses    Num::bytes
      */
@@ -352,7 +357,7 @@ class Request implements HTTP\Request
      * Parses an Accept header and returns an array (type => quality) of the
      * accepted types, ordered by quality.
      *
-     *     $accept = Request::_parse_accept($header, $defaults);
+     *     $accept = \Kohana\Request::_parse_accept($header, $defaults);
      *
      * @param string $header Header to parse
      * @param array|null $accepts Default values
@@ -439,7 +444,7 @@ class Request implements HTTP\Request
     protected $_routes;
 
     /**
-     * @var  Kohana_HTTP_Header  headers to sent as part of the request
+     * @var  Header  headers to sent as part of the request
      */
     protected $_header;
 
@@ -494,15 +499,15 @@ class Request implements HTTP\Request
     protected $_cookies = [];
 
     /**
-     * @var Kohana_Request_Client
+     * @var Client
      */
     protected $_client;
 
     /**
      * Creates a new request object for the given URI. New requests should be
-     * Created using the [Request::factory] method.
+     * Created using the [Kohana/Request::factory] method.
      *
-     *     $request = new Request($uri);
+     *     $request = new \Kohana\Request($uri);
      *
      * If $cache parameter is set, the response for the request will attempt to
      * be retrieved from the cache.
@@ -511,7 +516,7 @@ class Request implements HTTP\Request
      * @param array $client_params Array of params to pass to the request client
      * @param bool $allow_external Allow external requests? (deprecated in 3.3)
      * @param array $injected_routes An array of routes to use, for testing
-     * @throws Request_Exception
+     * @throws RequestException
      * @uses    Route::all
      * @uses    Route::matches
      */
@@ -578,7 +583,7 @@ class Request implements HTTP\Request
      * Sets and gets the URI from the request.
      *
      * @param string|null $uri
-     * @return string|HTTP_Request
+     * @return string|HttpRequest
      */
     public function uri(string $uri = null)
     {
@@ -596,11 +601,11 @@ class Request implements HTTP\Request
     /**
      * Create a URL string from the current request. This is a shortcut for:
      *
-     *     echo URL::site($this->request->uri(), $protocol);
+     *     echo \Kohana\URL::site($this->request->uri(), $protocol);
      *
      * @param mixed $protocol protocol string or Request object
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    URL::site
      * @since   3.0.7
      */
@@ -638,7 +643,7 @@ class Request implements HTTP\Request
      * Sets and gets the referrer from the request.
      *
      * @param string|null $referrer
-     * @return  Kohana_Request|string
+     * @return  Request|string
      */
     public function referrer(string $referrer = null)
     {
@@ -657,7 +662,7 @@ class Request implements HTTP\Request
      * Sets and gets the route from the request.
      *
      * @param Route|null $route
-     * @return Kohana_Request|Route
+     * @return Request|Route
      */
     public function route(Route $route = null)
     {
@@ -676,7 +681,7 @@ class Request implements HTTP\Request
      * Sets and gets the directory for the controller.
      *
      * @param string|null $directory Directory to execute the controller from
-     * @return  Kohana_Request|string
+     * @return  Request|string
      */
     public function directory(string $directory = null)
     {
@@ -695,7 +700,7 @@ class Request implements HTTP\Request
      * Sets and gets the controller for the matched route.
      *
      * @param string|null $controller Controller to execute the action
-     * @return  Kohana_Request|string
+     * @return  Request|string
      */
     public function controller(string $controller = null)
     {
@@ -714,7 +719,7 @@ class Request implements HTTP\Request
      * Sets and gets the action for the controller.
      *
      * @param string|null $action Action to execute the controller from
-     * @return  Kohana_Request|string
+     * @return  Request|string
      */
     public function action(string $action = null)
     {
@@ -730,9 +735,9 @@ class Request implements HTTP\Request
     }
 
     /**
-     * Provides access to the [Request_Client].
+     * Provides access to the [Kohana/Request/Client].
      *
-     * @return Kohana_Request|Request_Client
+     * @return Request|Client
      */
     public function client(Request\Client $client = null)
     {
@@ -749,7 +754,7 @@ class Request implements HTTP\Request
      * be relative to the x-requested-with pseudo header.
      *
      * @param string|null $requested_with Requested with value
-     * @return  Kohana_Request|string
+     * @return  Request|string
      */
     public function requested_with(string $requested_with = null)
     {
@@ -766,12 +771,12 @@ class Request implements HTTP\Request
 
     /**
      * Processes the request, executing the controller action that handles this
-     * request, determined by the [Route].
+     * request, determined by the [Kohana/Route].
      *
-     * 1. Before the controller action is called, the [Controller::before] method
+     * 1. Before the controller action is called, the [Kohana/Controller::before] method
      * will be called.
      * 2. Next the controller action will be called.
-     * 3. After the controller action is called, the [Controller::after] method
+     * 3. After the controller action is called, the [Kohana/Controller::after] method
      * will be called.
      *
      * By default, the output from the controller is captured and returned, and
@@ -780,10 +785,10 @@ class Request implements HTTP\Request
      *     $request->execute();
      *
      * @return  Response
-     * @throws Kohana_Exception
-     * @throws Request_Exception
-     * @uses    [Kohana::$profiling]
-     * @uses    [Profiler]
+     * @throws Exception
+     * @throws RequestException
+     * @uses    Kohana::$profiling
+     * @uses    Profiler
      */
     public function execute(): Response
     {
@@ -824,7 +829,7 @@ class Request implements HTTP\Request
         }
 
         if (!$this->_client instanceof Request\Client) {
-            throw new Request\Exception('Unable to execute :uri without a Kohana_Request_Client', [':uri' => $this->_uri]);
+            throw new Request\Exception('Unable to execute :uri without a Kohana\Request\Client', [':uri' => $this->_uri]);
         }
 
         return $this->_client->execute($this);
@@ -845,7 +850,7 @@ class Request implements HTTP\Request
     }
 
     /**
-     * Readonly access to the [Request::$_external] property.
+     * Readonly access to the [Kohana/Request::$_external] property.
      *
      *     if (!$request->is_external())
      *          // This is an internal request
@@ -872,7 +877,7 @@ class Request implements HTTP\Request
      * traditional CRUD applications.
      *
      * @param string|null $method Method to use for this request
-     * @return  Kohana_Request|string
+     * @return  Request|string
      */
     public function method(string $method = null)
     {
@@ -889,10 +894,10 @@ class Request implements HTTP\Request
 
     /**
      * Gets or sets the HTTP protocol. If there is no current protocol set,
-     * it will use the default set in HTTP::$protocol
+     * it will use the default set in \Kohana\HTTP::$protocol
      *
      * @param string|null $protocol Protocol to set to the request
-     * @return  Kohana_Request|string
+     * @return  Request|string
      */
     public function protocol(string $protocol = null)
     {
@@ -913,7 +918,7 @@ class Request implements HTTP\Request
      * method should be treated as immutable.
      *
      * @param bool|null $secure Is this request secure?
-     * @return  bool|Kohana_Request
+     * @return  bool|Request
      */
     public function secure(bool $secure = null)
     {
@@ -975,7 +980,7 @@ class Request implements HTTP\Request
      *
      * @param   mixed    $key    Cookie name, or array of cookie values
      * @param string|null $value Value to set to cookie
-     * @return array|mixed|Kohana_Request
+     * @return array|mixed|Request
      */
     public function cookie($key = null, string $value = null)
     {
@@ -1002,7 +1007,7 @@ class Request implements HTTP\Request
      * included after the header, separated by a single empty new line.
      *
      * @param string|null $content Content to set to the object
-     * @return  Kohana_Request|string
+     * @return  Request|string
      */
     public function body(string $content = null)
     {
@@ -1035,7 +1040,7 @@ class Request implements HTTP\Request
      *  - Headers
      *  - Body
      *
-     *  If there are variables set to the `Kohana_Request::$_post`
+     *  If there are variables set to the `\Kohana\Request::$_post`
      *  they will override any values set to body.
      *
      * @return  string

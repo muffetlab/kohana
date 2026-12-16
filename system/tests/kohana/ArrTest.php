@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests the Arr lib that's shipped with kohana
  *
@@ -59,7 +61,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Arr::callback()
+     * Tests \Kohana\Arr::callback()
      *
      * @test
      * @dataProvider provider_callback
@@ -161,7 +163,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Arr::extract()
+     * Tests \Kohana\Arr::extract()
      *
      * @test
      * @dataProvider provider_extract
@@ -169,7 +171,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
      * @param array $paths
      * @param mixed $default
      * @param array $expected
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_extract(array $array, array $paths, $default, array $expected)
     {
@@ -200,7 +202,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Arr::pluck()
+     * Tests \Kohana\Arr::pluck()
      *
      * @test
      * @dataProvider provider_pluck
@@ -234,7 +236,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Arr::get()
+     * Tests \Kohana\Arr::get()
      *
      * @test
      * @dataProvider provider_get()
@@ -270,7 +272,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Arr::is_assoc()
+     * Tests \Kohana\Arr::is_assoc()
      *
      * @test
      * @dataProvider provider_is_assoc
@@ -301,7 +303,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Arr::is_array()
+     * Tests \Kohana\Arr::is_array()
      *
      * @test
      * @dataProvider provider_is_array
@@ -569,7 +571,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Arr::path()
+     * Tests \Kohana\Arr::path()
      *
      * @test
      * @dataProvider provider_path
@@ -639,7 +641,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Arr::path()
+     * Tests \Kohana\Arr::path()
      *
      * @test
      * @dataProvider provider_set_path
@@ -648,7 +650,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
      * @param mixed $value The value to set.
      * @param array $expected The expected value
      * @param string|null $delimiter The path delimiter
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_set_path(array $expected, array $array, $path, $value, string $delimiter = null)
     {
@@ -672,7 +674,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Arr::range()
+     * Tests \Kohana\Arr::range()
      *
      * @dataProvider provider_range
      * @param int $step The step between each value in the array
@@ -708,7 +710,7 @@ class Kohana_ArrTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Arr::unshift()
+     * Tests \Kohana\Arr::unshift()
      *
      * @test
      * @dataProvider provider_unshift

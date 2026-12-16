@@ -61,9 +61,9 @@ class Num
     /**
      * Returns the English ordinal suffix (th, st, nd, etc.) of a number.
      *
-     *     echo 2, Num::ordinal(2);   // "2nd"
-     *     echo 10, Num::ordinal(10); // "10th"
-     *     echo 33, Num::ordinal(33); // "33rd"
+     *     echo 2, \Kohana\Num::ordinal(2);   // "2nd"
+     *     echo 10, \Kohana\Num::ordinal(10); // "10th"
+     *     echo 33, \Kohana\Num::ordinal(33); // "33rd"
      *
      * @param int $number
      * @return  string
@@ -92,12 +92,12 @@ class Num
      *     // In English, "1,200.05"
      *     // In Spanish, "1200,05"
      *     // In Portuguese, "1 200,05"
-     *     echo Num::format(1200.05, 2);
+     *     echo \Kohana\Num::format(1200.05, 2);
      *
      *     // In English, "1,200.05"
      *     // In Spanish, "1.200,05"
      *     // In Portuguese, "1.200.05"
-     *     echo Num::format(1200.05, 2, true);
+     *     echo \Kohana\Num::format(1200.05, 2, true);
      *
      * @param float $number Number to format
      * @param int $places Decimal places
@@ -173,16 +173,16 @@ class Num
      * Converts a file size number to a byte value. File sizes are defined in
      * the format: SB, where S is the size (1, 8.5, 300, etc.) and B is the
      * byte unit (K, MiB, GB, etc.). All valid byte units are defined in
-     * Num::$byte_units
+     * \Kohana\Num::$byte_units
      *
-     *     echo Num::bytes('200K');  // 204800
-     *     echo Num::bytes('5MiB');  // 5242880
-     *     echo Num::bytes('1000');  // 1000
-     *     echo Num::bytes('2.5GB'); // 2684354560
+     *     echo \Kohana\Num::bytes('200K');  // 204800
+     *     echo \Kohana\Num::bytes('5MiB');  // 5242880
+     *     echo \Kohana\Num::bytes('1000');  // 1000
+     *     echo \Kohana\Num::bytes('2.5GB'); // 2684354560
      *
      * @param string $size file size in SB format
      * @return  float
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function bytes(string $size): float
     {

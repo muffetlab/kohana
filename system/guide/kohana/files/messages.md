@@ -4,9 +4,9 @@ Kohana has a robust key based lookup system, so you can define system messages.
 
 ## Getting a message
 
-Use the Kohana::message() method to get a message key:
+Use the \Kohana\Kohana::message() method to get a message key:
 
-    Kohana::message('forms', 'foobar');
+    \Kohana\Kohana::message('forms', 'foobar');
 
 This will look in the `messages/forms.php` file for the `foobar` key:
 
@@ -18,7 +18,7 @@ This will look in the `messages/forms.php` file for the `foobar` key:
 
 You can also look in subfolders and sub-keys:
 
-    Kohana::message('forms/contact', 'foobar.bar');
+    \Kohana\Kohana::message('forms/contact', 'foobar.bar');
 
 This will look in the `messages/forms/contact.php` for the `[foobar][bar]` key:
 

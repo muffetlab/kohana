@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Tests Kohana_UTF8 class
+ * Tests \Kohana\UTF8 class
  *
  * @group kohana
  * @group kohana.core
@@ -31,7 +31,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::clean
+     * Tests \Kohana\UTF8::clean
      *
      * @test
      * @dataProvider provider_clean
@@ -56,7 +56,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::is_ascii
+     * Tests \Kohana\UTF8::is_ascii
      *
      * @test
      * @dataProvider provider_is_ascii
@@ -81,7 +81,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strip_ascii_ctrl
+     * Tests \Kohana\UTF8::strip_ascii_ctrl
      *
      * @test
      * @dataProvider provider_strip_ascii_ctrl
@@ -103,7 +103,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strip_non_ascii
+     * Tests \Kohana\UTF8::strip_non_ascii
      *
      * @test
      * @dataProvider provider_strip_non_ascii
@@ -129,7 +129,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::transliterate_to_ascii
+     * Tests \Kohana\UTF8::transliterate_to_ascii
      *
      * @test
      * @dataProvider provider_transliterate_to_ascii
@@ -151,7 +151,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strlen
+     * Tests \Kohana\UTF8::strlen
      *
      * @test
      * @dataProvider provider_strlen
@@ -173,7 +173,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strpos
+     * Tests \Kohana\UTF8::strpos
      *
      * @test
      * @dataProvider provider_strpos
@@ -195,7 +195,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strrpos
+     * Tests \Kohana\UTF8::strrpos
      *
      * @test
      * @dataProvider provider_strrpos
@@ -219,7 +219,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::substr
+     * Tests \Kohana\UTF8::substr
      *
      * @test
      * @dataProvider provider_substr
@@ -241,7 +241,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::substr_replace
+     * Tests \Kohana\UTF8::substr_replace
      *
      * @test
      * @dataProvider provider_substr_replace
@@ -263,7 +263,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strtolower
+     * Tests \Kohana\UTF8::strtolower
      *
      * @test
      * @dataProvider provider_strtolower
@@ -285,7 +285,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strtoupper
+     * Tests \Kohana\UTF8::strtoupper
      *
      * @test
      * @dataProvider provider_strtoupper
@@ -306,7 +306,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::ucfirst
+     * Tests \Kohana\UTF8::ucfirst
      *
      * @test
      * @dataProvider provider_ucfirst
@@ -328,7 +328,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::ucwords
+     * Tests \Kohana\UTF8::ucwords
      *
      * @test
      * @dataProvider provider_ucwords
@@ -353,7 +353,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strcasecmp
+     * Tests \Kohana\UTF8::strcasecmp
      *
      * @test
      * @dataProvider provider_strcasecmp
@@ -377,7 +377,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::str_ireplace
+     * Tests \Kohana\UTF8::str_ireplace
      *
      * @test
      * @dataProvider provider_str_ireplace
@@ -400,7 +400,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::stristr
+     * Tests \Kohana\UTF8::stristr
      *
      * @test
      * @dataProvider provider_stristr
@@ -424,7 +424,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strspn
+     * Tests \Kohana\UTF8::strspn
      *
      * @test
      * @dataProvider provider_strspn
@@ -447,7 +447,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strcspn
+     * Tests \Kohana\UTF8::strcspn
      *
      * @test
      * @dataProvider provider_strcspn
@@ -470,7 +470,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::str_pad
+     * Tests \Kohana\UTF8::str_pad
      *
      * @test
      * @dataProvider provider_str_pad
@@ -481,7 +481,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::str_pad error
+     * Tests \Kohana\UTF8::str_pad error
      *
      * @test
      */
@@ -505,7 +505,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::str_split
+     * Tests \Kohana\UTF8::str_split
      *
      * @test
      * @dataProvider provider_str_split
@@ -526,7 +526,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::strrev
+     * Tests \Kohana\UTF8::strrev
      *
      * @test
      * @dataProvider provider_strrev
@@ -549,7 +549,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::trim
+     * Tests \Kohana\UTF8::trim
      *
      * @test
      * @dataProvider provider_trim
@@ -573,7 +573,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::ltrim
+     * Tests \Kohana\UTF8::ltrim
      *
      * @test
      * @dataProvider provider_ltrim
@@ -597,7 +597,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::rtrim
+     * Tests \Kohana\UTF8::rtrim
      *
      * @test
      * @dataProvider provider_rtrim
@@ -620,7 +620,7 @@ class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests UTF8::ord
+     * Tests \Kohana\UTF8::ord
      *
      * @test
      * @dataProvider provider_ord

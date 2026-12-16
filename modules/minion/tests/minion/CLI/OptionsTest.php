@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Tests Minion_CLI::options().
+ * Tests \Kohana\Minion\CLI::options().
  *
  * @package    Kohana/Minion
  * @group      kohana
@@ -119,7 +119,7 @@ class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
      * returning [].
      *
      * @test
-     * @covers       Minion_CLI::options
+     * @covers       \Kohana\Minion\CLI::options
      * @dataProvider providerNoArgumentsReturnsAllOptions
      * @param array $argv CLI arguments (without file name)
      * @param array $expected Expected result
@@ -134,7 +134,7 @@ class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
      * When called with no arguments and no CLI args, an empty array is returned.
      *
      * @test
-     * @covers Minion_CLI::options
+     * @covers \Kohana\Minion\CLI::options
      */
     public function testNoArgumentsNoArgsReturnsEmptyArray()
     {
@@ -146,7 +146,7 @@ class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
      * The first argument (file name) is always skipped.
      *
      * @test
-     * @covers Minion_CLI::options
+     * @covers \Kohana\Minion\CLI::options
      */
     public function testFirstArgIsSkipped()
     {
@@ -188,7 +188,7 @@ class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
      * When a single option is requested, its value is returned directly (not wrapped in an array).
      *
      * @test
-     * @covers       Minion_CLI::options
+     * @covers       \Kohana\Minion\CLI::options
      * @dataProvider providerSingleRequestedOption
      * @param array $argv CLI arguments (without file name)
      * @param string $requested Option name to request
@@ -204,7 +204,7 @@ class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
      * When multiple options are requested, only those are returned as an array.
      *
      * @test
-     * @covers Minion_CLI::options
+     * @covers \Kohana\Minion\CLI::options
      */
     public function testMultipleRequestedOptions()
     {
@@ -216,7 +216,7 @@ class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
      * Requested options that don't exist are omitted from the result.
      *
      * @test
-     * @covers Minion_CLI::options
+     * @covers \Kohana\Minion\CLI::options
      */
     public function testUnrequestedOptionsFilteredOut()
     {
@@ -229,7 +229,7 @@ class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
      * When no options are requested, positional args are included in the result.
      *
      * @test
-     * @covers Minion_CLI::options
+     * @covers \Kohana\Minion\CLI::options
      */
     public function testNoArgumentsIncludesPositionalArgs()
     {
@@ -241,7 +241,7 @@ class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
      * When a single option is requested, positional args do not interfere.
      *
      * @test
-     * @covers Minion_CLI::options
+     * @covers \Kohana\Minion\CLI::options
      */
     public function testRequestedOptionsExcludesPositionalArgs()
     {

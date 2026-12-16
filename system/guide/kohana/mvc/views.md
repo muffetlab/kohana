@@ -16,18 +16,18 @@ View files are stored in the `views` directory of the [filesystem](files). You c
 
 ## Loading Views
 
-[View] objects will typically be created inside a [Controller](mvc/controllers) using the [View::factory] method. Typically, the view is then assigned as the [Request::$response] property or to another view.
+[Kohana/View] objects will typically be created inside a [Kohana/Controller](mvc/controllers) using the [Kohana/View::factory] method. Typically, the view is then assigned as the [Kohana/Request::$response] property or to another view.
 
     public function action_about()
     {
-        $this->response->body(View::factory('pages/about'));
+        $this->response->body(\Kohana\View::factory('pages/about'));
     }
 
-When a view is assigned as the [Response::body], as in the example above, it will automatically be rendered when necessary. To get the rendered result of a view you can call the [View::render] method or just type cast it to a string. When a view is rendered, the view file is loaded and HTML is generated.
+When a view is assigned as the [Kohana/Response::body], as in the example above, it will automatically be rendered when necessary. To get the rendered result of a view you can call the [Kohana/View::render] method or just type cast it to a string. When a view is rendered, the view file is loaded and HTML is generated.
 
     public function action_index()
     {
-        $view = View::factory('pages/about');
+        $view = \Kohana\View::factory('pages/about');
 
         // Render the view
         $about_page = $view->render();
@@ -40,11 +40,11 @@ When a view is assigned as the [Response::body], as in the example above, it wil
 
 ## Variables in Views
 
-Once view has been loaded, variables can be assigned to it using the [View::set] and [View::bind] methods.
+Once view has been loaded, variables can be assigned to it using the [Kohana/View::set] and [Kohana/View::bind] methods.
 
     public function action_roadtrip()
     {
-        $view = View::factory('user/roadtrip')
+        $view = \Kohana\View::factory('user/roadtrip')
             ->set('places', ['Rome', 'Paris', 'London', 'New York', 'Tokyo'])
             ->bind('user', $this->user);
 
@@ -58,7 +58,7 @@ You can also assign variables directly to the View object. This is identical to 
 
     public function action_roadtrip()
     {
-        $view = View::factory('user/roadtrip');
+        $view = \Kohana\View::factory('user/roadtrip');
 
         $view->places = ['Rome', 'Paris', 'London', 'New York', 'Tokyo'];
         $view->user = $this->user;
@@ -69,14 +69,14 @@ You can also assign variables directly to the View object. This is identical to 
 
 ### Global Variables
 
-An application may have several view files that need access to the same variables. For example, to display a page title in both the header of your template and in the body of the page content. You can create variables that are accessible in any view using the [View::set_global] and [View::bind_global] methods.
+An application may have several view files that need access to the same variables. For example, to display a page title in both the header of your template and in the body of the page content. You can create variables that are accessible in any view using the [Kohana/View::set_global] and [Kohana/View::bind_global] methods.
 
     // Assign $page_title to all views
-    View::bind_global('page_title', $page_title);
+    \Kohana\View::bind_global('page_title', $page_title);
 
 If the application has three views that are rendered for the home page: `template`, `template/sidebar`, and `pages/home`. First, an abstract controller to create the template will be created:
 
-    abstract class Controller_Website extends Controller_Template
+    abstract class Controller_Website extends \Kohana\Controller\Template
     {
 
         public $page_title;
@@ -86,10 +86,10 @@ If the application has three views that are rendered for the home page: `templat
             parent::before();
 
             // Make $page_title available to all views
-            View::bind_global('page_title', $this->page_title);
+            \Kohana\View::bind_global('page_title', $this->page_title);
 
             // Load $sidebar into the template as a view
-            $this->template->sidebar = View::factory('template/sidebar');
+            $this->template->sidebar = \Kohana\View::factory('template/sidebar');
         }
 
     }
@@ -103,26 +103,26 @@ Next, the home controller will extend `Controller_Website`:
         {
             $this->page_title = 'Home';
 
-            $this->template->content = View::factory('pages/home');
+            $this->template->content = \Kohana\View::factory('pages/home');
         }
 
     }
 
 ## Views Within Views
 
-If you want to include another view within a view, there are two choices. By calling [View::factory] you can sandbox the included view. This means that you will have to provide all the variables to the view using [View::set] or [View::bind]:
+If you want to include another view within a view, there are two choices. By calling [Kohana/View::factory] you can sandbox the included view. This means that you will have to provide all the variables to the view using [Kohana/View::set] or [Kohana/View::bind]:
 
     // In your view file:
 
     // Only the $user variable will be available in "views/user/login.php"
-    <?php echo View::factory('user/login')->bind('user', $user) ?>
+    <?php echo \Kohana\View::factory('user/login')->bind('user', $user) ?>
 
 The other option is to include the view directly, which makes all the current variables available to the included view:
 
     // In your view file:
 
     // Any variable defined in this view will be included in "views/message.php"
-    <?php include Kohana::find_file('views', 'user/login') ?>
+    <?php include \Kohana\Kohana::find_file('views', 'user/login') ?>
 
 You can also assign a variable of your parent view to be the child view from within your controller. For example:
 
@@ -130,10 +130,10 @@ You can also assign a variable of your parent view to be the child view from wit
 
     public function action_index()
     {
-        $view = View::factory('common/template');
+        $view = \Kohana\View::factory('common/template');
 
         $view->title = "Some title";
-        $view->body = View::factory('pages/foobar');
+        $view->body = \Kohana\View::factory('pages/foobar');
     }
 
     // In views/common/template.php:
@@ -147,8 +147,8 @@ You can also assign a variable of your parent view to be the child view from wit
         </body>
     </html>
 
-Of course, you can also load an entire [Request] within a view:
+Of course, you can also load an entire [Kohana/Request] within a view:
 
-    <?php echo Request::factory('user/login')->execute() ?>
+    <?php echo \Kohana\Request::factory('user/login')->execute() ?>
 
 This is an example of \[HMVC], which makes it possible to create and read calls to other URLs within your application.

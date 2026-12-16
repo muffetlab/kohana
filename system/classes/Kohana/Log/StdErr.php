@@ -2,6 +2,8 @@
 
 namespace Kohana\Log;
 
+use Exception;
+
 /**
  * STDERR log writer. Writes out messages to STDERR.
  *

@@ -2,15 +2,15 @@
 
 Kohana provides classes that make it easy to work with both cookies and sessions. At a high level both sessions and cookies provide the same functionality. They allow the developer to store temporary or persistent information about a specific client for later retrieval, usually to make something persistent between requests.
 
-[Cookies](https://en.wikipedia.org/wiki/HTTP_cookie) should be used for storing non-private data that is persistent for a long period of time. For example storing a user preference or a language setting. Use the [Cookie] class for getting and setting cookies.
+[Cookies](https://en.wikipedia.org/wiki/HTTP_cookie) should be used for storing non-private data that is persistent for a long period of time. For example storing a user preference or a language setting. Use the [Kohana/Cookie] class for getting and setting cookies.
 
-[!!] Kohana uses "signed" cookies. Every cookie that is stored is combined with a secure hash to prevent modification of the cookie. If a cookie is modified outside Kohana the hash will be incorrect and the cookie will be deleted. This hash is generated using [Cookie::salt()], which uses the [Cookie::$salt] property. You must define this setting in your bootstrap.php:
+[!!] Kohana uses "signed" cookies. Every cookie that is stored is combined with a secure hash to prevent modification of the cookie. If a cookie is modified outside Kohana the hash will be incorrect and the cookie will be deleted. This hash is generated using [Kohana/Cookie::salt()], which uses the [Kohana/Cookie::$salt] property. You must define this setting in your bootstrap.php:
 
-    Cookie::$salt = 'foobar';
+    \Kohana\Cookie::$salt = 'foobar';
 
 Or define an extended cookie class in your application:
 
-    class Cookie extends Kohana_Cookie
+    class Cookie extends \Kohana\Cookie
     {
         public static $salt = 'foobar';
     }
@@ -21,80 +21,80 @@ Nothing stops you from using `$_COOKIE` like normal, but you can not mix using t
 
 ## Storing, Retrieving, and Deleting Data
 
-[Cookie] and [Session] provide a very similar API for storing data. The main difference between them is that sessions are accessed using an object, and cookies are accessed using a static class.
+[Kohana/Cookie] and [Kohana/Session] provide a very similar API for storing data. The main difference between them is that sessions are accessed using an object, and cookies are accessed using a static class.
 
 ### Storing Data
 
-Storing session or cookie data is done using the [Cookie::set] method:
+Storing session or cookie data is done using the [Kohana/Cookie::set] method:
 
     // Set cookie data
-    Cookie::set($key, $value);
+    \Kohana\Cookie::set($key, $value);
 
     // Store a user id
-    Cookie::set('user_id', 10);
+    \Kohana\Cookie::set('user_id', 10);
 
 ### Retrieving Data
 
-Getting session or cookie data is done using the [Cookie::get] method:
+Getting session or cookie data is done using the [Kohana/Cookie::get] method:
 
     // Get cookie data
-    $data = Cookie::get($key, $default_value);
+    $data = \Kohana\Cookie::get($key, $default_value);
 
     // Get the user id
-    $user = Cookie::get('user_id');
+    $user = \Kohana\Cookie::get('user_id');
 
 ### Deleting Data
 
-Deleting session or cookie data is done using the [Cookie::delete] method:
+Deleting session or cookie data is done using the [Kohana/Cookie::delete] method:
 
     // Delete cookie data
-    Cookie::delete($key);
+    \Kohana\Cookie::delete($key);
 
     // Delete the user id
-    Cookie::delete('user_id');
+    \Kohana\Cookie::delete('user_id');
 
 ## Cookie Settings
 
 All the cookie settings are changed using static properties. You can either change these settings in `bootstrap.php` or by using [transparent extension](extension). Always check these settings before making your application live, as many of them will have a direct effect on the security of your application.
 
-The most important setting is [Cookie::$salt], which is used for secure signing. This value should be changed and kept secret:
+The most important setting is [Kohana/Cookie::$salt], which is used for secure signing. This value should be changed and kept secret:
 
-    Cookie::$salt = 'your secret is safe with me';
+    \Kohana\Cookie::$salt = 'your secret is safe with me';
 
 [!!] Changing this value will render all cookies that have been set before invalid.
 
-By default, cookies are stored until the browser is closed. To use a specific lifetime, change the [Cookie::$expiration] setting:
+By default, cookies are stored until the browser is closed. To use a specific lifetime, change the [Kohana/Cookie::$expiration] setting:
 
     // Set cookies to expire after 1 week
-    Cookie::$expiration = 604800;
+    \Kohana\Cookie::$expiration = 604800;
 
     // Alternative to using raw integers, for better clarity
-    Cookie::$expiration = Date::WEEK;
+    \Kohana\Cookie::$expiration = \Kohana\Date::WEEK;
 
-The path that the cookie can be accessed from can be restricted using the [Cookie::$path] setting.
+The path that the cookie can be accessed from can be restricted using the [Kohana/Cookie::$path] setting.
 
     // Allow cookies only when going to /public/*
-    Cookie::$path = '/public/';
+    \Kohana\Cookie::$path = '/public/';
 
-The domain that the cookie can be accessed from can also be restricted, using the [Cookie::$domain] setting.
+The domain that the cookie can be accessed from can also be restricted, using the [Kohana/Cookie::$domain] setting.
 
     // Allow cookies only on the domain www.example.com
-    Cookie::$domain = 'www.example.com';
+    \Kohana\Cookie::$domain = 'www.example.com';
 
 If you want to make the cookie accessible on all subdomains, use a dot at the beginning of the domain.
 
     // Allow cookies to be accessed on example.com and *.example.com
-    Cookie::$domain = '.example.com';
+    \Kohana\Cookie::$domain = '.example.com';
 
-To only allow the cookie to be accessed over a secure (HTTPS) connection, use the [Cookie::$secure] setting.
+To only allow the cookie to be accessed over a secure (HTTPS) connection, use the [Kohana/Cookie::$secure] setting.
 
     // Allow cookies to be accessed only on a secure connection
-    Cookie::$secure = true;
+    \Kohana\Cookie::$secure = true;
 
     // Allow cookies to be accessed on any connection
-    Cookie::$secure = false;
+    \Kohana\Cookie::$secure = false;
 
-To prevent cookies from being accessed using Javascript, you can change the [Cookie::$httponly] setting.
+To prevent cookies from being accessed using Javascript, you can change the [Kohana/Cookie::$httponly] setting.
 
     // Make cookies inaccessible to Javascript
-    Cookie::$httponly = true;
+    \Kohana\Cookie::$httponly = true;

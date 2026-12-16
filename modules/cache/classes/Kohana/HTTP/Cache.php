@@ -2,9 +2,16 @@
 
 namespace Kohana\HTTP;
 
+use Kohana\Cache as KohanaCache;
+use Kohana\Cache\Exception;
+use Kohana\Exception as KohanaException;
+use Kohana\Request;
+use Kohana\Request\Client;
+use Kohana\Response;
+
 /**
  * HTTP Caching adaptor class that provides caching services to the
- * [Request_Client] class, using HTTP cache control logic as defined in
+ * [Kohana/Request/Client] class, using HTTP cache control logic as defined in
  * RFC 2616.
  *
  * @package    Kohana
@@ -23,21 +30,21 @@ class Cache
     const CACHE_HIT_KEY = 'x-cache-hits';
 
     /**
-     * Factory method for HTTP_Cache that provides a convenient dependency
+     * Factory method for \Kohana\HTTP\Cache that provides a convenient dependency
      * injector for the Cache library.
      *
-     *      // Create HTTP_Cache with named cache engine
-     *      $http_cache = HTTP_Cache::factory('memcache', ['allow_private_cache' => false]);
+     *      // Create \Kohana\HTTP\Cache with named cache engine
+     *      $http_cache = \Kohana\HTTP\Cache::factory('memcache', ['allow_private_cache' => false]);
      *
-     *      // Create HTTP_Cache with supplied cache engine
-     *      $http_cache = HTTP_Cache::factory(Cache::instance('memcache'), ['allow_private_cache' => false]);
+     *      // Create \Kohana\HTTP\Cache with supplied cache engine
+     *      $http_cache = \Kohana\HTTP\Cache::factory(\Kohana\Cache::instance('memcache'), ['allow_private_cache' => false]);
      *
      * @param mixed $cache cache engine to use
      * @param array $options options to set to this class
-     * @return  HTTP_Cache
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
-     * @uses    Cache
+     * @return  Cache
+     * @throws Exception
+     * @throws KohanaException
+     * @uses    KohanaCache
      */
     public static function factory($cache, array $options = []): Cache
     {
@@ -56,7 +63,7 @@ class Cache
      * specific information is encoded into the request.
      *
      *      // Generate cache key
-     *      $cache_key = HTTP_Cache::basic_cache_key_generator($request);
+     *      $cache_key = \Kohana\HTTP\Cache::basic_cache_key_generator($request);
      *
      * @param   Request $request
      * @return  string
@@ -72,7 +79,7 @@ class Cache
     }
 
     /**
-     * @var     Cache    cache driver to use for HTTP caching
+     * @var     KohanaCache    cache driver to use for HTTP caching
      */
     protected $_cache;
 
@@ -102,7 +109,7 @@ class Cache
      * required components such as `Cache` and the cache key generator.
      *
      * @param array $options
-     * @throws Kohana_Exception
+     * @throws KohanaException
      */
     public function __construct(array $options = [])
     {
@@ -118,17 +125,17 @@ class Cache
     }
 
     /**
-     * Executes the supplied [Request] with the supplied [Request_Client].
-     * Before execution, the HTTP_Cache adapter checks the request type,
+     * Executes the supplied [Kohana/Request] with the supplied [Kohana/Request/Client].
+     * Before execution, the \Kohana\HTTP\Cache adapter checks the request type,
      * destructive requests such as `POST`, `PUT` and `DELETE` will bypass
      * cache completely and ensure the response is not cached. All other
      * Request methods will allow caching, if the rules are met.
      *
-     * @param Request_Client $client client to execute with Cache-Control
+     * @param Client $client client to execute with Cache-Control
      * @param Request $request request to execute with client
      * @param Response $response A response object
-     * @return false|HTTP_Header|mixed|Response
-     * @throws Cache_Exception
+     * @return false|Header|mixed|Response
+     * @throws Exception
      */
     public function execute(\Kohana\Request\Client $client, \Kohana\Request $request, \Kohana\Response $response)
     {
@@ -180,9 +187,9 @@ class Cache
     }
 
     /**
-     * Invalidate a cached response for the [Request] supplied.
+     * Invalidate a cached response for the [Kohana/Request] supplied.
      * This has the effect of deleting the response from the
-     * [Cache] entry.
+     * [Kohana/Cache] entry.
      *
      * @param   Request  $request Response to remove from cache
      * @return  void
@@ -198,8 +205,8 @@ class Cache
      * Getter and setter for the internal caching engine,
      * used to cache responses if available and valid.
      *
-     * @param Cache|null $cache engine to use for caching
-     * @return Kohana_Cache|Kohana_HTTP_Cache
+     * @param KohanaCache|null $cache engine to use for caching
+     * @return KohanaCache|Cache
      */
     public function cache(\Kohana\Cache $cache = null)
     {
@@ -211,13 +218,13 @@ class Cache
     }
 
     /**
-     * Gets or sets the [Request_Client::allow_private_cache] setting.
+     * Gets or sets the [Kohana/Request/Client::allow_private_cache] setting.
      * If set to `true`, the client will also cache cache-control directives
      * that have the `private` setting.
      *
      * @link    https://www.rfc-editor.org/rfc/rfc9111#name-private
      * @param bool|null $setting Allow caching of privately marked responses
-     * @return bool|Kohana_HTTP_Cache
+     * @return bool|Cache
      */
     public function allow_private_cache(bool $setting = null)
     {
@@ -233,10 +240,10 @@ class Cache
      * class. The cache key generator provides a unique hash based on the
      * `Request` object passed to it.
      *
-     * The default generator is [HTTP_Cache::basic_cache_key_generator()], which
-     * serializes the entire `HTTP_Request` into a unique sha1 hash. This will
+     * The default generator is [Kohana/HTTP/Cache::basic_cache_key_generator()], which
+     * serializes the entire `\Kohana\HTTP\Request` into a unique sha1 hash. This will
      * provide basic caching for static and simple dynamic pages. More complex
-     * algorithms can be defined and then passed into `HTTP_Cache` using this
+     * algorithms can be defined and then passed into `\Kohana\HTTP\Cache` using this
      * method.
      *
      *      // Get the cache key callback
@@ -251,8 +258,8 @@ class Cache
      *      });
      *
      * @param callable|null $callback
-     * @return callable|Kohana_HTTP_Cache
-     * @throws Kohana_Exception
+     * @return callable|Cache
+     * @throws KohanaException
      */
     public function cache_key_callback(callable $callback = null)
     {
@@ -268,10 +275,10 @@ class Cache
 
     /**
      * Creates a cache key for the request to use for caching
-     * [Kohana_Response] returned by [Request::execute].
+     * [Kohana/Response] returned by [Kohana/Request::execute].
      *
      * This is the default cache key generating logic, but can be overridden
-     * by setting [HTTP_Cache::cache_key_callback()].
+     * by setting [Kohana/HTTP/Cache::cache_key_callback()].
      *
      * @param   Request     $request    request to create key for
      * @param   callable    $callback   optional callback to use instead of built-in method
@@ -329,8 +336,8 @@ class Cache
     }
 
     /**
-     * Caches a [Response] using the supplied [Cache]
-     * and the key generated by [Request_Client::_create_cache_key].
+     * Caches a [Kohana/Response] using the supplied [Kohana/Cache]
+     * and the key generated by [Kohana/Request/Client::_create_cache_key].
      *
      * If not response is supplied, the cache will be checked for an existing
      * one that is available.
@@ -339,7 +346,7 @@ class Cache
      * @param Request $request the HTTP Request
      * @param Response|null $response the HTTP Response
      * @return bool|Response
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function cache_response(string $key, \Kohana\Request $request, \Kohana\Response $response = null)
     {

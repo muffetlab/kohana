@@ -2,6 +2,12 @@
 
 namespace Kohana;
 
+use Kohana\Database\Query\Builder\Select;
+use Kohana\Database\Result;
+use Kohana\Database\Result\Cached;
+use Kohana\ORM\Validation\Exception;
+use ReflectionException;
+
 /**
  * [Object Relational Mapping][ref-orm] (ORM) is a method of abstracting database
  * access to standard PHP calls. All table rows are represented as model objects,
@@ -34,7 +40,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * Creates and returns a new model.
      * Model name must be passed with its original casing, e.g.
      *
-     *    $model = ORM::factory('User_Token');
+     *    $model = \Kohana\ORM::factory('User_Token');
      *
      * @chainable
      * @param string $name Model name
@@ -221,7 +227,7 @@ class ORM extends \Kohana\Model implements \Serializable
 
     /**
      * Database query builder
-     * @var Database_Query_Builder_Select
+     * @var Select
      */
     protected $_db_builder;
 
@@ -239,7 +245,7 @@ class ORM extends \Kohana\Model implements \Serializable
 
     /**
      * The message filename used for validation errors.
-     * Defaults to ORM::$_object_name
+     * Defaults to \Kohana\ORM::$_object_name
      * @var string
      */
     protected $_errors_filename = null;
@@ -248,7 +254,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * Constructs a new model and loads a record if given
      *
      * @param mixed $id Parameter for find or object to load
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function __construct($id = null)
     {
@@ -279,7 +285,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * and loads column information.
      *
      * @return void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     protected function _initialize()
     {
@@ -400,7 +406,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * Unloads the current object and clears the status.
      *
      * @chainable
-     * @return Kohana_ORM
+     * @return ORM
      */
     public function clear(): ORM
     {
@@ -428,8 +434,8 @@ class ORM extends \Kohana\Model implements \Serializable
      * Reloads the current object from the database.
      *
      * @chainable
-     * @return Kohana_ORM
-     * @throws Kohana_Exception
+     * @return ORM
+     * @throws Exception
      */
     public function reload(): ORM
     {
@@ -527,7 +533,7 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @param string $data String for unserialization
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function unserialize($data)
     {
@@ -550,7 +556,7 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @param string $column Column name
      * @return  mixed
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function __get(string $column)
     {
@@ -563,7 +569,7 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @param string $column Column name
      * @return mixed
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function get(string $column)
     {
@@ -642,7 +648,7 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @param string $column Column name
      * @param mixed $value Column value
-     * @return Kohana_ORM
+     * @return ORM
      * @throws ReflectionException
      */
     public function set(string $column, $value): ORM
@@ -691,7 +697,7 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @param array $values Array of column => value pairs
      * @param array $columns Array of columns to be set
-     * @return Kohana_ORM
+     * @return ORM
      */
     public function values(array $values, array $columns): ORM
     {
@@ -722,7 +728,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * models that have already been loaded using with()
      *
      * @return array
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function as_array(): array
     {
@@ -746,7 +752,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * can be nested using 'object1:object2' syntax
      *
      * @param string $target_path Target model to bind to
-     * @return Kohana_ORM
+     * @return ORM
      */
     public function with(string $target_path): ORM
     {
@@ -818,7 +824,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * Initializes the Database Builder to given query type
      *
      * @param int $type Type of Database query
-     * @return Kohana_ORM
+     * @return ORM
      */
     protected function _build(int $type): ORM
     {
@@ -852,8 +858,8 @@ class ORM extends \Kohana\Model implements \Serializable
      * Finds and loads a single database row into the object.
      *
      * @chainable
-     * @return Database_Result_Cached|Kohana_ORM|object
-     * @throws Kohana_Exception
+     * @return Cached|ORM|object
+     * @throws Exception
      */
     public function find()
     {
@@ -875,8 +881,8 @@ class ORM extends \Kohana\Model implements \Serializable
     /**
      * Finds multiple database rows and returns an iterator of the rows found.
      *
-     * @throws Kohana_Exception
-     * @return Database_Result
+     * @throws Exception
+     * @return Result
      */
     public function find_all()
     {
@@ -901,8 +907,8 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @chainable
      * @param bool $multiple Return an iterator or load a single row
-     * @return Database_Result_Cached|Kohana_ORM|object
-     * @throws Kohana_Exception
+     * @return Cached|ORM|object
+     * @throws Exception
      */
     protected function _load_result(bool $multiple = false)
     {
@@ -957,7 +963,7 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @chainable
      * @param  array $values Values to load
-     * @return Kohana_ORM
+     * @return ORM
      */
     protected function _load_values(array $values): ORM
     {
@@ -1090,8 +1096,8 @@ class ORM extends \Kohana\Model implements \Serializable
      * Validates the current model's data
      *
      * @param Validation|null $extra_validation Validation object
-     * @return Kohana_ORM
-     * @throws ORM_Validation_Exception
+     * @return ORM
+     * @throws Exception
      * @throws ReflectionException
      */
     public function check(\Kohana\Validation $extra_validation = null): ORM
@@ -1120,9 +1126,9 @@ class ORM extends \Kohana\Model implements \Serializable
     /**
      * Insert a new object to the database
      * @param Validation|null $validation Validation object
-     * @return Kohana_ORM
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @return ORM
+     * @throws Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function create(\Kohana\Validation $validation = null): ORM
@@ -1176,9 +1182,9 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @chainable
      * @param Validation|null $validation Validation object
-     * @return Kohana_ORM
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @return ORM
+     * @throws Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function update(\Kohana\Validation $validation = null): ORM
@@ -1239,9 +1245,9 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @chainable
      * @param Validation|null $validation Validation object
-     * @return Kohana_ORM
-     * @throws Kohana_Exception
-     * @throws ORM_Validation_Exception
+     * @return ORM
+     * @throws Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function save(\Kohana\Validation $validation = null): ORM
@@ -1253,8 +1259,8 @@ class ORM extends \Kohana\Model implements \Serializable
      * Deletes a single record while ignoring relationships.
      *
      * @chainable
-     * @return Kohana_ORM
-     * @throws Kohana_Exception
+     * @return ORM
+     * @throws Exception
      */
     public function delete(): ORM
     {
@@ -1279,7 +1285,7 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      *
      *     // Check if $model has the login role
-     *     $model->has('roles', ORM::factory('Role', ['name' => 'login']));
+     *     $model->has('roles', \Kohana\ORM::factory('Role', ['name' => 'login']));
      *     // Check for the login role if you know the role id is 5
      *     $model->has('roles', 5);
      *     // Check for all the following roles
@@ -1290,7 +1296,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * @param string $alias Alias of the has_many "through" relationship
      * @param mixed $far_keys Related model, primary key, or an array of primary keys
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function has(string $alias, $far_keys = null): bool
     {
@@ -1308,7 +1314,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * only checks that at least one of the relationships is satisfied.
      *
      *     // Check if $model has the login role
-     *     $model->has_any('roles', ORM::factory('Role', ['name' => 'login']));
+     *     $model->has_any('roles', \Kohana\ORM::factory('Role', ['name' => 'login']));
      *     // Check for the login role if you know the role id is 5
      *     $model->has_any('roles', 5);
      *     // Check for any of the following roles
@@ -1319,7 +1325,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * @param string $alias Alias of the has_many "through" relationship
      * @param mixed $far_keys Related model, primary key, or an array of primary keys
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function has_any(string $alias, $far_keys = null): bool
     {
@@ -1330,7 +1336,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * Returns the number of relationships
      *
      *     // Counts the number of times the login role is attached to current model
-     *     $model->count_relations('roles', ORM::factory('Role', ['name' => 'login']));
+     *     $model->count_relations('roles', \Kohana\ORM::factory('Role', ['name' => 'login']));
      *     // Counts the number of times role 5 is attached to current model
      *     $model->count_relations('roles', 5);
      *     // Counts the number of times any of roles 1, 2, 3, or 4 are attached to current model
@@ -1341,7 +1347,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * @param string $alias Alias of the has_many "through" relationship
      * @param mixed $far_keys Related model, primary key, or an array of primary keys
      * @return int
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function count_relations(string $alias, $far_keys = null): int
     {
@@ -1374,7 +1380,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * Adds a new relationship to between this model and another.
      *
      *     // Add the login role using a model instance
-     *     $model->add('roles', ORM::factory('Role', ['name' => 'login']));
+     *     $model->add('roles', \Kohana\ORM::factory('Role', ['name' => 'login']));
      *     // Add the login role if you know the role id is 5
      *     $model->add('roles', 5);
      *     // Add multiple roles (for example, from checkboxes on a form)
@@ -1382,8 +1388,8 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @param string $alias Alias of the has_many "through" relationship
      * @param mixed $far_keys Related model, primary key, or an array of primary keys
-     * @return Kohana_ORM
-     * @throws Kohana_Exception
+     * @return ORM
+     * @throws Exception
      */
     public function add(string $alias, $far_keys): ORM
     {
@@ -1407,7 +1413,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * Removes a relationship between this model and another.
      *
      *     // Remove a role using a model instance
-     *     $model->remove('roles', ORM::factory('Role', ['name' => 'login']));
+     *     $model->remove('roles', \Kohana\ORM::factory('Role', ['name' => 'login']));
      *     // Remove the role knowing the primary key
      *     $model->remove('roles', 5);
      *     // Remove multiple roles (for example, from checkboxes on a form)
@@ -1417,8 +1423,8 @@ class ORM extends \Kohana\Model implements \Serializable
      *
      * @param string $alias Alias of the has_many "through" relationship
      * @param mixed $far_keys Related model, primary key, or an array of primary keys
-     * @return Kohana_ORM
-     * @throws Kohana_Exception
+     * @return ORM
+     * @throws Exception
      */
     public function remove(string $alias, $far_keys = null): ORM
     {
@@ -1441,7 +1447,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * Count the number of records in the table.
      *
      * @return int
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function count_all(): int
     {
@@ -1534,7 +1540,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * query conditions for another query.
      *
      * @param bool $next Pass false to avoid resetting on the next call
-     * @return Kohana_ORM
+     * @return ORM
      */
     public function reset(bool $next = true): ORM
     {
@@ -2140,7 +2146,7 @@ class ORM extends \Kohana\Model implements \Serializable
      * @param string $field the field to check for uniqueness
      * @param mixed $value the value to check for uniqueness
      * @return  bool     whether the value is unique
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function unique(string $field, $value): bool
     {

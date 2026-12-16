@@ -2,6 +2,16 @@
 
 namespace Kohana;
 
+use PhpParser\Error;
+use PhpParser\NameContext;
+use PhpParser\Node;
+use PhpParser\Node\Name;
+use PhpParser\Node\Stmt\ClassLike;
+use PhpParser\NodeTraverser;
+use PhpParser\NodeVisitor\NameResolver;
+use PhpParser\NodeVisitorAbstract;
+use PhpParser\ParserFactory;
+use Kohana\Kodoc\ClassDoc;
 use ReflectionClass;
 use ReflectionException;
 use Throwable;
@@ -24,20 +34,21 @@ class Kodoc
     public static $regex_class_member = '(([\w\\\\\x2F]++)(?:::(\$?\w++))?(?:\(\))?)';
 
     /**
-     * Make a class#member API link using an array of matches from [Kodoc::$regex_class_member]
+     * Make a class#member API link using an array of matches from [Kohana/Kodoc::$regex_class_member]
      *
      * @param array $matches [1 => 'link text', 2 => 'class name', [3 => 'member name']]
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function link_class_member(array $matches): string
     {
         $link = $matches[1];
-        $class = $matches[2];
+        // Standard FQCNs carry a leading backslash; API routes use bare names.
+        $class = ltrim($matches[2], '\\');
         $member = null;
 
         if (isset($matches[3])) {
-            // If the first char is a $ it is a property, e.g. Kohana::$base_url
+            // If the first char is a $ it is a property, e.g. \Kohana\Kohana::$base_url
             if ($matches[3][0] === '$') {
                 $member = '#property:' . substr($matches[3], 1);
             } elseif (preg_match('/^[A-Z_\x7f-\xff][A-Z0-9_\x7f-\xff]*$/', $matches[3])) {
@@ -53,6 +64,113 @@ class Kodoc
     public static function factory($class): Kodoc\ClassDoc
     {
         return new Kodoc\ClassDoc($class);
+    }
+
+    /**
+     * Build the name-resolution context of the source file that declares a class.
+     *
+     * DocBlock tags are written as short names backed by `use` imports. PHP reflection does not expose a file's import
+     * table, so the declaring file is parsed with nikic/php-parser:
+     * NameResolver feeds namespace / use / group-use nodes into a NameContext, which is cloned at the class
+     * declaration. Cloning snapshots the alias table so a file with several namespaces yields the correct context per
+     * class.
+     *
+     * @param ReflectionClass $class Class whose source file should be parsed
+     * @return NameContext|null Null when the file is unavailable or unparsable
+     */
+    public static function nameContext(ReflectionClass $class): ?NameContext
+    {
+        $file = $class->getFileName();
+        if (!$file || !is_file($file)) {
+            return null;
+        }
+
+        static $cache = [];
+
+        $key = realpath($file);
+        if ($key === false) {
+            return null;
+        }
+
+        if (!array_key_exists($key, $cache)) {
+            $cache[$key] = Kodoc::parseNameContexts($key);
+        }
+
+        return $cache[$key][strtolower($class->getName())] ?? null;
+    }
+
+    /**
+     * @param string $file Absolute source path
+     * @return array Lowercased class name => NameContext snapshot
+     */
+    protected static function parseNameContexts(string $file): array
+    {
+        try {
+            $parser = (new ParserFactory)->create(ParserFactory::PREFER_PHP7);
+            $ast = $parser->parse(file_get_contents($file));
+        } catch (Error $e) {
+            return [];
+        }
+
+        if ($ast === null) {
+            return [];
+        }
+
+        $resolver = new NameResolver(null, ['replaceNodes' => false]);
+        $collector = new class($resolver) extends NodeVisitorAbstract {
+            /** @var NameResolver */
+            private $resolver;
+
+            /** @var array */
+            public $contexts = [];
+
+            public function __construct(NameResolver $resolver)
+            {
+                $this->resolver = $resolver;
+            }
+
+            public function enterNode(Node $node)
+            {
+                if ($node instanceof ClassLike && $node->name !== null && isset($node->namespacedName)) {
+                    $name = $node->namespacedName->toString();
+                    $this->contexts[strtolower($name)] = clone $this->resolver->getNameContext();
+                }
+
+                return null;
+            }
+        };
+
+        $traverser = new NodeTraverser();
+        $traverser->addVisitor($resolver);
+        $traverser->addVisitor($collector);
+        $traverser->traverse($ast);
+
+        return $collector->contexts;
+    }
+
+    /**
+     * Resolve a DocBlock type / class reference to a bare FQCN for API routes.
+     *
+     * @param string $name Short name, alias, qualified name or absolute FQCN
+     * @param string $namespace Fallback namespace of the declaring class
+     * @param NameContext|null $context Import table of the declaring file
+     * @return string Bare FQCN (without leading backslash)
+     */
+    public static function resolveDocName(string $name, string $namespace = '', ?NameContext $context = null): string
+    {
+        if ($name === '') {
+            return '';
+        }
+        if ($name[0] === '\\') {
+            return substr($name, 1);
+        }
+        if ($context !== null) {
+            return $context->getResolvedClassName(new Name($name))->toString();
+        }
+        if (strpos($name, '\\') === false && $namespace !== '') {
+            return $namespace . '\\' . $name;
+        }
+        return ltrim($name, '\\');
     }
 
     /**
@@ -91,7 +209,7 @@ class Kodoc
      * Creates an HTML list of all classes grouped by source, namespace and class.
      *
      * @return View The View object for rendering the menu
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function menu(): \Kohana\View
     {
@@ -166,7 +284,7 @@ class Kodoc
     /**
      * Returns an array of all the classes registered in the Composer PSR-4 roots.
      *
-     * @param array|null $list Optional [class => file] map, as returned by Kohana::psr4Files
+     * @param array|null $list Optional [class => file] map, as returned by \Kohana\Kohana::psr4Files
      * @return  array   an array of all the class names
      */
     public static function classes(array $list = null): array
@@ -190,7 +308,7 @@ class Kodoc
      * Get all classes and methods of files in a list.
      *
      * >  I personally don't like this as it was used on the index page.  Way too much stuff on one page.  It has potential for a package index page though.
-     * >  For example:  class_methods(Kohana::psr4Files('Sprig')) could make a nice index page for the sprig package in the api browser
+     * >  For example:  class_methods(\Kohana\Kohana::psr4Files('Sprig')) could make a nice index page for the sprig package in the api browser
      * >     ~bluehawk
      *
      */
@@ -224,10 +342,12 @@ class Kodoc
      *
      * @param string $tag Name of the tag without @
      * @param string $text Content of the tag
+     * @param string $namespace Namespace of the declaring class, used as a fallback
+     * @param NameContext|null $context Import table of the declaring file
      * @return  string  HTML
-     * @throws Kohana_Exception
+     * @throws Exception
      */
-    public static function format_tag(string $tag, string $text): string
+    public static function format_tag(string $tag, string $text, string $namespace = '', ?NameContext $context = null): string
     {
         if ($tag === 'license') {
             if (strpos($text, '://') !== false)
@@ -245,18 +365,31 @@ class Kodoc
         } elseif ($tag === 'throws') {
             $route = \Kohana\Route::get('docs/api');
 
-            if (preg_match('/^([\w\\\\]+)\W(.*)$/D', $text, $matches)) {
+            if (preg_match('/^([\w\\\\]+)(?:\W(.*))?$/D', $text, $matches)) {
+                // Short names and aliases are resolved through the file's `use` map.
+                $class = Kodoc::resolveDocName($matches[1], $namespace, $context);
+                $description = isset($matches[2]) ? ' ' . $matches[2] : '';
+
                 return \Kohana\HTML::anchor(
-                        $route->uri(['class' => $matches[1]]), $matches[1]
-                    ) . ' ' . $matches[2];
+                        $route->uri(['class' => $class]), $matches[1]
+                    ) . $description;
             }
 
             return \Kohana\HTML::anchor(
-                    $route->uri(['class' => $text]), $text
+                    $route->uri(['class' => ltrim($text, '\\')]), $text
             );
         } elseif ($tag === 'see' || $tag === 'uses') {
-            if (preg_match('/^' . Kodoc::$regex_class_member . '/', $text, $matches))
+            if (preg_match('/^' . Kodoc::$regex_class_member . '/', $text, $matches)) {
+                // Doc types use short names / aliases; expand them through the import
+                // map for the route. Functions and placeholder names have no class to link.
+                if (strpos($matches[2], '/') === false) {
+                    $fqcn = Kodoc::resolveDocName($matches[2], $namespace, $context);
+                    if ($fqcn !== $matches[2] && (class_exists($fqcn) || interface_exists($fqcn))) {
+                        $matches[2] = $fqcn;
+                    }
+                }
                 return Kodoc::link_class_member($matches);
+            }
         }
 
         return $text;
@@ -269,10 +402,12 @@ class Kodoc
      *
      * @param string $comment The DocBlock to parse
      * @param bool $html Whether to convert the return values to HTML (deprecated)
+     * @param string $namespace Namespace of the declaring class, used as a fallback
+     * @param NameContext|null $context Import table of the declaring file
      * @return  array   [string $description, array $tags]
-     * @throws Kohana_Exception
+     * @throws Exception
      */
-    public static function parse(string $comment, bool $html = true): array
+    public static function parse(string $comment, bool $html = true, string $namespace = '', ?NameContext $context = null): array
     {
         // Normalize all new lines to \n
         $comment = str_replace(["\r\n", "\n"], "\n", $comment);
@@ -289,13 +424,13 @@ class Kodoc
          * @param string $tag Name of the tag without @
          * @param string $text Content of the tag
          * @return  void
-         * @throws Kohana_Exception
+         * @throws Exception
          */
-        $add_tag = function (string $tag, string $text) use ($html, &$tags) {
+        $add_tag = function (string $tag, string $text) use ($html, $namespace, $context, &$tags) {
             // Don't show @access lines, they are shown elsewhere
             if ($tag !== 'access') {
                 if ($html) {
-                    $text = Kodoc::format_tag($tag, $text);
+                    $text = Kodoc::format_tag($tag, $text, $namespace, $context);
                 }
 
                 // Add the tag
@@ -374,9 +509,9 @@ class Kodoc
     /**
      * Test whether a class should be shown, based on the api_packages config option
      *
-     * @param Kodoc\ClassDoc $class the class to test
+     * @param ClassDoc $class the class to test
      * @return  bool  whether this class should be shown
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function show_class(Kodoc\ClassDoc $class): bool
     {

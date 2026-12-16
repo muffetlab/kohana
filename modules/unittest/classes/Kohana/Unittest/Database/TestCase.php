@@ -2,6 +2,12 @@
 
 namespace Kohana\Unittest\Database;
 
+use Kohana\Database;
+use Kohana\Exception;
+use Kohana\Unittest\Helpers;
+use PDO;
+use ReflectionException;
+
 /**
  * TestCase for testing a database
  *
@@ -22,7 +28,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
     /**
      * A set of unittest helpers that are shared between normal / database
      * testcases
-     * @var Kohana_Unittest_Helpers
+     * @var Helpers
      */
     protected $_helpers = null;
 
@@ -45,7 +51,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * parent::setUp()
      *
      * @return void
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function setUp()
@@ -64,7 +70,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * should call parent::tearDown()
      *
      * @return void
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function tearDown()
@@ -78,7 +84,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * Creates a connection to the unittesting database
      *
      * @return PDO
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function getConnection(): \PDO
     {
@@ -104,8 +110,8 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
     /**
      * Gets a connection to the unittest database
      *
-     * @return Kohana_Database The database connection
-     * @throws Kohana_Exception
+     * @return Database The database connection
+     * @throws Exception
      */
     public function getKohanaConnection(): \Kohana\Database
     {
@@ -145,7 +151,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      *
      * @param array $environment List of environment to set
      * @return false|null
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function setEnvironment(array $environment): ?bool

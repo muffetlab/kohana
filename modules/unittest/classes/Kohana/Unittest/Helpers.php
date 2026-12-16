@@ -2,6 +2,9 @@
 
 namespace Kohana\Unittest;
 
+use Kohana\Exception;
+use ReflectionException;
+
 /**
  * Unit testing helpers.
  *
@@ -95,7 +98,7 @@ class Helpers
      *
      * @param array $environment List of environment to set
      * @return false|void
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function set_environment(array $environment)
@@ -156,7 +159,7 @@ class Helpers
      *
      * @chainable
      * @return void
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function restore_environment()

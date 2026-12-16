@@ -1,7 +1,9 @@
 <?php
 
+use Kohana\Exception;
+
 /**
- * Unit Tests for Kohana_HTTP_Header
+ * Unit Tests for \Kohana\HTTP\Header
  *
  * @group kohana
  * @group kohana.core
@@ -865,7 +867,7 @@ class Kohana_HTTP_HeaderTest extends \Kohana\Unittest\TestCase
      * @param bool $explicit explicitly check
      * @param mixed $expected expected output
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_accepts_at_quality(array $state, string $accept, bool $explicit, $expected)
     {
@@ -927,7 +929,7 @@ class Kohana_HTTP_HeaderTest extends \Kohana\Unittest\TestCase
      * @param bool $explicit Explicit
      * @param string|false $expected Expected
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_preferred_accept(array $state, array $accepts, bool $explicit, $expected)
     {
@@ -1385,7 +1387,7 @@ class Kohana_HTTP_HeaderTest extends \Kohana\Unittest\TestCase
      * @param array $state state in
      * @param array $expected expected out
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_send_headers(array $state, array $expected, $expose)
     {

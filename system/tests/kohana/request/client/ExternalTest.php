@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Exception;
+use Kohana\Request\Exception as RequestException;
+
 /**
  * Unit tests for external request client
  *
@@ -42,7 +45,7 @@ class Kohana_Request_Client_ExternalTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests the [Request_Client_External::factory()] method
+     * Tests the [Kohana/Request/Client/External::factory()] method
      *
      * @dataProvider provider_factory
      *
@@ -50,7 +53,7 @@ class Kohana_Request_Client_ExternalTest extends \Kohana\Unittest\TestCase
      * @param string|null $client Client
      * @param string $expected Expected
      * @return  void
-     * @throws Request_Exception
+     * @throws RequestException
      */
     public function test_factory(array $params, ?string $client, string $expected)
     {
@@ -89,7 +92,7 @@ class Kohana_Request_Client_ExternalTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests the [Request_Client_External::options()] method
+     * Tests the [Kohana/Request/Client/External::options()] method
      *
      * @dataProvider provider_options
      *
@@ -140,7 +143,7 @@ class Kohana_Request_Client_ExternalTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests the [Request_Client_External::_send_message()] method
+     * Tests the [Kohana/Request/Client/External::_send_message()] method
      *
      * @dataProvider provider_execute
      *
@@ -149,8 +152,8 @@ class Kohana_Request_Client_ExternalTest extends \Kohana\Unittest\TestCase
      * @param $post
      * @param $expected
      * @return  void
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws Exception
+     * @throws RequestException
      * @throws ReflectionException
      */
     public function test_execute($content_type, $body, $post, $expected)

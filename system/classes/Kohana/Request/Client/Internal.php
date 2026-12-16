@@ -2,6 +2,12 @@
 
 namespace Kohana\Request\Client;
 
+use Kohana\Exception;
+use Kohana\Kohana;
+use Kohana\Profiler;
+use Kohana\Request;
+use Kohana\Response;
+
 /**
  * Request Client for internal execution
  *
@@ -21,16 +27,16 @@ class Internal extends \Kohana\Request\Client
 
     /**
      * Processes the request, executing the controller action that handles this
-     * request, determined by the [Route].
+     * request, determined by the [Kohana/Route].
      *
      *     $request->execute();
      *
      * @param Request $request
      * @param Response $response
      * @return  Response
-     * @throws Kohana_Exception
-     * @uses    [Kohana::$profiling]
-     * @uses    [Profiler]
+     * @throws Exception
+     * @uses    Kohana::$profiling
+     * @uses    Profiler
      */
     public function execute_request(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
     {

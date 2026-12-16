@@ -41,12 +41,12 @@ class Kohana_I18nTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests I18n::lang()
+     * Tests \Kohana\I18n::lang()
      *
      * @test
      * @dataProvider provider_lang
-     * @param string|null $input Input for I18n::lang
-     * @param string $expected Output for I18n::lang
+     * @param string|null $input Input for \Kohana\I18n::lang
+     * @param string $expected Output for \Kohana\I18n::lang
      */
     public function test_lang(?string $input, string $expected)
     {
@@ -75,8 +75,8 @@ class Kohana_I18nTest extends \Kohana\Unittest\TestCase
      * @test
      * @dataProvider provider_get
      * @param string $lang Language code to set
-     * @param string $input Input for I18n::get
-     * @param string $expected Output for I18n::get
+     * @param string $input Input for \Kohana\I18n::get
+     * @param string $expected Output for \Kohana\I18n::get
      */
     public function test_get(string $lang, string $input, string $expected)
     {

@@ -2,16 +2,19 @@
 
 namespace Kohana;
 
+use Kohana\Database\Exception;
+use Kohana\Database\Result;
+
 /**
  * Database connection wrapper/helper.
  *
- * You may get a database instance using `Database::instance('name')` where
+ * You may get a database instance using `\Kohana\Database::instance('name')` where
  * name is the [config](database/config) group.
  *
  * This class provides connection instance management via Database Drivers, as
  * well as quoting, escaping and other related functions. Queries are done using
- * [Database_Query] and [Database_Query_Builder] objects, which can be easily
- * created using the [DB] helper class.
+ * [Kohana/Database/Query] and [Kohana/Database/Query/Builder] objects, which can be easily
+ * created using the [Kohana/DB] helper class.
  *
  * @package    Kohana/Database
  * @category   Base
@@ -51,15 +54,15 @@ abstract class Database
      * group as the name.
      *
      *     // Load the default database
-     *     $db = Database::instance();
+     *     $db = \Kohana\Database::instance();
      *
      *     // Create a custom configured instance
-     *     $db = Database::instance('custom', $config);
+     *     $db = \Kohana\Database::instance('custom', $config);
      *
      * @param string|null $name instance name
      * @param array|null $config configuration parameters
      * @return  Database
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function instance(string $name = null, array $config = null): Database
     {
@@ -115,7 +118,7 @@ abstract class Database
     /**
      * Stores the database configuration locally and name the instance.
      *
-     * [!!] This method cannot be accessed directly, you must use [Database::instance].
+     * [!!] This method cannot be accessed directly, you must use [Kohana/Database::instance].
      *
      * @return  void
      */
@@ -136,10 +139,10 @@ abstract class Database
      * Disconnect from the database when the object is destroyed.
      *
      *     // Destroy the database instance
-     *     unset(Database::instances[(string) $db], $db);
+     *     unset(\Kohana\Database::instances[(string) $db], $db);
      *
      * [!!] Calling `unset($db)` is not enough to destroy the database, as it
-     * will still be stored in `Database::$instances`.
+     * will still be stored in `\Kohana\Database::$instances`.
      *
      * @return  void
      */
@@ -166,13 +169,13 @@ abstract class Database
      *
      *     $db->connect();
      *
-     * @throws  Database_Exception
+     * @throws  Exception
      * @return  void
      */
     abstract public function connect();
     /**
-     * Disconnect from the database. This is called automatically by [Database::__destruct].
-     * Clears the database instance from [Database::$instances].
+     * Disconnect from the database. This is called automatically by [Kohana/Database::__destruct].
+     * Clears the database instance from [Kohana/Database::$instances].
      *
      *     $db->disconnect();
      *
@@ -186,13 +189,13 @@ abstract class Database
     }
 
     /**
-     * Set the connection character set. This is called automatically by [Database::connect].
+     * Set the connection character set. This is called automatically by [Kohana/Database::connect].
      *
      *     $db->set_charset('utf8');
      *
      * @param   string   $charset  character set name
      * @return  void
-     * @throws  Database_Exception
+     * @throws  Exception
      */
     abstract public function set_charset(string $charset);
 
@@ -200,17 +203,17 @@ abstract class Database
      * Perform an SQL query of the given type.
      *
      *     // Make a SELECT query and use objects for results
-     *     $db->query(Database::SELECT, 'SELECT * FROM groups', true);
+     *     $db->query(\Kohana\Database::SELECT, 'SELECT * FROM groups', true);
      *
-     *     // Make a SELECT query and use "Model_User" for the results
-     *     $db->query(Database::SELECT, 'SELECT * FROM users LIMIT 1', 'Model_User');
+     *     // Make a SELECT query and use "\Kohana\Model\User" for the results
+     *     $db->query(\Kohana\Database::SELECT, 'SELECT * FROM users LIMIT 1', '\Kohana\Model\User');
      *
-     * @param int $type Database::SELECT, Database::INSERT, etc.
+     * @param int $type \Kohana\Database::SELECT, \Kohana\Database::INSERT, etc.
      * @param string $sql SQL query
      * @param mixed $as_object result object class string, true for stdClass, false for assoc array
      * @param array|null $params object construct parameters for result class
-     * @return Database_Result|array|int Database_Result for SELECT queries, list (insert ID, row count) for INSERT queries, or number of affected rows for all other queries
-     * @throws Database_Exception
+     * @return Result|array|int \Kohana\Database\Result for SELECT queries, list (insert ID, row count) for INSERT queries, or number of affected rows for all other queries
+     * @throws Exception
      */
     abstract public function query(int $type, string $sql, $as_object = false, array $params = null);
     /**
@@ -220,12 +223,12 @@ abstract class Database
      *     $db->begin();
      *
      *     try {
-     *          DB::insert('users')->values($user1)...
-     *          DB::insert('users')->values($user2)...
+     *          \Kohana\DB::insert('users')->values($user1)...
+     *          \Kohana\DB::insert('users')->values($user2)...
      *          // Insert successful commit the changes
      *          $db->commit();
      *     }
-     *     catch (Database_Exception $e)
+     *     catch (\Kohana\Database\Exception $e)
      *     {
      *          // Insert failed. Rolling back changes...
      *          $db->rollback();
@@ -262,7 +265,7 @@ abstract class Database
      *
      * @param mixed $table table name string or [query, alias]
      * @return int
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function count_records($table): int
     {
@@ -420,13 +423,13 @@ abstract class Database
      *     $db->quote('fred'); // 'fred'
      *
      * Objects passed to this function will be converted to strings.
-     * [Database_Expression] objects will be compiled.
-     * [Database_Query] objects will be compiled and converted to a sub-query.
+     * [Kohana/Database/Expression] objects will be compiled.
+     * [Kohana/Database/Query] objects will be compiled and converted to a sub-query.
      * All other objects will be converted using the `__toString` method.
      *
      * @param mixed $value any value to quote
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Database::escape
      */
     public function quote($value)
@@ -467,16 +470,16 @@ abstract class Database
      *
      * You can also use SQL methods within identifiers.
      *
-     *     $column = $db->quote_column(DB::expr('COUNT(`column`)'));
+     *     $column = $db->quote_column(\Kohana\DB::expr('COUNT(`column`)'));
      *
      * Objects passed to this function will be converted to strings.
-     * [Database_Expression] objects will be compiled.
-     * [Database_Query] objects will be compiled and converted to a sub-query.
+     * [Kohana/Database/Expression] objects will be compiled.
+     * [Kohana/Database/Query] objects will be compiled and converted to a sub-query.
      * All other objects will be converted using the `__toString` method.
      *
      * @param mixed $column column name or [column, alias]
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Database::table_prefix
      * @uses    Database::quote_identifier
      */
@@ -541,13 +544,13 @@ abstract class Database
      *     $table = $db->quote_table($table);
      *
      * Objects passed to this function will be converted to strings.
-     * [Database_Expression] objects will be compiled.
-     * [Database_Query] objects will be compiled and converted to a sub-query.
+     * [Kohana/Database/Expression] objects will be compiled.
+     * [Kohana/Database/Query] objects will be compiled and converted to a sub-query.
      * All other objects will be converted using the `__toString` method.
      *
      * @param mixed $table table name or [table, alias]
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      * @uses    Database::table_prefix
      * @uses    Database::quote_identifier
      */
@@ -608,13 +611,13 @@ abstract class Database
      * Quote a database identifier
      *
      * Objects passed to this function will be converted to strings.
-     * [Database_Expression] objects will be compiled.
-     * [Database_Query] objects will be compiled and converted to a sub-query.
+     * [Kohana/Database/Expression] objects will be compiled.
+     * [Kohana/Database/Query] objects will be compiled and converted to a sub-query.
      * All other objects will be converted using the `__toString` method.
      *
      * @param mixed $value any identifier
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function quote_identifier($value): string
     {

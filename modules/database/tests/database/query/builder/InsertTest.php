@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Database\Exception;
+use Kohana\Exception as KohanaException;
+
 /**
  * @package    Kohana/Database
  * @group      kohana
@@ -37,7 +40,7 @@ class Kohana_Database_Query_Builder_InsertTest extends \Kohana\Unittest\Database
     }
 
     /**
-     * Tests Database_Query_Builder_Insert::values().
+     * Tests \Kohana\Database\Query\Builder\Insert::values().
      *
      * @test
      * @dataProvider provider_insert_values
@@ -45,8 +48,8 @@ class Kohana_Database_Query_Builder_InsertTest extends \Kohana\Unittest\Database
      * @param array $columns
      * @param array $values
      * @param string $expected
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_insert_values(string $table, array $columns, array $values, string $expected)
     {

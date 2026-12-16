@@ -69,7 +69,7 @@ abstract class Kohana_CacheArithmeticMethodsTest extends Kohana_CacheBasicMethod
     }
 
     /**
-     * Test for [Cache_Arithmetic::increment()]
+     * Test for [Kohana/Cache/Arithmetic::increment()]
      *
      * @dataProvider provider_increment
      *
@@ -136,7 +136,7 @@ abstract class Kohana_CacheArithmeticMethodsTest extends Kohana_CacheBasicMethod
     }
 
     /**
-     * Test for [Cache_Arithmetic::decrement()]
+     * Test for [Kohana/Cache/Arithmetic::decrement()]
      *
      * @dataProvider provider_decrement
      *

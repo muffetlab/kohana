@@ -2,6 +2,8 @@
 
 namespace Kohana\Auth;
 
+use Kohana\Exception;
+
 /**
  * File Auth driver.
  * [!!] this Auth driver does not support roles nor autologin.
@@ -34,7 +36,7 @@ class File extends \Kohana\Auth
      * @param string $password Password
      * @param bool $remember Enable autologin (not supported)
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     protected function _login($username, $password, $remember): bool
     {

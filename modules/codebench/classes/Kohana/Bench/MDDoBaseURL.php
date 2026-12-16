@@ -9,7 +9,7 @@ namespace Kohana\Bench;
  */
 class MDDoBaseURL extends \Kohana\Codebench
 {
-    public $description = 'Optimization for the <code>doBaseURL()</code> method of <code>Kohana_Kodoc_Markdown</code>
+    public $description = 'Optimization for the <code>doBaseURL()</code> method of <code>Kohana\Kodoc\Markdown</code>
 		 for the Kohana Userguide.';
     public $loops = 10000;
     public $subjects = [

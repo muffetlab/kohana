@@ -61,11 +61,11 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Date::offset()
+     * Tests \Kohana\Date::offset()
      *
      * @test
      * @dataProvider provider_offset
-     * @covers       Date::offset
+     * @covers       \Kohana\Date::offset
      * @param int $expected Expected offset
      * @param string $remote Remote TZ
      * @param string $local Local TZ
@@ -119,10 +119,10 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Date::ampm()
+     * Tests \Kohana\Date::ampm()
      *
      * @test
-     * @covers Date::ampm
+     * @covers \Kohana\Date::ampm
      * @dataProvider provider_am_pm
      * @param int $hour
      * @param string $expected
@@ -174,7 +174,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Date::ampm()
+     * Tests \Kohana\Date::ampm()
      *
      * @test
      * @dataProvider provider_adjust
@@ -216,10 +216,10 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Date::days()
+     * Tests \Kohana\Date::days()
      *
      * @test
-     * @covers Date::days
+     * @covers \Kohana\Date::days
      * @dataProvider provider_days
      * @param int $month
      * @param int $year
@@ -284,11 +284,11 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Date::formatted_time()
+     * Tests \Kohana\Date::formatted_time()
      *
      * @test
      * @dataProvider provider_formatted_time
-     * @covers       Date::formatted_time
+     * @covers       \Kohana\Date::formatted_time
      * @ticket 3035 3902
      * @param string $expected Expected output
      * @param string|integer $datetime_str The datetime timestamp / string
@@ -383,12 +383,12 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Date::months() should allow the user to specify different format types, defaulting
+     * \Kohana\Date::months() should allow the user to specify different format types, defaulting
      * to a mirrored month number => month number array if format is null or unrecognised
      *
      * @test
      * @dataProvider provider_months
-     * @covers Date::months
+     * @covers \Kohana\Date::months
      */
     public function test_months($expected, $format)
     {
@@ -476,10 +476,10 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Date::span()
+     * Tests \Kohana\Date::span()
      *
      * @test
-     * @covers Date::span
+     * @covers \Kohana\Date::span
      * @dataProvider provider_span
      * @param int $time1 Time in the past
      * @param mixed $time2 Time to compare against
@@ -551,7 +551,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Test of Date::fuzy_span()
+     * Test of \Kohana\Date::fuzy_span()
      *
      * @test
      * @dataProvider provider_fuzzy_span
@@ -630,7 +630,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Test for Date::hours
+     * Test for \Kohana\Date::hours
      *
      * @test
      * @dataProvider provider_hours
@@ -677,7 +677,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
      *
      * @test
      * @dataProvider provider_seconds
-     * @covers Date::seconds
+     * @covers \Kohana\Date::seconds
      */
     public function test_seconds($expected, $step = 1, $start = 0, $end = 60)
     {
@@ -723,7 +723,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
      * and thus returns an array of 5 minute intervals
      *
      * @test
-     * @covers Date::minutes
+     * @covers \Kohana\Date::minutes
      */
     public function test_minutes_defaults_to_using_step_of5()
     {
@@ -753,7 +753,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Test Date::unix2dos()
+     * Test \Kohana\Date::unix2dos()
      *
      * You should always pass a timestamp as otherwise the current
      * date/time would be used and that's obviously variable
@@ -763,7 +763,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
      *
      * @test
      * @dataProvider provider_unix2dos
-     * @covers Date::unix2dos
+     * @covers \Kohana\Date::unix2dos
      * @param int $expected  Expected output
      * @param int $timestamp Input timestamp
      */
@@ -786,7 +786,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Date::dos2unix
+     * Tests \Kohana\Date::dos2unix
      *
      * @test
      * @dataProvider provider_dos2unix

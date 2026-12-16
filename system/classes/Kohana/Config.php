@@ -2,6 +2,9 @@
 
 namespace Kohana;
 
+use Kohana\Config\Group;
+use Kohana\Config\Source;
+
 /**
  * Wrapper for configuration arrays. Multiple configuration readers can be
  * attached to allow loading configuration from files, database, etc.
@@ -33,7 +36,7 @@ class Config
      *     $config->attach($reader);        // Try first
      *     $config->attach($reader, false); // Try last
      *
-     * @param   Kohana_Config_Source    $source instance
+     * @param   Source    $source instance
      * @param bool $first Add the reader as the first used object
      * @return  $this
      */
@@ -58,7 +61,7 @@ class Config
      *
      *     $config->detach($reader);
      *
-     * @param   Kohana_Config_Source    $source instance
+     * @param   Source    $source instance
      * @return  $this
      */
     public function detach(Config\Source $source): Config
@@ -78,11 +81,11 @@ class Config
      *
      *     $array = $config->load($name);
      *
-     * See [Kohana_Config_Group] for more info
+     * See [Kohana/Config/Group] for more info
      *
      * @param string $group Configuration group name
-     * @return  Kohana_Config_Group|mixed
-     * @throws  Kohana_Exception
+     * @return  Group|mixed
+     * @throws  Exception
      */
     public function load(string $group)
     {
@@ -135,7 +138,7 @@ class Config
      *
      * @param string $group configuration group name
      * @return  $this
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function copy(string $group): Config
     {
@@ -155,7 +158,7 @@ class Config
      * @param string $group Group name
      * @param string $key Variable name
      * @param mixed     $value  The new value
-     * @return Kohana_Config Chainable instance
+     * @return Config Chainable instance
      */
     public function _write_config(string $group, string $key, $value): Config
     {

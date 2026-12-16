@@ -105,10 +105,10 @@ class Memcached extends \Kohana\Cache implements Arithmetic
     /**
      * Construct the memcached cache driver. This method cannot be invoked
      * externally. The file cache driver must be instantiated using the
-     * `Cache::instance()` method.
+     * `\Kohana\Cache::instance()` method.
      *
      * @param   array  $config  Configuration
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     protected function __construct(array $config)
     {
@@ -161,10 +161,10 @@ class Memcached extends \Kohana\Cache implements Arithmetic
      * Retrieve a cached value entry by id.
      *
      *     // Retrieve cache entry from memcached group.
-     *     $data = Cache::instance('memcached')->get('foo');
+     *     $data = \Kohana\Cache::instance('memcached')->get('foo');
      *
      *     // Retrieve cache entry from memcached group and return 'bar' if missing.
-     *     $data = Cache::instance('memcached')->get('foo', 'bar');
+     *     $data = \Kohana\Cache::instance('memcached')->get('foo', 'bar');
      *
      * @param string $id ID of cache entry.
      * @param mixed $default Default value to return if cache miss.
@@ -190,7 +190,7 @@ class Memcached extends \Kohana\Cache implements Arithmetic
      *     $data = 'bar';
      *
      *     // Set 'bar' to 'foo' in memcached group for 10 minutes.
-     *     if (Cache::instance('memcached')->set('foo', $data, 600)) {
+     *     if (\Kohana\Cache::instance('memcached')->set('foo', $data, 600)) {
      *          // Cache was set successfully.
      *          return true;
      *     }
@@ -230,10 +230,10 @@ class Memcached extends \Kohana\Cache implements Arithmetic
      * Delete a cache entry based on id.
      *
      *     // Delete the 'foo' cache entry immediately.
-     *     Cache::instance('memcached')->delete('foo');
+     *     \Kohana\Cache::instance('memcached')->delete('foo');
      *
      *     // Delete the 'bar' cache entry after 30 seconds.
-     *     Cache::instance('memcached')->delete('bar', 30);
+     *     \Kohana\Cache::instance('memcached')->delete('bar', 30);
      *
      * @param string $id ID of cache entry to delete.
      * @param int $time The amount of time the server will wait to delete the entry.
@@ -251,7 +251,7 @@ class Memcached extends \Kohana\Cache implements Arithmetic
      * will wipe every entry within the system for all clients.
      *
      *     // Delete all cache entries in the default group.
-     *     Cache::instance('memcached')->delete_all();
+     *     \Kohana\Cache::instance('memcached')->delete_all();
      *
      * @return  bool
      */

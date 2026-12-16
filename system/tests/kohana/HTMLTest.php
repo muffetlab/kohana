@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests HTML
  *
@@ -79,14 +81,14 @@ class Kohana_HTMLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests HTML::attributes()
+     * Tests \Kohana\HTML::attributes()
      *
      * @test
      * @dataProvider provider_attributes
      * @param array $attributes Attributes to use
      * @param array $options Environment options to use
      * @param string $expected Expected output
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function test_attributes(array $attributes, array $options, string $expected)
@@ -139,7 +141,7 @@ class Kohana_HTMLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests HTML::script()
+     * Tests \Kohana\HTML::script()
      *
      * @test
      * @dataProvider  provider_script
@@ -148,7 +150,7 @@ class Kohana_HTMLTest extends \Kohana\Unittest\TestCase
      * @param array|null $attributes HTML attributes for the anchor
      * @param string|null $protocol Protocol to use
      * @param bool $index Should the index file be included in URL?
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_script(string $expected, string $file, array $attributes = null, string $protocol = null, bool $index = false)
     {
@@ -219,7 +221,7 @@ class Kohana_HTMLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests HTML::style()
+     * Tests \Kohana\HTML::style()
      *
      * @test
      * @dataProvider  provider_style
@@ -228,7 +230,7 @@ class Kohana_HTMLTest extends \Kohana\Unittest\TestCase
      * @param array|null $attributes Any extra attributes for the link
      * @param string|null $protocol Protocol to use
      * @param bool $index Whether the index file should be added to the link
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_style(string $expected, string $file, array $attributes = null, string $protocol = null, bool $index = false)
     {
@@ -330,7 +332,7 @@ class Kohana_HTMLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests HTML::anchor
+     * Tests \Kohana\HTML::anchor
      *
      * @test
      * @dataProvider provider_anchor
@@ -386,10 +388,10 @@ class Kohana_HTMLTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Test for HTML::file_anchor()
+     * Test for \Kohana\HTML::file_anchor()
      *
      * @test
-     * @covers HTML::file_anchor
+     * @covers \Kohana\HTML::file_anchor
      * @dataProvider provider_file_anchor
      */
     public function test_file_anchor($expected, array $attributes, $file, $title = null, $protocol = null, $index = false)

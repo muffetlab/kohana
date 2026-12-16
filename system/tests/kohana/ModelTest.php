@@ -32,7 +32,7 @@ class Kohana_ModelTest extends \Kohana\Unittest\TestCase
      * Test the model's factory.
      *
      * @test
-     * @covers Model::factory
+     * @covers \Kohana\Model::factory
      */
     public function test_create()
     {

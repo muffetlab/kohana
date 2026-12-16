@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use Kohana\Cache\Exception;
+
 /**
  * Kohana Cache provides a common interface to a variety of caching engines. Tags are
  * supported where available natively to the cache system. Kohana Cache supports multiple
@@ -53,12 +55,12 @@ namespace Kohana;
  *         ],
  *     ]
  *
- * In cases where only one cache group is required, set `Cache::$default` (in your bootstrap,
- * or by extending `Kohana_Cache` class) to the name of the group, and use:
+ * In cases where only one cache group is required, set `\Kohana\Cache::$default` (in your bootstrap,
+ * or by extending `\Kohana\Cache` class) to the name of the group, and use:
  *
- *     $cache = Cache::instance(); // instead of Cache::instance('memcached')
+ *     $cache = \Kohana\Cache::instance(); // instead of \Kohana\Cache::instance('memcached')
  *
- * It will return the cache instance of the group it has been set in `Cache::$default`.
+ * It will return the cache instance of the group it has been set in `\Kohana\Cache::$default`.
  *
  * #### General cache group configuration settings
  *
@@ -104,7 +106,7 @@ abstract class Cache
     public static $default = 'file';
 
     /**
-     * @var   Kohana_Cache instances
+     * @var   Cache instances
      */
     public static $instances = [];
 
@@ -113,18 +115,18 @@ abstract class Cache
      * the __default__ cache group is used.
      *
      *     // Create an instance of the default group
-     *     $default_group = Cache::instance();
+     *     $default_group = \Kohana\Cache::instance();
      *
      *     // Create an instance of a group
-     *     $foo_group = Cache::instance('foo');
+     *     $foo_group = \Kohana\Cache::instance('foo');
      *
      *     // Access an instantiated group directly
-     *     $foo_group = Cache::$instances['default'];
+     *     $foo_group = \Kohana\Cache::$instances['default'];
      *
      * @param string|null $group The name of the cache group to use
      * @return  Cache
-     * @throws Cache_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws Exception
      */
     public static function instance(string $group = null): Cache
     {
@@ -217,29 +219,29 @@ abstract class Cache
      * Overload the __clone() method to prevent cloning
      *
      * @return  void
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     final public function __clone()
     {
-        throw new Cache\Exception('Cloning of Kohana_Cache objects is forbidden');
+        throw new Cache\Exception('Cloning of Kohana\Cache objects is forbidden');
     }
 
     /**
      * Retrieve a cached value entry by id.
      *
      *     // Retrieve cache entry from default group
-     *     $data = Cache::instance()->get('foo');
+     *     $data = \Kohana\Cache::instance()->get('foo');
      *
      *     // Retrieve cache entry from default group and return 'bar' if missing
-     *     $data = Cache::instance()->get('foo', 'bar');
+     *     $data = \Kohana\Cache::instance()->get('foo', 'bar');
      *
      *     // Retrieve cache entry from memcached group
-     *     $data = Cache::instance('memcached')->get('foo');
+     *     $data = \Kohana\Cache::instance('memcached')->get('foo');
      *
      * @param string $id ID of cache entry
      * @param mixed $default Default value to return if cache miss
      * @return  mixed
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     abstract public function get(string $id, $default = null);
     /**
@@ -248,13 +250,13 @@ abstract class Cache
      *     $data = 'bar';
      *
      *     // Set 'bar' to 'foo' in default group, using default expiry
-     *     Cache::instance()->set('foo', $data);
+     *     \Kohana\Cache::instance()->set('foo', $data);
      *
      *     // Set 'bar' to 'foo' in default group for 30 seconds
-     *     Cache::instance()->set('foo', $data, 30);
+     *     \Kohana\Cache::instance()->set('foo', $data, 30);
      *
      *     // Set 'bar' to 'foo' in memcached group for 10 minutes
-     *     if (Cache::instance('memcached')->set('foo', $data, 600)) {
+     *     if (\Kohana\Cache::instance('memcached')->set('foo', $data, 600)) {
      *          // Cache was set successfully
      *          return;
      *     }
@@ -269,10 +271,10 @@ abstract class Cache
      * Delete a cache entry based on id
      *
      *     // Delete 'foo' entry from the default group
-     *     Cache::instance()->delete('foo');
+     *     \Kohana\Cache::instance()->delete('foo');
      *
      *     // Delete 'foo' entry from the memcached group
-     *     Cache::instance('memcached')->delete('foo');
+     *     \Kohana\Cache::instance('memcached')->delete('foo');
      *
      * @param string $id ID to remove from cache
      * @return  bool
@@ -286,10 +288,10 @@ abstract class Cache
      * entry within the system for all clients.
      *
      *     // Delete all cache entries in the default group
-     *     Cache::instance()->delete_all();
+     *     \Kohana\Cache::instance()->delete_all();
      *
      *     // Delete all cache entries in the memcached group
-     *     Cache::instance('memcached')->delete_all();
+     *     \Kohana\Cache::instance('memcached')->delete_all();
      *
      * @return bool
      */

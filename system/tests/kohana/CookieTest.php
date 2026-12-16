@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Tests the cookie class
  *
@@ -39,7 +41,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     /**
      * Tests that cookies are set with the global path, domain, and other options.
      *
-     * @covers Cookie::set
+     * @covers \Kohana\Cookie::set
      */
     public function test_set_creates_cookie_with_configured_cookie_options()
     {
@@ -78,10 +80,10 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
      * @param int|null $expiration
      * @param int $expect_expiry
      *
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      * @dataProvider provider_set_calculates_expiry_from_lifetime
-     * @covers       Cookie::set
+     * @covers       \Kohana\Cookie::set
      */
     public function test_set_calculates_expiry_from_lifetime(?int $expiration, int $expect_expiry)
     {
@@ -93,7 +95,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * @covers Cookie::get
+     * @covers \Kohana\Cookie::get
      */
     public function test_get_returns_default_if_cookie_missing()
     {
@@ -102,7 +104,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * @covers Cookie::get
+     * @covers \Kohana\Cookie::get
      */
     public function test_get_returns_value_if_cookie_present_and_signed()
     {
@@ -132,8 +134,8 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
      * @param string $unsigned_value
      *
      * @dataProvider provider_get_returns_default_without_deleting_if_cookie_unsigned
-     * @covers       Cookie::get
-     * @throws Kohana_Exception
+     * @covers       \Kohana\Cookie::get
+     * @throws Exception
      */
     public function test_get_returns_default_without_deleting_if_cookie_unsigned(string $unsigned_value)
     {
@@ -146,7 +148,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     /**
      * If a cookie looks like a signed cookie but the signature no longer matches, it should be deleted.
      *
-     * @covers Cookie::get
+     * @covers \Kohana\Cookie::get
      */
     public function test_get_returns_default_and_deletes_tampered_signed_cookie()
     {
@@ -156,7 +158,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * @covers Cookie::delete
+     * @covers \Kohana\Cookie::delete
      */
     public function test_delete_removes_cookie_from_globals_and_expires_cookie()
     {
@@ -166,7 +168,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * @covers Cookie::delete
+     * @covers \Kohana\Cookie::delete
      * @link    http://dev.kohanaframework.org/issues/3501
      * @link    http://dev.kohanaframework.org/issues/3020
      */
@@ -178,7 +180,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * @covers Cookie::salt
+     * @covers \Kohana\Cookie::salt
      */
     public function test_salt_throws_with_no_configured_salt()
     {
@@ -189,7 +191,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * @covers Cookie::salt
+     * @covers \Kohana\Cookie::salt
      */
     public function test_salt_creates_same_hash_for_same_values_and_state()
     {
@@ -238,8 +240,8 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
      * @param array $changed_args
      *
      * @dataProvider provider_salt_creates_different_hash_for_different_data
-     * @covers       Cookie::salt
-     * @throws Kohana_Exception
+     * @covers       \Kohana\Cookie::salt
+     * @throws Exception
      */
     public function test_salt_creates_different_hash_for_different_data(array $first_args, array $changed_args)
     {
@@ -265,7 +267,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     // @codingStandardsIgnoreEnd
     {
         $this->assertArrayNotHasKey($name, $_COOKIE);
-        // To delete the client-side cookie, Cookie::delete should send a new cookie with value null and expiry in the past
+        // To delete the client-side cookie, \Kohana\Cookie::delete should send a new cookie with value null and expiry in the past
         $this->assertSetCookieWith([
             'name' => $name,
             'value' => null,

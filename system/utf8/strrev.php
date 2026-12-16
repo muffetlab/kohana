@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UTF8::strrev
+ * \Kohana\UTF8::strrev
  *
  * @package    Kohana
  * @author     Kohana Team

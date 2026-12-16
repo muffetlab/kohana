@@ -1,7 +1,13 @@
 <?php
 
+use Kohana\Exception as KohanaException;
+use Kohana\Request;
+use Kohana\Request\Client;
+use Kohana\Request\Exception as RequestException;
+use Kohana\Response;
+
 /**
- * Unit tests for generic Request_Client class
+ * Unit tests for generic \Kohana\Request\Client class
  *
  * @group kohana
  * @group kohana.core
@@ -34,7 +40,7 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
         // @codingStandardsIgnoreEnd
         parent::setUpBeforeClass();
 
-        // Set a new Route to the ClientTest controller as the first route
+        // Set a new \Kohana\Route to the ClientTest controller as the first route
         // This requires reflection as the API for editing defined routes is limited
         $route_class = new \ReflectionClass('Kohana\Route');
         $routes_prop = $route_class->getProperty('_routes');
@@ -156,8 +162,8 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
      * @param bool $follow Option value to set
      * @param string $request_url URL to request initially (contains data to set up redirect etc.)
      * @param string $expect_body Body text expected in the eventual result
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws KohanaException
+     * @throws RequestException
      */
     public function test_follows_redirects(bool $follow, string $request_url, string $expect_body)
     {
@@ -240,8 +246,8 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
      * @param bool|null $strict_redirect Option value to set
      * @param string $orig_method Request method for the original request
      * @param string $expect_method Request method expected for the follow request
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws KohanaException
+     * @throws RequestException
      */
     public function test_follows_with_strict_method(string $status_code, ?bool $strict_redirect, string $orig_method, string $expect_method)
     {
@@ -283,8 +289,8 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
      * @param string $original_method Request method to use for the original request
      * @param string $status Redirect status that will be issued
      * @param string|null $expect_body Expected value of body() in the second request
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws KohanaException
+     * @throws RequestException
      */
     public function test_follows_with_body_if_not_get(string $original_method, string $status, ?string $expect_body)
     {
@@ -387,8 +393,8 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
      * @param array $callbacks Array of header callbacks
      * @param $uri
      * @param string $expect_body Response body content to expect
-     * @throws Kohana_Exception
-     * @throws Request_Exception
+     * @throws KohanaException
+     * @throws RequestException
      */
     public function test_triggers_header_callbacks(array $callbacks, $uri, string $expect_body)
     {
@@ -401,7 +407,7 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests that the Request_Client is protected from too many recursions of
+     * Tests that the \Kohana\Request\Client is protected from too many recursions of
      * requests triggered by header callbacks.
      *
      */
@@ -433,7 +439,7 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
             return;
         }
 
-        $this->fail('Expected Request_Client_Recursion_Exception was not thrown');
+        $this->fail('Expected Kohana\Request\Client\Recursion\Exception was not thrown');
     }
 
     /**
@@ -442,7 +448,7 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
      *
      * @param Request $request
      * @param Response $response
-     * @param Request_Client $client
+     * @param Client $client
      */
     public function callback_assert_params(\Kohana\Request $request, \Kohana\Response $response, \Kohana\Request\Client $client)
     {
@@ -453,7 +459,7 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
 
     /**
      * Test that arbitrary callback_params can be passed to the callback through
-     * the Request_Client and are assigned to subsequent requests
+     * the \Kohana\Request\Client and are assigned to subsequent requests
      */
     public function test_client_can_hold_params_for_callbacks()
     {
@@ -512,3 +518,6 @@ class Controller_RequestClientDummy extends \Kohana\Controller
 }
 
 // End Controller_RequestClientDummy
+
+// Transitional alias until the test layer moves to App\Controller
+class_alias('Controller_RequestClientDummy', 'App\\Controller\\Requestclientdummy');

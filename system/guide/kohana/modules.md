@@ -1,6 +1,6 @@
 # Modules
 
-Modules are simply an addition to the [Cascading Filesystem](files). A module can add any kind of file (controllers, views, classes, config files, etc.) to the filesystem available to Kohana (via [Kohana::find_file]). This is useful to make any part of your application more transportable or shareable between different apps. For example, creating a new modeling system, a search engine, a css/js manager, etc.
+Modules are simply an addition to the [Cascading Filesystem](files). A module can add any kind of file (controllers, views, classes, config files, etc.) to the filesystem available to Kohana (via [Kohana/Kohana::find_file]). This is useful to make any part of your application more transportable or shareable between different apps. For example, creating a new modeling system, a search engine, a css/js manager, etc.
 
 ## Where to find modules
 
@@ -12,9 +12,9 @@ Andrew Hutchings has created [kohana-modules](http://www.kohana-modules.com) whi
 
 ## Enabling modules
 
-Modules are enabled by calling [Kohana::modules] and passing an array of `'name' => 'path'`. The name isn't important, but the path obviously is. A module's path does not have to be in `MODPATH`, but usually is. You can only call [Kohana::modules] once.
+Modules are enabled by calling [Kohana/Kohana::modules] and passing an array of `'name' => 'path'`. The name isn't important, but the path obviously is. A module's path does not have to be in `MODPATH`, but usually is. You can only call [Kohana/Kohana::modules] once.
 
-    Kohana::modules([
+    \Kohana\Kohana::modules([
         'auth' => MODPATH . 'auth', // Basic authentication
         'cache' => MODPATH . 'cache', // Caching with multiple backends
         'codebench' => MODPATH . 'codebench', // Benchmarking tool
@@ -37,4 +37,4 @@ A file in an enabled module is virtually the same as having that exact file in t
 
 ## Creating your own module
 
-To create a module simply create a folder (usually in `DOCROOT/modules`) and place the files you want to be in the module there, and activate that module in your bootstrap. To share your module, you can upload it to [GitHub](https://github.com). You can look at examples of modules made by [Kohana](https://github.com/kohana) or [other users](#where-to-find-modules).
+To create a module simply create a folder (usually in `DOCROOT/modules`) and place the files you want to be in the module there, and activate that module in your bootstrap. To share your module, you can upload it to [GitHub](https://github.com). You can look at examples of modules made by [Kohana/Kohana](https://github.com/kohana) or [other users](#where-to-find-modules).

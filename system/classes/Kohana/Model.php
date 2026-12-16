@@ -16,7 +16,7 @@ abstract class Model
     /**
      * Create a new model instance.
      *
-     *     $model = Model::factory($name);
+     *     $model = \Kohana\Model::factory($name);
      *
      * @param string $name Model name
      * @return  Model

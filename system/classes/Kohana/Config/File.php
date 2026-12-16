@@ -2,9 +2,11 @@
 
 namespace Kohana\Config;
 
+use Kohana\Config\File\Reader;
+
 /**
  * File-based configuration reader. Multiple configuration directories can be
- * used by attaching multiple instances of this class to [Config].
+ * used by attaching multiple instances of this class to [Kohana/Config].
  *
  * @package    Kohana
  * @category   Configuration
@@ -14,5 +16,5 @@ namespace Kohana\Config;
  */
 class File extends File\Reader
 {
-    // @see Kohana_Config_File_Reader
+    // @see Reader
 }

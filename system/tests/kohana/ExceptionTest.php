@@ -42,11 +42,11 @@ class Kohana_ExceptionTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Kohana_Kohana_Exception::__construct()
+     * Tests \Kohana\Exception::__construct()
      *
      * @test
      * @dataProvider provider_constructor
-     * @covers Kohana_Kohana_Exception::__construct
+     * @covers \Kohana\Exception::__construct
      * @param array $arguments Arguments
      * @param string $expected_message Value from getMessage()
      * @param int|string $expected_code Value from getCode()
@@ -81,11 +81,11 @@ class Kohana_ExceptionTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Tests Kohana_Exception::text()
+     * Tests \Kohana\Exception::text()
      *
      * @test
      * @dataProvider provider_text
-     * @covers Kohana_Exception::text
+     * @covers \Kohana\Exception::text
      * @param Exception $exception Exception to test
      * @param string $expected  expected output
      */

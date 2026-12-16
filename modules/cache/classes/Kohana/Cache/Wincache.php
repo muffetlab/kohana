@@ -51,10 +51,10 @@ class Wincache extends \Kohana\Cache
 {
     /**
      * Check for existence of the wincache extension This method cannot be invoked externally. The driver must
-     * be instantiated using the `Cache::instance()` method.
+     * be instantiated using the `\Kohana\Cache::instance()` method.
      *
      * @param  array  $config  configuration
-     * @throws Cache_Exception
+     * @throws Exception
      */
     protected function __construct(array $config)
     {
@@ -69,10 +69,10 @@ class Wincache extends \Kohana\Cache
      * Retrieve a cached value entry by id.
      *
      *     // Retrieve cache entry from wincache group
-     *     $data = Cache::instance('wincache')->get('foo');
+     *     $data = \Kohana\Cache::instance('wincache')->get('foo');
      *
      *     // Retrieve cache entry from wincache group and return 'bar' if missing
-     *     $data = Cache::instance('wincache')->get('foo', 'bar');
+     *     $data = \Kohana\Cache::instance('wincache')->get('foo', 'bar');
      *
      * @param string $id ID of cache to entry
      * @param mixed $default Default value to return if cache miss
@@ -91,10 +91,10 @@ class Wincache extends \Kohana\Cache
      *     $data = 'bar';
      *
      *     // Set 'bar' to 'foo' in wincache group, using default expiry
-     *     Cache::instance('wincache')->set('foo', $data);
+     *     \Kohana\Cache::instance('wincache')->set('foo', $data);
      *
      *     // Set 'bar' to 'foo' in wincache group for 30 seconds
-     *     Cache::instance('wincache')->set('foo', $data, 30);
+     *     \Kohana\Cache::instance('wincache')->set('foo', $data, 30);
      *
      * @param string $id ID of cache entry
      * @param   string   $data      data to set to cache
@@ -114,7 +114,7 @@ class Wincache extends \Kohana\Cache
      * Delete a cache entry based on id
      *
      *     // Delete 'foo' entry from the wincache group
-     *     Cache::instance('wincache')->delete('foo');
+     *     \Kohana\Cache::instance('wincache')->delete('foo');
      *
      * @param string $id ID to remove from cache
      * @return  bool
@@ -132,7 +132,7 @@ class Wincache extends \Kohana\Cache
      * entry within the system for all clients.
      *
      *     // Delete all cache entries in the wincache group
-     *     Cache::instance('wincache')->delete_all();
+     *     \Kohana\Cache::instance('wincache')->delete_all();
      *
      * @return bool
      */

@@ -3,6 +3,7 @@
 use Kohana\Kodoc;
 use Kohana\Route;
 use Kohana\URL;
+use Kohana\Exception;
 
 /**
  * @group kohana
@@ -134,7 +135,7 @@ COMMENT
      *
      * @param string $comment Argument to the method
      * @param array $expected Expected result
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_parse_basic(string $comment, array $expected)
     {
@@ -332,7 +333,7 @@ COMMENT
      *
      * @param string $comment Argument to the method
      * @param array $expected Expected result
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_parse_tags(string $comment, array $expected)
     {

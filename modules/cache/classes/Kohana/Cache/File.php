@@ -2,6 +2,9 @@
 
 namespace Kohana\Cache;
 
+use ErrorException;
+use SplFileInfo;
+
 /**
  * [Kohana Cache](api/Kohana_Cache) File driver. Provides a file based
  * driver for the Kohana Cache library. This is one of the slowest
@@ -51,7 +54,7 @@ class File extends \Kohana\Cache implements GarbageCollect
      * to create shorter unique IDs for each cache filename.
      *
      *     // Create the cache filename
-     *     $filename = Cache_File::filename($this->_sanitize_id($id));
+     *     $filename = \Kohana\Cache\File::filename($this->_sanitize_id($id));
      *
      * @param string $string String to hash into filename
      * @return  string
@@ -68,10 +71,10 @@ class File extends \Kohana\Cache implements GarbageCollect
 
     /**
      * Constructs the file cache driver. This method cannot be invoked externally. The file cache driver must
-     * be instantiated using the `Cache::instance()` method.
+     * be instantiated using the `\Kohana\Cache::instance()` method.
      *
      * @param   array  $config  config
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     protected function __construct(array $config)
     {
@@ -105,15 +108,15 @@ class File extends \Kohana\Cache implements GarbageCollect
      * Retrieve a cached value entry by id.
      *
      *     // Retrieve cache entry from file group
-     *     $data = Cache::instance('file')->get('foo');
+     *     $data = \Kohana\Cache::instance('file')->get('foo');
      *
      *     // Retrieve cache entry from file group and return 'bar' if missing
-     *     $data = Cache::instance('file')->get('foo', 'bar');
+     *     $data = \Kohana\Cache::instance('file')->get('foo', 'bar');
      *
      * @param string $id id of cache to entry
      * @param mixed $default Default value to return if cache miss
      * @return  mixed
-     * @throws Cache_Exception
+     * @throws Exception
      * @throws ErrorException
      */
     public function get(string $id, $default = null)
@@ -173,16 +176,16 @@ class File extends \Kohana\Cache implements GarbageCollect
      *     $data = 'bar';
      *
      *     // Set 'bar' to 'foo' in file group, using default expiry
-     *     Cache::instance('file')->set('foo', $data);
+     *     \Kohana\Cache::instance('file')->set('foo', $data);
      *
      *     // Set 'bar' to 'foo' in file group for 30 seconds
-     *     Cache::instance('file')->set('foo', $data, 30);
+     *     \Kohana\Cache::instance('file')->set('foo', $data, 30);
      *
      * @param string $id id of cache entry
      * @param string $data data to set to cache
      * @param int|null $lifetime Lifetime in seconds
      * @return bool
-     * @throws Cache_Exception
+     * @throws Exception
      * @throws ErrorException
      */
     public function set(string $id, $data, int $lifetime = null): bool
@@ -228,11 +231,11 @@ class File extends \Kohana\Cache implements GarbageCollect
      * Delete a cache entry based on id
      *
      *     // Delete 'foo' entry from the file group
-     *     Cache::instance('file')->delete('foo');
+     *     \Kohana\Cache::instance('file')->delete('foo');
      *
      * @param string $id id to remove from cache
      * @return bool
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function delete(string $id): bool
     {
@@ -250,10 +253,10 @@ class File extends \Kohana\Cache implements GarbageCollect
      * entry within the system for all clients.
      *
      *     // Delete all cache entries in the file group
-     *     Cache::instance('file')->delete_all();
+     *     \Kohana\Cache::instance('file')->delete_all();
      *
      * @return bool
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function delete_all(): bool
     {
@@ -265,7 +268,7 @@ class File extends \Kohana\Cache implements GarbageCollect
      * cache entries from the cache.
      *
      * @return  void
-     * @throws Cache_Exception
+     * @throws Exception
      */
     public function garbage_collect()
     {
@@ -283,7 +286,7 @@ class File extends \Kohana\Cache implements GarbageCollect
      * @param bool $ignore_errors Ignore_errors to prevent all exceptions interrupting exec
      * @param bool $only_expired Only expired files
      * @return  bool
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     protected function _delete_file(\SplFileInfo $file, bool $retain_parent_directory = false, bool $ignore_errors = false, bool $only_expired = false): bool
     {
@@ -400,7 +403,7 @@ class File extends \Kohana\Cache implements GarbageCollect
      * @param bool $recursive Allows nested directories creation
      * @param   resource  $context      a stream context
      * @return  SplFileInfo
-     * @throws  Cache_Exception
+     * @throws  Exception
      */
     protected function _make_directory(string $directory, int $mode = 0777, bool $recursive = false, $context = null): \SplFileInfo
     {
@@ -425,7 +428,7 @@ class File extends \Kohana\Cache implements GarbageCollect
      *
      * @param SplFileInfo $file the cache file
      * @return bool true if expired false otherwise
-     * @throws Cache_Exception
+     * @throws Exception
      */
     protected function _is_expired(\SplFileInfo $file): bool
     {

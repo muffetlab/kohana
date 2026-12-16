@@ -1,5 +1,8 @@
 <?php
 
+use Kohana\Database\Exception;
+use Kohana\Exception as KohanaException;
+
 /**
  * @package    Kohana/Database
  * @group      kohana
@@ -37,15 +40,15 @@ class Kohana_Database_Query_Builder_DeleteTest extends \Kohana\Unittest\Database
     }
 
     /**
-     * Tests Database_Query_Builder_Delete::where().
+     * Tests \Kohana\Database\Query\Builder\Delete::where().
      *
      * @test
      * @dataProvider provider_delete_where
      * @param string $table
      * @param array $whereConditions
      * @param string $expected
-     * @throws Database_Exception
-     * @throws Kohana_Exception
+     * @throws Exception
+     * @throws KohanaException
      */
     public function test_delete_where(string $table, array $whereConditions, string $expected)
     {

@@ -1,7 +1,9 @@
 <?php
 
+use Kohana\Exception;
+
 /**
- * Tests the Encrypt_Openssl class.
+ * Tests the \Kohana\Encrypt\Openssl class.
  *
  * @group kohana
  * @group kohana.core
@@ -164,7 +166,7 @@ class Kohana_Encrypt_OpensslTest extends \Kohana\Unittest\TestCase
      * @param string $txtEncoded Known ecrypted text.
      *
      * @dataProvider providerEncode
-     * @covers Encrypt_Openssl::encode
+     * @covers \Kohana\Encrypt\Openssl::encode
      */
     public function testEncode(string $method, string $key, string $iv, string $txtPlain, string $txtEncoded)
     {
@@ -328,7 +330,7 @@ class Kohana_Encrypt_OpensslTest extends \Kohana\Unittest\TestCase
      * @param string $txtPlain   Known plain text that is decrypted.
      *
      * @dataProvider providerDecode
-     * @covers Encrypt_Openssl::decode
+     * @covers \Kohana\Encrypt\Openssl::decode
      */
     public function testDecode(string $method, string $key, string $iv, string $txtEncoded, string $txtPlain)
     {
@@ -382,8 +384,8 @@ class Kohana_Encrypt_OpensslTest extends \Kohana\Unittest\TestCase
      * @param string $txtPlain   Plain text to encode and then decode back.
      *
      * @dataProvider providerEncodeDecode
-     * @covers Encrypt_Openssl::encode
-     * @covers Encrypt_Openssl::decode
+     * @covers \Kohana\Encrypt\Openssl::encode
+     * @covers \Kohana\Encrypt\Openssl::decode
      */
     public function testEncodeDecode(string $key, string $method, string $txtPlain)
     {
@@ -463,7 +465,7 @@ class Kohana_Encrypt_OpensslTest extends \Kohana\Unittest\TestCase
      * @param string $txtPlain   Plain text to encode and then decode back.
      *
      * @dataProvider providerEncodeDecode
-     * @covers Encrypt_Openssl::encode
+     * @covers \Kohana\Encrypt\Openssl::encode
      */
     public function testConsecutiveEncodeProduceDifferentResults(string $key, string $method, string $txtPlain)
     {
@@ -482,7 +484,7 @@ class Kohana_Encrypt_OpensslTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Validate the instance of Encrypt_Openssl throw an exception when no key provided.
+     * Validate the instance of \Kohana\Encrypt\Openssl throw an exception when no key provided.
      */
     public function testInstanceThrowExceptionWhenNoKeyProvided()
     {
@@ -533,7 +535,7 @@ class Kohana_Encrypt_OpensslTest extends \Kohana\Unittest\TestCase
      * @param string $instanceName Instance name.
      * @param array $configArray Array of config variables missing from config.
      *
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      * @dataProvider providerInstanceReturnsSingleton
      */

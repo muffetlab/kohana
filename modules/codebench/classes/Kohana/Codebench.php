@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use ReflectionException;
+
 /**
  * Codebench — A benchmarking module.
  *
@@ -45,7 +47,7 @@ abstract class Codebench
      * Constructor.
      *
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function __construct()
     {

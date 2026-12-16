@@ -4,6 +4,9 @@ namespace Kohana;
 
 use http\Env;
 use http\Header;
+use Kohana\HTTP\Exception\Redirect;
+use Kohana\HTTP\Header as HttpHeader;
+use Kohana\Request\Exception as RequestException;
 
 /**
  * Contains the most low-level helpers methods in Kohana:
@@ -32,8 +35,8 @@ abstract class HTTP
      *
      * @param string $uri URI to redirect to
      * @param int $code HTTP Status code to use for the redirect
-     * @throws HTTP_Exception_Redirect
-     * @throws Kohana_Exception
+     * @throws Redirect
+     * @throws Exception
      */
     public static function redirect(string $uri = '', int $code = 302)
     {
@@ -54,7 +57,7 @@ abstract class HTTP
      * @param Response $response Response
      * @param string|null $etag Resource ETag
      * @return Response
-     * @throws Request_Exception
+     * @throws RequestException
      */
     public static function check_cache(Request $request, Response $response, string $etag = null): Response
     {
@@ -87,7 +90,7 @@ abstract class HTTP
      * Parses an HTTP header string into an associative array
      *
      * @param string $header_string Header string to parse
-     * @return  HTTP_Header
+     * @return  HttpHeader
      */
     public static function parse_header_string(string $header_string): HTTP\Header
     {
@@ -140,9 +143,9 @@ abstract class HTTP
      * representation of the HTTP request.
      *
      *      // Get http headers into the request
-     *      $request->headers = HTTP::request_headers();
+     *      $request->headers = \Kohana\HTTP::request_headers();
      *
-     * @return  HTTP_Header
+     * @return  HttpHeader
      */
     public static function request_headers(): HTTP\Header
     {

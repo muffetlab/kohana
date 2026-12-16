@@ -2,8 +2,10 @@
 
 namespace Kohana\HTTP;
 
+use Kohana\Exception;
+
 /**
- * The Kohana_HTTP_Header class provides an Object-Orientated interface
+ * The \Kohana\HTTP\Header class provides an Object-Orientated interface
  * to HTTP headers. This can parse header arrays returned from the
  * PHP functions `apache_request_headers()` or the `http_parse_headers()`
  * function available within the PECL HTTP library.
@@ -182,7 +184,7 @@ class Header extends \ArrayObject
      *
      *     // Create the cache control header, creates :
      *     // cache-control: max-age=3600, must-revalidate, public
-     *     $response->headers('Cache-Control', HTTP_Header::create_cache_control($cache_control);
+     *     $response->headers('Cache-Control', \Kohana\HTTP\Header::create_cache_control($cache_control);
      *
      * @link    https://www.rfc-editor.org/rfc/rfc9111.html#name-cache-control
      * @param   array   $cache_control  Cache-Control to render to string
@@ -207,7 +209,7 @@ class Header extends \ArrayObject
      *     $response->headers('cache-control', 'max-age=3600, must-revalidate, public');
      *
      *     // Parse the cache control header
-     *     if ($cache_control = HTTP_Header::parse_cache_control($response->headers('cache-control'))) {
+     *     if ($cache_control = \Kohana\HTTP\Header::parse_cache_control($response->headers('cache-control'))) {
      *          // Cache-Control header was found
      *          $maxAge = $cache_control['max-age'];
      *     }
@@ -258,10 +260,10 @@ class Header extends \ArrayObject
     protected $_accept_language;
 
     /**
-     * Constructor method for [Kohana_HTTP_Header]. Uses the standard constructor
+     * Constructor method for [Kohana/HTTP/Header]. Uses the standard constructor
      * of the parent `ArrayObject` class.
      *
-     *     $header_object = new HTTP_Header(['x-powered-by' => 'Kohana 3.1.x', 'expires' => '...']);
+     *     $header_object = new \Kohana\HTTP\Header(['x-powered-by' => 'Kohana 3.1.x', 'expires' => '...']);
      *
      * @param   mixed   $input          Input array
      * @param   int     $flags          Flags
@@ -395,7 +397,7 @@ class Header extends \ArrayObject
     }
 
     /**
-     * Parses an HTTP Message header line and applies it to this HTTP_Header
+     * Parses an HTTP Message header line and applies it to this \Kohana\HTTP\Header
      *
      *     $header = $response->headers();
      *     $header->parse_header_string(null, 'content-type: application/json');
@@ -434,7 +436,7 @@ class Header extends \ArrayObject
      * @param string $type
      * @param bool $explicit explicit check, excludes `*`
      * @return  mixed
-     * @throws Kohana_Exception
+     * @throws Exception
      * @since   3.2.0
      */
     public function accepts_at_quality(string $type, bool $explicit = false)
@@ -506,7 +508,7 @@ class Header extends \ArrayObject
      * @param array $types the content types to examine
      * @param bool $explicit only allow explicit references, no wildcards
      * @return  string  name of the preferred content type
-     * @throws Kohana_Exception
+     * @throws Exception
      * @since   3.2.0
      */
     public function preferred_accept(array $types, bool $explicit = false)
@@ -764,11 +766,11 @@ class Header extends \ArrayObject
      * [!!] if you supply a custom header handler via `$callback`, it is
      *  recommended that `$response` is returned
      *
-     * @param HTTP_Response|null $response header to send
+     * @param Response|null $response header to send
      * @param bool $replace replace existing value
      * @param callable|null $callback optional callback to replace PHP header function
      * @return  mixed
-     * @throws Kohana_Exception
+     * @throws Exception
      * @since   3.2.0
      */
     public function send_headers(Response $response = null, bool $replace = false, callable $callback = null)
@@ -819,7 +821,7 @@ class Header extends \ArrayObject
      * @param array $headers headers to send to php
      * @param bool $replace replace existing headers
      * @return  self
-     * @throws Kohana_Exception
+     * @throws Exception
      * @since   3.2.0
      */
     protected function _send_headers_to_php(array $headers, bool $replace): Header

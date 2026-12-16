@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use Kohana\UTF8\Exception;
+
 /**
  * A port of [phputf8](http://phputf8.sourceforge.net/) to a unified set
  * of files. Provides multibyte aware replacement string functions.
@@ -36,10 +38,10 @@ class UTF8
      * codes and converts to the requested charset while silently discarding
      * incompatible characters.
      *
-     *     UTF8::clean($_GET); // Clean GET data
+     *     \Kohana\UTF8::clean($_GET); // Clean GET data
      *
      * @param   mixed   $var        variable to clean
-     * @param string|null $charset Character set, defaults to Kohana::$charset
+     * @param string|null $charset Character set, defaults to \Kohana\Kohana::$charset
      * @return  mixed
      * @uses    UTF8::clean
      * @uses    UTF8::strip_ascii_ctrl
@@ -83,7 +85,7 @@ class UTF8
      * Tests whether a string contains only 7-bit ASCII bytes. This is used to
      * determine when to use native functions or UTF-8 functions.
      *
-     *     $ascii = UTF8::is_ascii($str);
+     *     $ascii = \Kohana\UTF8::is_ascii($str);
      *
      * @param   mixed   $str    string or array of strings to check
      * @return  bool
@@ -100,7 +102,7 @@ class UTF8
     /**
      * Strips out device control codes in the ASCII range.
      *
-     *     $str = UTF8::strip_ascii_ctrl($str);
+     *     $str = \Kohana\UTF8::strip_ascii_ctrl($str);
      *
      * @param string $str String to clean
      * @return  string
@@ -113,7 +115,7 @@ class UTF8
     /**
      * Strips out all non-7bit ASCII bytes.
      *
-     *     $str = UTF8::strip_non_ascii($str);
+     *     $str = \Kohana\UTF8::strip_non_ascii($str);
      *
      * @param string $str String to clean
      * @return  string
@@ -126,7 +128,7 @@ class UTF8
     /**
      * Replaces special/accented UTF-8 characters by ASCII-7 "equivalents".
      *
-     *     $ascii = UTF8::transliterate_to_ascii($utf8);
+     *     $ascii = \Kohana\UTF8::transliterate_to_ascii($utf8);
      *
      * @param   string  $str    string to transliterate
      * @param int $case -1 lowercase only, +1 uppercase only, 0 both cases
@@ -149,7 +151,7 @@ class UTF8
      * Returns the length of the given string. This is a UTF8-aware version
      * of [strlen](https://www.php.net/strlen).
      *
-     *     $length = UTF8::strlen($str);
+     *     $length = \Kohana\UTF8::strlen($str);
      *
      * @param string $str String being measured for length
      * @return  int
@@ -164,7 +166,7 @@ class UTF8
      * Finds position of first occurrence of a UTF-8 string. This is a
      * UTF8-aware version of [strpos](https://www.php.net/strpos).
      *
-     *     $position = UTF8::strpos($str, $search);
+     *     $position = \Kohana\UTF8::strpos($str, $search);
      *
      * @param   string  $str    haystack
      * @param string $search Needle
@@ -182,7 +184,7 @@ class UTF8
      * Finds position of last occurrence of a char in a UTF-8 string. This is
      * a UTF8-aware version of [strrpos](https://www.php.net/strrpos).
      *
-     *     $position = UTF8::strrpos($str, $search);
+     *     $position = \Kohana\UTF8::strrpos($str, $search);
      *
      * @param   string  $str    haystack
      * @param string $search Needle
@@ -199,7 +201,7 @@ class UTF8
      * Returns part of a UTF-8 string. This is a UTF8-aware version
      * of [substr](https://www.php.net/substr).
      *
-     *     $sub = UTF8::substr($str, $offset);
+     *     $sub = \Kohana\UTF8::substr($str, $offset);
      *
      * @param   string  $str    input string
      * @param int $offset Offset
@@ -217,7 +219,7 @@ class UTF8
      * Replaces text within a portion of a UTF-8 string. This is a UTF8-aware
      * version of [substr_replace](https://www.php.net/substr_replace).
      *
-     *     $str = UTF8::substr_replace($str, $replacement, $offset);
+     *     $str = \Kohana\UTF8::substr_replace($str, $replacement, $offset);
      *
      * @param string $str Input string
      * @param string $replacement Replacement string
@@ -242,7 +244,7 @@ class UTF8
      * Makes a UTF-8 string lowercase. This is a UTF8-aware version
      * of [strtolower](https://www.php.net/strtolower).
      *
-     *     $str = UTF8::strtolower($str);
+     *     $str = \Kohana\UTF8::strtolower($str);
      *
      * @param   string  $str mixed case string
      * @return  string
@@ -272,7 +274,7 @@ class UTF8
      * Makes a UTF-8 string's first character uppercase. This is a UTF8-aware
      * version of [ucfirst](https://www.php.net/ucfirst).
      *
-     *     $str = UTF8::ucfirst($str);
+     *     $str = \Kohana\UTF8::ucfirst($str);
      *
      * @param   string  $str mixed case string
      * @return  string
@@ -294,7 +296,7 @@ class UTF8
      * Makes the first character of every word in a UTF-8 string uppercase.
      * This is a UTF8-aware version of [ucwords](https://www.php.net/ucwords).
      *
-     *     $str = UTF8::ucwords($str);
+     *     $str = \Kohana\UTF8::ucwords($str);
      *
      * @param   string  $str mixed case string
      * @return  string
@@ -316,7 +318,7 @@ class UTF8
      * Case-insensitive UTF-8 string comparison. This is a UTF8-aware version
      * of [strcasecmp](https://www.php.net/strcasecmp).
      *
-     *     $compare = UTF8::strcasecmp($str1, $str2);
+     *     $compare = \Kohana\UTF8::strcasecmp($str1, $str2);
      *
      * @param   string  $str1   string to compare
      * @param string $str2 String to compare
@@ -367,7 +369,7 @@ class UTF8
      * from the first occurrence of needle to the end. This is a UTF8-aware
      * version of [stristr](https://www.php.net/stristr).
      *
-     *     $found = UTF8::stristr($str, $search);
+     *     $found = \Kohana\UTF8::stristr($str, $search);
      *
      * @param   string  $str    input string
      * @param string $search Needle
@@ -383,7 +385,7 @@ class UTF8
      * Finds the length of the initial segment matching mask. This is a
      * UTF8-aware version of [strspn](https://www.php.net/strspn).
      *
-     *     $found = UTF8::strspn($str, $mask);
+     *     $found = \Kohana\UTF8::strspn($str, $mask);
      *
      * @param   string  $str    input string
      * @param string $mask Mask for search
@@ -408,7 +410,7 @@ class UTF8
      * Finds the length of the initial segment not matching mask. This is a
      * UTF8-aware version of [strcspn](https://www.php.net/strcspn).
      *
-     *     $found = UTF8::strcspn($str, $mask);
+     *     $found = \Kohana\UTF8::strcspn($str, $mask);
      *
      * @param   string  $str    input string
      * @param string $mask Mask for search
@@ -433,14 +435,14 @@ class UTF8
      * Pads a UTF-8 string to a certain length with another string. This is a
      * UTF8-aware version of [str_pad](https://www.php.net/str_pad).
      *
-     *     $str = UTF8::str_pad($str, $length);
+     *     $str = \Kohana\UTF8::str_pad($str, $length);
      *
      * @param string $str input string
      * @param int $final_str_length desired string length after padding
      * @param string $pad_str string to use as padding
      * @param string $pad_type padding type: STR_PAD_RIGHT, STR_PAD_LEFT, or STR_PAD_BOTH
      * @return  string
-     * @throws UTF8_Exception
+     * @throws Exception
      * @author  Harry Fuecks <hfuecks@gmail.com>
      */
     public static function str_pad(string $str, int $final_str_length, string $pad_str = ' ', $pad_type = STR_PAD_RIGHT): string
@@ -459,7 +461,7 @@ class UTF8
      * Converts a UTF-8 string to an array. This is a UTF8-aware version of
      * [str_split](https://www.php.net/str_split).
      *
-     *     $array = UTF8::str_split($str);
+     *     $array = \Kohana\UTF8::str_split($str);
      *
      * @param   string  $str            input string
      * @param int $split_length Maximum length of each chunk
@@ -481,7 +483,7 @@ class UTF8
     /**
      * Reverses a UTF-8 string. This is a UTF8-aware version of [strrev](https://www.php.net/strrev).
      *
-     *     $str = UTF8::strrev($str);
+     *     $str = \Kohana\UTF8::strrev($str);
      *
      * @param   string  $str string to be reversed
      * @return  string
@@ -503,7 +505,7 @@ class UTF8
      * Strips whitespace (or other UTF-8 characters) from the beginning and
      * end of a string. This is a UTF8-aware version of [trim](https://www.php.net/trim).
      *
-     *     $str = UTF8::trim($str);
+     *     $str = \Kohana\UTF8::trim($str);
      *
      * @param   string  $str        input string
      * @param string|null $charlist String of characters to remove
@@ -526,7 +528,7 @@ class UTF8
      * Strips whitespace (or other UTF-8 characters) from the beginning of
      * a string. This is a UTF8-aware version of [ltrim](https://www.php.net/ltrim).
      *
-     *     $str = UTF8::ltrim($str);
+     *     $str = \Kohana\UTF8::ltrim($str);
      *
      * @param   string  $str        input string
      * @param string|null $charlist String of characters to remove
@@ -549,7 +551,7 @@ class UTF8
      * Strips whitespace (or other UTF-8 characters) from the end of a string.
      * This is a UTF8-aware version of [rtrim](https://www.php.net/rtrim).
      *
-     *     $str = UTF8::rtrim($str);
+     *     $str = \Kohana\UTF8::rtrim($str);
      *
      * @param string $str Input string
      * @param string|null $charlist String of characters to remove
@@ -572,11 +574,11 @@ class UTF8
      * Returns the Unicode ordinal for a character. This is a UTF8-aware
      * version of [ord](https://www.php.net/ord).
      *
-     *     $digit = UTF8::ord($character);
+     *     $digit = \Kohana\UTF8::ord($character);
      *
      * @param string $chr UTF-8 encoded character
      * @return int
-     * @throws UTF8_Exception
+     * @throws Exception
      * @author  Harry Fuecks <hfuecks@gmail.com>
      */
     public static function ord(string $chr): int
@@ -596,7 +598,7 @@ class UTF8
      * Astral planes are supported i.e. the ints in the output can be > 0xFFFF.
      * Occurrences of the BOM are ignored. Surrogates are not allowed.
      *
-     *     $array = UTF8::to_unicode($str);
+     *     $array = \Kohana\UTF8::to_unicode($str);
      *
      * The Original Code is Mozilla Communicator client code.
      * The Initial Developer of the Original Code is Netscape Communications Corporation.
@@ -606,7 +608,7 @@ class UTF8
      *
      * @param string $str UTF-8 encoded string
      * @return array|false Unicode code points if succeeded, or false if the string is invalid.
-     * @throws UTF8_Exception
+     * @throws Exception
      */
     public static function to_unicode(string $str)
     {
@@ -625,7 +627,7 @@ class UTF8
      * Astral planes are supported i.e. the ints in the input can be > 0xFFFF.
      * Occurrences of the BOM are ignored. Surrogates are not allowed.
      *
-     *     $str = UTF8::to_unicode($array);
+     *     $str = \Kohana\UTF8::to_unicode($array);
      *
      * The Original Code is Mozilla Communicator client code.
      * The Initial Developer of the Original Code is Netscape Communications Corporation.
@@ -635,7 +637,7 @@ class UTF8
      *
      * @param array $arr Unicode code points representing a string
      * @return string|false UTF-8 encoded string on success, false if invalid code point encountered.
-     * @throws UTF8_Exception
+     * @throws Exception
      */
     public static function from_unicode(array $arr)
     {

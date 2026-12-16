@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UTF8::ltrim
+ * \Kohana\UTF8::ltrim
  *
  * @package    Kohana
  * @author     Kohana Team

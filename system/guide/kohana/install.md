@@ -32,13 +32,13 @@ Open `application/bootstrap.php` and make the following changes:
 // Example of changing timezone to Sao Paulo, Brazil
 date_default_timezone_set('America/Sao_Paulo');
 ~~~
- - Set the `base_url` in the [Kohana::init] call to reflect the location of the kohana folder on your server relative to the document root.
+ - Set the `base_url` in the [Kohana/Kohana::init] call to reflect the location of the kohana folder on your server relative to the document root.
 ~~~
 /**
  * Example of kohana's installation at /var/www/kohana and
  * Apache's DocumentRoot configured to /var/www
  */
-Kohana::init([
+\Kohana\Kohana::init([
     'base_url' => '/kohana/',
 ]);
 ~~~
@@ -57,7 +57,7 @@ return [
 
  - Define a salt for the `Cookie` class.
 ~~~
-Cookie::$salt = 'some-really-long-cookie-salt-here';
+\Kohana\Cookie::$salt = 'some-really-long-cookie-salt-here';
 ~~~
 
  - Make sure the `application/cache` and `application/logs` directories are writable by the web server.
@@ -66,7 +66,7 @@ sudo chmod -R a+rwx application/cache
 sudo chmod -R a+rwx application/logs
 ~~~
 
-[!!] Make sure to use a unique salt for your application and never to share it. Take a look at the [Cookies](cookies) page for more information on how cookies work in Kohana. If you do not define a `Cookie::$salt` value, Kohana will throw an exception when it encounters any cookie on your domain.
+[!!] Make sure to use a unique salt for your application and never to share it. Take a look at the [Cookies](cookies) page for more information on how cookies work in Kohana. If you do not define a `\Kohana\Cookie::$salt` value, Kohana will throw an exception when it encounters any cookie on your domain.
 
  - Test your installation by opening [http://localhost/kohana](http://localhost/kohana).
 

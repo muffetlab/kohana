@@ -2,17 +2,24 @@
 
 namespace Kohana;
 
+use Kohana\Database\Expression;
+use Kohana\Database\Query;
+use Kohana\Database\Query\Builder\Delete;
+use Kohana\Database\Query\Builder\Insert;
+use Kohana\Database\Query\Builder\Select;
+use Kohana\Database\Query\Builder\Update;
+
 /**
  * Provides a shortcut to get Database related objects for [making queries](../database/query).
  *
  * Shortcut     | Returned Object
  * -------------|---------------
- * [`DB::query()`](#query)   | [Database_Query]
- * [`DB::insert()`](#insert) | [Database_Query_Builder_Insert]
- * [`DB::select()`](#select),<br />[`DB::select_array()`](#select_array) | [Database_Query_Builder_Select]
- * [`DB::update()`](#update) | [Database_Query_Builder_Update]
- * [`DB::delete()`](#delete) | [Database_Query_Builder_Delete]
- * [`DB::expr()`](#expr)     | [Database_Expression]
+ * [`\Kohana\DB::query()`](#query)   | [Kohana/Database/Query]
+ * [`\Kohana\DB::insert()`](#insert) | [Kohana/Database/Query/Builder/Insert]
+ * [`\Kohana\DB::select()`](#select),<br />[`\Kohana\DB::select_array()`](#select_array) | [Kohana/Database/Query/Builder/Select]
+ * [`\Kohana\DB::update()`](#update) | [Kohana/Database/Query/Builder/Update]
+ * [`\Kohana\DB::delete()`](#delete) | [Kohana/Database/Query/Builder/Delete]
+ * [`\Kohana\DB::expr()`](#expr)     | [Kohana/Database/Expression]
  *
  * You pass the same parameters to these functions as you pass to the objects they return.
  *
@@ -25,22 +32,22 @@ namespace Kohana;
 class DB
 {
     /**
-     * Create a new [Database_Query] of the given type.
+     * Create a new [Kohana/Database/Query] of the given type.
      *
      *     // Create a new SELECT query
-     *     $query = DB::query(Database::SELECT, 'SELECT * FROM users');
+     *     $query = \Kohana\DB::query(\Kohana\Database::SELECT, 'SELECT * FROM users');
      *
      *     // Create a new DELETE query
-     *     $query = DB::query(Database::DELETE, 'DELETE FROM users WHERE id = 5');
+     *     $query = \Kohana\DB::query(\Kohana\Database::DELETE, 'DELETE FROM users WHERE id = 5');
      *
      * Specifying the type changes the returned result. When using
-     * `Database::SELECT`, a [Database_Query_Result] will be returned.
-     * `Database::INSERT` queries will return the insert id and number of rows.
+     * `\Kohana\Database::SELECT`, a [Kohana/Database/Result] will be returned.
+     * `\Kohana\Database::INSERT` queries will return the insert id and number of rows.
      * For all other queries, the number of affected rows is returned.
      *
-     * @param int $type Type: Database::SELECT, Database::UPDATE, etc.
+     * @param int $type Type: \Kohana\Database::SELECT, \Kohana\Database::UPDATE, etc.
      * @param string $sql SQL statement
-     * @return  Database_Query
+     * @return  Query
      */
     public static function query(int $type, string $sql): Database\Query
     {
@@ -48,17 +55,17 @@ class DB
     }
 
     /**
-     * Create a new [Database_Query_Builder_Select]. Each argument will be
+     * Create a new [Kohana/Database/Query/Builder/Select]. Each argument will be
      * treated as a column. To generate a `foo AS bar` alias, use an array.
      *
      *     // SELECT id, username
-     *     $query = DB::select('id', 'username');
+     *     $query = \Kohana\DB::select('id', 'username');
      *
      *     // SELECT id AS user_id
-     *     $query = DB::select(['id', 'user_id']);
+     *     $query = \Kohana\DB::select(['id', 'user_id']);
      *
      * @param mixed ...$columns column name or [$column, $alias] or object
-     * @return  Database_Query_Builder_Select
+     * @return  Select
      */
     public static function select(...$columns): Database\Query\Builder\Select
     {
@@ -66,13 +73,13 @@ class DB
     }
 
     /**
-     * Create a new [Database_Query_Builder_Select] from an array of columns.
+     * Create a new [Kohana/Database/Query/Builder/Select] from an array of columns.
      *
      *     // SELECT id, username
-     *     $query = DB::select_array(['id', 'username']);
+     *     $query = \Kohana\DB::select_array(['id', 'username']);
      *
      * @param array|null $columns columns to select
-     * @return  Database_Query_Builder_Select
+     * @return  Select
      */
     public static function select_array(array $columns = null): Database\Query\Builder\Select
     {
@@ -80,15 +87,15 @@ class DB
     }
 
     /**
-     * Create a new [Database_Query_Builder_Insert].
+     * Create a new [Kohana/Database/Query/Builder/Insert].
      *
      *     // INSERT INTO users (id, username)
-     *     $query = DB::insert('users', ['id', 'username']);
+     *     $query = \Kohana\DB::insert('users', ['id', 'username']);
      *
      * @param string|null $table table to insert into
      * @param array|null $columns list of column names or [$column, $alias] or object
-     * @return  Database_Query_Builder_Insert
-     * @throws Kohana_Exception
+     * @return  Insert
+     * @throws Exception
      */
     public static function insert(string $table = null, array $columns = null): Database\Query\Builder\Insert
     {
@@ -96,13 +103,13 @@ class DB
     }
 
     /**
-     * Create a new [Database_Query_Builder_Update].
+     * Create a new [Kohana/Database/Query/Builder/Update].
      *
      *     // UPDATE users
-     *     $query = DB::update('users');
+     *     $query = \Kohana\DB::update('users');
      *
      * @param string|null $table Table to update
-     * @return  Database_Query_Builder_Update
+     * @return  Update
      */
     public static function update(string $table = null): Database\Query\Builder\Update
     {
@@ -110,13 +117,13 @@ class DB
     }
 
     /**
-     * Create a new [Database_Query_Builder_Delete].
+     * Create a new [Kohana/Database/Query/Builder/Delete].
      *
      *     // DELETE FROM users
-     *     $query = DB::delete('users');
+     *     $query = \Kohana\DB::delete('users');
      *
      * @param string|null $table Table to delete from
-     * @return  Database_Query_Builder_Delete
+     * @return  Delete
      */
     public static function delete(string $table = null): Database\Query\Builder\Delete
     {
@@ -124,16 +131,16 @@ class DB
     }
 
     /**
-     * Create a new [Database_Expression] which is not escaped. An expression
+     * Create a new [Kohana/Database/Expression] which is not escaped. An expression
      * is the only way to use SQL functions within query builders.
      *
-     *     $expression = DB::expr('COUNT(users.id)');
-     *     $query = DB::update('users')->set(['login_count' => DB::expr('login_count + 1')])->where('id', '=', $id);
-     *     $users = ORM::factory('User')->where(DB::expr("BINARY `hash`"), '=', $hash)->find();
+     *     $expression = \Kohana\DB::expr('COUNT(users.id)');
+     *     $query = \Kohana\DB::update('users')->set(['login_count' => \Kohana\DB::expr('login_count + 1')])->where('id', '=', $id);
+     *     $users = \Kohana\ORM::factory('User')->where(\Kohana\DB::expr("BINARY `hash`"), '=', $hash)->find();
      *
      * @param string $string expression
      * @param array $parameters parameters
-     * @return  Database_Expression
+     * @return  Expression
      */
     public static function expr(string $string, array $parameters = []): Database\Expression
     {

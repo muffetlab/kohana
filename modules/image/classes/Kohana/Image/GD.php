@@ -2,6 +2,9 @@
 
 namespace Kohana\Image;
 
+use Kohana\Exception;
+use Kohana\Image;
+
 /**
  * Support for image manipulation using [GD](https://www.php.net/manual/en/book.image.php).
  *
@@ -27,7 +30,7 @@ class GD extends \Kohana\Image
      * bundled.
      *
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function check(): bool
     {
@@ -59,7 +62,7 @@ class GD extends \Kohana\Image
         }
 
         if (!version_compare($version, '2.0.1', '>=')) {
-            throw new \Kohana\Exception('Image_GD requires GD version :required or greater, you have :version', ['required' => '2.0.1', ':version' => $version]);
+            throw new \Kohana\Exception('Kohana\Image\GD requires GD version :required or greater, you have :version', ['required' => '2.0.1', ':version' => $version]);
         }
 
         return GD::$_checked = true;
@@ -71,11 +74,11 @@ class GD extends \Kohana\Image
     protected $_create_function;
 
     /**
-     * Runs [Image_GD::check] and loads the image.
+     * Runs [Kohana/Image/GD::check] and loads the image.
      *
      * @param string $file Image file path
      * @return  void
-     * @throws  Kohana_Exception
+     * @throws  Exception
      */
     public function __construct(string $file)
     {
@@ -226,7 +229,7 @@ class GD extends \Kohana\Image
      *
      * @param int $degrees degrees to rotate
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     protected function _do_rotate(int $degrees)
     {
@@ -301,7 +304,7 @@ class GD extends \Kohana\Image
      *
      * @param int $amount amount to sharpen
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     protected function _do_sharpen(int $amount)
     {
@@ -337,7 +340,7 @@ class GD extends \Kohana\Image
      * @param int $opacity reflection opacity
      * @param bool $fade_in True to fade in, false to fade out
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     protected function _do_reflection(int $height, int $opacity, bool $fade_in)
     {
@@ -410,7 +413,7 @@ class GD extends \Kohana\Image
      * @param int $offset_y offset from the top
      * @param int $opacity opacity of watermark
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     protected function _do_watermark(\Kohana\Image $image, int $offset_x, int $offset_y, int $opacity)
     {
@@ -496,7 +499,7 @@ class GD extends \Kohana\Image
      * @param string $file new image filename
      * @param int $quality quality
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     protected function _do_save(string $file, int $quality): bool
     {
@@ -527,7 +530,7 @@ class GD extends \Kohana\Image
      * @param string $type image type: png, jpg, gif, etc.
      * @param int $quality quality
      * @return  string
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     protected function _do_render(string $type, int $quality): string
     {
@@ -559,7 +562,7 @@ class GD extends \Kohana\Image
      * @param string $extension Image type: png, jpg, etc.
      * @param int $quality Image quality
      * @return  array    save function, IMAGETYPE_* constant
-     * @throws  Kohana_Exception
+     * @throws  Exception
      */
     protected function _save_function(string $extension, int &$quality): array
     {

@@ -2,6 +2,9 @@
 
 namespace Kohana\Model\Auth\User;
 
+use Kohana\Exception;
+use Kohana\ORM;
+
 /**
  * Default auth user toke
  *
@@ -25,7 +28,7 @@ class Token extends \Kohana\ORM
      * Handles garbage collection and deleting of expired objects.
      *
      * @return  void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function __construct($id = null)
     {
@@ -46,7 +49,7 @@ class Token extends \Kohana\ORM
      * Deletes all expired tokens.
      *
      * @return  ORM
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function delete_expired(): \Kohana\ORM
     {

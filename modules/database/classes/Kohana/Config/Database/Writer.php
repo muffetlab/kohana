@@ -2,6 +2,8 @@
 
 namespace Kohana\Config\Database;
 
+use Kohana\Exception;
+
 /**
  * Database writer for the config system
  *
@@ -31,7 +33,7 @@ class Writer extends Reader implements \Kohana\Config\Writer
      *
      * @param string $group Configuration group
      * @return bool|array
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function load(string $group)
     {
@@ -54,7 +56,7 @@ class Writer extends Reader implements \Kohana\Config\Writer
      * @param string $key The config key to write to
      * @param mixed $config The configuration to write
      * @return bool
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function write(string $group, string $key, $config): bool
     {
@@ -84,8 +86,8 @@ class Writer extends Reader implements \Kohana\Config\Writer
      * @param string $group The config group
      * @param string $key The config key to write to
      * @param string $config The serialized configuration to write
-     * @return Kohana_Config_Database_Writer
-     * @throws Kohana_Exception
+     * @return Writer
+     * @throws Exception
      */
     protected function _insert(string $group, string $key, string $config): Writer
     {
@@ -102,8 +104,8 @@ class Writer extends Reader implements \Kohana\Config\Writer
      * @param string $group The config group
      * @param string $key The config key to write to
      * @param string $config The serialized configuration to write
-     * @return Kohana_Config_Database_Writer
-     * @throws Kohana_Exception
+     * @return Writer
+     * @throws Exception
      */
     protected function _update(string $group, string $key, string $config): Writer
     {

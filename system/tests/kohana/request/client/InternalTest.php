@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Exception;
+
 /**
  * Unit tests for internal request client
  *
@@ -74,7 +76,7 @@ class Kohana_Request_Client_InternalTest extends \Kohana\Unittest\TestCase
      * @dataProvider provider_response_failure_status
      *
      * @return void
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function test_response_failure_status($directory, $controller, $action, $uri, $expected)
     {

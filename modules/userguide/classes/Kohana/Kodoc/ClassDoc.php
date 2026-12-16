@@ -2,6 +2,10 @@
 
 namespace Kohana\Kodoc;
 
+use Kohana\Exception;
+use ReflectionClass;
+use ReflectionException;
+
 /**
  * Class documentation generator.
  *
@@ -49,7 +53,7 @@ class ClassDoc extends \Kohana\Kodoc
      * comment to find the description and tags.
      *
      * @param mixed $class Class name
-     * @throws Kohana_Exception
+     * @throws Exception
      * @throws ReflectionException
      */
     public function __construct($class)
@@ -83,7 +87,9 @@ class ClassDoc extends \Kohana\Kodoc
             }
         }
 
-        list($this->description, $this->tags) = \Kohana\Kodoc::parse($comment, false);
+        list($this->description, $this->tags) = \Kohana\Kodoc::parse(
+            $comment, false, $this->class->getNamespaceName(), \Kohana\Kodoc::nameContext($this->class)
+        );
     }
 
     /**
@@ -123,7 +129,7 @@ class ClassDoc extends \Kohana\Kodoc
     }
 
     /**
-     * Gets a list of the class properties as [Kodoc_Property] objects.
+     * Gets a list of the class properties as [Kohana/Kodoc/Property] objects.
      *
      * @return  array
      */
@@ -162,7 +168,7 @@ class ClassDoc extends \Kohana\Kodoc
     }
 
     /**
-     * Gets a list of the class properties as [Kodoc_Method] objects.
+     * Gets a list of the class properties as [Kohana/Kodoc/Method] objects.
      *
      * @return  array
      */
@@ -206,7 +212,7 @@ class ClassDoc extends \Kohana\Kodoc
 
 
         /*
-          echo Debug::vars('a is '.$a->class.'::'.$a->name,'b is '.$b->class.'::'.$b->name,
+          echo \Kohana\Debug::vars('a is '.$a->class.'::'.$a->name,'b is '.$b->class.'::'.$b->name,
           'are the classes the same?', $a->class === $b->class,'if they are, the result is:',strcmp($a->name, $b->name),
           'is a this class?', $a->name === $this->class->name,-1,
           'is b this class?', $b->name === $this->class->name,1,
@@ -245,7 +251,7 @@ class ClassDoc extends \Kohana\Kodoc
      * Get the tags of this class as HTML.
      *
      * @return  array
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public function tags(): array
     {
@@ -253,7 +259,9 @@ class ClassDoc extends \Kohana\Kodoc
 
         foreach ($this->tags as $name => $set) {
             foreach ($set as $text) {
-                $result[$name][] = \Kohana\Kodoc::format_tag($name, $text);
+                $result[$name][] = \Kohana\Kodoc::format_tag(
+                    $name, $text, $this->class->getNamespaceName(), \Kohana\Kodoc::nameContext($this->class)
+                );
             }
         }
 

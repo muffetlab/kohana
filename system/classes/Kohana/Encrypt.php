@@ -36,12 +36,12 @@ abstract class Encrypt
      * Creates a singleton instance of Encrypt. An encryption key must be
      * provided in your "encrypt" configuration file.
      *
-     *     $encrypt = Encrypt::instance();
+     *     $encrypt = \Kohana\Encrypt::instance();
      *
      * @param string|null $name configuration group name
      * @param array|null $config configuration options
      * @return  Encrypt
-     * @throws Kohana_Exception
+     * @throws Exception
      */
     public static function instance(string $name = null, array $config = null): Encrypt
     {
