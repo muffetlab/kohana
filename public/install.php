@@ -161,7 +161,7 @@ clearstatcache(true);
                 <?php if (extension_loaded('http')): ?>
                     <td class="pass">Pass</td>
                 <?php else: ?>
-                    <td class="fail">Kohana can use the <a href="https://wiki.php.net/rfc/pecl_http">http</a> extension for the Request_Client_External class.</td>
+                    <td class="fail">Kohana can use the <a href="https://wiki.php.net/rfc/pecl_http">http</a> extension for the Kohana\Request\Client\External class.</td>
                 <?php endif ?>
             </tr>
             <tr>
@@ -169,7 +169,7 @@ clearstatcache(true);
                 <?php if (extension_loaded('curl')): ?>
                     <td class="pass">Pass</td>
                 <?php else: ?>
-                    <td class="fail">Kohana can use the <a href="https://www.php.net/curl">cURL</a> extension for the Request_Client_External class.</td>
+                    <td class="fail">Kohana can use the <a href="https://www.php.net/curl">cURL</a> extension for the Kohana\Request\Client\External class.</td>
                 <?php endif ?>
             </tr>
             <tr>

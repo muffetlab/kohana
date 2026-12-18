@@ -4,52 +4,66 @@ It is encouraged that you follow Kohana's coding style. This makes code more rea
 
 ## Class Names and File Location
 
-Class names in Kohana follow a strict convention to facilitate [autoloading](autoloading). Class names should have uppercase first letters with underscores to separate words. Underscores are significant as they directly reflect the file location in the filesystem.
+Class names follow [PSR-4](https://www.php-fig.org/psr/psr-4/) to facilitate [autoloading](autoloading). A class has a
+namespace and a StudlyCaps short name; namespace segments become directory names and the short name becomes the file
+name. There are no underscores in class names.
 
 The following conventions apply:
 
-1. CamelCased class names should be used when it is undesirable to create a new directory level.
-2. All class file names and directory names must match the case of the class as per [PSR-0](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md).
-3. All classes should be in the `classes` directory. This may be at any level in the [cascading filesystem](files).
+1. Framework and module classes use the `Kohana\` root; application classes use the `App\` root.
+2. Every namespace segment and the file name must match the case of the class exactly.
+3. A class file lives under the directory registered for its prefix in `composer.json` — `classes/Kohana/` for the
+   framework and its modules, `application/classes/` for `App\`.
+4. Test classes use the `Kohana\Tests\` root (or `App\Tests\` in your project) and are mapped in `autoload-dev`.
 
 ### Examples  {#class-name-examples}
 
-Remember that in a class, an underscore means a new directory. Consider the following examples:
+Each namespace segment is one directory level:
 
-| Class Name          | File Path                       |
-|---------------------|---------------------------------|
-| \Kohana\Controller\Template | classes/Controller/Template.php |
-| \Kohana\Model\User          | classes/Model/User.php          |
-| Model_BlogPost      | classes/Model/BlogPost.php      |
-| Database            | classes/Database.php            |
-| \Kohana\Database\Query      | classes/Database/Query.php      |
-| Form                | classes/Form.php                |
+| Class Name          | File Path                                  |
+|---------------------|--------------------------------------------|
+| \Kohana\Controller\Template | system/classes/Kohana/Controller/Template.php |
+| \Kohana\Model\User   | modules/orm/classes/Kohana/Model/User.php   |
+| \Kohana\Database\Query | modules/database/classes/Kohana/Database/Query.php |
+| \Kohana\Form         | system/classes/Kohana/Form.php              |
+| \App\Controller\Welcome | application/classes/Controller/Welcome.php |
+| \App\Model\BlogPost  | application/classes/Model/BlogPost.php      |
+
+See the [Upgrading](upgrading) guide for the complete mapping from pre-4.0 class names.
 
 ## Coding Style
 
-In order to produce highly consistent source code, we ask that everyone follow the [PSR-12](https://www.php-fig.org/psr/psr-12) coding standard except the naming conventions below.
+In order to produce highly consistent source code, we ask that everyone follow the [PSR-12](https://www.php-fig.org/psr/psr-12) coding standard, including its StudlyCaps class names and camelCase method names.
 
 ### Naming Conventions
 
-Kohana uses under_score naming, not camelCase naming.
+    // Application controller, App\Controller\Apple
+    namespace App\Controller;
 
-#### Classes
-
-    // Controller class, uses Controller_ prefix
-    class Controller_Apple extends \Kohana\Controller
+    class Apple extends \Kohana\Controller
     {
     }
 
-    // Model class, uses Model_ prefix
-    class Model_Cheese extends \Kohana\Model
+    // Application model, App\Model\Cheese
+    namespace App\Model;
+
+    class Cheese extends \Kohana\Model
     {
     }
 
-    // Regular class
+    // Regular application class, App\Peanut
+    namespace App;
+
     class Peanut
     {
     }
 
+Use `use` imports for classes in other namespaces, and a leading `\` when a fully qualified name is clearer than an
+import. This applies to code as well as to string class names (validation rules, callbacks and `Class::CONST` strings),
+which must always be FQCNs — see [Dynamic class names](upgrading#dynamic-class-names).
+
 ## PHPDoc
 
 Kohana follows the [PSR-5](https://github.com/php-fig/fig-standards/blob/master/proposed/phpdoc.md) PHPDoc standard.
+DocBlock types are written as short names or aliases resolved through the file's `use` imports, never as absolute
+FQCNs; API links use the slash form `[Kohana/Cache/File]` or `[Kohana/Cache/File::set]`.

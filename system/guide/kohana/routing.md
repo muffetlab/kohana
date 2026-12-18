@@ -34,7 +34,7 @@ Let's look at the default route again, the uri is `(<controller>(/<action>(/<id>
 
 You can use any name you want for your keys, but the following keys have special meaning to the [Kohana/Request] object, and will influence which controller and action are called:
 
- * **Directory** - The subdirectory of `classes/Controller` to look for the controller (\[covered below]\(#directory))
+ * **Directory** - The subdirectory of `application/classes/Controller` to look for the controller (\[covered below]\(#directory))
  * **Controller** - The controller that the request should execute.
  * **Action** - The action method to call.
 
@@ -42,7 +42,7 @@ You can use any name you want for your keys, but the following keys have special
 
 The Kohana route system uses [perl compatible regular expressions](http://perldoc.perl.org/perlre.html) in its matching process. By default, each key (surrounded by `<>`) will match `[^/.,;?\n]++` (or in english: anything that is not a slash, period, comma, semicolon, question mark, or newline). You can define your own patterns for each key by passing an associative array of keys and patterns as an additional third argument to \Kohana\Route::set.
 
-In this example, we have controllers in two directories, `admin` and `affiliate`. Because this route will only match URLs that begin with `admin` or `affiliate`, the default route would still work for controllers in `classes/Controller`.
+In this example, we have controllers in two directories, `admin` and `affiliate`. Because this route will only match URLs that begin with `admin` or `affiliate`, the default route would still work for controllers in `application/classes/Controller`.
 
     \Kohana\Route::set('sections', '<directory>(/<controller>(/<action>(/<id>)))', [
             'directory' => '(admin|affiliate)'
@@ -52,7 +52,7 @@ In this example, we have controllers in two directories, `admin` and `affiliate`
             'action' => 'index',
     ]);
 
-You can also use a less restrictive regex to match unlimited parameters, or to ignore overflow in a route. In this example, the URL `foobar/baz/and-anything/else_that/is-on-the/url` would be routed to `Controller_Foobar::action_baz()` and the `"stuff"` parameter would be `"and-anything/else_that/is-on-the/url"`. If you wanted to use this for unlimited parameters, you could [explode](https://www.php.net/function.explode) it, or you just ignore the overflow.
+You can also use a less restrictive regex to match unlimited parameters, or to ignore overflow in a route. In this example, the URL `foobar/baz/and-anything/else_that/is-on-the/url` would be routed to `App\Controller\Foobar::action_baz()` and the `"stuff"` parameter would be `"and-anything/else_that/is-on-the/url"`. If you wanted to use this for unlimited parameters, you could [explode](https://www.php.net/function.explode) it, or you just ignore the overflow.
 
     \Kohana\Route::set('default', '(<controller>(/<action>(/<stuff>)))', ['stuff' => '.*'])
         ->defaults([
@@ -67,9 +67,9 @@ If a key in a route is optional (or not present in the route), you can provide a
 
 [!!] The `controller` and `action` key must always have a value, so they either need to be required in your route (not inside of parentheses) or have a default value provided.
 
-[!!] Kohana automatically converts controllers to follow the standard naming convention. For example `/blog/view/123` would look for the controller `Controller_Blog` in classes/Controller/Blog.php and trigger the `action_view()` method on it.
+[!!] Kohana capitalizes each `directory` and `controller` segment and resolves it through `\Kohana\Kohana::resolveClass()` against `App\Controller` first, then `Kohana\Controller`. For example `/blog/view/123` would look for `App\Controller\Blog` in `application/classes/Controller/Blog.php` (falling back to `Kohana\Controller\Blog`) and trigger the `action_view()` method on it. Every namespace segment and the file name must match the case exactly.
 
-In the default route, all the keys are optional, and the controller and action are given a default. If we called an empty URL, the defaults would fill in and `\App\Controller\Welcome::action_index()` would be called. If we called `foobar` then only the default for action would be used, so it would call `Controller_Foobar::action_index()` and finally, if we called `foobar/baz` then neither default would be used and `Controller_Foobar::action_baz()` would be called.
+In the default route, all the keys are optional, and the controller and action are given a default. If we called an empty URL, the defaults would fill in and `\App\Controller\Welcome::action_index()` would be called. If we called `foobar` then only the default for action would be used, so it would call `App\Controller\Foobar::action_index()` and finally, if we called `foobar/baz` then neither default would be used and `App\Controller\Foobar::action_baz()` would be called.
 
 TODO: need an example here
 
@@ -195,9 +195,12 @@ For example, with the following route:
             'action' => 'index',
     ]);
 
-If a URL matches the route, then `Controller_Ads::index()` will be called. You can access the parameters by using the `param()` method of the controller's [Kohana/Request]. Remember to define a default value (via the second, optional parameter of [Kohana/Request::param]) if you didn't in `->defaults()`.
+If a URL matches the route, then `App\Controller\Ads::action_index()` will be called. You can access the parameters by using the `param()` method of the controller's [Kohana/Request]. Remember to define a default value (via the second, optional parameter of [Kohana/Request::param]) if you didn't in `->defaults()`.
 
-    class Controller_Ads extends \Kohana\Controller
+    // application/classes/Controller/Ads.php
+    namespace App\Controller;
+
+    class Ads extends \Kohana\Controller
     {
         public function action_index()
         {

@@ -14,4 +14,4 @@ Next, you will then need to [configure](config) the database module to connect t
 
 Once that is done then you can make [queries](query) and use the [results](results).
 
-The database module also provides a [config driver](../../guide-api/Config_Database) (for storing [configuration](../kohana/files/config) in the database) and a [session driver](../../guide-api/Session_Database).
+The database module also provides a [config driver](../../guide-api/Kohana/Config/Database) (for storing [configuration](../kohana/files/config) in the database) and a [session driver](../../guide-api/Kohana/Session/Database).

@@ -3,8 +3,7 @@
 namespace Kohana\Cache;
 
 /**
- * [Kohana Cache](api/Kohana_Cache) APCu data store driver for Kohana Cache
- * library.
+ * [Kohana/Cache] APCu data store driver for Kohana Cache library.
  *
  * ### Configuration example
  *

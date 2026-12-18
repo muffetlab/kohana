@@ -3,8 +3,7 @@
 namespace Kohana\Cache;
 
 /**
- * [Kohana Cache](api/Kohana_Cache) Memcached driver. Provides a memcached based
- * driver for the Kohana Cache library.
+ * [Kohana/Cache] Memcached driver. Provides a memcached based driver for the Kohana Cache library.
  *
  * ### Supported cache engines
  *

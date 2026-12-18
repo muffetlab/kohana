@@ -6,10 +6,16 @@ The bootstrap is located at `application/bootstrap.php`. It is responsible for s
 
 ## Environment setup
 
-The bootstrap first sets the timezone and locale, and then adds Kohana's autoloader so the [cascading filesystem](files) works. You could add any other settings that all your application needed here.
+The bootstrap first registers the [Composer autoloader](autoloading), then sets the timezone and locale. Composer loads all classes; the [cascading filesystem](files) handles views, config, messages and i18n only. You could add any other settings that all your application needed here.
 
 ~~~
 // Sample excerpt from bootstrap.php with comments trimmed down
+
+use Kohana\Kohana;
+
+// Register the Composer autoloader and keep the instance for framework code.
+$loader = require DOCROOT . '../vendor/autoload.php';
+Kohana::$loader = $loader;
 
 // Set the default time zone.
 date_default_timezone_set('America/Chicago');
@@ -17,10 +23,7 @@ date_default_timezone_set('America/Chicago');
 // Set the default locale.
 setlocale(LC_ALL, 'en_US.utf-8');
 
-// Enable the Kohana autoloader.
-spl_autoload_register(['Kohana', 'auto_load']);
-
-// Enable the Kohana autoloader for unserialization.
+// Enable the autoloader for unserialization.
 ini_set('unserialize_callback_func', 'spl_autoload_call');
 ~~~
 

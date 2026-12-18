@@ -62,7 +62,7 @@ If no parameters are specified, the field value will be passed to the callback. 
 Rules defined in the [Kohana/Valid] class can be added by using the method name alone. The following three rules are equivalent:
 
     $object->rule('number', 'phone');
-    $object->rule('number', ['Valid', 'phone']);
+    $object->rule('number', [\Kohana\Valid::class, 'phone']);
     $object->rule('number', '\Kohana\Valid::phone');
 
 ### Adding Rules for multiple fields together
@@ -148,11 +148,13 @@ Any existing PHP function can also be used a rule. For instance, if we want to c
 
 Note that all array parameters must still be wrapped in an array! Without the wrapping array, `in_array` would be called as `in_array($value, 'yes', 'no')`, which would result in a PHP error.
 
-Any custom rules can be added using a [PHP callback](https://www.php.net/manual/en/language.types.callable.php]:
+Any custom rules can be added using a [PHP callback](https://www.php.net/manual/en/language.types.callable.php):
 
-    $object->rule('username', 'User_Model::unique_username');
+    $object->rule('username', '\App\Model\User::unique_username');
 
-The method `User_Model::unique_username()` would be defined similar to:
+[!!] Class names in callback strings are not rewritten by the autoloader. Use a fully qualified name (or `\App\Model\User::class`), never an old underscore-separated name — see [Dynamic class names](upgrading#dynamic-class-names).
+
+The method `\App\Model\User::unique_username()` would be defined similar to:
 
     public static function unique_username($username)
     {
@@ -202,12 +204,15 @@ First, we need a [Kohana/View] that contains the HTML form, which will be placed
 
 Next, we need a controller and action to process the registration, which will be placed in `application/classes/Controller/User.php`:
 
-    class Controller_User extends \Kohana\Controller
+    // application/classes/Controller/User.php
+    namespace App\Controller;
+
+    class User extends \Kohana\Controller
     {
 
         public function action_register()
         {
-            $user = \Kohana\Model::factory('user');
+            $user = \Kohana\Model::factory('User');
 
             $validation = \Kohana\Validation::factory($this->request->post())
                 ->rule('username', 'not_empty')
@@ -240,7 +245,10 @@ Next, we need a controller and action to process the registration, which will be
 
 We will also need a user model, which will be placed in `application/classes/Model/User.php`:
 
-    class \Kohana\Model\User extends \Kohana\Model
+    // application/classes/Model/User.php
+    namespace App\Model;
+
+    class User extends \Kohana\Model
     {
 
         public function register($array)
@@ -251,7 +259,7 @@ We will also need a user model, which will be placed in `application/classes/Mod
                 ->execute();
 
             // Save the new user id to a cookie
-            cookie::set('user', $id);
+            \Kohana\Cookie::set('user', $id);
 
             return $id;
         }

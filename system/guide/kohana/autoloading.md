@@ -1,69 +1,92 @@
 # Loading Classes
 
-Kohana supports the [PSR-0](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md) autoloading specification as of version 3.3. This allows you to take advantage of PHP [autoloading](https://www.php.net/manual/en/language.oop5.autoload.php), removing the need to call [include](https://www.php.net/manual/en/function.include.php) or [require](https://www.php.net/require) before using a class. When you use a class Kohana will find and include the class file for you. For instance, when you want to use the [Kohana/Cookie::set] method, you simply call:
+Kohana 4.0 uses [Composer](https://getcomposer.org/) as its only class loader and follows the
+[PSR-4](https://www.php-fig.org/psr/psr-4/) autoloading specification. PHP
+[autoloading](https://www.php.net/manual/en/language.oop5.autoload.php) means you never need `include` or `require`
+before using a class. For instance, to call [Kohana/Cookie::set] you simply write:
 
     \Kohana\Cookie::set('mycookie', 'any string value');
 
-Or to load an [Kohana/Encrypt] instance, just call [Kohana/Encrypt::instance]:
+Or to load a [Kohana/Encrypt] instance, call [Kohana/Encrypt::instance]:
 
     $encrypt = \Kohana\Encrypt::instance();
 
-Classes are loaded via the [Kohana/Kohana::auto_load] method, which makes a simple conversion from class name to file name:
+The framework no longer has a class loader of its own. The old `classes/` directory scanning, underscore-to-slash
+conversion and lowercase-filename fallback do not exist in 4.0. `Kohana::find_file()` continues to locate
+**resources** (views, config, messages, i18n), but it is not involved in loading classes.
 
-1. Classes are placed in the `classes/` directory of the [filesystem](files)
-2. Any underscore characters in the class name are converted to slashes
-3. The filename must match the case of the class
+## Namespace roots
 
-When calling a class that has not been loaded (e.g., `\Kohana\Session\Cookie`), Kohana will search the filesystem using [Kohana/Kohana::find_file] for a file named `classes/Session/Cookie.php`.
+There are two namespace roots for production code:
 
-If your classes do not follow this convention, they cannot be autoloaded by Kohana. You will have to manually included your files, or add your own [autoload function.](http://us3.php.net/manual/en/function.spl-autoload-register.php)
+| Root | Contents | Declared by |
+|---|---|---|
+| `Kohana\` | Framework and module classes | The framework's `composer.json` |
+| `App\` | Application controllers, models, tasks and your own classes | Your project's `composer.json` |
 
-## Custom Autoloaders
+Your project's `composer.json` needs the application mapping:
 
-Kohana's default autoloader is enabled in `application/bootstrap.php` using [spl_autoload_register](https://www.php.net/spl_autoload_register):
+~~~
+"autoload": {
+    "psr-4": {
+        "App\\": ["application/classes/"]
+    }
+}
+~~~
 
-    spl_autoload_register(['Kohana', 'auto_load']);
+Framework and module tests live under `Kohana\Tests\`, which is registered in `autoload-dev` and is never published to
+projects that install Kohana as a dependency. See the [Upgrading](upgrading) guide for the full mapping of old class
+names to their new FQCNs.
 
-This allows [Kohana/Kohana::auto_load] to attempt to find and include any class that does not yet exist when the class is first used as long as it follows the PSR-0 specification. If you wish to support the previous Kohana filename convention (using lowercase filenames), an additional autoloader is provided by Kohana:
+## From class name to file name
 
-    spl_autoload_register(['Kohana', 'auto_load_lowercase']);
+Composer strips the registered prefix from the FQCN and appends the remaining segments as a directory path with a
+`.php` suffix. Every segment — including its case — must match:
 
+| Class | File |
+|---|---|
+| `\Kohana\Cookie` | `system/classes/Kohana/Cookie.php` |
+| `\Kohana\HTTP\Header` | `system/classes/Kohana/HTTP/Header.php` |
+| `\App\Controller\Welcome` | `application/classes/Controller/Welcome.php` |
+| `\Kohana\Tests\ArrTest` | `system/tests/kohana/ArrTest.php` |
 
-### Example: Zend
+Classes that do not follow PSR-4 cannot be autoloaded. Add a `psr-4`, `classmap` or `files` entry to your
+`composer.json`, then run `composer dump-autoload`. See [Class Files](files/classes) and
+[Conventions and Coding Style](conventions) for the naming rules.
 
-You can easily gain access to other libraries if they include an autoloader. For example, here is how to enable Zend's autoloader, so you can use Zend libraries in your Kohana application.
+## Overriding framework classes
 
-#### Download and install the Zend Framework files
+The `Kohana\` prefix maps to an ordered list of directories: `application/classes/Kohana/`, then each module's
+`classes/Kohana/`, then `system/classes/Kohana/`. Composer takes the first matching file, so the priority chain is
+**application > module > system**. To replace a framework class, declare the same FQCN in
+`application/classes/Kohana/` following the same relative path — no shim or intermediate "transparent" class is
+required.
 
-- [Download the latest Zend Framework files](http://framework.zend.com/download/latest).
-- Create a `vendor` directory at `application/vendor`. This keeps third party software separate from your application classes.
-- Move the decompressed Zend folder containing Zend Framework to `application/vendor/Zend`.
+    // application/classes/Kohana/Cookie.php
+    namespace Kohana;
 
-
-#### Include Zend's Autoloader in your bootstrap
-
-Somewhere in `application/bootstrap.php`, copy the following code:
-
-    /**
-     * Enable Zend Framework autoloading
-     */
-    if ($path = \Kohana\Kohana::find_file('vendor', 'Zend/Loader')) {
-        ini_set('include_path', ini_get('include_path') . PATH_SEPARATOR . dirname(dirname($path)));
-
-        require_once 'Zend/Loader/Autoloader.php';
-        Zend_Loader_Autoloader::getInstance();
+    class Cookie
+    {
+        // Your replacement implementation.
     }
 
-#### Usage example
+The override only applies in a development checkout of the framework: the application override directory is excluded
+from distribution packages, where your own project's root-package mapping takes precedence instead.
 
-You can now autoload any Zend Framework classes from inside your Kohana application.
+## Adding third-party libraries
 
-    if ($validate($this->request->post())) {
-        $mailer = new Zend_Mail;
+Install libraries with Composer and use the loader it generates; do not register a second autoloader in
+`application/bootstrap.php`:
 
-        $mailer->setBodyHtml($view)
-            ->setFrom(\Kohana\Kohana::$config->load('site')->email_from)
-            ->addTo($email)
-            ->setSubject($message)
-            ->send();
-    }
+    composer require vendor/package
+
+`application/bootstrap.php` captures the loader instance so framework code can query it:
+
+~~~
+$loader = require DOCROOT . '../vendor/autoload.php';
+\Kohana\Kohana::$loader = $loader;
+~~~
+
+Use `\Kohana\Kohana::$loader` (or `$loader->findFile('Kohana\Arr')`) wherever you need to inspect class resolution.
+`Kohana::modules()` still registers module **resource** paths; it does not make module classes loadable — those need a
+Composer mapping. See [Modules](modules) and [Cascading Filesystem](files).

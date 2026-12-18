@@ -76,7 +76,10 @@ An application may have several view files that need access to the same variable
 
 If the application has three views that are rendered for the home page: `template`, `template/sidebar`, and `pages/home`. First, an abstract controller to create the template will be created:
 
-    abstract class Controller_Website extends \Kohana\Controller\Template
+    // application/classes/Controller/Website.php
+    namespace App\Controller;
+
+    abstract class Website extends \Kohana\Controller\Template
     {
 
         public $page_title;
@@ -94,9 +97,10 @@ If the application has three views that are rendered for the home page: `templat
 
     }
 
-Next, the home controller will extend `Controller_Website`:
+Next, the home controller will extend `App\Controller\Website`:
 
-    class Controller_Home extends Controller_Website
+    // application/classes/Controller/Home.php — App\Controller\Home
+    class Home extends Website
     {
 
         public function action_index()

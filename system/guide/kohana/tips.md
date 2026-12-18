@@ -4,7 +4,7 @@ This is a collection of tips and common mistakes or errors you may encounter.
 
 ## Never edit the `system` folder!
 
-You should (almost) never edit the system folder. Any change you want to make to files in system and modules can be made via the [cascading filesystem](files) and [transparent extension](extension) and won't break when you try to update your Kohana version.
+You should (almost) never edit the system folder. Any change you want to make to files in system and modules can be made via the [cascading filesystem](files) and [class overrides](extension) and won't break when you try to update your Kohana version.
 
 ## Don't try and use one route for everything
 
@@ -12,7 +12,7 @@ Kohana 3 [routes](routing) are very powerful and flexible, don't be afraid to us
 
 ## Files not found on some systems
 
-As of Kohana 3.3, classes are autoloaded using the case-sensitive PSR-0 autoloader. This means that using the class Foo {} with a file in classes/foo.php will work on case-insensitive file systems (such as the default HFS+ FS used in Mac OS X) but will fail when used on a case-sensitive FS (typical on many production Linux servers).
+Kohana 4.0 loads classes with Composer's case-sensitive PSR-4 autoloader. Every namespace segment, directory and file name must match the class exactly: declaring `App\Foobar` in `application/classes/foobar.php` may work on case-insensitive file systems (such as the default HFS+ FS used in Mac OS X) but will fail on a case-sensitive FS (typical on many production Linux servers).
 
 ## Handling lots of routes
 

@@ -12,7 +12,9 @@ Create the file `application/classes/Controller/Hello.php` in your application f
 
     <?php
 
-    Class Controller_Hello extends \Kohana\Controller
+    namespace App\Controller;
+
+    class Hello extends \Kohana\Controller
     {
         public function action_index()
         {
@@ -23,14 +25,14 @@ Create the file `application/classes/Controller/Hello.php` in your application f
 Let's see what's going on here:
 
 `<?php`
-:    You should recognize the first tag as an opening php tag (if you don't you should probably [learn php](https://www.php.net)). What follows is a small check that makes sure that this file is being included by Kohana. It stops people from accessing files directly from the URL.
+:    You should recognize the first tag as an opening php tag (if you don't you should probably [learn php](https://www.php.net)). What follows is a namespace and a class declaration; Composer's PSR-4 loader includes the file automatically when `App\Controller\Hello` is needed.
 
-`Class Controller_Hello extends \Kohana\Controller`
-:    This line declares our controller, each controller class has to be prefixed with `Controller_` and an underscore delimited path to the folder the controller is in (see [Conventions and styles](about.conventions) for more info). Each controller should also extend the base `Controller` class which provides a standard structure for controllers.
+`namespace App\Controller;` and `class Hello extends \Kohana\Controller`
+:    These lines declare our controller. `App\` is registered against `application/classes/` in `composer.json`, so `App\Controller\Hello` lives in `application/classes/Controller/Hello.php` — the namespace segments become directories and the short name becomes the file name, with case matching exactly (see [Conventions and Coding Style](conventions) for more info). Each controller should also extend the base `\Kohana\Controller` class which provides a standard structure for controllers.
 
 
 `public function action_index()`
-:    This defines the "index" action of our controller. Kohana will attempt to call this action if the user hasn't specified an action. (See [Routes, URLs and Links](tutorials.urls))
+:    This defines the "index" action of our controller. Kohana will attempt to call this action if the user hasn't specified an action. (See [Routing](routing))
 
 `echo 'hello, world!';`
 :    And this is the line which outputs the customary phrase!
@@ -51,7 +53,9 @@ Let's change our original controller slightly:
 
     <?php
 
-    Class Controller_Hello extends \Kohana\Controller\Template
+    namespace App\Controller;
+
+    class Hello extends \Kohana\Controller\Template
     {
         public $template = 'site';
 
