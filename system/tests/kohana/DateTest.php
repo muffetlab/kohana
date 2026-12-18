@@ -1,5 +1,9 @@
 <?php
 
+namespace Kohana\Tests;
+
+use Exception;
+
 /**
  * Tests Date class
  *
@@ -14,7 +18,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_DateTest extends \Kohana\Unittest\TestCase
+class DateTest extends \Kohana\Unittest\TestCase
 {
     protected $_original_timezone = null;
     protected $default_locale;
@@ -23,7 +27,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
      * Ensures we have a consistent timezone for testing.
      */
     // @codingStandardsIgnoreStart
-    public function setUp()
+    public function setUp(): void
         // @codingStandardsIgnoreEnd
     {
         parent::setUp();
@@ -39,7 +43,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
      * Restores original timezone after testing.
      */
     // @codingStandardsIgnoreStart
-    public function tearDown()
+    public function tearDown(): void
         // @codingStandardsIgnoreEnd
     {
         date_default_timezone_set($this->_original_timezone);
@@ -127,7 +131,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
      * @param int $hour
      * @param string $expected
      */
-    public function test_am_pm(int $hour, string $expected)
+    public function test_am_pm($hour, string $expected)
     {
         $this->assertSame(
             $expected, \Kohana\Date::ampm($hour)
@@ -182,7 +186,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
      * @param string $ampm Either am or pm
      * @param string $expected Expected result
      */
-    public function test_adjust(int $hour, string $ampm, string $expected)
+    public function test_adjust($hour, string $ampm, string $expected)
     {
         $this->assertSame(
             $expected, \Kohana\Date::adjust($hour, $ampm)
@@ -225,7 +229,7 @@ class Kohana_DateTest extends \Kohana\Unittest\TestCase
      * @param int $year
      * @param int $expected
      */
-    public function test_days(int $month, int $year, int $expected)
+    public function test_days(int $month, $year, int $expected)
     {
         $days = \Kohana\Date::days($month, $year);
 

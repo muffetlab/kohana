@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 /**
  * Description of RouteTest
  *
@@ -15,18 +17,18 @@
  * @license    https://kohana.top/license
  */
 
-use PHPUnit\Framework\MockObject\MockObject;
 use Kohana\Exception;
+use PHPUnit\Framework\MockObject\MockObject;
+use ReflectionException;
 
-include \Kohana\Kohana::find_file('tests', 'test_data/callback_routes');
 
-class Kohana_RouteTest extends \Kohana\Unittest\TestCase
+class RouteTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Remove all caches
      */
     // @codingStandardsIgnoreStart
-    public function setUp()
+    public function setUp(): void
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
@@ -42,7 +44,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
      * Removes cache files created during tests
      */
     // @codingStandardsIgnoreStart
-    public function tearDown()
+    public function tearDown(): void
     // @codingStandardsIgnoreEnd
     {
         parent::tearDown();
@@ -274,7 +276,7 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
         $property = $reflection->getProperty('_route_regex');
         $property->setAccessible(true);
 
-        $this->assertContains($regex['id'], $property->getValue($route));
+        $this->assertStringContainsString($regex['id'], $property->getValue($route));
     }
 
     /**
@@ -869,14 +871,14 @@ class Kohana_RouteTest extends \Kohana\Unittest\TestCase
             [
                 '<controller>/<action>',
                 ['controller' => 'Test', 'action' => 'same'],
-                ['Route_Holder', 'route_filter_modify_params_array'],
+                ['Kohana\Tests\Fixture\RouteHolder', 'route_filter_modify_params_array'],
                 'test/different',
                 ['controller' => 'Test', 'action' => 'modified']
             ],
             [
                 '<controller>/<action>',
                 ['controller' => 'test', 'action' => 'same'],
-                ['Route_Holder', 'route_filter_modify_params_false'],
+                ['Kohana\Tests\Fixture\RouteHolder', 'route_filter_modify_params_false'],
                 'test/fail',
                 false
             ],

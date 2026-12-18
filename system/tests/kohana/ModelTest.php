@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Tests\Fixture\ModelFoobar;
 
 /**
@@ -16,7 +18,7 @@ use Kohana\Tests\Fixture\ModelFoobar;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ModelTest extends \Kohana\Unittest\TestCase
+class ModelTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Test that the fixture inherits from the framework model base class.

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 /**
  * Tests Kohana Logging API
  *
@@ -14,7 +16,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_LogTest extends \Kohana\Unittest\TestCase
+class LogTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Tests that when a new logger is created the list of messages is initially

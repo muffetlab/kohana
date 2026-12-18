@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\minion\CLI;
+
 /**
  * Tests \Kohana\Minion\CLI::options().
  *
@@ -11,7 +13,7 @@
  * @copyright  (c) 2026 Kohana Group
  * @license    https://kohana.top/license
  */
-class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
+class OptionsTest extends \Kohana\Unittest\TestCase
 {
     /**
      * @var array Backup of $_SERVER['argv']
@@ -26,7 +28,7 @@ class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
     /**
      * Back up CLI arguments before each test.
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 
@@ -37,7 +39,7 @@ class Minion_CLI_OptionsTest extends \Kohana\Unittest\TestCase
     /**
      * Restore CLI arguments after each test.
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         if ($this->argvBackup !== null) {
             $_SERVER['argv'] = $this->argvBackup;

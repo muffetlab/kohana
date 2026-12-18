@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\Cache;
+
 use Kohana\Cache;
 use Kohana\Cache\Exception;
 
@@ -12,7 +14,7 @@ use Kohana\Cache\Exception;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_CacheBasicMethodsTest extends PHPUnit\Framework\TestCase
+abstract class CacheBasicMethodsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var     Cache driver for this test
@@ -31,7 +33,7 @@ abstract class Kohana_CacheBasicMethodsTest extends PHPUnit\Framework\TestCase
      *
      * @return  void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
     }
@@ -39,7 +41,7 @@ abstract class Kohana_CacheBasicMethodsTest extends PHPUnit\Framework\TestCase
     /**
      * Accessor method to `$_cache_driver`.
      *
-     * @return Cache|Kohana_CacheBasicMethodsTest
+     * @return Cache|CacheBasicMethodsTest
      */
     public function cache(\Kohana\Cache $cache = null)
     {
@@ -57,7 +59,7 @@ abstract class Kohana_CacheBasicMethodsTest extends PHPUnit\Framework\TestCase
      */
     public function provider_set_get(): array
     {
-        $object = new StdClass;
+        $object = new \StdClass;
         $object->foo = 'foo';
         $object->bar = 'bar';
 
@@ -303,7 +305,7 @@ TESTTEXT;
      *
      * @return  void
      * @throws Exception
-     * @uses    Kohana_CacheBasicMethodsTest::provider_set_get()
+     * @uses    CacheBasicMethodsTest::provider_set_get()
      */
     public function test_delete_all()
     {

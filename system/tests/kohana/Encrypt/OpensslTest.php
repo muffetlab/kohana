@@ -1,6 +1,9 @@
 <?php
 
+namespace Kohana\Tests\Encrypt;
+
 use Kohana\Exception;
+use ReflectionException;
 
 /**
  * Tests the \Kohana\Encrypt\Openssl class.
@@ -19,7 +22,7 @@ use Kohana\Exception;
  * @copyright   (c) 2018 Kohana Group
  * @license     https://kohana.top/license
  */
-class Kohana_Encrypt_OpensslTest extends \Kohana\Unittest\TestCase
+class OpensslTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provider for test_encode.

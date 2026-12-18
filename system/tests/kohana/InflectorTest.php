@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
 
 /**
@@ -16,7 +18,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_InflectorTest extends \Kohana\Unittest\TestCase
+class InflectorTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides test data for test_lang()

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\Cache\arithmetic;
+
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
 
@@ -13,7 +15,7 @@ use Kohana\Exception as KohanaException;
  * @copyright  (c) 2018 Kohana Group
  * @license    https://kohana.top/license
  */
-class Kohana_CacheArithmeticMemcachedTest extends Kohana_CacheArithmeticMethodsTest
+class MemcachedTest extends CacheArithmeticMethodsTest
 {
     /**
      * This method MUST be implemented by each driver to set up the `Cache`
@@ -29,7 +31,7 @@ class Kohana_CacheArithmeticMemcachedTest extends Kohana_CacheArithmeticMethodsT
      * @throws Exception
      * @throws KohanaException
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 

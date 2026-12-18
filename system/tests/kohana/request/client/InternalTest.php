@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\request\client;
+
 use Kohana\Exception;
 
 /**
@@ -17,12 +19,12 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Request_Client_InternalTest extends \Kohana\Unittest\TestCase
+class InternalTest extends \Kohana\Unittest\TestCase
 {
     protected $_log_object;
 
     // @codingStandardsIgnoreStart
-    public function setUp()
+    public function setUp(): void
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
@@ -33,7 +35,7 @@ class Kohana_Request_Client_InternalTest extends \Kohana\Unittest\TestCase
     }
 
     // @codingStandardsIgnoreStart
-    public function tearDown()
+    public function tearDown(): void
     // @codingStandardsIgnoreEnd
     {
         // re-assign log object

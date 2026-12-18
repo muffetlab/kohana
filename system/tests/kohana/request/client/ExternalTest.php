@@ -1,7 +1,10 @@
 <?php
 
+namespace Kohana\Tests\request\client;
+
 use Kohana\Exception;
 use Kohana\Request\Exception as RequestException;
+use ReflectionException;
 
 /**
  * Unit tests for external request client
@@ -17,7 +20,7 @@ use Kohana\Request\Exception as RequestException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Request_Client_ExternalTest extends \Kohana\Unittest\TestCase
+class ExternalTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provider for test_factory()

@@ -1,7 +1,10 @@
 <?php
 
+namespace Kohana\Tests\Cache;
+
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
+use ReflectionException;
 
 /**
  * @package    Kohana/Cache
@@ -12,7 +15,7 @@ use Kohana\Exception as KohanaException;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_CacheTest extends PHPUnit\Framework\TestCase
+class CacheTest extends \PHPUnit\Framework\TestCase
 {
     const BAD_GROUP_DEFINITION = 1010;
     const EXPECT_SELF = 1001;
@@ -45,7 +48,7 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
 
         return $base + [
                 // Test bad group definition
-                [Kohana_CacheTest::BAD_GROUP_DEFINITION, 'Failed to load Kohana Cache group: 1010'],
+                [CacheTest::BAD_GROUP_DEFINITION, 'Failed to load Kohana Cache group: 1010'],
             ];
     }
 
@@ -62,7 +65,7 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
      */
     public function test_instance($group, $expected)
     {
-        if ($group === Kohana_CacheTest::BAD_GROUP_DEFINITION) {
+        if ($group === CacheTest::BAD_GROUP_DEFINITION) {
             $this->expectException('Kohana\Cache\Exception');
         }
 
@@ -109,7 +112,7 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
                     'persistent' => true,
                 ],
                 null,
-                Kohana_CacheTest::EXPECT_SELF,
+                CacheTest::EXPECT_SELF,
                 [
                     'server' => 'otherhost',
                     'port' => 5555,
@@ -119,7 +122,7 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
             [
                 'foo',
                 'bar',
-                Kohana_CacheTest::EXPECT_SELF,
+                CacheTest::EXPECT_SELF,
                 [
                     'foo' => 'bar'
                 ]
@@ -157,7 +160,7 @@ class Kohana_CacheTest extends PHPUnit\Framework\TestCase
             ->disableOriginalConstructor()
             ->getMock();
 
-        if ($expected_result === Kohana_CacheTest::EXPECT_SELF) {
+        if ($expected_result === CacheTest::EXPECT_SELF) {
             $expected_result = $cache;
         }
 

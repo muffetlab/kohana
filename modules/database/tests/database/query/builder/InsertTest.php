@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\database\query\builder;
+
 use Kohana\Database\Exception;
 use Kohana\Exception as KohanaException;
 
@@ -14,9 +16,9 @@ use Kohana\Exception as KohanaException;
  * @copyright  (c) 2025 Kohana Group
  * @license    https://kohana.top/license
  */
-class Kohana_Database_Query_Builder_InsertTest extends \Kohana\Unittest\Database\TestCase
+class InsertTest extends \Kohana\Unittest\Database\TestCase
 {
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 

@@ -1,6 +1,9 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
+use ReflectionException;
 
 /**
  * Tests the cookie class
@@ -17,7 +20,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_CookieTest extends \Kohana\Unittest\TestCase
+class CookieTest extends \Kohana\Unittest\TestCase
 {
     const UNIX_TIMESTAMP = 1411040141;
     const COOKIE_EXPIRATION = 60;
@@ -26,11 +29,11 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
      * Sets up the environment
      */
     // @codingStandardsIgnoreStart
-    public function setUp()
+    public function setUp(): void
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
-        Kohana_CookieTest_TestableCookie::$_mock_cookies_set = [];
+        \Kohana\Tests\Cookie\TestableCookie::$_mock_cookies_set = [];
 
         $this->setEnvironment([
             'Kohana\Cookie::$salt' => 'some-random-salt',
@@ -52,7 +55,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
             'Kohana\Cookie::$httponly' => false,
         ]);
 
-        Kohana_CookieTest_TestableCookie::set('cookie', 'value');
+        \Kohana\Tests\Cookie\TestableCookie::set('cookie', 'value');
 
         $this->assertSetCookieWith([
             'path' => '/path',
@@ -90,7 +93,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
         $this->setEnvironment([
             'Kohana\Cookie::$expiration' => self::COOKIE_EXPIRATION
         ]);
-        Kohana_CookieTest_TestableCookie::set('foo', 'bar', $expiration);
+        \Kohana\Tests\Cookie\TestableCookie::set('foo', 'bar', $expiration);
         $this->assertSetCookieWith(['expire' => $expect_expiry]);
     }
 
@@ -108,8 +111,8 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
      */
     public function test_get_returns_value_if_cookie_present_and_signed()
     {
-        Kohana_CookieTest_TestableCookie::set('cookie', 'value');
-        $cookie = Kohana_CookieTest_TestableCookie::$_mock_cookies_set[0];
+        \Kohana\Tests\Cookie\TestableCookie::set('cookie', 'value');
+        $cookie = \Kohana\Tests\Cookie\TestableCookie::$_mock_cookies_set[0];
         $_COOKIE[$cookie['name']] = $cookie['value'];
         $this->assertEquals('value', \Kohana\Cookie::get('cookie', 'default'));
     }
@@ -140,9 +143,9 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     public function test_get_returns_default_without_deleting_if_cookie_unsigned(string $unsigned_value)
     {
         $_COOKIE['cookie'] = $unsigned_value;
-        $this->assertEquals('default', Kohana_CookieTest_TestableCookie::get('cookie', 'default'));
+        $this->assertEquals('default', \Kohana\Tests\Cookie\TestableCookie::get('cookie', 'default'));
         $this->assertEquals($unsigned_value, $_COOKIE['cookie'], '$_COOKIE not affected');
-        $this->assertEmpty(Kohana_CookieTest_TestableCookie::$_mock_cookies_set, 'No cookies set or changed');
+        $this->assertEmpty(\Kohana\Tests\Cookie\TestableCookie::$_mock_cookies_set, 'No cookies set or changed');
     }
 
     /**
@@ -153,7 +156,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     public function test_get_returns_default_and_deletes_tampered_signed_cookie()
     {
         $_COOKIE['cookie'] = \Kohana\Cookie::salt('cookie', 'value') . '~tampered';
-        $this->assertEquals('default', Kohana_CookieTest_TestableCookie::get('cookie', 'default'));
+        $this->assertEquals('default', \Kohana\Tests\Cookie\TestableCookie::get('cookie', 'default'));
         $this->assertDeletedCookie('cookie');
     }
 
@@ -163,7 +166,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     public function test_delete_removes_cookie_from_globals_and_expires_cookie()
     {
         $_COOKIE['cookie'] = \Kohana\Cookie::salt('cookie', 'value') . '~tampered';
-        $this->assertTrue(Kohana_CookieTest_TestableCookie::delete('cookie'));
+        $this->assertTrue(\Kohana\Tests\Cookie\TestableCookie::delete('cookie'));
         $this->assertDeletedCookie('cookie');
     }
 
@@ -175,7 +178,7 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     public function test_delete_does_not_require_configured_salt()
     {
         \Kohana\Cookie::$salt = null;
-        $this->assertTrue(Kohana_CookieTest_TestableCookie::delete('cookie'));
+        $this->assertTrue(\Kohana\Tests\Cookie\TestableCookie::delete('cookie'));
         $this->assertDeletedCookie('cookie');
     }
 
@@ -288,47 +291,8 @@ class Kohana_CookieTest extends \Kohana\Unittest\TestCase
     protected function assertSetCookieWith(array $expected)
     // @codingStandardsIgnoreEnd
     {
-        $this->assertCount(1, Kohana_CookieTest_TestableCookie::$_mock_cookies_set);
-        $relevant_values = array_intersect_key(Kohana_CookieTest_TestableCookie::$_mock_cookies_set[0], $expected);
+        $this->assertCount(1, \Kohana\Tests\Cookie\TestableCookie::$_mock_cookies_set);
+        $relevant_values = array_intersect_key(\Kohana\Tests\Cookie\TestableCookie::$_mock_cookies_set[0], $expected);
         $this->assertEquals($expected, $relevant_values);
     }
-}
-
-/**
- * Class Kohana_CookieTest_TestableCookie wraps the cookie class to mock out the actual setcookie and time calls for
- * unit testing.
- */
-class Kohana_CookieTest_TestableCookie extends \Kohana\Cookie
-{
-    /**
-     * @var array setcookie calls that were made
-     */
-    public static $_mock_cookies_set = [];
-
-    /**
-     * {@inheritdoc}
-     */
-    protected static function _setcookie(string $name, ?string $value, int $expire, string $path, string $domain, bool $secure, bool $httponly): bool
-    {
-        self::$_mock_cookies_set[] = [
-            'name' => $name,
-            'value' => $value,
-            'expire' => $expire,
-            'path' => $path,
-            'domain' => $domain,
-            'secure' => $secure,
-            'httponly' => $httponly
-        ];
-
-        return true;
-    }
-
-    /**
-     * @return int
-     */
-    protected static function _time(): int
-    {
-        return Kohana_CookieTest::UNIX_TIMESTAMP;
-    }
-
 }

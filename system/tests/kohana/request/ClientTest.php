@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\request;
+
 use Kohana\Exception as KohanaException;
 use Kohana\Request;
 use Kohana\Request\Client;
@@ -20,7 +22,7 @@ use Kohana\Response;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
+class ClientTest extends \Kohana\Unittest\TestCase
 {
     protected $_inital_request;
     protected static $_original_routes;
@@ -33,9 +35,9 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
     // @codingStandardsIgnoreStart - PHPUnit does not follow standards
     /**
      * Sets up a new route to ensure that we have a matching route for our
-     * Controller_RequestClientDummy class.
+     * RequestClientDummy class.
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
         // @codingStandardsIgnoreEnd
         parent::setUpBeforeClass();
@@ -61,7 +63,7 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
     /**
      * Resets the application's routes to their state prior to this test case
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
         // @codingStandardsIgnoreEnd
         // Reset routes
@@ -74,16 +76,18 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
     }
 
     // @codingStandardsIgnoreStart - PHPUnit does not follow standards
-    public function setUp()
+    public function setUp(): void
     {
         // @codingStandardsIgnoreEnd
         parent::setUp();
+        // Resolve the shunt controller from the test namespace instead of App\Controller
+        $this->setEnvironment(['Kohana\Request::$baseClass' => 'Kohana\\Tests\\request']);
         $this->_initial_request = \Kohana\Request::$initial;
         \Kohana\Request::$initial = new \Kohana\Request('/');
     }
 
     // @codingStandardsIgnoreStart - PHPUnit does not follow standards
-    public function tearDown()
+    public function tearDown(): void
     {
         // @codingStandardsIgnoreEnd
         \Kohana\Request::$initial = $this->_initial_request;
@@ -91,7 +95,7 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
     }
 
     /**
-     * Generates an internal URI to the [Controller_RequestClientDummy] shunt
+     * Generates an internal URI to the [RequestClientDummy] shunt
      * controller - the URI contains an encoded form of the required server
      * response.
      *
@@ -107,7 +111,7 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
             'header' => $headers,
             'body' => $body
         ];
-        return "/requestclientdummy/fake" . '/' . urlencode(http_build_query($data));
+        return '/RequestClientDummy/fake' . '/' . urlencode(http_build_query($data));
     }
 
     /**
@@ -249,7 +253,7 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
      * @throws KohanaException
      * @throws RequestException
      */
-    public function test_follows_with_strict_method(string $status_code, ?bool $strict_redirect, string $orig_method, string $expect_method)
+    public function test_follows_with_strict_method($status_code, ?bool $strict_redirect, string $orig_method, string $expect_method)
     {
         $response = \Kohana\Request::factory($this->_dummy_redirect_uri($status_code), [
                 'follow' => true,
@@ -342,7 +346,7 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
             [
                 [
                     'X-test-3' => function ($request, $response, $client) {
-                        throw new Exception("Unexpected execution of X-test-3 callback");
+                        throw new \Exception("Unexpected execution of X-test-3 callback");
                     }
                 ],
                 $this->_dummy_uri(200, ['X-test-1' => 'foo'], 'test3-body'),
@@ -489,35 +493,4 @@ class Kohana_Request_ClientTest extends \Kohana\Unittest\TestCase
 
 }
 
-// End Kohana_Request_ClientTest
-
-/**
- * Dummy controller class that acts as a shunt - passing back request information
- * in the response to allow inspection.
- */
-class Controller_RequestClientDummy extends \Kohana\Controller
-{
-    /**
-     * Takes a urlencoded 'data' parameter from the route and uses it to craft a
-     * response. Redirect chains can be tested by passing another encoded URI
-     * as a location header with an appropriate status code.
-     */
-    public function action_fake()
-    {
-        parse_str(urldecode($this->request->param('data')), $data);
-        $this->response->status(\Kohana\Arr::get($data, 'status', 200));
-        $this->response->headers(\Kohana\Arr::get($data, 'header', []));
-        $this->response->body(json_encode([
-            'body' => \Kohana\Arr::get($data, 'body', 'ok'),
-            'rq_headers' => $this->request->headers(),
-            'rq_body' => $this->request->body(),
-            'rq_method' => $this->request->method(),
-        ]));
-    }
-
-}
-
-// End Controller_RequestClientDummy
-
-// Transitional alias until the test layer moves to App\Controller
-class_alias('Controller_RequestClientDummy', 'App\\Controller\\Requestclientdummy');
+// End ClientTest

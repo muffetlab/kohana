@@ -1,5 +1,9 @@
 <?php
 
+namespace Kohana\Tests;
+
+use ReflectionException;
+
 /**
  * Tests the Validation lib that's shipped with Kohana
  *
@@ -14,7 +18,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ValidationTest extends \Kohana\Unittest\TestCase
+class ValidationTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Tests \Kohana\Validation::factory()

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
 
 /**
@@ -16,7 +18,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_FileTest extends \Kohana\Unittest\TestCase
+class FileTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides test data for test_sanitize()
@@ -71,7 +73,7 @@ class Kohana_FileTest extends \Kohana\Unittest\TestCase
      * @param int $peices Input for \Kohana\File::split
      * @param int $expected Output for \Kohana\File::split
      */
-    public function test_split_join($input, int $peices, int $expected)
+    public function test_split_join($input, $peices, int $expected)
     {
         $this->assertSame($expected, \Kohana\File::split($input, $peices));
         $this->assertSame($expected, \Kohana\File::join($input));

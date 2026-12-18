@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\Cache;
+
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
 
@@ -9,7 +11,6 @@ if (isset($_ENV['TRAVIS'])) {
     print "Skipping all Wincache driver tests as these will never run on Travis." . PHP_EOL;
     return;
 } else {
-    include_once(\Kohana\Kohana::find_file('tests/cache', 'CacheBasicMethodsTest'));
 
     /**
      * @package    Kohana/Cache
@@ -20,7 +21,7 @@ if (isset($_ENV['TRAVIS'])) {
      * @copyright  (c) 2009-2012 Kohana Team
      * @license    https://kohana.top/license
      */
-    class Kohana_WincacheTest extends Kohana_CacheBasicMethodsTest
+    class WincacheTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
     {
         /**
          * This method MUST be implemented by each driver to set up the `Cache`
@@ -36,7 +37,7 @@ if (isset($_ENV['TRAVIS'])) {
          * @throws Exception
          * @throws KohanaException
          */
-        public function setUp()
+        public function setUp(): void
         {
             parent::setUp();
 

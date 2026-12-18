@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 /**
  * Tests the Config lib that's shipped with kohana
  *
@@ -15,7 +17,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ConfigTest extends \Kohana\Unittest\TestCase
+class ConfigTest extends \Kohana\Unittest\TestCase
 {
     /**
      * When a config object is initially created there should be

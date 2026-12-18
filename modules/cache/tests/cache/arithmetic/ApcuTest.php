@@ -1,9 +1,9 @@
 <?php
 
+namespace Kohana\Tests\Cache\arithmetic;
+
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
-
-include_once(\Kohana\Kohana::find_file('tests/cache/arithmetic', 'CacheArithmeticMethods'));
 
 /**
  * @package    Kohana/Cache
@@ -14,7 +14,7 @@ include_once(\Kohana\Kohana::find_file('tests/cache/arithmetic', 'CacheArithmeti
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ApcuTest extends Kohana_CacheArithmeticMethodsTest
+class ApcuTest extends CacheArithmeticMethodsTest
 {
     /**
      * This method MUST be implemented by each driver to set up the `Cache`
@@ -30,7 +30,7 @@ class Kohana_ApcuTest extends Kohana_CacheArithmeticMethodsTest
      * @throws Exception
      * @throws KohanaException
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 

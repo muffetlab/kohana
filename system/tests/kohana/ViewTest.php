@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
 use Kohana\View\Exception as ViewException;
 
@@ -16,7 +18,7 @@ use Kohana\View\Exception as ViewException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ViewTest extends \Kohana\Unittest\TestCase
+class ViewTest extends \Kohana\Unittest\TestCase
 {
     protected static $old_modules = [];
 
@@ -27,7 +29,7 @@ class Kohana_ViewTest extends \Kohana\Unittest\TestCase
      * @throws Exception
      */
     // @codingStandardsIgnoreStart
-    public static function setupBeforeClass()
+    public static function setupBeforeClass(): void
     // @codingStandardsIgnoreEnd
     {
         self::$old_modules = \Kohana\Kohana::modules();
@@ -45,7 +47,7 @@ class Kohana_ViewTest extends \Kohana\Unittest\TestCase
      * @throws Exception
      */
     // @codingStandardsIgnoreStart
-    public static function teardownAfterClass()
+    public static function teardownAfterClass(): void
     // @codingStandardsIgnoreEnd
     {
         \Kohana\Kohana::modules(self::$old_modules);

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\image;
+
 use Kohana\Exception;
 
 /**
@@ -11,9 +13,9 @@ use Kohana\Exception;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    http://https://kohana.top/license
  */
-class Kohana_ImageTest extends PHPUnit\Framework\TestCase
+class ImageTest extends \PHPUnit\Framework\TestCase
 {
-    protected function setUp()
+    protected function setUp(): void
     {
         if (!extension_loaded('gd')) {
             $this->markTestSkipped('The GD extension is not available.');

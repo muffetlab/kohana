@@ -1,6 +1,9 @@
 <?php
 
+namespace Kohana\Tests\Http;
+
 use Kohana\Exception;
+use ReflectionException;
 
 /**
  * Unit Tests for \Kohana\HTTP\Header
@@ -16,7 +19,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_HTTP_HeaderTest extends \Kohana\Unittest\TestCase
+class HeaderTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides data for test_accept_quality

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 /**
  * Unit tests for response class
  *
@@ -13,7 +15,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_ResponseTest extends \Kohana\Unittest\TestCase
+class ResponseTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provider for test_body
@@ -74,7 +76,7 @@ class Kohana_ResponseTest extends \Kohana\Unittest\TestCase
      * @param string $expected
      * @return void
      */
-    public function test_body_string_zero(string $string, string $expected)
+    public function test_body_string_zero($string, string $expected)
     {
         $response = new \Kohana\Response;
         $response->body($string);

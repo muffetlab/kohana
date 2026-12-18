@@ -1,6 +1,9 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Session;
+use ReflectionException;
 
 /**
  * Tests the session class
@@ -16,7 +19,7 @@ use Kohana\Session;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_SessionTest extends \Kohana\Unittest\TestCase
+class SessionTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Gets a mock of the session class
