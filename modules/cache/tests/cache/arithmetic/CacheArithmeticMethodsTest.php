@@ -1,6 +1,6 @@
 <?php
 
-include_once(\Kohana\Kohana::find_file('tests/cache', 'CacheBasicMethodsTest'));
+namespace Kohana\Tests\Cache\arithmetic;
 
 /**
  * @package    Kohana/Cache/Memcache
@@ -11,9 +11,9 @@ include_once(\Kohana\Kohana::find_file('tests/cache', 'CacheBasicMethodsTest'));
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Kohana_CacheArithmeticMethodsTest extends Kohana_CacheBasicMethodsTest
+abstract class CacheArithmeticMethodsTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
 {
-    public function tearDown()
+    public function tearDown(): void
     {
         parent::tearDown();
 

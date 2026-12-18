@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\userguide\userguide;
+
 /**
  * Unit tests for internal methods of userguide controller
  *
@@ -13,7 +15,7 @@
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class Userguide_ControllerTest extends \Kohana\Unittest\TestCase
+class ControllerTest extends \Kohana\Unittest\TestCase
 {
     public function provider_file_finds_markdown_files(): array
     {
@@ -21,7 +23,7 @@ class Userguide_ControllerTest extends \Kohana\Unittest\TestCase
             ['userguide' . DIRECTORY_SEPARATOR . 'adding', 'guide' . DIRECTORY_SEPARATOR . 'userguide' . DIRECTORY_SEPARATOR . 'adding.md'],
             ['userguide' . DIRECTORY_SEPARATOR . 'adding.md', 'guide' . DIRECTORY_SEPARATOR . 'userguide' . DIRECTORY_SEPARATOR . 'adding.md'],
             ['userguide' . DIRECTORY_SEPARATOR . 'adding.markdown', 'guide' . DIRECTORY_SEPARATOR . 'userguide' . DIRECTORY_SEPARATOR . 'adding.md'],
-            ['userguide' . DIRECTORY_SEPARATOR . 'does_not_exist.md', false]
+            ['userguide' . DIRECTORY_SEPARATOR . 'does_not_exist.md', '']
         ];
     }
 

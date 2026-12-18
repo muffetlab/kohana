@@ -1,6 +1,9 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
+use ReflectionException;
 
 /**
  * Tests Kohana Core
@@ -16,7 +19,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_CoreTest extends \Kohana\Unittest\TestCase
+class CoreTest extends \Kohana\Unittest\TestCase
 {
     protected $old_modules = [];
 
@@ -27,7 +30,7 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
      * @throws Exception
      */
     // @codingStandardsIgnoreStart
-    public function setUp()
+    public function setUp(): void
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
@@ -41,7 +44,7 @@ class Kohana_CoreTest extends \Kohana\Unittest\TestCase
      * @throws Exception
      */
     // @codingStandardsIgnoreStart
-    public function tearDown()
+    public function tearDown(): void
     // @codingStandardsIgnoreEnd
     {
         \Kohana\Kohana::modules($this->old_modules);

@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
 
 /**
@@ -15,7 +17,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_HTTPTest extends \Kohana\Unittest\TestCase
+class HTTPTest extends \Kohana\Unittest\TestCase
 {
     protected $_inital_request;
 
@@ -23,7 +25,7 @@ class Kohana_HTTPTest extends \Kohana\Unittest\TestCase
      * Sets up the environment
      */
     // @codingStandardsIgnoreStart
-    public function setUp()
+    public function setUp(): void
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
@@ -38,7 +40,7 @@ class Kohana_HTTPTest extends \Kohana\Unittest\TestCase
      * Tears down whatever is set up
      */
     // @codingStandardsIgnoreStart
-    public function tearDown()
+    public function tearDown(): void
     // @codingStandardsIgnoreEnd
     {
         \Kohana\Request::$initial = $this->_initial_request;

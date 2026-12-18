@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\minion;
+
 /**
  * Test case for Minion Task
  *
@@ -11,7 +13,7 @@
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Minion_TaskTest extends \Kohana\Unittest\TestCase
+class TaskTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides test data for test_convert_task_to_class_name()

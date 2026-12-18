@@ -34,7 +34,7 @@
         "nikic/php-parser": "^4.19"
     },
     "require-dev": {
-        "phpunit/phpunit": "^7.5",
+        "phpunit/phpunit": "^9.6",
         "phpunit/phpunit-dom-assertions": "^2.6.0"
     },
     "autoload": {
@@ -57,14 +57,13 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Kohana\\Tests\\": [
-                "system/tests/",
-                "modules/cache/tests/",
-                "modules/database/tests/",
-                "modules/image/tests/",
-                "modules/minion/tests/",
-                "modules/userguide/tests/"
-            ],
+            "Kohana\\Tests\\": ["system/tests/kohana/"],
+            "Kohana\\Tests\\Cache\\": ["modules/cache/tests/cache/"],
+            "Kohana\\Tests\\database\\": ["modules/database/tests/database/"],
+            "Kohana\\Tests\\image\\": ["modules/image/tests/kohana/"],
+            "Kohana\\Tests\\minion\\": ["modules/minion/tests/minion/"],
+            "Kohana\\Tests\\userguide\\": ["modules/userguide/tests/"],
+            "Kohana\\Tests\\Unittest\\": ["modules/unittest/classes/Unittest/"],
             "App\\": ["application/classes/"]
         }
     },

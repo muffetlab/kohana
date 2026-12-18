@@ -19,33 +19,17 @@ class Tests
     static protected $cache = [];
 
     /**
-     * Loads test files if they cannot be found by kohana
-     * @param string $class
-     */
-    static function autoload(string $class)
-    {
-        $file = str_replace('_', '/', $class);
-
-        if ($file = \Kohana\Kohana::find_file('tests', $file)) {
-            require_once $file;
-        }
-    }
-
-    /**
      * Configures the environment for testing
      *
      * Does the following:
      *
      * * Loads the phpunit framework (for the web ui)
      * * Restores exception phpunit error handlers (for cli)
-     * * Registers an autoloader to load test files
      */
     static public function configure_environment()
     {
         restore_exception_handler();
         restore_error_handler();
-
-        spl_autoload_register(['\Kohana\Unittest\Tests', 'autoload']);
 
         Tests::$cache = ($cache = \Kohana\Kohana::cache('unittest_whitelist_cache')) === null ? [] : $cache;
     }

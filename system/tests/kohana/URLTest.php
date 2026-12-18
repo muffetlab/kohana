@@ -1,7 +1,10 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
 use Kohana\Request\Exception as RequestException;
+use ReflectionException;
 
 /**
  * Tests URL
@@ -17,13 +20,13 @@ use Kohana\Request\Exception as RequestException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_URLTest extends \Kohana\Unittest\TestCase
+class URLTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Sets up the environment
      */
     // @codingStandardsIgnoreStart
-    public function setUp()
+    public function setUp(): void
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
@@ -162,7 +165,7 @@ class Kohana_URLTest extends \Kohana\Unittest\TestCase
      * @param mixed $protocol Parameter for Url::base()
      * @param bool $index Parameter for Url::base()
      * @param string $expected Expected URL
-     * @param array $enviroment Array of environment vars to change @see Kohana_URLTest::setEnvironment()
+     * @param array $enviroment Array of environment vars to change @see URLTest::setEnvironment()
      * @throws Exception
      * @throws ReflectionException
      */

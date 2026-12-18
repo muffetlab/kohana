@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 /**
  * Tests the kohana text class (\Kohana\Text)
  *
@@ -10,13 +12,13 @@
  * @package    Kohana
  * @category   Tests
  */
-class Kohana_TextTest extends \Kohana\Unittest\TestCase
+class TextTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Sets up the test environment
      */
     // @codingStandardsIgnoreStart
-    function setUp()
+    function setUp(): void
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();

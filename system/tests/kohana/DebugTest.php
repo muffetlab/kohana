@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 /**
  * Tests Kohana Core
  *
@@ -14,7 +16,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_DebugTest extends \Kohana\Unittest\TestCase
+class DebugTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides test data for test_debug()
@@ -118,7 +120,7 @@ class Kohana_DebugTest extends \Kohana\Unittest\TestCase
                 "<small>array</small><span>(1)</span> <span>(\n    0 => <small>string</small><span>(6)</span> \"foobar\"\n)</span>"
             ],
             [
-                new StdClass,
+                new \StdClass,
                 128,
                 10,
                 "<small>object</small> <span>stdClass(0)</span> <code>{\n}</code>"

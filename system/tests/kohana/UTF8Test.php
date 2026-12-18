@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 /**
  * Tests \Kohana\UTF8 class
  *
@@ -13,7 +15,7 @@
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_UTF8Test extends \Kohana\Unittest\TestCase
+class UTF8Test extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides test data for test_clean()

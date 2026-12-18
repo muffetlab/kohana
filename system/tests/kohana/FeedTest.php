@@ -1,8 +1,11 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
 use Kohana\HTTP\Exception\Status404;
 use Kohana\Request\Exception as RequestException;
+use ReflectionException;
 
 /**
  * Test for feed helper
@@ -18,13 +21,13 @@ use Kohana\Request\Exception as RequestException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_FeedTest extends \Kohana\Unittest\TestCase
+class FeedTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Sets up the environment
      */
     // @codingStandardsIgnoreStart
-    public function setUp()
+    public function setUp(): void
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
@@ -68,7 +71,7 @@ class Kohana_FeedTest extends \Kohana\Unittest\TestCase
      * @throws Exception
      * @throws RequestException
      */
-    public function test_parse(string $source, $expected_titles)
+    public function test_parse($source, $expected_titles)
     {
         $titles = [];
         foreach (\Kohana\Feed::parse($source) as $item) {

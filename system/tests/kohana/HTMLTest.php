@@ -1,6 +1,9 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
+use ReflectionException;
 
 /**
  * Tests HTML
@@ -16,13 +19,13 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_HTMLTest extends \Kohana\Unittest\TestCase
+class HTMLTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Sets up the environment
      */
     // @codingStandardsIgnoreStart
-    public function setUp()
+    public function setUp(): void
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();

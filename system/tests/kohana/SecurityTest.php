@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
 
 /**
@@ -12,7 +14,7 @@ use Kohana\Exception;
  * @package    Kohana
  * @category   Tests
  */
-class Kohana_SecurityTest extends \Kohana\Unittest\TestCase
+class SecurityTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides test data for test_encode_php_tags()

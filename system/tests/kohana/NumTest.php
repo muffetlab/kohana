@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
 
 /**
@@ -15,7 +17,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_NumTest extends \Kohana\Unittest\TestCase
+class NumTest extends \Kohana\Unittest\TestCase
 {
     protected $default_locale;
 
@@ -23,7 +25,7 @@ class Kohana_NumTest extends \Kohana\Unittest\TestCase
      * SetUp test environment
      */
     // @codingStandardsIgnoreStart
-    public function setUp()
+    public function setUp(): void
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
@@ -36,7 +38,7 @@ class Kohana_NumTest extends \Kohana\Unittest\TestCase
      * Tear down environment
      */
     // @codingStandardsIgnoreStart
-    public function tearDown()
+    public function tearDown(): void
     // @codingStandardsIgnoreEnd
     {
         parent::tearDown();
@@ -69,7 +71,7 @@ class Kohana_NumTest extends \Kohana\Unittest\TestCase
      * @param string $size Input value
      * @throws Exception
      */
-    public function test_bytes(float $expected, string $size)
+    public function test_bytes(float $expected, $size)
     {
         $this->assertSame($expected, \Kohana\Num::bytes($size));
     }

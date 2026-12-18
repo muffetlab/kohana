@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\Cache\request\client;
+
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
 use Kohana\Request\Exception as RequestException;
@@ -18,14 +20,14 @@ use Kohana\Request\Exception as RequestException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Request_Client_CacheTest extends \Kohana\Unittest\TestCase
+class CacheTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Sets up a test route for caching
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         \Kohana\Route::set('welcome', 'welcome/index')
             ->defaults([
@@ -72,25 +74,32 @@ class Kohana_Request_Client_CacheTest extends \Kohana\Unittest\TestCase
      */
     public function test_cache_miss()
     {
-        $route = new \Kohana\Route('welcome/index');
-        $route->defaults([
-            'controller' => 'Kohana_Request_CacheTest_Dummy',
-            'action' => 'index',
-        ]);
+        $baseClass = \Kohana\Request::$baseClass;
+        \Kohana\Request::$baseClass = 'Kohana\\Tests\\Cache\\Fixture';
 
-        $request = new \Kohana\Request('welcome/index', [], true, [$route]);
-        $cache_mock = $this->createMock('Kohana\Cache\File');
+        try {
+            $route = new \Kohana\Route('welcome/index');
+            $route->defaults([
+                'controller' => 'CacheTestDummy',
+                'action' => 'index',
+            ]);
 
-        $request->client()->cache(\Kohana\HTTP\Cache::factory($cache_mock));
+            $request = new \Kohana\Request('welcome/index', [], true, [$route]);
+            $cache_mock = $this->createMock('Kohana\Cache\File');
 
-        $cache_mock->expects($this->once())
-            ->method('get')
-            ->with($request->client()->cache()->create_cache_key($request))
-            ->will($this->returnValue(false));
+            $request->client()->cache(\Kohana\HTTP\Cache::factory($cache_mock));
 
-        $response = $request->client()->execute($request);
+            $cache_mock->expects($this->once())
+                ->method('get')
+                ->with($request->client()->cache()->create_cache_key($request))
+                ->will($this->returnValue(false));
 
-        $this->assertSame(\Kohana\HTTP\Cache::CACHE_STATUS_MISS, $response->headers(\Kohana\HTTP\Cache::CACHE_STATUS_KEY));
+            $response = $request->client()->execute($request);
+
+            $this->assertSame(\Kohana\HTTP\Cache::CACHE_STATUS_MISS, $response->headers(\Kohana\HTTP\Cache::CACHE_STATUS_KEY));
+        } finally {
+            \Kohana\Request::$baseClass = $baseClass;
+        }
     }
 
     /**
@@ -244,15 +253,3 @@ class Kohana_Request_Client_CacheTest extends \Kohana\Unittest\TestCase
     }
 
 }
-
-class Controller_Kohana_Request_CacheTest_Dummy extends \Kohana\Controller
-{
-    public function action_index()
-    {
-
-    }
-
-}
-
-// Transitional alias until the test layer moves to App\Controller
-class_alias('Controller_Kohana_Request_CacheTest_Dummy', 'App\\Controller\\Kohana_Request_CacheTest_Dummy');

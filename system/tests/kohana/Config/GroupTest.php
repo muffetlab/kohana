@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\Config;
+
 use Kohana\Config;
 use Kohana\Config\Group;
 
@@ -16,7 +18,7 @@ use Kohana\Config\Group;
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Config_GroupTest extends \Kohana\Unittest\TestCase
+class GroupTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Create a mock \Kohana\Config instance

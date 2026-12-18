@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\Fixture;
+
 use Kohana\Route;
 
 /**
@@ -12,7 +14,7 @@ use Kohana\Route;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Route_Holder
+class RouteHolder
 {
     /**
      * Route callback for test route_filter_modify_params

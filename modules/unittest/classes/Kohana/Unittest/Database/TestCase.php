@@ -54,7 +54,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @throws Exception
      * @throws ReflectionException
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->_helpers = new \Kohana\Unittest\Helpers;
 
@@ -73,7 +73,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @throws Exception
      * @throws ReflectionException
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         $this->_helpers->restore_environment();
 

@@ -1,9 +1,9 @@
 <?php
 
+namespace Kohana\Tests\Cache\arithmetic;
+
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
-
-include_once(\Kohana\Kohana::find_file('tests/cache/arithmetic', 'CacheArithmeticMethods'));
 
 /**
  * @package    Kohana/Cache/Memcache
@@ -14,7 +14,7 @@ include_once(\Kohana\Kohana::find_file('tests/cache/arithmetic', 'CacheArithmeti
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_CacheArithmeticMemcacheTest extends Kohana_CacheArithmeticMethodsTest
+class MemcacheTest extends CacheArithmeticMethodsTest
 {
     /**
      * This method MUST be implemented by each driver to set up the `Cache`
@@ -30,7 +30,7 @@ class Kohana_CacheArithmeticMemcacheTest extends Kohana_CacheArithmeticMethodsTe
      * @throws Exception
      * @throws KohanaException
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 
@@ -61,7 +61,7 @@ class Kohana_CacheArithmeticMemcacheTest extends Kohana_CacheArithmeticMethodsTe
             $config = \Kohana\Kohana::$config->load('cache.memcache');
         }
 
-        $memcache = new Memcache;
+        $memcache = new \Memcache;
         if (!$memcache->connect($config['servers']['local']['host'], $config['servers']['local']['port'])) {
             $this->markTestSkipped('Unable to connect to memcache server @ ' .
                 $config['servers']['local']['host'] . ':' .

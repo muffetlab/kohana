@@ -1,5 +1,7 @@
 <?php
 
+namespace Kohana\Tests\Config\File;
+
 /**
  * Tests the Config file reader that's shipped with kohana
  *
@@ -13,7 +15,7 @@
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_Config_File_ReaderTest extends \Kohana\Unittest\TestCase
+class ReaderTest extends \Kohana\Unittest\TestCase
 {
     /**
      * If we don't pass a directory to the reader then it should assume

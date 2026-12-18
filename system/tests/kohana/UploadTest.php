@@ -1,6 +1,9 @@
 <?php
 
+namespace Kohana\Tests;
+
 use Kohana\Exception;
+use ReflectionException;
 
 /**
  * Tests Kohana upload class
@@ -16,7 +19,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Kohana_UploadTest extends \Kohana\Unittest\TestCase
+class UploadTest extends \Kohana\Unittest\TestCase
 {
     /**
      * Provides test data for test_size()
@@ -98,7 +101,7 @@ class Kohana_UploadTest extends \Kohana\Unittest\TestCase
      * @throws Exception
      * @throws ReflectionException
      */
-    public function test_size(string $field, string $bytes, array $environment, bool $expected)
+    public function test_size(string $field, $bytes, array $environment, bool $expected)
     {
         $this->setEnvironment($environment);
 
