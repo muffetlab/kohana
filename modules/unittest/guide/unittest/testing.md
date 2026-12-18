@@ -12,7 +12,7 @@ If you use the tests.php testsuite loader then it will only whitelist the highes
 
 If you're writing a test for your application, place it in "application/tests". Similarly, if you're writing a test for a module place it in modules/modulefolder/tests.
 
-Rather than tell you how to write tests I'll point you in the direction of the [PHPUnit Manual](http://www.phpunit.de/manual/5.7/en/index.html). One thing you should bear in mind when writing tests is that testcases should extend Unittest_Testcase rather than PHPUnit_Framework_TestCase, doing so gives you access to useful kohana specific helpers such as `setEnvironment()`.
+Rather than tell you how to write tests I'll point you in the direction of the [PHPUnit Manual](https://docs.phpunit.de/9.6/). One thing you should bear in mind when writing tests is that testcases should extend \Kohana\Unittest\TestCase rather than \PHPUnit\Framework\TestCase directly, doing so gives you access to useful Kohana specific helpers such as `setEnvironment()`. Framework and module tests live in the `Kohana\Tests\` namespace and are loaded through Composer's `autoload-dev` mapping.
 
 Here's a taster of some of the cool things you can do with PHPUnit:
 

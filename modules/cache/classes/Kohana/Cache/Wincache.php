@@ -3,8 +3,7 @@
 namespace Kohana\Cache;
 
 /**
- * [Kohana Cache](api/Kohana_Cache) Wincache driver. Provides an opcode based
- * driver for the Kohana Cache library.
+ * [Kohana/Cache] Wincache driver. Provides an opcode based driver for the Kohana Cache library.
  *
  * ### Configuration example
  *

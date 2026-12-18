@@ -23,7 +23,7 @@
 - Basic Usage
    - [Debugging](debugging)
    - [Loading Classes](autoloading)
-   - [Transparent Extension](extension)
+   - [Overriding Framework Classes](extension)
    - [Helpers](helpers)
    - [Requests](requests)
    - [Sessions](sessions)

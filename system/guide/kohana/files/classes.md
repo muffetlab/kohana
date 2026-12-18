@@ -1,45 +1,54 @@
 # Classes
 
-TODO: Brief intro to classes.
+Kohana classes are plain PHP classes in namespaces, loaded by [Composer](autoloading) according to
+[PSR-4](https://www.php-fig.org/psr/psr-4/).
 
 [Models](mvc/models) and [Controllers](mvc/controllers) are classes as well, but are treated slightly differently by Kohana. Read their respective pages to learn more.
 
 ## Helper or Library?
 
-Kohana 3 does not differentiate between "helper" classes and "library" classes like in previous versions. They are all placed in the `classes/` folder and follow the same conventions. The distinction is that in general, a "helper" class is used statically, (for examples see the [helpers included in Kohana](helpers)), and library classes are typically instantiated and used as objects (like the [Database query builders](../database/query/builder)). The distinction is not black and white, and is irrelevant anyway, since they are treated the same by Kohana.
+Kohana does not differentiate between "helper" classes and "library" classes. They are all placed under the directory registered for their namespace prefix and follow the same conventions. The distinction is that in general, a "helper" class is used statically, (for examples see the [helpers included in Kohana](helpers)), and library classes are typically instantiated and used as objects (like the [Database query builders](../database/query/builder)). The distinction is not black and white, and is irrelevant anyway, since they are treated the same by Kohana.
 
 ## Creating a class
 
-To create a new class, simply place a file in the `classes/` directory at any point in the [Cascading Filesystem](files), that follows the [Class naming conventions](conventions#class-names-and-file-location). For example, let's create a `Foobar` class.
+Declare a namespace and place the file at the matching path under the prefix directory. For example, to create `App\Foobar`, add `application/classes/Foobar.php` and declare the `App\` mapping in your project's `composer.json`:
 
-    // classes/Foobar.php
+    <?php
+
+    // application/classes/Foobar.php
+    namespace App;
 
     class Foobar
     {
-        static function magic()
+        public static function magic()
         {
             // Does something
         }
     }
 
-We can now call `Foobar::magic()` anywhere and Kohana will [autoload](autoloading) the file for us.
+We can now call `\App\Foobar::magic()` anywhere and Composer will [autoload](autoloading) the file for us. Framework and module classes use `Kohana\` and live in `classes/Kohana/` instead.
 
-We can also put classes in subdirectories.
+We can also put classes in subdirectories, one per namespace segment:
 
-    // classes/Professor/Baxter.php
+    <?php
 
-    class Professor_Baxter
+    // application/classes/Professor/Baxter.php
+    namespace App\Professor;
+
+    class Baxter
     {
-        static function teach()
+        public static function teach()
         {
             // Does something
         }
     }
 
-We could now call `Professor_Baxter::teach()` anywhere we want.
+We could now call `\App\Professor\Baxter::teach()` anywhere we want. Remember that every directory and file name must match the case of the namespace segment or class name exactly.
 
 For examples of how to create and use classes, simply look at the 'classes' folder in `system` or any module.
 
 ## Namespacing your classes
 
-TODO: Discuss namespacing to provide transparent extension functionality in your own classes/modules.
+Always declare a namespace that matches one of your Composer PSR-4 prefixes. Import classes from other namespaces with `use`, and use a fully qualified name in strings such as validation rules, callbacks and `Class::CONST` constants. See [Conventions and Coding Style](conventions#class-names-and-file-location) and [Loading Classes](autoloading).
+
+To replace a framework class, declare the same `Kohana\` FQCN in `application/classes/Kohana/`; the application directory is first in the prefix's directory list, so it wins. See [Overriding framework classes](autoloading#overriding-framework-classes).

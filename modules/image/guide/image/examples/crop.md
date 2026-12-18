@@ -4,12 +4,14 @@ This example is very similar to our previous example and even uses the same uplo
 
 ## Controller
 
-We name our new controller as `Controller_Crop` and accessible through `/crop` URL. Assuming that your project is located at [http://localhost/kohana](http://localhost/kohana), then our crop controller is at [http://localhost/kohana/crop](http://localhost/kohana/crop).
+We name our new controller as `App\Controller\Crop` (in `application/classes/Controller/Crop.php`) and accessible through `/crop` URL. Assuming that your project is located at [http://localhost/kohana](http://localhost/kohana), then our crop controller is at [http://localhost/kohana/crop](http://localhost/kohana/crop).
 
 ~~~
 <?php
 
-class Controller_Crop extends \Kohana\Controller
+namespace App\Controller;
+
+class Crop extends \Kohana\Controller
 {
     public function action_index()
     {

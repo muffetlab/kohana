@@ -5,9 +5,8 @@ namespace Kohana\Encrypt;
 use Kohana\Exception;
 
 /**
- * [Kohana Encrypt](api/Kohana_Encrypt) OpenSSL driver. Provides two-way
- * encryption of text and binary strings using the [OpenSSL](https://www.php.net/openssl)
- * extension.
+ * [Kohana/Encrypt] OpenSSL driver. Provides two-way encryption of text and binary strings using the
+ * [OpenSSL](https://www.php.net/openssl) extension.
  *
  * @package     Kohana
  * @category    Security

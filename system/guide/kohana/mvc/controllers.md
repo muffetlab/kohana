@@ -8,50 +8,53 @@ Controllers are called by the [Kohana/Request::execute()] function based on the 
 
 In order to function, a controller must do the following:
 
-* Reside in `classes/Controller` (or a subdirectory)
-* Filename must match the class name exactly, e.g. `Articles.php`
-* The class name must map to the filename (with `/` replaced with `_`) and each word is capitalized
-* Must have the Controller class as a (grand)parent
+* Reside in `application/classes/Controller` (or a subdirectory)
+* Filename must match the class's short name exactly, e.g. `Articles.php`
+* Declare the namespace that matches the directory: `App\Controller` for `application/classes/Controller/`, plus one segment per subdirectory
+* Must have `\Kohana\Controller` as a (grand)parent
 
-Some examples of controller names and file locations:
+Controllers are resolved App-first: `App\Controller\Foobar` is tried before `Kohana\Controller\Foobar`. See
+[Loading Classes](autoloading) and [Conventions and Coding Style](conventions).
 
-    // classes/Controller/Foobar.php
-    class Controller_Foobar extends \Kohana\Controller
+Some examples of controller names and file locations (each file declares the namespace shown by its path):
 
-    // classes/Controller/Admin.php
-    class Controller_Admin extends \Kohana\Controller
+    // application/classes/Controller/Foobar.php — App\Controller\Foobar
+    class Foobar extends \Kohana\Controller
+
+    // application/classes/Controller/Admin.php — App\Controller\Admin
+    class Admin extends \Kohana\Controller
 
 Controllers can be in sub-folders:
 
-    // classes/Controller/Baz/Bar.php
-    class Controller_Baz_Bar extends \Kohana\Controller
+    // application/classes/Controller/Baz/Bar.php — App\Controller\Baz\Bar
+    class Bar extends \Kohana\Controller
 
-    // classes/Controller/Product/Category.php
-    class Controller_Product_Category extends \Kohana\Controller
+    // application/classes/Controller/Product/Category.php — App\Controller\Product\Category
+    class Category extends \Kohana\Controller
 
 [!!] Note that controllers in sub-folders can not be called by the default route, you will need to define a route that has a [directory](routing#directory) param or sets a default value for directory.
 
 Controllers can extend other controllers.
 
-    // classes/Controller/Users.php
-    class Controller_Users extends \Kohana\Controller\Template
+    // application/classes/Controller/Users.php — App\Controller\Users
+    class Users extends \Kohana\Controller\Template
 
-    // classes/Controller/Api.php
-    class Controller_Api extends Controller_REST
+    // application/classes/Controller/Api.php — App\Controller\Api
+    class Api extends \App\Controller\REST
 
 [!!] [Kohana/Controller/Template] is an example controller provided in Kohana.
 
 You can also have a controller extend another controller to share common things, such as requiring you to be logged in to use all of those controllers.
 
-    // classes/Controller/Admin.php
-    class Controller_Admin extends \Kohana\Controller
+    // application/classes/Controller/Admin.php — App\Controller\Admin
+    class Admin extends \Kohana\Controller
     {
         // This controller would have a before() that checks if the user is logged in
 
-    // classes/Controller/Admin/Plugins.php
-    class Controller_Admin_Plugins extends Controller_Admin
+    // application/classes/Controller/Admin/Plugins.php — App\Controller\Admin\Plugins
+    class Plugins extends \App\Controller\Admin
     {
-        // Because this controller extends Controller_Admin, it would have the same logged in check
+        // Because this controller extends App\Controller\Admin, it would have the same logged in check
 
 ## $this->request
 
@@ -61,14 +64,14 @@ Here is a partial list of the properties and methods available to `$this->reques
 
 | Property/method                                                                                                                                                                                            | What it does                                                            |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| [$this->request->route()](../api/Request#property:route)                                                                                                                                                   | The [Kohana/Route] that matched the current request URL                        |
-| [$this->request->directory()](../api/Request#property:directory), <br /> [$this->request->controller](../api/Request#property:controller), <br /> [$this->request->action](../api/Request#property:action) | The directory, controller and action that matched for the current route |
-| [$this->request->param()](../api/Request#param)                                                                                                                                                            | Any other params defined in your route                                  |
+| [$this->request->route()](../../guide-api/Kohana/Request#property:route)                                                                                                                                                   | The [Kohana/Route] that matched the current request URL                        |
+| [$this->request->directory()](../../guide-api/Kohana/Request#property:directory), <br /> [$this->request->controller](../../guide-api/Kohana/Request#property:controller), <br /> [$this->request->action](../../guide-api/Kohana/Request#property:action) | The directory, controller and action that matched for the current route |
+| [$this->request->param()](../../guide-api/Kohana/Request#param)                                                                                                                                                            | Any other params defined in your route                                  |
 
 ## $this->response
-[$this->response->body()](../api/Response#property:body) | The content to return for this request
-[$this->response->status()](../api/Response#property:status) | The HTTP status for the request (200, 404, 500, etc.)
-[$this->response->headers()](../api/Response#property:headers) | The HTTP headers to return with the response
+[$this->response->body()](../../guide-api/Kohana/Response#property:body) | The content to return for this request
+[$this->response->status()](../../guide-api/Kohana/Response#property:status) | The HTTP status for the request (200, 404, 500, etc.)
+[$this->response->headers()](../../guide-api/Kohana/Response#property:headers) | The HTTP headers to return with the response
 
 
 ## Actions
@@ -108,7 +111,7 @@ A view action for a product page.
 
     public function action_view()
     {
-        $product = new Model_Product($this->request->param('id'));
+        $product = new \App\Model\Product($this->request->param('id'));
 
         if (!$product->loaded()) {
             throw \Kohana\HTTP\Exception::factory(404, 'Product not found!');
@@ -146,7 +149,8 @@ You can check what action has been requested (via `$this->request->action`) and 
 
     // Checking auth/login in before, and redirecting if necessary:
 
-    Controller_Admin extends \Kohana\Controller
+    // App\Controller\Admin
+    class Admin extends \Kohana\Controller
     {
         public function before()
         {
@@ -167,7 +171,7 @@ In general, you should not have to change the `__construct()` function, as anyth
     // You should almost never need to do this, use before() instead!
 
     // Be sure \Kohana\Request is in the params
-    public function __construct(Request $request, Response $response)
+    public function __construct(\Kohana\Request $request, \Kohana\Response $response)
     {
         // You must call parent::__construct at some point in your function
         parent::__construct($request, $response);

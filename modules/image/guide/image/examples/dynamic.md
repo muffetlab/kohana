@@ -36,7 +36,9 @@ Then it finds the image file and when found, render it on the browser. Additiona
 ~~~
 <?php
 
-class Controller_Imagefly extends \Kohana\Controller
+namespace App\Controller;
+
+class Imagefly extends \Kohana\Controller
 {
     public function action_index()
     {

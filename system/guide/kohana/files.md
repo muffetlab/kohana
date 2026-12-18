@@ -21,7 +21,7 @@ This image is only shows certain files, but we can use it to illustrate some exa
 
 * If we used `\Kohana\View::factory('welcome')` it would call `\Kohana\Kohana::find_file('views','welcome')` which would return `application/views/welcome.php` because it takes precedence over `modules/common/views/welcome.php`. By doing this, you can overwrite things in a module without editing the modules files.
 
-* If the Cookie class is used, [Kohana/Kohana::auto_load] will call `\Kohana\Kohana::find_file('classes', 'Cookie')` which will return `application/classes/Cookie.php`. Assuming Cookie extends \Kohana\Cookie, the autoloader would then call `\Kohana\Kohana::find_file('classes','Kohana/Cookie')` which will return `system/classes/Kohana/Cookie.php` because that file does not exist anywhere higher in the cascade. This is an example of [transparent extension](extension).
+* Class lookup does **not** go through the cascade. Composer resolves `\Kohana\Cookie` through the ordered directories registered for the `Kohana\` prefix and takes the first match: `application/classes/Kohana/Cookie.php`, then any module's `classes/Kohana/Cookie.php`, then `system/classes/Kohana/Cookie.php`. Placing a class with the same FQCN in `application/classes/Kohana/` therefore overrides the framework implementation — the 4.0 replacement for the old transparent-extension shim. See [Loading Classes](autoloading) and [Overriding Framework Classes](extension).
 
 * If you used `\Kohana\View::factory('user')` it would call `\Kohana\Kohana::find_file('views','user')` which would return `modules/common/views/user.php`.
 
@@ -32,7 +32,7 @@ This image is only shows certain files, but we can use it to illustrate some exa
 The top level directories of the application, module, and system paths have the following default directories:
 
 classes/
-:  All classes that you want to [autoload](autoloading) should be stored here. This includes [controllers](mvc/controllers), [models](mvc/models), and all other classes. All classes must follow the [class naming conventions](conventions#class-names-and-file-location) including matching the case of the class i.e. \Kohana\Cookie should be stored in classes/Kohana/Cookie.php and not classes/kohana/cookie.php.
+:  PSR-4 class files, mapped to a namespace prefix in `composer.json`: `Kohana\` to `classes/Kohana/` and `App\` to `application/classes/`. This includes [controllers](mvc/controllers), [models](mvc/models), and all other classes. All classes must follow the [class naming conventions](conventions#class-names-and-file-location) including matching the case of every namespace segment, i.e. \Kohana\Cookie should be stored in classes/Kohana/Cookie.php and not classes/kohana/cookie.php. The cascading filesystem does not apply to class lookup — see [Loading Classes](autoloading).
 
 config/
 :  Configuration files return an associative array of options that can be loaded using [Kohana/Kohana::$config]. Config files are merged rather than overwritten by the cascade. See [config files](files/config) for more information.
@@ -53,8 +53,8 @@ views/
 
 The path to any file within the filesystem can be found by calling [Kohana/Kohana::find_file]:
 
-    // Find the full path to "classes/Cookie.php"
-    $path = \Kohana\Kohana::find_file('classes', 'Cookie');
+    // Find the full path to "views/kohana/error.php"
+    $path = \Kohana\Kohana::find_file('views', 'kohana/error');
 
     // Find the full path to "views/user/login.php"
     $path = \Kohana\Kohana::find_file('views', 'user/login');
@@ -70,13 +70,11 @@ If the file doesn't have a `.php` extension, pass the extension as the third par
 
 ## Vendor Extensions
 
-We call extensions or external libraries that are not specific to Kohana "vendor" extensions, and they go in the vendor folder, either in application or in a module. Because these libraries do not follow Kohana's file naming conventions, they cannot be autoloaded by Kohana, so you will have to manually included them. Some examples of vendor libraries are [Markdown](https://daringfireball.net/projects/markdown/), [DOMPDF](http://code.google.com/p/dompdf), [Mustache](https://github.com/bobthecow/mustache.php) and [Swiftmailer](http://swiftmailer.org/).
+We call extensions or external libraries that are not specific to Kohana "vendor" extensions. Install them with `composer require` and let [Composer](autoloading) autoload them; framework classes, application classes and third-party packages all share the one generated loader. Some examples of such libraries are [Markdown](https://daringfireball.net/projects/markdown/), [DOMPDF](http://code.google.com/p/dompdf), [Mustache](https://github.com/bobthecow/mustache.php) and [Swiftmailer](http://swiftmailer.org/).
 
-For example, if you wanted to use [DOMPDF](http://code.google.com/p/dompdf), you would copy it to `application/vendor/dompdf` and include the DOMPDF autoloading class. It can be useful to do this in a controller's before method, as part of a module's init.php, or the constructor of a singleton class.
+For example, to use [DOMPDF](http://code.google.com/p/dompdf), add it to your project with `composer require` and run `composer dump-autoload` if you changed any mapping by hand. `application/bootstrap.php` already registers the generated loader, so no extra `require` or manual autoloader registration is needed.
 
-    require \Kohana\Kohana::find_file('vendor', 'dompdf/dompdf/dompdf_config','inc');
-
-Now you can use DOMPDF without loading any more files:
+Now you can use the library directly:
 
     $pdf = new DOMPDF;
 

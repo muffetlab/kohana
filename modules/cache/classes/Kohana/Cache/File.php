@@ -6,8 +6,7 @@ use ErrorException;
 use SplFileInfo;
 
 /**
- * [Kohana Cache](api/Kohana_Cache) File driver. Provides a file based
- * driver for the Kohana Cache library. This is one of the slowest
+ * [Kohana/Cache] File driver. Provides a file based driver for the Kohana Cache library. This is one of the slowest
  * caching methods.
  *
  * ### Configuration example
