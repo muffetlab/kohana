@@ -57,12 +57,12 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Kohana\\Tests\\": ["system/tests/kohana/"],
-            "Kohana\\Tests\\Cache\\": ["modules/cache/tests/cache/"],
-            "Kohana\\Tests\\database\\": ["modules/database/tests/database/"],
-            "Kohana\\Tests\\image\\": ["modules/image/tests/kohana/"],
-            "Kohana\\Tests\\minion\\": ["modules/minion/tests/minion/"],
-            "Kohana\\Tests\\userguide\\": ["modules/userguide/tests/"],
+            "Kohana\\Tests\\": ["system/tests/Kohana/"],
+            "Kohana\\Tests\\Cache\\": ["modules/cache/tests/Cache/"],
+            "Kohana\\Tests\\Database\\": ["modules/database/tests/Database/"],
+            "Kohana\\Tests\\Image\\": ["modules/image/tests/Kohana/"],
+            "Kohana\\Tests\\Minion\\": ["modules/minion/tests/Minion/"],
+            "Kohana\\Tests\\Userguide\\": ["modules/userguide/tests/"],
             "Kohana\\Tests\\Unittest\\": ["modules/unittest/classes/Unittest/"],
             "App\\": ["application/classes/"]
         }

@@ -48,7 +48,7 @@ Composer strips the registered prefix from the FQCN and appends the remaining se
 | `\Kohana\Cookie` | `system/classes/Kohana/Cookie.php` |
 | `\Kohana\HTTP\Header` | `system/classes/Kohana/HTTP/Header.php` |
 | `\App\Controller\Welcome` | `application/classes/Controller/Welcome.php` |
-| `\Kohana\Tests\ArrTest` | `system/tests/kohana/ArrTest.php` |
+| `\Kohana\Tests\ArrTest` | `system/tests/Kohana/ArrTest.php` |
 
 Classes that do not follow PSR-4 cannot be autoloaded. Add a `psr-4`, `classmap` or `files` entry to your
 `composer.json`, then run `composer dump-autoload`. See [Class Files](files/classes) and
