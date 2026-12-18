@@ -1,6 +1,6 @@
 <?php
 
-namespace Kohana\Tests\userguide;
+namespace Kohana\Tests\Userguide;
 
 use Kohana\Kodoc;
 use Kohana\Route;
