@@ -398,7 +398,7 @@ class TextTest extends \Kohana\Unittest\TestCase
                 break;
         }
 
-        $this->assertRegExp('/^[' . $pool . ']{' . $length . '}$/u', \Kohana\Text::random($type, $length));
+        $this->assertMatchesRegularExpression('/^[' . $pool . ']{' . $length . '}$/u', \Kohana\Text::random($type, $length));
     }
 
     /**
