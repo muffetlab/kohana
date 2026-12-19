@@ -14,7 +14,7 @@ The default group will use whatever is set to [Kohana/Cache::$default] and must 
 To create a cache instance using a group other than the _default_, simply provide the group name as an argument.
 
     // Create a new instance of the memcached group
-    $memcache = \Kohana\Cache::instance('memcached');
+    $memcached = \Kohana\Cache::instance('memcached');
 
 If there is a cache instance already instantiated then you can get it directly from the class member.
 

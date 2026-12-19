@@ -34,10 +34,10 @@ class Cache
      * injector for the Cache library.
      *
      *      // Create \Kohana\HTTP\Cache with named cache engine
-     *      $http_cache = \Kohana\HTTP\Cache::factory('memcache', ['allow_private_cache' => false]);
+     *      $http_cache = \Kohana\HTTP\Cache::factory('memcached', ['allow_private_cache' => false]);
      *
      *      // Create \Kohana\HTTP\Cache with supplied cache engine
-     *      $http_cache = \Kohana\HTTP\Cache::factory(\Kohana\Cache::instance('memcache'), ['allow_private_cache' => false]);
+     *      $http_cache = \Kohana\HTTP\Cache::factory(\Kohana\Cache::instance('memcached'), ['allow_private_cache' => false]);
      *
      * @param mixed $cache cache engine to use
      * @param array $options options to set to this class

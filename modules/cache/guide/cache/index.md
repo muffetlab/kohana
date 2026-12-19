@@ -8,7 +8,6 @@
  *  File ([Kohana/Cache/File])
  *  Memcached ([Kohana/Cache/Memcached])
  *  SQLite ([Kohana/Cache/Sqlite])
- *  Wincache
 
 ## Introduction to caching
 
@@ -38,7 +37,6 @@ Getting and setting values to cache is very simple when using the _Kohana Cache_
 | Driver    | Storage    | Speed     | Tags | Distributed | Automatic Garbage Collection | Notes                                                                                                      |
 |-----------|------------|-----------|------|-------------|------------------------------|------------------------------------------------------------------------------------------------------------|
 | APCu      | __Memory__ | Excellent | No   | No          | Yes                          | Widely available PHP opcode caching solution, improves php execution performance                           |
-| Wincache  | __Memory__ | Excellent | No   | No          | Yes                          | Windows variant of APC                                                                                     |
 | File      | __Disk__   | Poor      | No   | No          | No                           | Marginally faster than execution                                                                           |
 | Memcached | __Memory__ | Good      | No   | No          | Yes                          | Generally fast distributed solution, but has a speed hit due to variable network latency and serialization |
 | Sqlite    | __Disk__   | Poor      | Yes  | No          | No                           | Marginally faster than execution                                                                           |

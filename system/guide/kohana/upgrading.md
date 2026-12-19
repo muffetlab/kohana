@@ -105,6 +105,7 @@ Members deprecated in 3.4/3.5 have been removed in 4.0:
 
 - `\Kohana\Core::$magic_quotes`, `\Kohana\Core::$safe_mode`, `\Kohana\Core::$server_name`, `\Kohana\Core::$hostnames`, and the `FILE_CACHE` constant have been removed. `\Kohana\Core::sanitize()` no longer strips slashes from strings because `$magic_quotes` relied on `get_magic_quotes_gpc()`, which always returns `false` on supported PHP versions. `\Kohana\Response::send_file()` now calls `set_time_limit(0)` unconditionally because PHP's `safe_mode` feature has been removed.
 - `\Kohana\Database\Query\Builder::reset()` and its overrides in the Select, Insert, Update, Delete, and Join builders have been removed. Create a new builder instance instead of reusing and resetting an existing one.
+- The deprecated `Memcache` and `Wincache` cache drivers have been removed. Use `Memcached` or `Apcu` instead.
 
 ## Complete class name mapping
 
@@ -121,11 +122,9 @@ Members deprecated in 3.4/3.5 have been removed in 4.0:
 | `Cache_Exception` | `Kohana\Cache\Exception` |
 | `Cache_File` | `Kohana\Cache\File` |
 | `Cache_GarbageCollect` | `Kohana\Cache\GarbageCollect` |
-| `Cache_Memcache` | `Kohana\Cache\Memcache` |
 | `Cache_Memcached` | `Kohana\Cache\Memcached` |
 | `Cache_Sqlite` | `Kohana\Cache\Sqlite` |
 | `Cache_Tagging` | `Kohana\Cache\Tagging` |
-| `Cache_Wincache` | `Kohana\Cache\Wincache` |
 | `HTTP_Cache` | `Kohana\HTTP\Cache` |
 | `Kohana_Cache` | `Kohana\Cache` |
 | `Kohana_Cache_Apcu` | `Kohana\Cache\Apcu` |
@@ -133,11 +132,9 @@ Members deprecated in 3.4/3.5 have been removed in 4.0:
 | `Kohana_Cache_Exception` | `Kohana\Cache\Exception` |
 | `Kohana_Cache_File` | `Kohana\Cache\File` |
 | `Kohana_Cache_GarbageCollect` | `Kohana\Cache\GarbageCollect` |
-| `Kohana_Cache_Memcache` | `Kohana\Cache\Memcache` |
 | `Kohana_Cache_Memcached` | `Kohana\Cache\Memcached` |
 | `Kohana_Cache_Sqlite` | `Kohana\Cache\Sqlite` |
 | `Kohana_Cache_Tagging` | `Kohana\Cache\Tagging` |
-| `Kohana_Cache_Wincache` | `Kohana\Cache\Wincache` |
 | `Kohana_HTTP_Cache` | `Kohana\HTTP\Cache` |
 | `Bench_ArrCallback` | `Kohana\Bench\ArrCallback` |
 | `Bench_AutoLinkEmails` | `Kohana\Bench\AutoLinkEmails` |
