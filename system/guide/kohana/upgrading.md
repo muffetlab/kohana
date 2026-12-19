@@ -99,6 +99,13 @@ object) could be used as the source; passing one now throws a `TypeError`. Conve
 `(array) $object` for a generic object, `$object->getArrayCopy()` for an `ArrayObject`, or `->as_array()` for
 `Kohana\Config\Group`. The `$path` argument still accepts both a dot-separated string and an array of keys.
 
+## Removed deprecated members
+
+Members deprecated in 3.4/3.5 have been removed in 4.0:
+
+- `\Kohana\Core::$magic_quotes`, `\Kohana\Core::$safe_mode`, `\Kohana\Core::$server_name`, `\Kohana\Core::$hostnames`, and the `FILE_CACHE` constant have been removed. `\Kohana\Core::sanitize()` no longer strips slashes from strings because `$magic_quotes` relied on `get_magic_quotes_gpc()`, which always returns `false` on supported PHP versions. `\Kohana\Response::send_file()` now calls `set_time_limit(0)` unconditionally because PHP's `safe_mode` feature has been removed.
+- `\Kohana\Database\Query\Builder::reset()` and its overrides in the Select, Insert, Update, Delete, and Join builders have been removed. Create a new builder instance instead of reusing and resetting an existing one.
+
 ## Complete class name mapping
 
 | Old class name | New FQCN |

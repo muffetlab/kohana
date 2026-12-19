@@ -58,17 +58,6 @@ class Core
     public static $is_windows = false;
 
     /**
-     * @var bool True if [magic quotes](https://wiki.php.net/rfc/magicquotes) is enabled.
-     * @deprecated 3.5.0
-     */
-    public static $magic_quotes = false;
-
-    /**
-     * @var bool true if PHP safe mode is on
-     */
-    public static $safe_mode = false;
-
-    /**
      * @var  string
      */
     public static $content_type = 'text/html';
@@ -161,7 +150,7 @@ class Core
     /**
      * Initializes the environment:
      *
-     * - Disables register_globals and magic_quotes_gpc
+     * - Disables register_globals
      * - Determines the current environment
      * - Set global settings
      * - Sanitizes GET, POST, and COOKIE variables
@@ -235,9 +224,6 @@ class Core
         // Determine if we are running in a Windows environment
         Kohana::$is_windows = DIRECTORY_SEPARATOR === '\\';
 
-        // Determine if we are running in safe mode
-        Kohana::$safe_mode = (bool) ini_get('safe_mode');
-
         if (isset($settings['cache_dir'])) {
             if (!is_dir($settings['cache_dir'])) {
                 try {
@@ -295,11 +281,6 @@ class Core
         if (isset($settings['index_file'])) {
             // Set the index file
             Kohana::$index_file = trim($settings['index_file'], '/');
-        }
-
-        // Determine if the extremely evil magic quotes are enabled
-        if (PHP_VERSION_ID < 70400) {
-            Kohana::$magic_quotes = (bool) get_magic_quotes_gpc();
         }
 
         // Sanitize all request variables
@@ -414,11 +395,6 @@ class Core
                 $value[$key] = Kohana::sanitize($val);
             }
         } elseif (is_string($value)) {
-            if (Kohana::$magic_quotes === true) {
-                // Remove slashes added by magic quotes
-                $value = stripslashes($value);
-            }
-
             if (strpos($value, "\r") !== false) {
                 // Standardize newlines
                 $value = str_replace(["\r\n", "\r"], "\n", $value);

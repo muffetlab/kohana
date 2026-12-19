@@ -62,7 +62,6 @@ class CoreTest extends \Kohana\Unittest\TestCase
             ['foo', 'foo'],
             ["foo\r\nbar", "foo\nbar"],
             ["foo\rbar", "foo\nbar"],
-            ["Is your name O\'reilly?", "Is your name O'reilly?"],
         ];
     }
 
@@ -79,8 +78,6 @@ class CoreTest extends \Kohana\Unittest\TestCase
      */
     public function test_sanitize(string $value, string $result)
     {
-        $this->setEnvironment(['Kohana\Kohana::$magic_quotes' => true]);
-
         $this->assertSame($result, \Kohana\Kohana::sanitize($value));
     }
 
