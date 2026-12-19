@@ -41,7 +41,6 @@
         "files": ["system/helpers/i18n.php"],
         "psr-4": {
             "Kohana\\": [
-                "application/classes/Kohana/",
                 "modules/auth/classes/Kohana/",
                 "modules/cache/classes/Kohana/",
                 "modules/codebench/classes/Kohana/",

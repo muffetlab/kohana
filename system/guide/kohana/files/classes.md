@@ -51,4 +51,4 @@ For examples of how to create and use classes, simply look at the 'classes' fold
 
 Always declare a namespace that matches one of your Composer PSR-4 prefixes. Import classes from other namespaces with `use`, and use a fully qualified name in strings such as validation rules, callbacks and `Class::CONST` constants. See [Conventions and Coding Style](conventions#class-names-and-file-location) and [Loading Classes](autoloading).
 
-To replace a framework class, declare the same `Kohana\` FQCN in `application/classes/Kohana/`; the application directory is first in the prefix's directory list, so it wins. See [Overriding framework classes](autoloading#overriding-framework-classes).
+To replace a framework class, declare the same `Kohana\` FQCN in `application/classes/Kohana/` and register that directory for the `Kohana\` prefix in your project's root `composer.json`; your root package's directories are searched before module and system directories, so it wins. See [Overriding framework classes](extension).

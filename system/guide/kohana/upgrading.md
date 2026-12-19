@@ -26,10 +26,10 @@ class loading. Calls that ask `find_file()` or `list_files()` for the `classes` 
 application code; use `$loader->findFile('Kohana\Arr')` or `class_exists()` instead. Use the `Kohana::$loader` holder rather than reaching for
 a global `$loader` variable from inside methods.
 
-The framework declares `Kohana\` against `application/classes/Kohana/`, each `modules/*/classes/Kohana/`, and
-`system/classes/Kohana/` in that order. Composer takes the first directory containing the file, so
-**application > module > system** is the override chain: drop a class with the same FQCN into
-`application/classes/Kohana/` to replace a framework class. No "transparent extension" shim is needed.
+The framework declares `Kohana\` against each module's `classes/Kohana/` and then `system/classes/Kohana/`. Composer
+takes the first directory containing the file. To replace a framework class, register `application/classes/Kohana/` for
+the same prefix in your project's root `composer.json`; root-package directories are searched before framework
+directories, giving the override chain **application > module > system**. No "transparent extension" shim is needed.
 
 ## Namespace roots
 

@@ -56,11 +56,21 @@ Classes that do not follow PSR-4 cannot be autoloaded. Add a `psr-4`, `classmap`
 
 ## Overriding framework classes
 
-The `Kohana\` prefix maps to an ordered list of directories: `application/classes/Kohana/`, then each module's
-`classes/Kohana/`, then `system/classes/Kohana/`. Composer takes the first matching file, so the priority chain is
-**application > module > system**. To replace a framework class, declare the same FQCN in
-`application/classes/Kohana/` following the same relative path — no shim or intermediate "transparent" class is
-required.
+The framework registers the `Kohana\` prefix against each module's `classes/Kohana/` and `system/classes/Kohana/`, in
+that order. To override a framework class, register `application/classes/Kohana/` for the same prefix in your project's
+root `composer.json`:
+
+~~~
+"autoload": {
+    "psr-4": {
+        "Kohana\\": ["application/classes/Kohana/"]
+    }
+}
+~~~
+
+Your root package's directories precede the framework package's directories, so Composer takes the first matching file
+and the priority chain is **application > module > system**. Declare the same FQCN in `application/classes/Kohana/`
+following the same relative path — no shim or intermediate "transparent" class is required.
 
     // application/classes/Kohana/Cookie.php
     namespace Kohana;
@@ -70,8 +80,7 @@ required.
         // Your replacement implementation.
     }
 
-The override only applies in a development checkout of the framework: the application override directory is excluded
-from distribution packages, where your own project's root-package mapping takes precedence instead.
+Run `composer dump-autoload` after changing the mapping or adding a replacement class.
 
 ## Adding third-party libraries
 
