@@ -87,20 +87,4 @@ class Delete extends Where
         return parent::compile($db);
     }
 
-    /**
-     * @return $this
-     * @deprecated 3.5.0
-     */
-    public function reset(): Delete
-    {
-        $this->_table = null;
-        $this->_where = [];
-
-        $this->_parameters = [];
-
-        $this->_sql = null;
-
-        return $this;
-    }
-
 }

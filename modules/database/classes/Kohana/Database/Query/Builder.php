@@ -221,11 +221,4 @@ abstract class Builder extends \Kohana\Database\Query
 
         return 'ORDER BY ' . implode(', ', $sort);
     }
-
-    /**
-     * Reset the current builder status.
-     *
-     * @deprecated 3.5.0
-     */
-    abstract public function reset();
 }

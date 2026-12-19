@@ -395,23 +395,4 @@ class Select extends Where
         return parent::compile($db);
     }
 
-    /**
-     * @return $this
-     * @deprecated 3.5.0
-     */
-    public function reset(): Select
-    {
-        $this->_select = $this->_from = $this->_join = $this->_where = $this->_group_by = $this->_having = $this->_order_by = $this->_union = [];
-
-        $this->_distinct = false;
-
-        $this->_limit = $this->_offset = $this->_last_join = null;
-
-        $this->_parameters = [];
-
-        $this->_sql = null;
-
-        return $this;
-    }
-
 }

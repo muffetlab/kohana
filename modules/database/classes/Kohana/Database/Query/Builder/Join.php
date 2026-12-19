@@ -131,17 +131,4 @@ class Join extends \Kohana\Database\Query\Builder
         return $sql;
     }
 
-    /**
-     * @return $this
-     * @deprecated 3.5.0
-     */
-    public function reset(): Join
-    {
-        $this->_type = $this->_table = null;
-
-        $this->_on = [];
-
-        return $this;
-    }
-
 }
