@@ -549,7 +549,7 @@ class OpensslTest extends \Kohana\Unittest\TestCase
         // If instance name is null the config group should be the default.
         $configGroup = $instanceName ?: \Kohana\Encrypt::$default;
         // If config group does not exist, create one.
-        if (!array_key_exists($configGroup, $config)) {
+        if (!isset($config[$configGroup])) {
             $config[$configGroup] = [];
         }
         // Fill in the missing config variables.

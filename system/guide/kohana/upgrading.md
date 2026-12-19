@@ -92,6 +92,13 @@ PHPUnit 9.6 replaces 7.5: `setUp()`, `tearDown()`, `setUpBeforeClass()` and `tea
 `: void`. Test classes use the `Kohana\Tests\` namespace (or `App\Tests\` in your project) and are loaded from
 `autoload-dev`; the Unittest module no longer registers its own autoloader.
 
+## Tightened method signatures
+
+`\Kohana\Arr::path()` now requires a plain `array` as its first argument. In 3.5 an `ArrayObject` (or any `ArrayAccess`
+object) could be used as the source; passing one now throws a `TypeError`. Convert such sources first: use
+`(array) $object` for a generic object, `$object->getArrayCopy()` for an `ArrayObject`, or `->as_array()` for
+`Kohana\Config\Group`. The `$path` argument still accepts both a dot-separated string and an array of keys.
+
 ## Complete class name mapping
 
 | Old class name | New FQCN |
