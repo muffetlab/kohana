@@ -1,17 +1,27 @@
 # Overriding Framework Classes
 
 You should **never** modify the files distributed with Kohana. Kohana 4.0 loads every class through
-[Composer's PSR-4 loader](autoloading), and the `Kohana\` prefix is registered against an ordered list of
+[Composer's PSR-4 loader](autoloading), and the framework registers the `Kohana\` prefix against an ordered list of
 directories:
 
-1. `application/classes/Kohana/`
-2. Each enabled module's `classes/Kohana/`
-3. `system/classes/Kohana/`
+1. Each enabled module's `classes/Kohana/`
+2. `system/classes/Kohana/`
 
-Composer checks those directories in order and uses the **first** file it finds for a given FQCN, so the priority
-chain is **application > module > system**. To replace a framework class, declare the same fully qualified name in
-an earlier directory. There is no empty "base" class, underscore-to-path conversion or transparent-extension
-registry in 4.0. See [Loading Classes](autoloading) and [Class Files](files/classes).
+To take over a framework class, register `application/classes/Kohana/` for the same prefix in your project's root
+`composer.json`:
+
+~~~
+"autoload": {
+    "psr-4": {
+        "Kohana\\": ["application/classes/Kohana/"]
+    }
+}
+~~~
+
+Composer places the root package's directories before the framework package's directories and uses the **first** file
+it finds for a given FQCN, so the priority chain is **application > module > system**. Declare the same fully qualified
+name in an earlier directory to replace a class. There is no empty "base" class, underscore-to-path conversion or
+transparent-extension registry in 4.0. See [Loading Classes](autoloading) and [Class Files](files/classes).
 
 ## Replacing a class
 
@@ -67,7 +77,5 @@ them in a class of your own and use ordinary PHP inheritance:
 `application/classes/Kohana/Cookie.php` can simply extend `\App\Cookie\Encrypted`. That is plain inheritance —
 the loader does not need any special configuration for it.
 
-[!!] Remember that these paths apply to a development checkout of the framework. `application/classes/Kohana/` is
-excluded from distribution packages; when Kohana is installed as a dependency, your project's own root-package
-mapping takes precedence instead. Run `composer dump-autoload` after changing a mapping, and regenerate an
-optimized autoloader (`composer dump-autoload -o`) whenever you add or replace a class file.
+[!!] Run `composer dump-autoload` after changing a mapping, and regenerate an optimized autoloader
+(`composer dump-autoload -o`) whenever you add or replace a class file.
