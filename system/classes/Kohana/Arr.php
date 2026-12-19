@@ -80,13 +80,13 @@ class Arr
      *     // Using an array of keys
      *     $colors = \Kohana\Arr::path($array, ['theme', '*', 'color']);
      *
-     * @param mixed $array Array to search
-     * @param   mixed   $path       key path string (delimiter separated) or array of keys
-     * @param   mixed   $default    default value if the path is not set
+     * @param array $array Array to search
+     * @param string|array $path Key path string (delimiter separated) or array of keys
+     * @param mixed $default Default value if the path is not set
      * @param string|null $delimiter Key path delimiter
-     * @return  mixed
+     * @return mixed
      */
-    public static function path($array, $path, $default = null, string $delimiter = null)
+    public static function path(array $array, $path, $default = null, string $delimiter = null)
     {
         if (is_array($path)) {
             // The path has already been separated into keys
