@@ -159,21 +159,4 @@ class Insert extends \Kohana\Database\Query\Builder
         return parent::compile($db);
     }
 
-    /**
-     * @return $this
-     * @deprecated 3.5.0
-     */
-    public function reset(): Insert
-    {
-        $this->_table = null;
-
-        $this->_columns = $this->_values = [];
-
-        $this->_parameters = [];
-
-        $this->_sql = null;
-
-        return $this;
-    }
-
 }

@@ -121,23 +121,4 @@ class Update extends Where
         return parent::compile($db);
     }
 
-    /**
-     * @return $this
-     * @deprecated 3.5.0
-     */
-    public function reset(): Update
-    {
-        $this->_table = null;
-
-        $this->_set = $this->_where = [];
-
-        $this->_limit = null;
-
-        $this->_parameters = [];
-
-        $this->_sql = null;
-
-        return $this;
-    }
-
 }
