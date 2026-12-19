@@ -14,7 +14,6 @@ use Kohana\Cache\Exception;
  * *  [APCu](https://www.php.net/manual/en/book.apcu.php)
  * *  File
  * *  [Memcached](https://www.php.net/manual/en/book.memcached.php)
- * *  [Memcache](https://www.php.net/manual/en/book.memcache.php)
  * *  [SQLite](https://www.php.net/manual/en/ref.pdo-sqlite.php)
  *
  * ### Introduction to caching
@@ -94,10 +93,8 @@ abstract class Cache
     protected static $drivers = [
         'file' => Cache\File::class,
         'apcu' => Cache\Apcu::class,
-        'memcache' => Cache\Memcache::class,
         'memcached' => Cache\Memcached::class,
         'sqlite' => Cache\Sqlite::class,
-        'wincache' => Cache\Wincache::class,
     ];
 
     /**
