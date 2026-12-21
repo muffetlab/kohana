@@ -23,7 +23,7 @@ Using the image object above, we can resize our image to say 150x150 pixels with
 $img->resize(150, 150, \Kohana\Image::AUTO);
 ~~~
 
-The parameters are `width`, `height` and `master` dimension respectively. With `AUTO` master dimension, the image is resized by either width or height depending on which is closer to the specified dimension.
+The parameters are `width`, `height` and `master` dimension respectively. With `AUTO` master dimension, the image is resized by either width or height depending on which is closer to the specified dimension. Valid `master` values are `AUTO`, `INVERSE`, `NONE` and `PRECISE`; to scale proportionally, leave the derived dimension `null` rather than passing `WIDTH` or `HEIGHT`.
 
 Other examples:
 

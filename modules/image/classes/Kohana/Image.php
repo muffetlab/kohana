@@ -177,7 +177,7 @@ abstract class Image
      *
      * @param int|null $width   New width
      * @param int|null $height  New height
-     * @param int|null $master  Master dimension
+     * @param int|null $master  Master dimension (AUTO, INVERSE, NONE or PRECISE)
      * @return  $this
      * @uses    Image::_do_resize
      */
@@ -186,19 +186,6 @@ abstract class Image
         if ($master === null) {
             // Choose the master dimension automatically
             $master = Image::AUTO;
-        }
-        // \Kohana\Image::WIDTH and \Kohana\Image::HEIGHT deprecated. You can use it in old projects,
-        // but in new you must pass empty value for non-master dimension
-        elseif ($master === Image::WIDTH && !empty($width)) {
-            $master = Image::AUTO;
-
-            // Set empty height for backward compatibility
-            $height = null;
-        } elseif ($master === Image::HEIGHT && !empty($height)) {
-            $master = Image::AUTO;
-
-            // Set empty width for backward compatibility
-            $width = null;
         }
 
         if (empty($width)) {
