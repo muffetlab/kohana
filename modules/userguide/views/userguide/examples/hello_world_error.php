@@ -450,7 +450,7 @@
 </span><span class="line"><span class="number">60</span>      * Execute the main request. A source of the URI can be passed, e.g., $_SERVER['PATH_INFO'].
 </span><span class="line"><span class="number">61</span>      * If no source is specified, the URI will be automatically detected.
 </span><span class="line"><span class="number">62</span>      */
-</span><span class="line"><span class="number">63</span>     echo Request::factory('', [], false)
+</span><span class="line"><span class="number">63</span>     echo Request::factory('')
 </span><span class="line highlight"><span class="number">64</span>         -&gt;execute()
 </span><span class="line"><span class="number">65</span>         -&gt;send_headers(true)
 </span><span class="line"><span class="number">66</span>         -&gt;body();

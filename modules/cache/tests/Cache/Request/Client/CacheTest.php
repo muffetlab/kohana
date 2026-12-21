@@ -84,7 +84,7 @@ class CacheTest extends \Kohana\Unittest\TestCase
                 'action' => 'index',
             ]);
 
-            $request = new \Kohana\Request('welcome/index', [], true, [$route]);
+            $request = new \Kohana\Request('welcome/index', [], [$route]);
             $cache_mock = $this->createMock('Kohana\Cache\File');
 
             $request->client()->cache(\Kohana\HTTP\Cache::factory($cache_mock));

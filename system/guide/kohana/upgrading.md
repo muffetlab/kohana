@@ -103,6 +103,11 @@ object) could be used as the source; passing one now throws a `TypeError`. Conve
 and the `$namespace`/`$context` arguments have been removed. Callers that need HTML now apply
 `\Kohana\Kodoc::format_tag()` to each tag value and `Kodoc\Markdown::markdown()` to the description themselves.
 
+The `$allow_external` argument has been removed from `\Kohana\Request::factory()` and `\Kohana\Request::__construct()`;
+`$injected_routes` is now the third parameter. A URI containing `://` is always treated as external. To keep the main
+request from turning into an open proxy, `\Kohana\Request::detect_uri()` now strips scheme separators from server-detected
+URIs; all front controllers get this protection without extra code. Explicitly supplied URIs may still be external.
+
 ## Removed deprecated members
 
 Members deprecated in 3.4/3.5 have been removed in 4.0:

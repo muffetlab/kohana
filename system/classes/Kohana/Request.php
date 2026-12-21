@@ -60,7 +60,6 @@ class Request implements HTTP\Request
      *
      * @param string|null $uri URI of the request
      * @param array $client_params An array of params to pass to the request client
-     * @param bool $allow_external Allow external requests? (deprecated in 3.3)
      * @param array $injected_routes An array of routes to use, for testing
      * @return Request
      * @throws Exception
@@ -68,7 +67,7 @@ class Request implements HTTP\Request
      * @uses    Route::all
      * @uses    Route::matches
      */
-    public static function factory(string $uri = null, array $client_params = [], bool $allow_external = true, array $injected_routes = []): Request
+    public static function factory(string $uri = null, array $client_params = [], array $injected_routes = []): Request
     {
         // If this is the initial request
         if (!Request::$initial) {
@@ -148,7 +147,7 @@ class Request implements HTTP\Request
             }
 
             // Create the instance singleton
-            Request::$initial = $request = new Request($uri, $client_params, $allow_external, $injected_routes);
+            Request::$initial = $request = new Request($uri, $client_params, $injected_routes);
 
             // Store global GET and POST data in the initial request only
             $request->protocol($protocol)
@@ -182,7 +181,7 @@ class Request implements HTTP\Request
                 $request->cookie($cookies);
             }
         } else {
-            $request = new Request($uri, $client_params, $allow_external, $injected_routes);
+            $request = new Request($uri, $client_params, $injected_routes);
         }
 
         return $request;
@@ -247,6 +246,13 @@ class Request implements HTTP\Request
                 // Remove the index file from the URI
                 $uri = (string) substr($uri, strlen(Kohana::$index_file));
             }
+        }
+
+        // A URI detected from the server environment must be internal. A malformed PATH_INFO or REQUEST_URI can retain
+        // a URL scheme, which would turn the main request into an external one. Collapse scheme separators so every
+        // caller gets an internal URI.
+        if (strpos($uri, '://') !== false) {
+            $uri = str_replace('://', '/', $uri);
         }
 
         return $uri;
@@ -514,13 +520,12 @@ class Request implements HTTP\Request
      *
      * @param string|null $uri URI of the request
      * @param array $client_params Array of params to pass to the request client
-     * @param bool $allow_external Allow external requests? (deprecated in 3.3)
      * @param array $injected_routes An array of routes to use, for testing
      * @throws RequestException
      * @uses    Route::all
      * @uses    Route::matches
      */
-    public function __construct(string $uri = null, array $client_params = [], bool $allow_external = true, array $injected_routes = [])
+    public function __construct(string $uri = null, array $client_params = [], array $injected_routes = [])
     {
         $uri = $uri ?? '';
 
@@ -538,10 +543,9 @@ class Request implements HTTP\Request
             parse_str($split_uri[0], $this->_get);
         }
 
-        // Detect protocol (if present)
-        // $allow_external = false prevents the default index.php from
-        // being able to proxy external pages.
-        if (!$allow_external || strpos($uri, '://') === false) {
+        // Detect protocol (if present). URIs returned by detect_uri() are always internal; only explicitly supplied
+        // URIs can be external.
+        if (strpos($uri, '://') === false) {
             // Remove leading and trailing slashes from the URI
             $this->_uri = trim($uri, '/');
 
