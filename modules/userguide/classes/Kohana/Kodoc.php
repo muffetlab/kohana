@@ -396,18 +396,12 @@ class Kodoc
     }
 
     /**
-     * Parse a comment to extract the description and the tags
-     *
-     * [!!] Converting the output to HTML in this method is deprecated in 3.3
+     * Parse a comment to extract the description and the tags as raw text.
      *
      * @param string $comment The DocBlock to parse
-     * @param bool $html Whether to convert the return values to HTML (deprecated)
-     * @param string $namespace Namespace of the declaring class, used as a fallback
-     * @param NameContext|null $context Import table of the declaring file
      * @return  array   [string $description, array $tags]
-     * @throws Exception
      */
-    public static function parse(string $comment, bool $html = true, string $namespace = '', ?NameContext $context = null): array
+    public static function parse(string $comment): array
     {
         // Normalize all new lines to \n
         $comment = str_replace(["\r\n", "\n"], "\n", $comment);
@@ -424,15 +418,10 @@ class Kodoc
          * @param string $tag Name of the tag without @
          * @param string $text Content of the tag
          * @return  void
-         * @throws Exception
          */
-        $add_tag = function (string $tag, string $text) use ($html, $namespace, $context, &$tags) {
+        $add_tag = function (string $tag, string $text) use (&$tags) {
             // Don't show @access lines, they are shown elsewhere
             if ($tag !== 'access') {
-                if ($html) {
-                    $text = Kodoc::format_tag($tag, $text, $namespace, $context);
-                }
-
                 // Add the tag
                 $tags[$tag][] = $text;
             }
@@ -469,14 +458,7 @@ class Kodoc
             }
         }
 
-        $comment = trim($comment, "\n");
-
-        if ($comment && $html) {
-            // Parse the comment with Markdown
-            $comment = Kodoc\Markdown::markdown($comment);
-        }
-
-        return [$comment, $tags];
+        return [trim($comment, "\n"), $tags];
     }
 
     /**

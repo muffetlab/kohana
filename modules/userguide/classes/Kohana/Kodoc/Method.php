@@ -2,7 +2,10 @@
 
 namespace Kohana\Kodoc;
 
+use Kohana\Exception;
+use Kohana\Kodoc;
 use ReflectionClass;
+use ReflectionException;
 use ReflectionMethod;
 
 /**
@@ -14,7 +17,7 @@ use ReflectionMethod;
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class Method extends \Kohana\Kodoc
+class Method extends Kodoc
 {
     /**
      * @var  ReflectionMethod  The ReflectionMethod for this class
@@ -56,6 +59,10 @@ class Method extends \Kohana\Kodoc
      */
     public $tags;
 
+    /**
+     * @throws ReflectionException
+     * @throws Exception
+     */
     public function __construct($class, $method)
     {
         $this->method = new \ReflectionMethod($class, $method);
@@ -76,12 +83,19 @@ class Method extends \Kohana\Kodoc
         // The comment may come from a parent method; its imports belong to $parent.
         // The walk ends with $parent === false when no ancestor has a DocBlock.
         $comment_class = $parent ?: $this->class;
-        list($this->description, $tags) = \Kohana\Kodoc::parse(
-            $comment, true, $comment_class->getNamespaceName(), \Kohana\Kodoc::nameContext($comment_class)
-        );
+        list($description, $tags) = Kodoc::parse($comment);
+        $this->description = $description === '' ? '' : Markdown::markdown($description);
+
+        $namespace = $comment_class->getNamespaceName();
+        $context = Kodoc::nameContext($comment_class);
+        foreach ($tags as $name => $set) {
+            foreach ($set as $i => $text) {
+                $tags[$name][$i] = Kodoc::format_tag($name, $text, $namespace, $context);
+            }
+        }
 
         if ($file = $this->class->getFileName()) {
-            $this->source = \Kohana\Kodoc::source($file, $this->method->getStartLine(), $this->method->getEndLine());
+            $this->source = Kodoc::source($file, $this->method->getStartLine(), $this->method->getEndLine());
         }
 
         if (isset($tags['param'])) {

@@ -87,9 +87,7 @@ class ClassDoc extends \Kohana\Kodoc
             }
         }
 
-        list($this->description, $this->tags) = \Kohana\Kodoc::parse(
-            $comment, false, $this->class->getNamespaceName(), \Kohana\Kodoc::nameContext($this->class)
-        );
+        list($this->description, $this->tags) = \Kohana\Kodoc::parse($comment);
     }
 
     /**

@@ -47,12 +47,9 @@ class Property extends \Kohana\Kodoc
     {
         $property = new \ReflectionProperty($class, $property);
 
-        $declaring = $property->getDeclaringClass();
-        list($description, $tags) = \Kohana\Kodoc::parse(
-            $property->getDocComment(), true, $declaring->getNamespaceName(), \Kohana\Kodoc::nameContext($declaring)
-        );
+        list($description, $tags) = \Kohana\Kodoc::parse($property->getDocComment());
 
-        $this->description = $description;
+        $this->description = $description === '' ? '' : Markdown::markdown($description);
 
         if ($modifiers = $property->getModifiers()) {
             $this->modifiers = '<small>' . implode(' ', \Reflection::getModifierNames($modifiers)) . '</small> ';

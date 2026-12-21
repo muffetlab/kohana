@@ -99,6 +99,10 @@ object) could be used as the source; passing one now throws a `TypeError`. Conve
 `(array) $object` for a generic object, `$object->getArrayCopy()` for an `ArrayObject`, or `->as_array()` for
 `Kohana\Config\Group`. The `$path` argument still accepts both a dot-separated string and an array of keys.
 
+`\Kohana\Kodoc::parse()` now takes only the DocBlock text and returns raw descriptions and tag values. The `$html` flag
+and the `$namespace`/`$context` arguments have been removed. Callers that need HTML now apply
+`\Kohana\Kodoc::format_tag()` to each tag value and `Kodoc\Markdown::markdown()` to the description themselves.
+
 ## Removed deprecated members
 
 Members deprecated in 3.4/3.5 have been removed in 4.0:

@@ -28,7 +28,7 @@ class KodocTest extends \PHPUnit\Framework\TestCase
  */
 COMMENT
                 ,
-                ["<p>Description</p>\n", []],
+                ['Description', []],
             ],
             [
                 <<<'COMMENT'
@@ -38,7 +38,7 @@ COMMENT
  */
 COMMENT
                 ,
-                ["<p>Description spanning\nmultiple lines</p>\n", []],
+                ["Description spanning\nmultiple lines", []],
             ],
             [
                 <<<'COMMENT'
@@ -49,7 +49,7 @@ COMMENT
  */
 COMMENT
                 ,
-                ["<p>Description including</p>\n\n<pre><code>a code block\n</code></pre>\n", []],
+                ["Description including\n\n    a code block", []],
             ],
             [
                 <<<'COMMENT'
@@ -58,7 +58,7 @@ COMMENT
 	 */
 COMMENT
                 ,
-                ["<p>Indented</p>\n", []],
+                ['Indented', []],
             ],
             [
                 <<<'COMMENT'
@@ -88,7 +88,7 @@ COMMENT
 COMMENT
                 ,
                 [
-                    "<p>Description with tag</p>\n",
+                    'Description with tag',
                     ['tag' => ['Content']],
                 ],
             ],
@@ -146,8 +146,6 @@ COMMENT
 
     public function provider_parse_tags(): array
     {
-        $route_api = Route::get('docs/api');
-
         return [
             [
                 <<<'COMMENT'
@@ -158,181 +156,12 @@ COMMENT
                 ,
                 ['', []],
             ],
-            [
-                <<<'COMMENT'
-/**
- * @copyright Some plain text
- */
-COMMENT
-                ,
-                ['', ['copyright' => ['Some plain text']]],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @copyright (c) 2008-2013 Kohana Team
- */
-COMMENT
-                ,
-                ['', ['copyright' => ['&copy; 2008-2013 Kohana Team']]],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @license Kohana
- */
-COMMENT
-                ,
-                ['', ['license' => ['Kohana']]],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @license https://kohana.top/license
- */
-COMMENT
-                ,
-                ['', ['license' => ['<a href="https://kohana.top/license">https://kohana.top/license</a>']]],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @link https://kohana.top
- */
-COMMENT
-                ,
-                ['', ['link' => ['<a href="https://kohana.top">https://kohana.top</a>']]],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @link https://kohana.top Description
- */
-COMMENT
-                ,
-                ['', ['link' => ['<a href="https://kohana.top">Description</a>']]],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @see MyClass
- */
-COMMENT
-                ,
-                [
-                    '',
-                    [
-                        'see' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass'])) . '">MyClass</a>',
-                        ],
-                    ],
-                ],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @see MyClass::method()
- */
-COMMENT
-                ,
-                [
-                    '',
-                    [
-                        'see' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
-                        ],
-                    ],
-                ],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @throws Exception
- */
-COMMENT
-                ,
-                [
-                    '',
-                    [
-                        'throws' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'Exception'])) . '">Exception</a>',
-                        ],
-                    ],
-                ],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @throws Exception During failure
- */
-COMMENT
-                ,
-                [
-                    '',
-                    [
-                        'throws' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'Exception'])) . '">Exception</a> During failure',
-                        ],
-                    ],
-                ],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @throws Kohana\HTTP\Exception During failure
- */
-COMMENT
-                ,
-                [
-                    '',
-                    [
-                        'throws' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'Kohana\HTTP\Exception'])) . '">Kohana\HTTP\Exception</a> During failure',
-                        ],
-                    ],
-                ],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @uses MyClass
- */
-COMMENT
-                ,
-                [
-                    '',
-                    [
-                        'uses' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass'])) . '">MyClass</a>',
-                        ],
-                    ],
-                ],
-            ],
-            [
-                <<<'COMMENT'
-/**
- * @uses MyClass::method()
- */
-COMMENT
-                ,
-                [
-                    '',
-                    [
-                        'uses' => [
-                            '<a href="' . URL::site($route_api->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
-                        ],
-                    ],
-                ],
-            ],
         ];
     }
 
     /**
-     * @covers          \Kohana\Kodoc::format_tag
      * @covers          \Kohana\Kodoc::parse
-     *
      * @dataProvider    provider_parse_tags
-     *
      * @param string $comment Argument to the method
      * @param array $expected Expected result
      * @throws Exception
@@ -340,6 +169,93 @@ COMMENT
     public function test_parse_tags(string $comment, array $expected)
     {
         $this->assertSame($expected, Kodoc::parse($comment));
+    }
+
+    /**
+     * Tag text is returned verbatim.
+     */
+    public function testParsePreservesRawTagText()
+    {
+        $parsed = Kodoc::parse("/**\n * @copyright (c) 2026\n */");
+
+        $this->assertSame(['copyright' => ['(c) 2026']], $parsed[1]);
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function providerFormatTag(): array
+    {
+        $routeApi = Route::get('docs/api');
+
+        return [
+            ['copyright', 'Some plain text', 'Some plain text'],
+            ['copyright', '(c) 2008-2013 Kohana Team', '&copy; 2008-2013 Kohana Team'],
+            ['license', 'Kohana', 'Kohana'],
+            [
+                'license',
+                'https://kohana.top/license',
+                '<a href="https://kohana.top/license">https://kohana.top/license</a>',
+            ],
+            [
+                'link',
+                'https://kohana.top',
+                '<a href="https://kohana.top">https://kohana.top</a>',
+            ],
+            [
+                'link',
+                'https://kohana.top Description',
+                '<a href="https://kohana.top">Description</a>',
+            ],
+            [
+                'see',
+                'MyClass',
+                '<a href="' . URL::site($routeApi->uri(['class' => 'MyClass'])) . '">MyClass</a>',
+            ],
+            [
+                'see',
+                'MyClass::method()',
+                '<a href="' . URL::site($routeApi->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
+            ],
+            [
+                'throws',
+                'Exception',
+                '<a href="' . URL::site($routeApi->uri(['class' => 'Exception'])) . '">Exception</a>',
+            ],
+            [
+                'throws',
+                'Exception During failure',
+                '<a href="' . URL::site($routeApi->uri(['class' => 'Exception'])) . '">Exception</a> During failure',
+            ],
+            [
+                'throws',
+                'Kohana\HTTP\Exception During failure',
+                '<a href="' . URL::site($routeApi->uri(['class' => 'Kohana\HTTP\Exception'])) . '">Kohana\HTTP\Exception</a> During failure',
+            ],
+            [
+                'uses',
+                'MyClass',
+                '<a href="' . URL::site($routeApi->uri(['class' => 'MyClass'])) . '">MyClass</a>',
+            ],
+            [
+                'uses',
+                'MyClass::method()',
+                '<a href="' . URL::site($routeApi->uri(['class' => 'MyClass']) . '#method') . '">MyClass::method()</a>',
+            ],
+        ];
+    }
+
+    /**
+     * @covers          \Kohana\Kodoc::format_tag
+     * @dataProvider    providerFormatTag
+     * @param string $tag Tag name without @
+     * @param string $text Raw tag content
+     * @param string $expected Formatted HTML
+     * @throws Exception
+     */
+    public function testFormatTag(string $tag, string $text, string $expected)
+    {
+        $this->assertSame($expected, Kodoc::format_tag($tag, $text));
     }
 
     /**
