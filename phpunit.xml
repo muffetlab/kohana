@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit colors="true" bootstrap="modules/unittest/bootstrap_all_modules.php">
+    <coverage>
+        <include>
+            <directory suffix=".php">system/classes</directory>
+        </include>
+    </coverage>
+    <testsuites>
+        <testsuite name="Kohana Tests">
+            <file>modules/unittest/tests.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

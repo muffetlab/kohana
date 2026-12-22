@@ -221,8 +221,6 @@ class Tests
             if (Tests::$cache[$file]) {
                 if (isset($suite)) {
                     $suite->addFileToWhitelist($file);
-                } else {
-                    \PHPUnit_Util_Filter::addFileToWhitelist($file);
                 }
             }
         }

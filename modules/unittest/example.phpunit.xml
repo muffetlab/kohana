@@ -1,16 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
-	This is an example phpunit.xml file to get you started
-	Copy it to a directory, update the relative paths and rename to phpunit.xml
-	Then to run tests cd into it's directory and just run
-		phpunit
-	(it'll automatically use any phpunit.xml file in the current directory)
+    This is an example phpunit.xml file to get you started.
 
-	Any options you specify when calling phpunit will override the ones in here
+    Copy it to a directory, update the relative paths, and rename it to
+    phpunit.xml. Then run phpunit from that directory; it will automatically
+    pick up the phpunit.xml file in the current directory.
+
+    Any options you specify when calling phpunit will override the ones here.
+
+    The coverage/include block is required by PHPUnit 9: the coverage filter
+    must be non-empty before the suite runs, otherwise coverage is skipped.
 -->
 <phpunit colors="true" bootstrap="rel/path/to/index.php">
+    <coverage>
+        <include>
+            <directory suffix=".php">rel/path/to/system/classes</directory>
+        </include>
+    </coverage>
     <testsuites>
-	<testsuite name="Kohana Tests">
-	    <file>rel/path/to/unittest/tests.php</file>
-	</testsuite>
+        <testsuite name="Kohana Tests">
+            <file>rel/path/to/unittest/tests.php</file>
+        </testsuite>
     </testsuites>
 </phpunit>
