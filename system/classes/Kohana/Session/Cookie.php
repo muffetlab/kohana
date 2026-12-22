@@ -3,6 +3,7 @@
 namespace Kohana\Session;
 
 use Kohana\Exception;
+use Kohana\Session;
 
 /**
  * Cookie-based session class.
@@ -13,7 +14,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Cookie extends \Kohana\Session
+class Cookie extends Session
 {
     /**
      * @param string|null $id Session ID

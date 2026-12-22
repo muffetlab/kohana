@@ -4,6 +4,7 @@ namespace Kohana\Unittest;
 
 use Kohana\Exception;
 use ReflectionException;
+use PHPUnit\Framework\DOMTestCase;
 
 /**
  * A version of the stock PHPUnit testcase that includes some extra helpers and default settings.
@@ -11,7 +12,7 @@ use ReflectionException;
  * @package    Kohana/UnitTest
  * @category   Base
  */
-abstract class TestCase extends \PHPUnit\Framework\DOMTestCase
+abstract class TestCase extends DOMTestCase
 {
     /**
      * Make sure PHPUnit backs up globals

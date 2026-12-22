@@ -3,7 +3,9 @@
 namespace Kohana\Tests;
 
 use Kohana\Session;
+use ReflectionClass;
 use ReflectionException;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests the session class
@@ -19,7 +21,7 @@ use ReflectionException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class SessionTest extends \Kohana\Unittest\TestCase
+class SessionTest extends TestCase
 {
     /**
      * Gets a mock of the session class
@@ -86,7 +88,7 @@ class SessionTest extends \Kohana\Unittest\TestCase
         $session = $this->getMockForAbstractClass('Kohana\Session', [$config]);
 
         foreach ($expected as $var => $value) {
-            $reflection = new \ReflectionClass($session);
+            $reflection = new ReflectionClass($session);
             $property = $reflection->getProperty('_' . $var);
             $property->setAccessible(true);
 
@@ -181,7 +183,7 @@ class SessionTest extends \Kohana\Unittest\TestCase
     {
         $session = $this->getMockSession();
 
-        $reflection = new \ReflectionClass($session);
+        $reflection = new ReflectionClass($session);
         $property = $reflection->getProperty('_encrypted');
         $property->setAccessible(true);
 
@@ -198,7 +200,7 @@ class SessionTest extends \Kohana\Unittest\TestCase
     {
         $session = $this->getMockSession();
 
-        $reflection = new \ReflectionClass($session);
+        $reflection = new ReflectionClass($session);
         $property = $reflection->getProperty('_destroyed');
         $property->setAccessible(true);
 

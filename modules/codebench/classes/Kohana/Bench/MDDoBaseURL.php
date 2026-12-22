@@ -2,12 +2,14 @@
 
 namespace Kohana\Bench;
 
+use Kohana\Codebench;
+
 /**
  * @package    Kohana/Codebench
  * @category   Tests
  * @author     Geert De Deckere <geert@idoe.be>
  */
-class MDDoBaseURL extends \Kohana\Codebench
+class MDDoBaseURL extends Codebench
 {
     public $description = 'Optimization for the <code>doBaseURL()</code> method of <code>Kohana\Kodoc\Markdown</code>
 		 for the Kohana Userguide.';

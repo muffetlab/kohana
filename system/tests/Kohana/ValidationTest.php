@@ -2,7 +2,11 @@
 
 namespace Kohana\Tests;
 
+use ReflectionClass;
 use ReflectionException;
+use Kohana\I18n;
+use Kohana\Unittest\TestCase;
+use Kohana\Validation;
 
 /**
  * Tests the Validation lib that's shipped with Kohana
@@ -18,7 +22,7 @@ use ReflectionException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ValidationTest extends \Kohana\Unittest\TestCase
+class ValidationTest extends TestCase
 {
     /**
      * Tests \Kohana\Validation::factory()
@@ -36,9 +40,9 @@ class ValidationTest extends \Kohana\Unittest\TestCase
             'why the hell' => 'amIDoingThis',
         ];
 
-        $instance = \Kohana\Validation::factory($values);
+        $instance = Validation::factory($values);
 
-        $this->assertTrue($instance instanceof \Kohana\Validation);
+        $this->assertTrue($instance instanceof Validation);
 
         $this->assertSame(
             $values, $instance->data()
@@ -55,7 +59,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_copy_copies_all_attributes_except_data()
     {
-        $validation = new \Kohana\Validation([
+        $validation = new Validation([
             'foo' => 'bar',
             'fud' => 'fear, uncertainty, doubt',
             'num' => 9
@@ -70,7 +74,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
         $this->assertNotSame($validation, $copy);
 
         foreach (['_rules', '_bound', '_labels', '_empty_rules', '_errors'] as $attribute) {
-            $reflection = new \ReflectionClass($validation);
+            $reflection = new ReflectionClass($validation);
             $property = $reflection->getProperty($attribute);
             $property->setAccessible(true);
 
@@ -90,9 +94,9 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_initially_there_are_no_labels()
     {
-        $validation = new \Kohana\Validation([]);
+        $validation = new Validation([]);
 
-        $reflection = new \ReflectionClass($validation);
+        $reflection = new ReflectionClass($validation);
         $property = $reflection->getProperty('_labels');
         $property->setAccessible(true);
 
@@ -110,11 +114,11 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_label_adds_and_overwrites_label_and_returns_this()
     {
-        $validation = new \Kohana\Validation([]);
+        $validation = new Validation([]);
 
         $this->assertSame($validation, $validation->label('email', 'Email Address'));
 
-        $reflection = new \ReflectionClass($validation);
+        $reflection = new ReflectionClass($validation);
         $property = $reflection->getProperty('_labels');
         $property->setAccessible(true);
 
@@ -137,12 +141,12 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_labels_adds_and_overwrites_multiple_labels_and_returns_this()
     {
-        $validation = new \Kohana\Validation([]);
+        $validation = new Validation([]);
         $initial_data = ['kung fu' => 'fighting', 'fast' => 'cheetah'];
 
         $this->assertSame($validation, $validation->labels($initial_data));
 
-        $reflection = new \ReflectionClass($validation);
+        $reflection = new ReflectionClass($validation);
         $property = $reflection->getProperty('_labels');
         $property->setAccessible(true);
 
@@ -165,13 +169,13 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_bind_adds_and_overwrites_multiple_variables_and_returns_this()
     {
-        $validation = new \Kohana\Validation([]);
+        $validation = new Validation([]);
         $bound = [':foo' => 'some value'];
 
         // Test binding an array of values
         $this->assertSame($validation, $validation->bind($bound));
 
-        $reflection = new \ReflectionClass($validation);
+        $reflection = new ReflectionClass($validation);
         $property = $reflection->getProperty('_bound');
         $property->setAccessible(true);
 
@@ -194,7 +198,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
             'kung fu' => 'fighting',
             'fast' => 'cheetah',
         ];
-        $validation = new \Kohana\Validation($data);
+        $validation = new Validation($data);
         $validation->bind(':class', 'Kohana\Valid')
             // Use the bound value in a callback
             ->rule('fast', [':class', 'max_length'], [':value', 2]);
@@ -301,7 +305,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_check(array $array, array $rules, array $labels, bool $expected, array $expected_errors)
     {
-        $validation = new \Kohana\Validation($array);
+        $validation = new Validation($array);
 
         foreach ($labels as $field => $label) {
             $validation->label($field, $label);
@@ -317,7 +321,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
         $this->assertSame($expected, $status);
         $this->assertSame($expected_errors, $errors);
 
-        $validation = new \Kohana\Validation($array);
+        $validation = new Validation($array);
         foreach ($rules as $field => $fieldRules) {
             $validation->rules($field, $fieldRules);
         }
@@ -334,7 +338,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_check_stops_when_error_added_by_callback()
     {
-        $validation = new \Kohana\Validation(['foo' => 'foo']);
+        $validation = new Validation(['foo' => 'foo']);
 
         $validation
             ->rule('foo', [$this, '_validation_callback'], [':validation'])
@@ -351,7 +355,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
         $this->assertSame($errors, $expected);
     }
 
-    public function _validation_callback(\Kohana\Validation $object)
+    public function _validation_callback(Validation $object)
     {
         // Simply add the error
         $object->error('foo', '_validation_callback');
@@ -400,7 +404,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_errors(array $array, array $rules, array $expected)
     {
-        $validation = \Kohana\Validation::factory($array);
+        $validation = Validation::factory($array);
 
         foreach ($rules as $field => $field_rules) {
             $validation->rules($field, $field_rules);
@@ -410,7 +414,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
 
         $this->assertSame($expected, $validation->errors('Validation', false));
         // Should be able to get raw errors array
-        $reflection = new \ReflectionClass($validation);
+        $reflection = new ReflectionClass($validation);
         $property = $reflection->getProperty('_errors');
         $property->setAccessible(true);
         $this->assertSame($validation->errors(), $property->getValue($validation));
@@ -449,10 +453,10 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_translated_errors(array $data, array $rules, array $translated_expected, array $untranslated_expected)
     {
-        $validation = \Kohana\Validation::factory($data);
+        $validation = Validation::factory($data);
 
-        $current = \Kohana\I18n::lang();
-        \Kohana\I18n::lang('es');
+        $current = I18n::lang();
+        I18n::lang('es');
 
         foreach ($rules as $field => $field_rules) {
             $validation->rules($field, $field_rules);
@@ -465,7 +469,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
         $result_3 = $validation->errors('Validation', false);
 
         // Restore the current language
-        \Kohana\I18n::lang($current);
+        I18n::lang($current);
 
         $this->assertSame($translated_expected, $result_1);
         $this->assertSame($translated_expected, $result_2);
@@ -480,12 +484,12 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_parameter_labels()
     {
-        $validation = \Kohana\Validation::factory(['foo' => 'bar'])
+        $validation = Validation::factory(['foo' => 'bar'])
             ->rule('foo', 'equals', [':value', 'something'])
             ->label('something', 'Spanish');
 
-        $current = \Kohana\I18n::lang();
-        \Kohana\I18n::lang('es');
+        $current = I18n::lang();
+        I18n::lang('es');
 
         $validation->check();
 
@@ -497,7 +501,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
         $result_3 = $validation->errors('Validation', false);
 
         // Restore the current language
-        \Kohana\I18n::lang($current);
+        I18n::lang($current);
 
         $this->assertSame($translated_expected, $result_1);
         $this->assertSame($translated_expected, $result_2);
@@ -512,7 +516,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_arrays_in_parameters()
     {
-        $validation = \Kohana\Validation::factory(['foo' => 'bar'])
+        $validation = Validation::factory(['foo' => 'bar'])
             ->rule('foo', 'equals', [':value', ['one', 'two']]);
 
         $validation->check();
@@ -530,7 +534,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_data_stays_unaltered()
     {
-        $validation = \Kohana\Validation::factory(['foo' => 'bar'])
+        $validation = Validation::factory(['foo' => 'bar'])
             ->rule('something', 'not_empty');
 
         $before = $validation->data();
@@ -551,7 +555,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_object_parameters_not_in_messages()
     {
-        $validation = \Kohana\Validation::factory(['foo' => 'foo'])
+        $validation = Validation::factory(['foo' => 'foo'])
             ->rule('bar', 'matches', [':validation', ':field', 'foo']);
 
         $validation->check();
@@ -571,7 +575,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
     {
         $data = ['one' => 'hello', 'two' => 'world', 'ten' => ''];
 
-        $validation = \Kohana\Validation::factory($data);
+        $validation = Validation::factory($data);
 
         $this->assertSame($data, $validation->data());
     }
@@ -582,7 +586,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
     {
         $array = ['one' => 'Hello', 'two' => 'World', 'ten' => null];
 
-        $validation = \Kohana\Validation::factory($array);
+        $validation = Validation::factory($array);
 
         $this->assertTrue(isset($validation['one']));
         $this->assertFalse(isset($validation['ten']));
@@ -595,7 +599,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
     {
         $this->expectException('Kohana\Exception');
 
-        $validation = \Kohana\Validation::factory([]);
+        $validation = Validation::factory([]);
 
         // Validation is read-only
         $validation['field'] = 'something';
@@ -607,7 +611,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
     {
         $array = ['one' => 'Hello', 'two' => 'World', 'ten' => null];
 
-        $validation = \Kohana\Validation::factory($array);
+        $validation = Validation::factory($array);
 
         $this->assertSame($array['one'], $validation['one']);
         $this->assertSame($array['two'], $validation['two']);
@@ -620,7 +624,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
     {
         $this->expectException('Kohana\Exception');
 
-        $validation = \Kohana\Validation::factory(['one' => 'Hello, World!']);
+        $validation = Validation::factory(['one' => 'Hello, World!']);
 
         // Validation is read-only
         unset($validation['one']);
@@ -636,7 +640,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
     {
         $array = ['email' => 'not an email address'];
 
-        $validation = \Kohana\Validation::factory($array)
+        $validation = Validation::factory($array)
             ->rule('email', 'not_empty')
             ->rule('email', 'email');
 
@@ -675,7 +679,7 @@ class ValidationTest extends \Kohana\Unittest\TestCase
      */
     public function test_rule_label_regex($data, $field, $rules, $expected)
     {
-        $validation = \Kohana\Validation::factory($data)->rules($field, $rules);
+        $validation = Validation::factory($data)->rules($field, $rules);
 
         $validation->check();
 

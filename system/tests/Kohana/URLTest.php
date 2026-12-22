@@ -5,6 +5,10 @@ namespace Kohana\Tests;
 use Kohana\Exception;
 use Kohana\Request\Exception as RequestException;
 use ReflectionException;
+use Kohana\Kohana;
+use Kohana\Request;
+use Kohana\URL;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests URL
@@ -20,7 +24,7 @@ use ReflectionException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class URLTest extends \Kohana\Unittest\TestCase
+class URLTest extends TestCase
 {
     /**
      * Sets up the environment
@@ -30,7 +34,7 @@ class URLTest extends \Kohana\Unittest\TestCase
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
-        \Kohana\Kohana::$config->load('url')->set('trusted_hosts', [
+        Kohana::$config->load('url')->set('trusted_hosts', [
             'example\.com',
             'example\.org'
         ]);
@@ -104,7 +108,7 @@ class URLTest extends \Kohana\Unittest\TestCase
                 'cli://example.com/kohana/index.php/',
                 [
                     'HTTPS' => false,
-                    'Kohana\Request::$initial' => \Kohana\Request::factory('/')->protocol('cli')
+                    'Kohana\Request::$initial' => Request::factory('/')->protocol('cli')
                 ]
             ],
             // Change base URL
@@ -174,7 +178,7 @@ class URLTest extends \Kohana\Unittest\TestCase
         $this->setEnvironment($enviroment);
 
         $this->assertSame(
-            $expected, \Kohana\URL::base($protocol, $index)
+            $expected, URL::base($protocol, $index)
         );
     }
 
@@ -287,7 +291,7 @@ class URLTest extends \Kohana\Unittest\TestCase
         $this->setEnvironment($enviroment);
 
         $this->assertSame(
-            $expected, \Kohana\URL::site($uri, $protocol)
+            $expected, URL::site($uri, $protocol)
         );
     }
 
@@ -327,7 +331,7 @@ class URLTest extends \Kohana\Unittest\TestCase
      */
     public function test_site_url_encode_uri($expected, $uri)
     {
-        $this->assertSame($expected, \Kohana\URL::site($uri, false));
+        $this->assertSame($expected, URL::site($uri, false));
     }
 
     /**
@@ -422,7 +426,7 @@ class URLTest extends \Kohana\Unittest\TestCase
     public function test_title(string $expected, string $title, string $separator, $ascii_only = false)
     {
         $this->assertSame(
-            $expected, \Kohana\URL::title($title, $separator, $ascii_only)
+            $expected, URL::title($title, $separator, $ascii_only)
         );
     }
 
@@ -516,7 +520,7 @@ class URLTest extends \Kohana\Unittest\TestCase
         $this->setEnvironment($enviroment);
 
         $this->assertSame(
-            $expected, \Kohana\URL::query($params, $use_get)
+            $expected, URL::query($params, $use_get)
         );
     }
 
@@ -567,7 +571,7 @@ class URLTest extends \Kohana\Unittest\TestCase
     public function test_is_trusted_host(string $host, array $trusted_hosts, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\URL::is_trusted_host($host, $trusted_hosts)
+            $expected, URL::is_trusted_host($host, $trusted_hosts)
         );
     }
 
@@ -584,7 +588,7 @@ class URLTest extends \Kohana\Unittest\TestCase
         // set the global HTTP_HOST to <invalid>
         $_SERVER['HTTP_HOST'] = '<invalid>';
         // trigger exception
-        \Kohana\URL::base('https');
+        URL::base('https');
     }
 
     /**
@@ -600,7 +604,7 @@ class URLTest extends \Kohana\Unittest\TestCase
         // set the global HTTP_HOST to a valid but untrusted host
         $_SERVER['HTTP_HOST'] = 'untrusted.com';
         // trigger exception
-        \Kohana\URL::base('https');
+        URL::base('https');
     }
 
 }

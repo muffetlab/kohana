@@ -3,7 +3,9 @@
 namespace Kohana\Image;
 
 use ImagickException;
+use ImagickPixel;
 use Kohana\Exception;
+use Kohana\Image;
 
 /**
  * Support for image manipulation using [Imagick](https://www.php.net/Imagick).
@@ -14,7 +16,7 @@ use Kohana\Exception;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license.html
  */
-class Imagick extends \Kohana\Image
+class Imagick extends Image
 {
     /**
      * @var  Imagick  image magick object
@@ -102,7 +104,7 @@ class Imagick extends \Kohana\Image
 
     protected function _do_rotate(int $degrees): bool
     {
-        if ($this->im->rotateImage(new \ImagickPixel('transparent'), $degrees)) {
+        if ($this->im->rotateImage(new ImagickPixel('transparent'), $degrees)) {
             // Reset the width and height
             $this->width = $this->im->getImageWidth();
             $this->height = $this->im->getImageHeight();
@@ -118,7 +120,7 @@ class Imagick extends \Kohana\Image
 
     protected function _do_flip(int $direction)
     {
-        if ($direction === \Kohana\Image::HORIZONTAL) {
+        if ($direction === Image::HORIZONTAL) {
             return $this->im->flopImage();
         } else {
             return $this->im->flipImage();
@@ -166,7 +168,7 @@ class Imagick extends \Kohana\Image
 
         // Create a new container to hold the image and reflection
         $image = new Imagick;
-        $image->newImage($this->width, $this->height + $height, new \ImagickPixel);
+        $image->newImage($this->width, $this->height + $height, new ImagickPixel);
 
         // Force the image to have an alpha channel
         $image->setImageAlphaChannel(Imagick::ALPHACHANNEL_SET);
@@ -192,7 +194,7 @@ class Imagick extends \Kohana\Image
         return false;
     }
 
-    protected function _do_watermark(\Kohana\Image $image, int $offset_x, int $offset_y, int $opacity)
+    protected function _do_watermark(Image $image, int $offset_x, int $offset_y, int $opacity)
     {
         // Convert the Image instance into an Imagick instance
         $watermark = new Imagick;
@@ -221,7 +223,7 @@ class Imagick extends \Kohana\Image
 
         // Create a new image for the background
         $background = new Imagick;
-        $background->newImage($this->width, $this->height, new \ImagickPixel($color));
+        $background->newImage($this->width, $this->height, new ImagickPixel($color));
 
         if (!$background->getImageAlphaChannel()) {
             // Force the image to have an alpha channel
@@ -229,7 +231,7 @@ class Imagick extends \Kohana\Image
         }
 
         // Clear the background image
-        $background->setImageBackgroundColor(new \ImagickPixel('transparent'));
+        $background->setImageBackgroundColor(new ImagickPixel('transparent'));
 
         // NOTE: Using setImageOpacity will destroy current alpha channels!
         $background->evaluateImage(Imagick::EVALUATE_MULTIPLY, $opacity / 100, Imagick::CHANNEL_ALPHA);

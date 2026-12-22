@@ -4,6 +4,8 @@ namespace Kohana\Database\Query\Builder;
 
 use Kohana\Database\Query;
 use Kohana\Exception;
+use Kohana\Database;
+use Kohana\Database\Query\Builder;
 
 /**
  * Database query builder for INSERT statements. See [Query Builder](/database/query/builder) for usage and examples.
@@ -14,7 +16,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Insert extends \Kohana\Database\Query\Builder
+class Insert extends Builder
 {
     // INSERT INTO ...
     protected $_table;
@@ -43,7 +45,7 @@ class Insert extends \Kohana\Database\Query\Builder
         }
 
         // Start the query with no SQL
-        parent::__construct(\Kohana\Database::INSERT, '');
+        parent::__construct(Database::INSERT, '');
     }
 
     /**
@@ -105,7 +107,7 @@ class Insert extends \Kohana\Database\Query\Builder
      */
     public function select(\Kohana\Database\Query $query): Insert
     {
-        if ($query->type() !== \Kohana\Database::SELECT) {
+        if ($query->type() !== Database::SELECT) {
             throw new \Kohana\Exception('Only SELECT queries can be combined with INSERT queries');
         }
 
@@ -125,7 +127,7 @@ class Insert extends \Kohana\Database\Query\Builder
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = \Kohana\Database::instance($db);
+            $db = Database::instance($db);
         }
 
         // Start an insertion query

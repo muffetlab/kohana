@@ -2,12 +2,15 @@
 
 namespace Kohana\Bench;
 
+use Kohana\Codebench;
+use Kohana\Date;
+
 /**
  * @package    Kohana/Codebench
  * @category   Tests
  * @author     Woody Gilk <woody.gilk@kohanaphp.com>
  */
-class DateSpan extends \Kohana\Codebench
+class DateSpan extends Codebench
 {
     public $description = 'Optimization for <code>Date::span()</code>.';
     public $loops = 1000;
@@ -19,9 +22,9 @@ class DateSpan extends \Kohana\Codebench
 
         $this->subjects = [
             time(),
-            time() - \Kohana\Date::MONTH,
-            time() - \Kohana\Date::YEAR,
-            time() - \Kohana\Date::YEAR * 10,
+            time() - Date::MONTH,
+            time() - Date::YEAR,
+            time() - Date::YEAR * 10,
         ];
     }
 
@@ -47,27 +50,27 @@ class DateSpan extends \Kohana\Codebench
         $timespan = abs($remote - $local);
 
         if (isset($years)) {
-            $timespan -= \Kohana\Date::YEAR * ($years = (int) floor($timespan / \Kohana\Date::YEAR));
+            $timespan -= Date::YEAR * ($years = (int) floor($timespan / Date::YEAR));
         }
 
         if (isset($months)) {
-            $timespan -= \Kohana\Date::MONTH * ($months = (int) floor($timespan / \Kohana\Date::MONTH));
+            $timespan -= Date::MONTH * ($months = (int) floor($timespan / Date::MONTH));
         }
 
         if (isset($weeks)) {
-            $timespan -= \Kohana\Date::WEEK * ($weeks = (int) floor($timespan / \Kohana\Date::WEEK));
+            $timespan -= Date::WEEK * ($weeks = (int) floor($timespan / Date::WEEK));
         }
 
         if (isset($days)) {
-            $timespan -= \Kohana\Date::DAY * ($days = (int) floor($timespan / \Kohana\Date::DAY));
+            $timespan -= Date::DAY * ($days = (int) floor($timespan / Date::DAY));
         }
 
         if (isset($hours)) {
-            $timespan -= \Kohana\Date::HOUR * ($hours = (int) floor($timespan / \Kohana\Date::HOUR));
+            $timespan -= Date::HOUR * ($hours = (int) floor($timespan / Date::HOUR));
         }
 
         if (isset($minutes)) {
-            $timespan -= \Kohana\Date::MINUTE * ($minutes = (int) floor($timespan / \Kohana\Date::MINUTE));
+            $timespan -= Date::MINUTE * ($minutes = (int) floor($timespan / Date::MINUTE));
         }
 
         // Seconds ago, 1
@@ -127,27 +130,27 @@ class DateSpan extends \Kohana\Codebench
         $timespan = abs($remote - $local);
 
         if (isset($output['years'])) {
-            $timespan -= \Kohana\Date::YEAR * ($output['years'] = (int) floor($timespan / \Kohana\Date::YEAR));
+            $timespan -= Date::YEAR * ($output['years'] = (int) floor($timespan / Date::YEAR));
         }
 
         if (isset($output['months'])) {
-            $timespan -= \Kohana\Date::MONTH * ($output['months'] = (int) floor($timespan / \Kohana\Date::MONTH));
+            $timespan -= Date::MONTH * ($output['months'] = (int) floor($timespan / Date::MONTH));
         }
 
         if (isset($output['weeks'])) {
-            $timespan -= \Kohana\Date::WEEK * ($output['weeks'] = (int) floor($timespan / \Kohana\Date::WEEK));
+            $timespan -= Date::WEEK * ($output['weeks'] = (int) floor($timespan / Date::WEEK));
         }
 
         if (isset($output['days'])) {
-            $timespan -= \Kohana\Date::DAY * ($output['days'] = (int) floor($timespan / \Kohana\Date::DAY));
+            $timespan -= Date::DAY * ($output['days'] = (int) floor($timespan / Date::DAY));
         }
 
         if (isset($output['hours'])) {
-            $timespan -= \Kohana\Date::HOUR * ($output['hours'] = (int) floor($timespan / \Kohana\Date::HOUR));
+            $timespan -= Date::HOUR * ($output['hours'] = (int) floor($timespan / Date::HOUR));
         }
 
         if (isset($output['minutes'])) {
-            $timespan -= \Kohana\Date::MINUTE * ($output['minutes'] = (int) floor($timespan / \Kohana\Date::MINUTE));
+            $timespan -= Date::MINUTE * ($output['minutes'] = (int) floor($timespan / Date::MINUTE));
         }
 
         // Seconds ago, 1

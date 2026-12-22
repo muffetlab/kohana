@@ -2,6 +2,8 @@
 
 namespace Kohana\Database\Result;
 
+use Kohana\Database\Result;
+
 /**
  * Object used for caching the results of select queries.  See [Results](/database/results#select-cached) for usage and examples.
  *
@@ -11,7 +13,7 @@ namespace Kohana\Database\Result;
  * @copyright  (c) 2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Cached extends \Kohana\Database\Result
+class Cached extends Result
 {
     public function __construct(array $result, $sql, $as_object = null)
     {
@@ -26,7 +28,7 @@ class Cached extends \Kohana\Database\Result
         // Cached results do not use resources
     }
 
-    public function cached(): \Kohana\Database\Result
+    public function cached(): Result
     {
         return $this;
     }

@@ -2,7 +2,9 @@
 
 namespace Kohana\HTTP\Exception;
 
-class Status409 extends \Kohana\HTTP\Exception
+use Kohana\HTTP\Exception;
+
+class Status409 extends Exception
 {
     /**
      * @var int HTTP 409 Conflict

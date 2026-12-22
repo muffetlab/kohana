@@ -3,6 +3,8 @@
 namespace Kohana\Config\Database;
 
 use Kohana\Exception;
+use Kohana\DB;
+use Kohana\Database;
 
 /**
  * Database reader for the kohana config system
@@ -28,7 +30,7 @@ class Reader implements \Kohana\Config\Reader
         if (isset($config['instance'])) {
             $this->_db_instance = $config['instance'];
         } elseif ($this->_db_instance === null) {
-            $this->_db_instance = \Kohana\Database::$default;
+            $this->_db_instance = Database::$default;
         }
 
         if (isset($config['table_name'])) {
@@ -56,7 +58,7 @@ class Reader implements \Kohana\Config\Reader
         if ($group === 'database')
             return false;
 
-        $query = \Kohana\DB::select('config_key', 'config_value')
+        $query = DB::select('config_key', 'config_value')
             ->from($this->_table_name)
             ->where('group_name', '=', $group)
             ->execute($this->_db_instance);

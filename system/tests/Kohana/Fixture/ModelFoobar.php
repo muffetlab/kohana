@@ -2,9 +2,11 @@
 
 namespace Kohana\Tests\Fixture;
 
+use Kohana\Model;
+
 /**
  * Test fixture for model factory tests.
  */
-class ModelFoobar extends \Kohana\Model
+class ModelFoobar extends Model
 {
 }

@@ -3,6 +3,7 @@
 namespace Kohana\Database;
 
 use Kohana\Exception;
+use Kohana\Database;
 
 /**
  * Database expressions can be used to add unescaped SQL fragments to a
@@ -122,7 +123,7 @@ class Expression
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = \Kohana\Database::instance($db);
+            $db = Database::instance($db);
         }
 
         $value = $this->value();

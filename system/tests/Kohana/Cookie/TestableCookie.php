@@ -2,11 +2,14 @@
 
 namespace Kohana\Tests\Cookie;
 
+use Kohana\Cookie;
+use Kohana\Tests\CookieTest;
+
 /**
  * Class TestableCookie wraps the cookie class to mock out the actual setcookie and time calls for
  * unit testing.
  */
-class TestableCookie extends \Kohana\Cookie
+class TestableCookie extends Cookie
 {
     /**
      * @var array setcookie calls that were made
@@ -36,7 +39,7 @@ class TestableCookie extends \Kohana\Cookie
      */
     protected static function _time(): int
     {
-        return \Kohana\Tests\CookieTest::UNIX_TIMESTAMP;
+        return CookieTest::UNIX_TIMESTAMP;
     }
 
 }

@@ -7,6 +7,7 @@ use Kohana\Exception;
 use Kohana\Unittest\Helpers;
 use PDO;
 use ReflectionException;
+use Kohana\Kohana;
 
 /**
  * TestCase for testing a database
@@ -89,7 +90,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
     public function getConnection(): \PDO
     {
         // Get the unittesting db connection
-        $config = \Kohana\Kohana::$config->load('database.' . $this->_database_connection);
+        $config = Kohana::$config->load('database.' . $this->_database_connection);
 
         if (strtolower($config['type']) !== 'pdo') {
             $config['connection']['dsn'] = strtolower($config['type']) . ':' .
@@ -115,7 +116,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      */
     public function getKohanaConnection(): \Kohana\Database
     {
-        return \Kohana\Database::instance(\Kohana\Kohana::$config->load('unittest')->db_connection);
+        return \Kohana\Database::instance(Kohana::$config->load('unittest')->db_connection);
     }
 
     /**

@@ -2,12 +2,14 @@
 
 namespace Kohana\Bench;
 
+use Kohana\Codebench;
+
 /**
  * @package    Kohana/Codebench
  * @category   Tests
  * @author     Geert De Deckere <geert@idoe.be>
  */
-class ValidURL extends \Kohana\Codebench
+class ValidURL extends Codebench
 {
     public $description = 'filter_var vs regex:
 		 http://dev.kohanaframework.org/issues/2847';

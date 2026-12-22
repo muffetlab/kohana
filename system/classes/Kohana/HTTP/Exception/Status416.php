@@ -2,7 +2,9 @@
 
 namespace Kohana\HTTP\Exception;
 
-class Status416 extends \Kohana\HTTP\Exception
+use Kohana\HTTP\Exception;
+
+class Status416 extends Exception
 {
     /**
      * @var int HTTP 416 Request Range Not Satisfiable

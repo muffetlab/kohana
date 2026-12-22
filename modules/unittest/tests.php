@@ -1,10 +1,13 @@
 <?php
 
-if (!class_exists(\Kohana\Kohana::class)) {
+use Kohana\Kohana;
+use Kohana\Unittest\Tests;
+
+if (!class_exists(Kohana::class)) {
     die('Please include the kohana bootstrap file (see README.markdown)');
 }
 
-if (!class_exists(\Kohana\Unittest\Tests::class)) {
+if (!class_exists(Tests::class)) {
     die('Could not include the test suite');
 }
 

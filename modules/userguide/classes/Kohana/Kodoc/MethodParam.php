@@ -2,6 +2,10 @@
 
 namespace Kohana\Kodoc;
 
+use Kohana\Debug;
+use Kohana\Kodoc;
+use ReflectionParameter;
+
 /**
  * Class method parameter documentation generator.
  *
@@ -11,7 +15,7 @@ namespace Kohana\Kodoc;
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class MethodParam extends \Kohana\Kodoc
+class MethodParam extends Kodoc
 {
     /**
      * @var  object  ReflectionParameter for this property
@@ -50,12 +54,12 @@ class MethodParam extends \Kohana\Kodoc
 
     public function __construct($method, $param)
     {
-        $this->param = new \ReflectionParameter($method, $param);
+        $this->param = new ReflectionParameter($method, $param);
 
         $this->name = $this->param->name;
 
         if ($this->param->isDefaultValueAvailable()) {
-            $this->default = \Kohana\Debug::dump($this->param->getDefaultValue());
+            $this->default = Debug::dump($this->param->getDefaultValue());
         }
 
         if ($this->param->isPassedByReference()) {

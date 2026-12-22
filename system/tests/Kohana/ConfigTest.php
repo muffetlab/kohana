@@ -2,6 +2,11 @@
 
 namespace Kohana\Tests;
 
+use Kohana\Config;
+use Kohana\Exception;
+use Kohana\Unittest\TestCase;
+use ReflectionClass;
+
 /**
  * Tests the Config lib that's shipped with kohana
  *
@@ -17,7 +22,7 @@ namespace Kohana\Tests;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ConfigTest extends \Kohana\Unittest\TestCase
+class ConfigTest extends TestCase
 {
     /**
      * When a config object is initially created there should be
@@ -31,7 +36,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
         $this->expectException('Kohana\Exception');
         $this->expectExceptionMessage('No configuration sources attached');
 
-        $config = new \Kohana\Config;
+        $config = new Config;
         $config->load('');
     }
 
@@ -44,12 +49,12 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_attach_adds_reader_and_returns_this()
     {
-        $config = new \Kohana\Config;
+        $config = new Config;
         $reader = $this->createMock('Kohana\Config\Reader');
 
         $this->assertSame($config, $config->attach($reader));
 
-        $reflection = new \ReflectionClass($config);
+        $reflection = new ReflectionClass($config);
         $property = $reflection->getProperty('_sources');
         $property->setAccessible(true);
 
@@ -65,7 +70,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_attach_adds_reader_to_front_of_queue()
     {
-        $config = new \Kohana\Config;
+        $config = new Config;
 
         $reader1 = $this->createMock('Kohana\Config\Reader');
         $reader2 = $this->createMock('Kohana\Config\Reader');
@@ -75,7 +80,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
 
         // Rather than do two assertContains we'll do an assertSame to assert
         // the order of the readers
-        $reflection = new \ReflectionClass($config);
+        $reflection = new ReflectionClass($config);
         $property = $reflection->getProperty('_sources');
         $property->setAccessible(true);
 
@@ -91,14 +96,14 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_attach_can_add_reader_to_end_of_queue()
     {
-        $config = new \Kohana\Config;
+        $config = new Config;
         $reader1 = $this->createMock('Kohana\Config\Reader');
         $reader2 = $this->createMock('Kohana\Config\Reader');
 
         $config->attach($reader1);
         $config->attach($reader2, false);
 
-        $reflection = new \ReflectionClass($config);
+        $reflection = new ReflectionClass($config);
         $property = $reflection->getProperty('_sources');
         $property->setAccessible(true);
 
@@ -113,7 +118,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_detach_removes_reader_and_returns_this()
     {
-        $config = new \Kohana\Config;
+        $config = new Config;
 
         // Due to the way phpunit mock generator works if you try and mock a class
         // that has already been used then it just re-uses the first's name
@@ -128,7 +133,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
 
         $this->assertSame($config, $config->detach($reader1));
 
-        $reflection = new \ReflectionClass($config);
+        $reflection = new ReflectionClass($config);
         $property = $reflection->getProperty('_sources');
         $property->setAccessible(true);
 
@@ -148,7 +153,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_detach_returns_this_even_when_reader_dnx()
     {
-        $config = new \Kohana\Config;
+        $config = new Config;
         $reader = $this->createMock('Kohana\Config\Reader');
 
         $this->assertSame($config, $config->detach($reader));
@@ -163,7 +168,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_load_can_get_var_from_dot_path()
     {
-        $config = new \Kohana\Config;
+        $config = new Config;
 
         $reader = $this->getMockBuilder('Kohana\Config\Reader')
             ->setMethods(['load'])
@@ -190,7 +195,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_load_can_get_var_from_dot_path_for_loaded_group()
     {
-        $config = new \Kohana\Config;
+        $config = new Config;
 
         $reader = $this->getMockBuilder('Kohana\Config\Reader')
             ->setMethods(['load'])
@@ -217,10 +222,10 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_load_throws_exception_if_there_are_no_sources()
     {
-        $this->expectException(\Kohana\Exception::class);
+        $this->expectException(Exception::class);
 
         // The following code should throw an exception and phpunit will catch / handle it
-        $config = new \Kohana\Config;
+        $config = new Config;
 
         $config->load('random');
     }
@@ -233,9 +238,9 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_load_throws_exception_if_empty_group()
     {
-        $this->expectException(\Kohana\Exception::class);
+        $this->expectException(Exception::class);
 
-        $config = new \Kohana\Config;
+        $config = new Config;
 
         $reader = $this->createMock('Kohana\Config\Reader');
 
@@ -253,7 +258,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_write_config_passes_changed_config_to_all_writers()
     {
-        $config = new \Kohana\Config;
+        $config = new Config;
 
         $reader1 = $this->createMock('Kohana\Config\Reader');
         $writer1 = $this->getMockBuilder('Kohana\Config\Writer')
@@ -314,7 +319,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
                     'life' => ['extraordinary', 'destined']
         ]));
 
-        $config = new \Kohana\Config;
+        $config = new Config;
 
         // Attach $reader1 at the "top" and reader2 at the "bottom"
         $config->attach($reader1)->attach($reader2, false);
@@ -345,7 +350,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
             ->with('something')
             ->will($this->returnValue([]));
 
-        $config = new \Kohana\Config;
+        $config = new Config;
 
         $config->attach($reader);
 
@@ -363,7 +368,7 @@ class ConfigTest extends \Kohana\Unittest\TestCase
      */
     public function test_copy_copies_merged_config_to_all_writers()
     {
-        $config = new \Kohana\Config;
+        $config = new Config;
 
         $reader1 = $this->getMockBuilder('Kohana\Config\Reader')
             ->setMethods(['load'])

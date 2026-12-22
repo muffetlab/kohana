@@ -2,6 +2,9 @@
 
 namespace Kohana\Tests\Minion;
 
+use Kohana\Minion\Task;
+use Kohana\Unittest\TestCase;
+
 /**
  * Test case for Minion Task
  *
@@ -13,7 +16,7 @@ namespace Kohana\Tests\Minion;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class TaskTest extends \Kohana\Unittest\TestCase
+class TaskTest extends TestCase
 {
     /**
      * Provides test data for test_convert_task_to_class_name()
@@ -40,7 +43,7 @@ class TaskTest extends \Kohana\Unittest\TestCase
      */
     public function test_convert_task_to_class_name(string $expected, string $task_name)
     {
-        $this->assertSame($expected, \Kohana\Minion\Task::convert_task_to_class_name($task_name));
+        $this->assertSame($expected, Task::convert_task_to_class_name($task_name));
     }
 
     /**
@@ -68,7 +71,7 @@ class TaskTest extends \Kohana\Unittest\TestCase
      */
     public function test_convert_class_to_task(string $expected, $class)
     {
-        $this->assertSame($expected, \Kohana\Minion\Task::convert_class_to_task($class));
+        $this->assertSame($expected, Task::convert_class_to_task($class));
     }
 
 }

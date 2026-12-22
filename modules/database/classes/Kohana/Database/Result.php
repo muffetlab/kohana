@@ -2,8 +2,12 @@
 
 namespace Kohana\Database;
 
+use ArrayAccess;
+use Countable;
+use Iterator;
 use Kohana\Database\Result\Cached;
 use Kohana\Exception;
+use SeekableIterator;
 
 /**
  * Database result wrapper.  See [Results](/database/results) for usage and examples.
@@ -14,7 +18,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Result implements \Countable, \Iterator, \SeekableIterator, \ArrayAccess
+abstract class Result implements Countable, Iterator, SeekableIterator, ArrayAccess
 {
     // Executed SQL for this result
     protected $_query;

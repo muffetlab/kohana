@@ -1,6 +1,8 @@
 <?php
 
 use Kohana\Request;
+use Kohana\Minion\CLI;
+use Kohana\Minion\Task;
 
 /**
  * Set the PHP error reporting level. If you set this in php.ini, you remove this.
@@ -56,7 +58,7 @@ if (PHP_SAPI === 'cli') {
     class_exists('Kohana\Minion\Task') or die('Please enable the Minion module for CLI support.');
     set_exception_handler(['Kohana\Minion\Exception', 'handler']);
 
-    \Kohana\Minion\Task::factory(\Kohana\Minion\CLI::options())->execute();
+    Task::factory(CLI::options())->execute();
 } else {
     /**
      * Execute the main request. A source of the URI can be passed, e.g., $_SERVER['PATH_INFO'].

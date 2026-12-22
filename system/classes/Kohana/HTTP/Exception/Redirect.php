@@ -3,6 +3,8 @@
 namespace Kohana\HTTP\Exception;
 
 use Kohana\Exception;
+use Kohana\Kohana;
+use Kohana\URL;
 
 /**
  * Redirect HTTP exception class. Used for all [Kohana/HTTP/Exception]'s where the status
@@ -31,7 +33,7 @@ abstract class Redirect extends Expected
 
         if (strpos($uri, '://') === false) {
             // Make the URI into a URL
-            $uri = \Kohana\URL::site($uri, true, !empty(\Kohana\Kohana::$index_file));
+            $uri = URL::site($uri, true, !empty(Kohana::$index_file));
         }
 
         $this->headers('Location', $uri);

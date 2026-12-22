@@ -2,8 +2,12 @@
 
 namespace Kohana\Tests;
 
+use ArrayIterator;
 use Kohana\Exception;
 use Kohana\View\Exception as ViewException;
+use Kohana\Kohana;
+use Kohana\Unittest\TestCase;
+use Kohana\View;
 
 /**
  * Tests the View class
@@ -18,7 +22,7 @@ use Kohana\View\Exception as ViewException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ViewTest extends \Kohana\Unittest\TestCase
+class ViewTest extends TestCase
 {
     protected static $old_modules = [];
 
@@ -32,12 +36,12 @@ class ViewTest extends \Kohana\Unittest\TestCase
     public static function setupBeforeClass(): void
     // @codingStandardsIgnoreEnd
     {
-        self::$old_modules = \Kohana\Kohana::modules();
+        self::$old_modules = Kohana::modules();
 
         $new_modules = self::$old_modules + [
             'test_views' => realpath(__DIR__ . '/../test_data/')
         ];
-        \Kohana\Kohana::modules($new_modules);
+        Kohana::modules($new_modules);
     }
 
     /**
@@ -50,7 +54,7 @@ class ViewTest extends \Kohana\Unittest\TestCase
     public static function teardownAfterClass(): void
     // @codingStandardsIgnoreEnd
     {
-        \Kohana\Kohana::modules(self::$old_modules);
+        Kohana::modules(self::$old_modules);
     }
 
     /**
@@ -77,7 +81,7 @@ class ViewTest extends \Kohana\Unittest\TestCase
         return [
             ['foo', 'bar', 'foo', 'bar'],
             [['foo' => 'bar'], null, 'foo', 'bar'],
-            [new \ArrayIterator(['foo' => 'bar']), null, 'foo', 'bar'],
+            [new ArrayIterator(['foo' => 'bar']), null, 'foo', 'bar'],
         ];
     }
 
@@ -91,7 +95,7 @@ class ViewTest extends \Kohana\Unittest\TestCase
     public function test_instantiate($path, $expects_exception)
     {
         try {
-            new \Kohana\View($path);
+            new View($path);
             $this->assertSame(false, $expects_exception);
         } catch (\Kohana\View\Exception $e) {
             $this->assertSame(true, $expects_exception);
@@ -108,7 +112,7 @@ class ViewTest extends \Kohana\Unittest\TestCase
      */
     public function test_set($data_key, $value, $test_key, $expected)
     {
-        $view = \Kohana\View::factory()->set($data_key, $value);
+        $view = View::factory()->set($data_key, $value);
         $this->assertSame($expected, $view->$test_key);
     }
 
@@ -122,7 +126,7 @@ class ViewTest extends \Kohana\Unittest\TestCase
      */
     public function test_set_global($data_key, $value, $test_key, $expected)
     {
-        $view = \Kohana\View::factory();
+        $view = View::factory();
         $view::set_global($data_key, $value);
         $this->assertSame($expected, $view->$test_key);
     }

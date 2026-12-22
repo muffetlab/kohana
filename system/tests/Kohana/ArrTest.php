@@ -2,7 +2,12 @@
 
 namespace Kohana\Tests;
 
+use ArrayIterator;
+use ArrayObject;
 use Kohana\Exception;
+use Kohana\Arr;
+use Kohana\Unittest\TestCase;
+use stdClass;
 
 /**
  * Tests the Arr lib that's shipped with kohana
@@ -18,7 +23,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ArrTest extends \Kohana\Unittest\TestCase
+class ArrTest extends TestCase
 {
     /**
      * Provides test data for test_callback()
@@ -72,7 +77,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
      */
     public function test_callback(string $str, array $expected)
     {
-        $result = \Kohana\Arr::callback($str);
+        $result = Arr::callback($str);
 
         $this->assertSame(2, count($result));
         $this->assertSame($expected, $result);
@@ -177,7 +182,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
      */
     public function test_extract(array $array, array $paths, $default, array $expected)
     {
-        $array = \Kohana\Arr::extract($array, $paths, $default);
+        $array = Arr::extract($array, $paths, $default);
 
         $this->assertSame(count($expected), count($array));
         $this->assertSame($expected, $array);
@@ -214,7 +219,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
      */
     public function test_pluck(array $array, string $key, array $expected)
     {
-        $array = \Kohana\Arr::pluck($array, $key);
+        $array = Arr::pluck($array, $key);
 
         $this->assertSame(count($expected), count($array));
         $this->assertSame($expected, $array);
@@ -250,7 +255,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
     public function test_get(array $array, $key, $default, $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Arr::get($array, $key, $default)
+            $expected, Arr::get($array, $key, $default)
         );
     }
 
@@ -284,7 +289,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
     public function test_is_assoc(array $array, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Arr::is_assoc($array)
+            $expected, Arr::is_assoc($array)
         );
     }
 
@@ -297,10 +302,10 @@ class ArrTest extends \Kohana\Unittest\TestCase
     {
         return [
             [$a = ['one', 'two', 'three'], true],
-            [new \ArrayObject($a), true],
-            [new \ArrayIterator($a), true],
+            [new ArrayObject($a), true],
+            [new ArrayIterator($a), true],
             ['not an array', false],
-            [new \stdClass, false],
+            [new stdClass, false],
         ];
     }
 
@@ -315,7 +320,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
     public function test_is_array($array, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Arr::is_array($array)
+            $expected, Arr::is_array($array)
         );
     }
 
@@ -446,7 +451,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
     public function test_merge($expected, $array1, $array2)
     {
         $this->assertSame(
-            $expected, \Kohana\Arr::merge($array1, $array2)
+            $expected, Arr::merge($array1, $array2)
         );
     }
 
@@ -470,10 +475,10 @@ class ArrTest extends \Kohana\Unittest\TestCase
                     ]
                 ],
                 3 => 'frank', // Issue #3194
-                4 => new \ArrayObject(['name' => 'frank']),
+                4 => new ArrayObject(['name' => 'frank']),
             ],
             // Iterable object should work exactly the same
-            'object' => new \ArrayObject(['iterator' => true]),
+            'object' => new ArrayObject(['iterator' => true]),
         ];
 
         return [
@@ -586,7 +591,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
     public function test_path($expected, array $array, $path, $default = null, string $delimiter = null)
     {
         $this->assertSame(
-            $expected, \Kohana\Arr::path($array, $path, $default, $delimiter)
+            $expected, Arr::path($array, $path, $default, $delimiter)
         );
     }
 
@@ -656,7 +661,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
      */
     public function test_set_path(array $expected, array $array, $path, $value, string $delimiter = null)
     {
-        \Kohana\Arr::set_path($array, $path, $value, $delimiter);
+        Arr::set_path($array, $path, $value, $delimiter);
 
         $this->assertSame($expected, $array);
     }
@@ -684,7 +689,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
      */
     public function test_range(int $step, int $max)
     {
-        $range = \Kohana\Arr::range($step, $max);
+        $range = Arr::range($step, $max);
 
         $this->assertSame((int) floor($max / $step), count($range));
 
@@ -724,7 +729,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
     {
         $original = $array;
 
-        \Kohana\Arr::unshift($array, $key, $value);
+        Arr::unshift($array, $key, $value);
 
         $this->assertNotSame($original, $array);
         $this->assertSame(count($original) + 1, count($array));
@@ -769,7 +774,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
     public function test_overwrite($expected, $arr1, $arr2, $arr3 = [], $arr4 = [])
     {
         $this->assertSame(
-            $expected, \Kohana\Arr::overwrite($arr1, $arr2, $arr3, $arr4)
+            $expected, Arr::overwrite($arr1, $arr2, $arr3, $arr4)
         );
     }
 
@@ -828,7 +833,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
     public function test_map($method, $source, $keys, $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Arr::map($method, $source, $keys)
+            $expected, Arr::map($method, $source, $keys)
         );
     }
 
@@ -855,7 +860,7 @@ class ArrTest extends \Kohana\Unittest\TestCase
     public function test_flatten($source, $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Arr::flatten($source)
+            $expected, Arr::flatten($source)
         );
     }
 

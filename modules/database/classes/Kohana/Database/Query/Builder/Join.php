@@ -3,6 +3,8 @@
 namespace Kohana\Database\Query\Builder;
 
 use Kohana\Exception;
+use Kohana\Database;
+use Kohana\Database\Query\Builder;
 
 /**
  * Database query builder for JOIN statements. See [Query Builder](/database/query/builder) for usage and examples.
@@ -13,7 +15,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class Join extends \Kohana\Database\Query\Builder
+class Join extends Builder
 {
     // Type of JOIN
     protected $_type;
@@ -94,7 +96,7 @@ class Join extends \Kohana\Database\Query\Builder
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = \Kohana\Database::instance($db);
+            $db = Database::instance($db);
         }
 
         if ($this->_type) {

@@ -5,6 +5,10 @@ namespace Kohana\Tests\Cache;
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
 use ReflectionException;
+use Kohana\Cache;
+use Kohana\Kohana;
+use ReflectionMethod;
+use SplFileInfo;
 
 /**
  * @package    Kohana/Cache
@@ -35,8 +39,8 @@ class FileTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
     {
         parent::setUp();
 
-        if (!\Kohana\Kohana::$config->load('cache.file')) {
-            \Kohana\Kohana::$config->load('cache')
+        if (!Kohana::$config->load('cache.file')) {
+            Kohana::$config->load('cache')
                 ->set('file', [
                     'driver' => 'file',
                     'cache_dir' => APPPATH . 'cache',
@@ -51,7 +55,7 @@ class FileTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
             );
         }
 
-        $this->cache(\Kohana\Cache::instance('file'));
+        $this->cache(Cache::instance('file'));
     }
 
     /**
@@ -63,7 +67,7 @@ class FileTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
     public function test_ignore_delete_file()
     {
         $cache = $this->cache();
-        $config = \Kohana\Kohana::$config->load('cache')->file;
+        $config = Kohana::$config->load('cache')->file;
         $file = $config['cache_dir'] . '/file_we_want_to_keep.cache';
 
         // Let's pollute the cache folder
@@ -151,18 +155,18 @@ class FileTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
     {
         $cache = $this->cache();
 
-        $method_sanitize_id = new \ReflectionMethod($cache, '_sanitize_id');
+        $method_sanitize_id = new ReflectionMethod($cache, '_sanitize_id');
         $method_sanitize_id->setAccessible(true);
-        $method_filename = new \ReflectionMethod($cache, 'filename');
+        $method_filename = new ReflectionMethod($cache, 'filename');
         $method_filename->setAccessible(true);
-        $method_resolve_directory = new \ReflectionMethod($cache, '_resolve_directory');
+        $method_resolve_directory = new ReflectionMethod($cache, '_resolve_directory');
         $method_resolve_directory->setAccessible(true);
 
         $sanitized_id = $method_sanitize_id->invoke($cache, $id);
         $filename = $method_filename->invoke($cache, $sanitized_id);
         $directory = $method_resolve_directory->invoke($cache, $filename);
 
-        $file = new \SplFileInfo($directory . $filename);
+        $file = new SplFileInfo($directory . $filename);
 
         //var_dump($cache->_is_expired($file));
         return $file->isFile();

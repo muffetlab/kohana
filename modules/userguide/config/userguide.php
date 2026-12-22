@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\Kohana;
+
 return [
     // Enable the API browser.  true or false
     'api_browser' => true,
@@ -7,7 +9,7 @@ return [
     // Example: 'api_packages' => 'Kohana,Kohana/Database,Kohana/ORM,None',
     'api_packages' => true,
     // Enables Disqus comments on the API and User Guide pages
-    'show_comments' => \Kohana\Kohana::$environment === \Kohana\Kohana::PRODUCTION,
+    'show_comments' => Kohana::$environment === Kohana::PRODUCTION,
     // Leave this alone
     'modules' => [
         // This should be the path to this module's userguide pages, without the 'guide/'. Ex: '/guide/modulename/' would be 'modulename'

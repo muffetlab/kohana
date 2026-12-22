@@ -2,7 +2,11 @@
 
 namespace Kohana\Tests;
 
+use ArrayObject;
 use Kohana\Exception;
+use Kohana\Text;
+use Kohana\Unittest\TestCase;
+use Kohana\Valid;
 
 /**
  * Tests the Valid class
@@ -18,7 +22,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ValidTest extends \Kohana\Unittest\TestCase
+class ValidTest extends TestCase
 {
     /**
      * Provides test data for test_alpha()
@@ -53,7 +57,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_alpha(string $string, bool $expected, bool $utf8 = false)
     {
         $this->assertSame(
-            $expected, \Kohana\Valid::alpha($string, $utf8)
+            $expected, Valid::alpha($string, $utf8)
         );
     }
 
@@ -90,7 +94,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_alpha_numeric(string $input, bool $expected, bool $utf8 = false)
     {
         $this->assertSame(
-            $expected, \Kohana\Valid::alpha_numeric($input, $utf8)
+            $expected, Valid::alpha_numeric($input, $utf8)
         );
     }
 
@@ -125,12 +129,12 @@ class ValidTest extends \Kohana\Unittest\TestCase
     {
         if (!$contains_utf8) {
             $this->assertSame(
-                $expected, \Kohana\Valid::alpha_dash($input)
+                $expected, Valid::alpha_dash($input)
             );
         }
 
         $this->assertSame(
-            $expected, \Kohana\Valid::alpha_dash($input, true)
+            $expected, Valid::alpha_dash($input, true)
         );
     }
 
@@ -166,7 +170,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_date(string $date, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Valid::date($date)
+            $expected, Valid::date($date)
         );
     }
 
@@ -200,7 +204,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_decimal(string $decimal, int $places, ?int $digits, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Valid::decimal($decimal, $places, $digits), 'Decimal: "' . $decimal . '" to ' . $places . ' places and ' . $digits . ' digits (preceding period)'
+            $expected, Valid::decimal($decimal, $places, $digits), 'Decimal: "' . $decimal . '" to ' . $places . ' places and ' . $digits . ' digits (preceding period)'
         );
     }
 
@@ -236,12 +240,12 @@ class ValidTest extends \Kohana\Unittest\TestCase
     {
         if (!$contains_utf8) {
             $this->assertSame(
-                $expected, \Kohana\Valid::digit($input)
+                $expected, Valid::digit($input)
             );
         }
 
         $this->assertSame(
-            $expected, \Kohana\Valid::digit($input, true)
+            $expected, Valid::digit($input, true)
         );
     }
 
@@ -278,7 +282,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_color(string $color, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Valid::color($color)
+            $expected, Valid::color($color)
         );
     }
 
@@ -316,7 +320,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_credit_card(string $number, $type, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Valid::credit_card($number, $type)
+            $expected, Valid::credit_card($number, $type)
         );
     }
 
@@ -354,7 +358,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_luhn($number, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Valid::luhn($number)
+            $expected, Valid::luhn($number)
         );
     }
 
@@ -378,7 +382,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
             ['foo+asd@bar.sub.com', false, true],
             ['foo.asd@bar.sub.com', false, true],
             // RFC says 254 length max #4011
-            [\Kohana\Text::random(null, 200) . '@' . \Kohana\Text::random(null, 50) . '.com', false, false],
+            [Text::random(null, 200) . '@' . Text::random(null, 50) . '.com', false, false],
             // Empty test
             ['', true, false],
         ];
@@ -398,7 +402,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_email(string $email, bool $strict, bool $correct)
     {
         $this->assertSame(
-            $correct, \Kohana\Valid::email($email, $strict)
+            $correct, Valid::email($email, $strict)
         );
     }
 
@@ -437,7 +441,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
             $this->markTestSkipped('An internet connection is required for this test');
         }
 
-        $this->assertSame($correct, \Kohana\Valid::email_domain($email));
+        $this->assertSame($correct, Valid::email_domain($email));
     }
 
     /**
@@ -477,7 +481,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     {
         $this->assertSame(
                 $correct,
-                \Kohana\Valid::exact_length($string, $length),
+                Valid::exact_length($string, $length),
                 'Reported string length is not correct'
         );
     }
@@ -513,7 +517,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
      */
     public function test_equals($string, $required, bool $correct)
     {
-        $this->assertSame($correct, \Kohana\Valid::equals($string, $required), 'Values are not equal');
+        $this->assertSame($correct, Valid::equals($string, $required), 'Values are not equal');
     }
 
     /**
@@ -546,7 +550,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_ip(string $input_ip, bool $allow_private, bool $expected_result)
     {
         $this->assertEquals(
-            $expected_result, \Kohana\Valid::ip($input_ip, $allow_private)
+            $expected_result, Valid::ip($input_ip, $allow_private)
         );
     }
 
@@ -583,7 +587,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_max_length(string $string, int $maxlength, bool $correct)
     {
         $this->assertSame(
-            $correct, \Kohana\Valid::max_length($string, $maxlength)
+            $correct, Valid::max_length($string, $maxlength)
         );
     }
 
@@ -617,7 +621,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_min_length(string $string, int $minlength, bool $correct)
     {
         $this->assertSame(
-            $correct, \Kohana\Valid::min_length($string, $minlength)
+            $correct, Valid::min_length($string, $minlength)
         );
     }
 
@@ -629,10 +633,10 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function provider_not_empty(): array
     {
         // Create a blank arrayObject
-        $ao = new \ArrayObject;
+        $ao = new ArrayObject;
 
         // arrayObject with value
-        $ao1 = new \ArrayObject;
+        $ao1 = new ArrayObject;
         $ao1['test'] = 'value';
 
         return [
@@ -661,7 +665,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
      */
     public function test_not_empty($value, bool $empty)
     {
-        $this->assertSame($empty, \Kohana\Valid::not_empty($value));
+        $this->assertSame($empty, Valid::not_empty($value));
     }
 
     /**
@@ -705,7 +709,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_numeric($input, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Valid::numeric($input)
+            $expected, Valid::numeric($input)
         );
     }
 
@@ -742,7 +746,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_phone(string $phone, $lengths, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Valid::phone($phone, $lengths)
+            $expected, Valid::phone($phone, $lengths)
         );
     }
 
@@ -777,7 +781,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_regex($value, string $regex, bool $expected)
     {
         $this->AssertSame(
-            $expected, \Kohana\Valid::regex($value, $regex)
+            $expected, Valid::regex($value, $regex)
         );
     }
 
@@ -823,7 +827,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_range(int $number, int $min, int $max, $step, bool $expected)
     {
         $this->AssertSame(
-            $expected, \Kohana\Valid::range($number, $min, $max, $step)
+            $expected, Valid::range($number, $min, $max, $step)
         );
     }
 
@@ -880,7 +884,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_url(string $url, bool $expected)
     {
         $this->assertSame(
-            $expected, \Kohana\Valid::url($url)
+            $expected, Valid::url($url)
         );
     }
 
@@ -915,7 +919,7 @@ class ValidTest extends \Kohana\Unittest\TestCase
     public function test_matches(array $data, string $field, string $match, bool $expected)
     {
         $this->AssertSame(
-            $expected, \Kohana\Valid::matches($data, $field, $match)
+            $expected, Valid::matches($data, $field, $match)
         );
     }
 

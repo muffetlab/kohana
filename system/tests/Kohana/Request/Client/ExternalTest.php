@@ -3,8 +3,13 @@
 namespace Kohana\Tests\Request\Client;
 
 use Kohana\Exception;
+use Kohana\Request;
 use Kohana\Request\Exception as RequestException;
 use ReflectionException;
+use Kohana\Kohana;
+use Kohana\Request\Client\External;
+use Kohana\Request\Client\Stream;
+use Kohana\Unittest\TestCase;
 
 /**
  * Unit tests for external request client
@@ -20,7 +25,7 @@ use ReflectionException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ExternalTest extends \Kohana\Unittest\TestCase
+class ExternalTest extends TestCase
 {
     /**
      * Provider for test_factory()
@@ -29,7 +34,7 @@ class ExternalTest extends \Kohana\Unittest\TestCase
      */
     public function provider_factory(): array
     {
-        \Kohana\Request\Client\External::$client = 'Kohana\Request\Client\Stream';
+        External::$client = 'Kohana\Request\Client\Stream';
 
         $return = [
             [[], null, 'Kohana\Request\Client\Stream'],
@@ -60,7 +65,7 @@ class ExternalTest extends \Kohana\Unittest\TestCase
      */
     public function test_factory(array $params, ?string $client, string $expected)
     {
-        $this->assertInstanceOf($expected, \Kohana\Request\Client\External::factory($params, $client));
+        $this->assertInstanceOf($expected, External::factory($params, $client));
     }
 
     /**
@@ -107,7 +112,7 @@ class ExternalTest extends \Kohana\Unittest\TestCase
     public function test_options($key, $value, array $expected)
     {
         // Create a mock external client
-        $client = new \Kohana\Request\Client\Stream;
+        $client = new Stream;
 
         $client->options($key, $value);
         $this->assertSame($expected, $client->options());
@@ -138,7 +143,7 @@ class ExternalTest extends \Kohana\Unittest\TestCase
                 $json,
                 $post,
                 [
-                    'content-type' => 'application/x-www-form-urlencoded; charset=' . \Kohana\Kohana::$charset,
+                    'content-type' => 'application/x-www-form-urlencoded; charset=' . Kohana::$charset,
                     'body' => http_build_query($post, null, '&')
                 ]
             ],
@@ -161,11 +166,11 @@ class ExternalTest extends \Kohana\Unittest\TestCase
      */
     public function test_execute($content_type, $body, $post, $expected)
     {
-        $old_request = \Kohana\Request::$initial;
-        \Kohana\Request::$initial = true;
+        $old_request = Request::$initial;
+        Request::$initial = true;
 
         // Create a mock Request
-        $request = new \Kohana\Request('https://kohana.top/');
+        $request = new Request('https://kohana.top/');
         $request->method(\Kohana\HTTP\Request::POST)
             ->headers('content-type', $content_type)
             ->body($body)
@@ -183,7 +188,7 @@ class ExternalTest extends \Kohana\Unittest\TestCase
         $this->assertSame($expected['body'], $request->body());
         $this->assertSame($expected['content-type'], (string) $request->headers('content-type'));
 
-        \Kohana\Request::$initial = $old_request;
+        Request::$initial = $old_request;
     }
 
 }

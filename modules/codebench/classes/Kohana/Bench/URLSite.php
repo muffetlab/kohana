@@ -2,12 +2,15 @@
 
 namespace Kohana\Bench;
 
+use Kohana\Arr;
+use Kohana\Codebench;
+
 /**
  * @package    Kohana/Codebench
  * @category   Tests
  * @author     Geert De Deckere <geert@idoe.be>
  */
-class URLSite extends \Kohana\Codebench
+class URLSite extends Codebench
 {
     public $description = 'http://dev.kohanaframework.org/issues/3110';
     public $loops = 1000;
@@ -77,9 +80,9 @@ class URLSite extends \Kohana\Codebench
     public function bench_regex($uri): string
     {
         preg_match('~^(?:[-a-z0-9+.]++://[^/]++/?)?([^?#]++)?(\?[^#]*+)?(#.*)?~', trim($uri, '/'), $matches);
-        $path = \Kohana\Arr::get($matches, 1, '');
-        $query = \Kohana\Arr::get($matches, 2, '');
-        $fragment = \Kohana\Arr::get($matches, 3, '');
+        $path = Arr::get($matches, 1, '');
+        $query = Arr::get($matches, 2, '');
+        $fragment = Arr::get($matches, 3, '');
 
         return $path . $query . $fragment;
     }

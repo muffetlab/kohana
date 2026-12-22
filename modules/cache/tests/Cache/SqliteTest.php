@@ -4,6 +4,8 @@ namespace Kohana\Tests\Cache;
 
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\Cache;
+use Kohana\Kohana;
 
 /**
  * @package    Kohana/Cache
@@ -38,8 +40,8 @@ class SqliteTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
             $this->markTestSkipped('SQLite PDO PHP Extension is not available');
         }
 
-        if (!\Kohana\Kohana::$config->load('cache.sqlite')) {
-            \Kohana\Kohana::$config->load('cache')
+        if (!Kohana::$config->load('cache.sqlite')) {
+            Kohana::$config->load('cache')
                 ->set('sqlite', [
                     'driver' => 'sqlite',
                     'default_expire' => 3600,
@@ -49,7 +51,7 @@ class SqliteTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
             );
         }
 
-        $this->cache(\Kohana\Cache::instance('sqlite'));
+        $this->cache(Cache::instance('sqlite'));
     }
 
 }

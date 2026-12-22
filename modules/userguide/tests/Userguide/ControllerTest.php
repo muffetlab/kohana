@@ -2,6 +2,8 @@
 
 namespace Kohana\Tests\Userguide\Userguide;
 
+use Kohana\Unittest\TestCase;
+
 /**
  * Unit tests for internal methods of userguide controller
  *
@@ -15,7 +17,7 @@ namespace Kohana\Tests\Userguide\Userguide;
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class ControllerTest extends \Kohana\Unittest\TestCase
+class ControllerTest extends TestCase
 {
     public function provider_file_finds_markdown_files(): array
     {

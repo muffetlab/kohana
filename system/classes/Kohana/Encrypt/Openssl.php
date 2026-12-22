@@ -3,6 +3,7 @@
 namespace Kohana\Encrypt;
 
 use Kohana\Exception;
+use Kohana\Encrypt;
 
 /**
  * [Kohana/Encrypt] OpenSSL driver. Provides two-way encryption of text and binary strings using the
@@ -14,7 +15,7 @@ use Kohana\Exception;
  * @copyright   (c) 2018 Kohana Group
  * @license     https://kohana.top/license
  */
-class Openssl extends \Kohana\Encrypt
+class Openssl extends Encrypt
 {
     /**
      * @var string  The cipher method.

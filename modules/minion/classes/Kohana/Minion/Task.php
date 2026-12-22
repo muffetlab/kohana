@@ -5,7 +5,11 @@ namespace Kohana\Minion;
 use Kohana\Minion\Exception\InvalidTask;
 use Kohana\Validation;
 use Kohana\View\Exception as ViewException;
+use ReflectionClass;
 use ReflectionException;
+use Kohana\Arr;
+use Kohana\Kohana;
+use Kohana\View;
 
 /**
  * Interface that all minion tasks must implement
@@ -77,9 +81,9 @@ abstract class Task
      */
     public static function factory(array $options): Task
     {
-        if (($task = \Kohana\Arr::get($options, 'task')) !== null) {
+        if (($task = Arr::get($options, 'task')) !== null) {
             unset($options['task']);
-        } else if (($task = \Kohana\Arr::get($options, 0)) !== null) {
+        } else if (($task = Arr::get($options, 0)) !== null) {
             // The first positional argument (aka 0) may be the task name
             unset($options[0]);
         } else {
@@ -88,7 +92,7 @@ abstract class Task
         }
 
         $name = Task::convert_task_to_class_name($task);
-        $class = \Kohana\Kohana::resolveClass($name, [Task::$taskNamespace, 'Kohana\\Task']);
+        $class = Kohana::resolveClass($name, [Task::$taskNamespace, 'Kohana\\Task']);
 
         if ($class === null) {
             throw new Exception\InvalidTask("Task ':task' is not a valid minion task", [':task' => $name]);
@@ -243,7 +247,7 @@ abstract class Task
         $validation = $this->build_validation($validation);
 
         if ($this->_method !== '_help' && !$validation->check()) {
-            echo \Kohana\View::factory('minion/error/validation')
+            echo View::factory('minion/error/validation')
                 ->set('task', Task::convert_class_to_task($this))
                 ->set('errors', $validation->errors($this->get_errors_file()));
         } else {
@@ -265,11 +269,11 @@ abstract class Task
     {
         $this->_compile_task_list();
 
-        $inspector = new \ReflectionClass($this);
+        $inspector = new ReflectionClass($this);
 
         list($description, $tags) = $this->_parse_doccomment($inspector->getDocComment());
 
-        $view = \Kohana\View::factory('minion/help/task')
+        $view = View::factory('minion/help/task')
             ->set('description', $description)
             ->set('tags', (array) $tags)
             ->set('task', Task::convert_class_to_task($this));
@@ -335,7 +339,7 @@ abstract class Task
     protected function _compile_task_list(array $classes = null): array
     {
         if ($classes === null) {
-            $classes = \Kohana\Kohana::psr4Files('Task');
+            $classes = Kohana::psr4Files('Task');
         }
 
         $output = [];

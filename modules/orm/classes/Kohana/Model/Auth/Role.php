@@ -2,6 +2,8 @@
 
 namespace Kohana\Model\Auth;
 
+use Kohana\ORM;
+
 /**
  * Default auth role
  *
@@ -10,7 +12,7 @@ namespace Kohana\Model\Auth;
  * @copyright  (c) 2007-2009 Kohana Team
  * @license    https://kohana.top/license.html
  */
-class Role extends \Kohana\ORM
+class Role extends ORM
 {
     // Relationships
     protected $_has_many = [

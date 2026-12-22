@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\UTF8;
+
 /**
  * \Kohana\UTF8::ucfirst
  *
@@ -11,9 +13,9 @@
  */
 function _ucfirst($str): string
 {
-    if (\Kohana\UTF8::is_ascii($str))
+    if (UTF8::is_ascii($str))
         return ucfirst($str);
 
     preg_match('/^(.?)(.*)$/us', $str, $matches);
-    return \Kohana\UTF8::strtoupper($matches[1]) . $matches[2];
+    return UTF8::strtoupper($matches[1]) . $matches[2];
 }

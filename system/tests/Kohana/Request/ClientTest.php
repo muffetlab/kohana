@@ -7,6 +7,10 @@ use Kohana\Request;
 use Kohana\Request\Client;
 use Kohana\Request\Exception as RequestException;
 use Kohana\Response;
+use Kohana\Request\Client\Recursion\Exception;
+use Kohana\Route;
+use Kohana\Unittest\TestCase;
+use ReflectionClass;
 
 /**
  * Unit tests for generic \Kohana\Request\Client class
@@ -22,7 +26,7 @@ use Kohana\Response;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ClientTest extends \Kohana\Unittest\TestCase
+class ClientTest extends TestCase
 {
     protected $_inital_request;
     protected static $_original_routes;
@@ -44,14 +48,14 @@ class ClientTest extends \Kohana\Unittest\TestCase
 
         // Set a new \Kohana\Route to the ClientTest controller as the first route
         // This requires reflection as the API for editing defined routes is limited
-        $route_class = new \ReflectionClass('Kohana\Route');
+        $route_class = new ReflectionClass('Kohana\Route');
         $routes_prop = $route_class->getProperty('_routes');
         $routes_prop->setAccessible(true);
 
         self::$_original_routes = $routes_prop->getValue('Route');
 
         $routes = [
-            'ko_request_clienttest' => new \Kohana\Route('<controller>/<action>/<data>', [
+            'ko_request_clienttest' => new Route('<controller>/<action>/<data>', [
                 'data' => '.+'
                 ])
             ] + self::$_original_routes;
@@ -67,7 +71,7 @@ class ClientTest extends \Kohana\Unittest\TestCase
     {
         // @codingStandardsIgnoreEnd
         // Reset routes
-        $route_class = new \ReflectionClass('Kohana\Route');
+        $route_class = new ReflectionClass('Kohana\Route');
         $routes_prop = $route_class->getProperty('_routes');
         $routes_prop->setAccessible(true);
         $routes_prop->setValue('Kohana\Route', self::$_original_routes);
@@ -437,7 +441,7 @@ class ClientTest extends \Kohana\Unittest\TestCase
                     ]
                 ])
                 ->execute();
-        } catch (\Kohana\Request\Client\Recursion\Exception $e) {
+        } catch (Exception $e) {
             // Verify that two requests were executed
             $this->assertEquals(2, $this->requests_executed);
             return;

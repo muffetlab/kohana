@@ -2,7 +2,9 @@
 
 namespace App\Controller;
 
-class Welcome extends \Kohana\Controller
+use Kohana\Controller;
+
+class Welcome extends Controller
 {
     public function action_index()
     {

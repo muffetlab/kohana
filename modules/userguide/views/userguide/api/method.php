@@ -1,8 +1,14 @@
+<?php
+
+use Kohana\HTML;
+use Kohana\View;
+
+?>
 <div class="method">
 
     <h3 id="<?php echo $doc->method->name ?>">
         <?php echo $doc->modifiers, $doc->method->name ?>( <?php echo $doc->params ? $doc->params_short() : '' ?>)
-        <small>(defined in <?php echo \Kohana\HTML::anchor($route->uri(['class' => $doc->class->name]), $doc->class->name) ?>)</small>
+        <small>(defined in <?php echo HTML::anchor($route->uri(['class' => $doc->class->name]), $doc->class->name) ?>)</small>
     </h3>
 
     <div class="description">
@@ -23,13 +29,13 @@
         </ul>
     <?php endif ?>
 
-    <?php if ($doc->tags) echo \Kohana\View::factory('userguide/api/tags')->set('tags', $doc->tags) ?>
+    <?php if ($doc->tags) echo View::factory('userguide/api/tags')->set('tags', $doc->tags) ?>
 
     <?php if ($doc->return): ?>
         <h4><?php echo 'Return Values'; ?></h4>
         <ul class="return">
             <?php foreach ($doc->return as $set): list($type, $text) = $set; ?>
-                <li><code><?php echo \Kohana\HTML::chars($type) ?></code><?php if ($text) echo ' - ' . \Kohana\HTML::chars(ucfirst($text)) ?></li>
+                <li><code><?php echo HTML::chars($type) ?></code><?php if ($text) echo ' - ' . HTML::chars(ucfirst($text)) ?></li>
             <?php endforeach ?>
         </ul>
     <?php endif ?>
@@ -37,7 +43,7 @@
     <?php if ($doc->source): ?>
         <div class="method-source">
             <h4><?php echo 'Source Code'; ?></h4>
-            <pre><code><?php echo \Kohana\HTML::chars($doc->source) ?></code></pre>
+            <pre><code><?php echo HTML::chars($doc->source) ?></code></pre>
         </div>
     <?php endif ?>
 

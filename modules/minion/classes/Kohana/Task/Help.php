@@ -2,6 +2,9 @@
 
 namespace Kohana\Task;
 
+use Kohana\Minion\Task;
+use Kohana\View;
+
 /**
  * Help task to display general instructions and list all tasks
  *
@@ -11,7 +14,7 @@ namespace Kohana\Task;
  * @copyright  (c) 2009-2011 Kohana Team
  * @license    https://kohana.top/license
  */
-class Help extends \Kohana\Minion\Task
+class Help extends Task
 {
     /**
      * Generates a help list for all tasks
@@ -22,7 +25,7 @@ class Help extends \Kohana\Minion\Task
     {
         $tasks = $this->_compile_task_list();
 
-        $view = new \Kohana\View('minion/help/list');
+        $view = new View('minion/help/list');
 
         $view->set('tasks', $tasks);
 

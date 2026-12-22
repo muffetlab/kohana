@@ -2,7 +2,9 @@
 
 namespace Kohana\HTTP\Exception;
 
-class Status504 extends \Kohana\HTTP\Exception
+use Kohana\HTTP\Exception;
+
+class Status504 extends Exception
 {
     /**
      * @var int HTTP 504 Gateway Timeout

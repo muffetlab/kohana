@@ -3,6 +3,8 @@
 namespace Kohana\Tests;
 
 use Kohana\Tests\Fixture\ModelFoobar;
+use Kohana\Model;
+use Kohana\Unittest\TestCase;
 
 /**
  * This test only really exists for code coverage.
@@ -18,7 +20,7 @@ use Kohana\Tests\Fixture\ModelFoobar;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ModelTest extends \Kohana\Unittest\TestCase
+class ModelTest extends TestCase
 {
     /**
      * Test that the fixture inherits from the framework model base class.
@@ -27,7 +29,7 @@ class ModelTest extends \Kohana\Unittest\TestCase
     {
         $fixture = new ModelFoobar();
 
-        $this->assertSame(\Kohana\Model::class, get_parent_class($fixture));
+        $this->assertSame(Model::class, get_parent_class($fixture));
     }
 
     /**
@@ -43,7 +45,7 @@ class ModelTest extends \Kohana\Unittest\TestCase
             class_alias(ModelFoobar::class, 'App\\Model\\Foobar');
         }
 
-        $foobar = \Kohana\Model::factory('Foobar');
+        $foobar = Model::factory('Foobar');
 
         $this->assertInstanceOf(ModelFoobar::class, $foobar);
     }

@@ -4,6 +4,7 @@ namespace Kohana\Kodoc;
 
 use Kohana\Exception;
 use Kohana\Kodoc;
+use Reflection;
 use ReflectionClass;
 use ReflectionException;
 use ReflectionMethod;
@@ -70,7 +71,7 @@ class Method extends Kodoc
         $this->class = $parent = $this->method->getDeclaringClass();
 
         if ($modifiers = $this->method->getModifiers()) {
-            $this->modifiers = '<small>' . implode(' ', \Reflection::getModifierNames($modifiers)) . '</small> ';
+            $this->modifiers = '<small>' . implode(' ', Reflection::getModifierNames($modifiers)) . '</small> ';
         }
 
         do {

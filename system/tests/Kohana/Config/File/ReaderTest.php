@@ -2,6 +2,10 @@
 
 namespace Kohana\Tests\Config\File;
 
+use Kohana\Config\File\Reader;
+use Kohana\Unittest\TestCase;
+use ReflectionClass;
+
 /**
  * Tests the Config file reader that's shipped with kohana
  *
@@ -15,7 +19,7 @@ namespace Kohana\Tests\Config\File;
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class ReaderTest extends \Kohana\Unittest\TestCase
+class ReaderTest extends TestCase
 {
     /**
      * If we don't pass a directory to the reader then it should assume
@@ -26,9 +30,9 @@ class ReaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_default_search_dir_is_config()
     {
-        $reader = new \Kohana\Config\File\Reader;
+        $reader = new Reader;
 
-        $reflection = new \ReflectionClass($reader);
+        $reflection = new ReflectionClass($reader);
         $property = $reflection->getProperty('_directory');
         $property->setAccessible(true);
 
@@ -44,9 +48,9 @@ class ReaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_constructor_sets_search_dir_from_param()
     {
-        $reader = new \Kohana\Config\File\Reader('gafloog');
+        $reader = new Reader('gafloog');
 
-        $reflection = new \ReflectionClass($reader);
+        $reflection = new ReflectionClass($reader);
         $property = $reflection->getProperty('_directory');
         $property->setAccessible(true);
 
@@ -62,7 +66,7 @@ class ReaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_load_returns_empty_array_if_conf_dir_dnx()
     {
-        $config = new \Kohana\Config\File\Reader('gafloogle');
+        $config = new Reader('gafloogle');
 
         $this->assertSame([], $config->load('values'));
     }
@@ -76,7 +80,7 @@ class ReaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_load_returns_empty_array_if_conf_dnx()
     {
-        $config = new \Kohana\Config\File\Reader;
+        $config = new Reader;
 
         $this->assertSame([], $config->load('gafloogle'));
     }
@@ -90,7 +94,7 @@ class ReaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_loads_config_from_files()
     {
-        $config = new \Kohana\Config\File\Reader;
+        $config = new Reader;
 
         $values = $config->load('inflector');
 

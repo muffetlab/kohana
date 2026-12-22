@@ -3,6 +3,7 @@
 namespace Kohana\Controller;
 
 use Kohana\View;
+use Kohana\Controller;
 
 /**
  * Abstract controller class for automatic templating.
@@ -13,7 +14,7 @@ use Kohana\View;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Template extends \Kohana\Controller
+abstract class Template extends Controller
 {
     /**
      * @var  View  page template

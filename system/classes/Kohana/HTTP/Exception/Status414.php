@@ -2,7 +2,9 @@
 
 namespace Kohana\HTTP\Exception;
 
-class Status414 extends \Kohana\HTTP\Exception
+use Kohana\HTTP\Exception;
+
+class Status414 extends Exception
 {
     /**
      * @var int HTTP 414 Request-URI Too Long

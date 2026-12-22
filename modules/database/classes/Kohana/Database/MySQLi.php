@@ -2,6 +2,11 @@
 
 namespace Kohana\Database;
 
+use Kohana\Arr;
+use Kohana\Database;
+use Kohana\Kohana;
+use Kohana\Profiler;
+
 /**
  * MySQLi database connection.
  *
@@ -11,7 +16,7 @@ namespace Kohana\Database;
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class MySQLi extends \Kohana\Database
+class MySQLi extends Database
 {
     // Database in use by each connection
     protected static $_current_databases = [];
@@ -52,7 +57,7 @@ class MySQLi extends \Kohana\Database
             if (is_array($ssl)) {
                 $this->_connection = mysqli_init();
                 $this->_connection->ssl_set(
-                    \Kohana\Arr::get($ssl, 'client_key_path'), \Kohana\Arr::get($ssl, 'client_cert_path'), \Kohana\Arr::get($ssl, 'ca_cert_path'), \Kohana\Arr::get($ssl, 'ca_dir_path'), \Kohana\Arr::get($ssl, 'cipher')
+                    Arr::get($ssl, 'client_key_path'), Arr::get($ssl, 'client_cert_path'), Arr::get($ssl, 'ca_cert_path'), Arr::get($ssl, 'ca_dir_path'), Arr::get($ssl, 'cipher')
                 );
                 $this->_connection->real_connect($hostname, $username, $password, $database, $port, $socket, MYSQLI_CLIENT_SSL | $flags);
             } else {
@@ -146,16 +151,16 @@ class MySQLi extends \Kohana\Database
         // Make sure the database is connected
         $this->_connection or $this->connect();
 
-        if (\Kohana\Kohana::$profiling) {
+        if (Kohana::$profiling) {
             // Benchmark this query for the current instance
-            $benchmark = \Kohana\Profiler::start("Database ($this->_instance)", $sql);
+            $benchmark = Profiler::start("Database ($this->_instance)", $sql);
         }
 
         // Execute the query
         if (($result = $this->_connection->query($sql)) === false) {
             if (isset($benchmark)) {
                 // This benchmark is worthless
-                \Kohana\Profiler::delete($benchmark);
+                Profiler::delete($benchmark);
             }
 
             throw new Exception(':error [ :query ]', [
@@ -165,16 +170,16 @@ class MySQLi extends \Kohana\Database
         }
 
         if (isset($benchmark)) {
-            \Kohana\Profiler::stop($benchmark);
+            Profiler::stop($benchmark);
         }
 
         // Set the last query
         $this->last_query = $sql;
 
-        if ($type === \Kohana\Database::SELECT) {
+        if ($type === Database::SELECT) {
             // Return an iterator of results
             return new MySQLi\Result($result, $sql, $as_object, $params);
-        } elseif ($type === \Kohana\Database::INSERT) {
+        } elseif ($type === Database::INSERT) {
             // Return a list of insert id and rows created
             return [
                 $this->_connection->insert_id,
@@ -292,10 +297,10 @@ class MySQLi extends \Kohana\Database
     {
         if (is_string($like)) {
             // Search for table names
-            $result = $this->query(\Kohana\Database::SELECT, 'SHOW TABLES LIKE ' . $this->quote($like));
+            $result = $this->query(Database::SELECT, 'SHOW TABLES LIKE ' . $this->quote($like));
         } else {
             // Find all table names
-            $result = $this->query(\Kohana\Database::SELECT, 'SHOW TABLES');
+            $result = $this->query(Database::SELECT, 'SHOW TABLES');
         }
 
         $tables = [];
@@ -313,10 +318,10 @@ class MySQLi extends \Kohana\Database
 
         if (is_string($like)) {
             // Search for column names
-            $result = $this->query(\Kohana\Database::SELECT, 'SHOW FULL COLUMNS FROM ' . $table . ' LIKE ' . $this->quote($like));
+            $result = $this->query(Database::SELECT, 'SHOW FULL COLUMNS FROM ' . $table . ' LIKE ' . $this->quote($like));
         } else {
             // Find all column names
-            $result = $this->query(\Kohana\Database::SELECT, 'SHOW FULL COLUMNS FROM ' . $table);
+            $result = $this->query(Database::SELECT, 'SHOW FULL COLUMNS FROM ' . $table);
         }
 
         $count = 0;

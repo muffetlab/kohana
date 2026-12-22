@@ -4,6 +4,9 @@ namespace Kohana\Tests;
 
 use Kohana\Exception;
 use ReflectionException;
+use Kohana\HTML;
+use Kohana\Kohana;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests HTML
@@ -19,7 +22,7 @@ use ReflectionException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class HTMLTest extends \Kohana\Unittest\TestCase
+class HTMLTest extends TestCase
 {
     /**
      * Sets up the environment
@@ -29,7 +32,7 @@ class HTMLTest extends \Kohana\Unittest\TestCase
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
-        \Kohana\Kohana::$config->load('url')->set('trusted_hosts', [
+        Kohana::$config->load('url')->set('trusted_hosts', [
             'www\.kohanaframework\.org'
         ]);
     }
@@ -99,7 +102,7 @@ class HTMLTest extends \Kohana\Unittest\TestCase
         $this->setEnvironment($options);
 
         $this->assertSame(
-            $expected, \Kohana\HTML::attributes($attributes)
+            $expected, HTML::attributes($attributes)
         );
     }
 
@@ -158,7 +161,7 @@ class HTMLTest extends \Kohana\Unittest\TestCase
     public function test_script(string $expected, string $file, array $attributes = null, string $protocol = null, bool $index = false)
     {
         $this->assertSame(
-            $expected, \Kohana\HTML::script($file, $attributes, $protocol, $index)
+            $expected, HTML::script($file, $attributes, $protocol, $index)
         );
     }
 
@@ -238,7 +241,7 @@ class HTMLTest extends \Kohana\Unittest\TestCase
     public function test_style(string $expected, string $file, array $attributes = null, string $protocol = null, bool $index = false)
     {
         $this->assertSame(
-            $expected, \Kohana\HTML::style($file, $attributes, $protocol, $index)
+            $expected, HTML::style($file, $attributes, $protocol, $index)
         );
     }
 
@@ -345,7 +348,7 @@ class HTMLTest extends \Kohana\Unittest\TestCase
         // $this->setEnvironment($options);
 
         $this->assertSame(
-            $expected, \Kohana\HTML::anchor($uri, $title, $attributes, $protocol, $index)
+            $expected, HTML::anchor($uri, $title, $attributes, $protocol, $index)
         );
     }
 
@@ -400,7 +403,7 @@ class HTMLTest extends \Kohana\Unittest\TestCase
     public function test_file_anchor($expected, array $attributes, $file, $title = null, $protocol = null, $index = false)
     {
         $this->assertSame(
-            $expected, \Kohana\HTML::file_anchor($file, $title, $attributes, $protocol, $index)
+            $expected, HTML::file_anchor($file, $title, $attributes, $protocol, $index)
         );
     }
 

@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\UTF8;
+
 /**
  * \Kohana\UTF8::trim
  *
@@ -14,5 +16,5 @@ function _trim($str, $charlist = null): string
     if ($charlist === null)
         return trim($str);
 
-    return \Kohana\UTF8::ltrim(\Kohana\UTF8::rtrim($str, $charlist), $charlist);
+    return UTF8::ltrim(UTF8::rtrim($str, $charlist), $charlist);
 }

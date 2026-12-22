@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use finfo;
+
 /**
  * File helper class.
  *
@@ -41,7 +43,7 @@ class File
         }
 
         if (class_exists('finfo', false)) {
-            if ($info = new \finfo(defined('FILEINFO_MIME_TYPE') ? FILEINFO_MIME_TYPE : FILEINFO_MIME)) {
+            if ($info = new finfo(defined('FILEINFO_MIME_TYPE') ? FILEINFO_MIME_TYPE : FILEINFO_MIME)) {
                 return $info->file($filename);
             }
         }

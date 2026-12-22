@@ -3,7 +3,12 @@
 namespace Kohana\Tests\Http;
 
 use Kohana\Exception;
+use ReflectionClass;
 use ReflectionException;
+use Kohana\HTTP\Header;
+use Kohana\Kohana;
+use Kohana\Response;
+use Kohana\Unittest\TestCase;
 
 /**
  * Unit Tests for \Kohana\HTTP\Header
@@ -19,7 +24,7 @@ use ReflectionException;
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class HeaderTest extends \Kohana\Unittest\TestCase
+class HeaderTest extends TestCase
 {
     /**
      * Provides data for test_accept_quality
@@ -70,7 +75,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_accept_quality(array $parts, array $expected)
     {
-        $out = \Kohana\HTTP\Header::accept_quality($parts);
+        $out = Header::accept_quality($parts);
 
         foreach ($out as $value) {
             $this->assertIsFloat($value);
@@ -131,7 +136,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_parse_accept_header(string $accept, array $expected)
     {
-        $this->assertSame($expected, \Kohana\HTTP\Header::parse_accept_header($accept));
+        $this->assertSame($expected, Header::parse_accept_header($accept));
     }
 
     /**
@@ -181,7 +186,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_parse_charset_header(?string $accept, array $expected)
     {
-        $this->assertSame($expected, \Kohana\HTTP\Header::parse_charset_header($accept));
+        $this->assertSame($expected, Header::parse_charset_header($accept));
     }
 
     /**
@@ -235,7 +240,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_parse_encoding_header(?string $accept, array $expected)
     {
-        $this->assertSame($expected, \Kohana\HTTP\Header::parse_encoding_header($accept));
+        $this->assertSame($expected, Header::parse_encoding_header($accept));
     }
 
     /**
@@ -304,7 +309,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_parse_language_header(?string $accept, array $expected)
     {
-        $this->assertSame($expected, \Kohana\HTTP\Header::parse_language_header($accept));
+        $this->assertSame($expected, Header::parse_language_header($accept));
     }
 
     /**
@@ -357,7 +362,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_create_cache_control(array $input, string $expected)
     {
-        $this->assertSame($expected, \Kohana\HTTP\Header::create_cache_control($input));
+        $this->assertSame($expected, Header::create_cache_control($input));
     }
 
     /**
@@ -410,7 +415,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_parse_cache_control(string $input, array $expected)
     {
-        $parsed = \Kohana\HTTP\Header::parse_cache_control($input);
+        $parsed = Header::parse_cache_control($input);
 
         $this->assertIsArray($parsed);
 
@@ -503,9 +508,9 @@ class HeaderTest extends \Kohana\Unittest\TestCase
     public function test_offsetSet(array $constructor, array $to_set, array $expected)
     // @codingStandardsIgnoreEnd
     {
-        $http_header = new \Kohana\HTTP\Header($constructor);
+        $http_header = new Header($constructor);
 
-        $reflection = new \ReflectionClass($http_header);
+        $reflection = new ReflectionClass($http_header);
         $method = $reflection->getMethod('offsetSet');
 
         foreach ($to_set as $args) {
@@ -587,7 +592,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
     public function test_offsetGet(array $state, string $key, $expected)
     // @codingStandardsIgnoreEnd
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
 
         $this->assertSame($expected, $header->offsetGet($key));
     }
@@ -655,7 +660,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
     public function test_offsetExists(array $state, string $key, bool $expected)
     // @codingStandardsIgnoreEnd
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
 
         $this->assertSame($expected, $header->offsetExists($key));
     }
@@ -723,7 +728,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
     public function test_offsetUnset(array $state, string $remove, array $expected)
     // @codingStandardsIgnoreEnd
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
         $header->offsetUnset($remove);
 
         $this->assertSame($expected, $header->getArrayCopy());
@@ -779,7 +784,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_parse_header_string(array $headers, array $expected)
     {
-        $http_header = new \Kohana\HTTP\Header([]);
+        $http_header = new Header([]);
 
         foreach ($headers as $header) {
 
@@ -874,7 +879,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_accepts_at_quality(array $state, string $accept, bool $explicit, $expected)
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
 
         $this->assertSame($expected, $header->accepts_at_quality($accept, $explicit));
     }
@@ -936,7 +941,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_preferred_accept(array $state, array $accepts, bool $explicit, $expected)
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
 
         $this->assertSame($expected, $header->preferred_accept($accepts, $explicit));
     }
@@ -993,7 +998,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_accepts_charset_at_quality(array $state, string $charset, float $expected)
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
 
         $this->assertSame($expected, $header->accepts_charset_at_quality($charset));
     }
@@ -1032,7 +1037,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_preferred_charset(array $state, array $charsets, string $expected)
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
 
         $this->assertSame($expected, $header->preferred_charset($charsets));
     }
@@ -1102,7 +1107,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_accepts_encoding_at_quality(array $state, string $encoding, bool $explicit, float $expected)
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
         $this->assertSame($expected, $header->accepts_encoding_at_quality($encoding, $explicit));
     }
 
@@ -1163,7 +1168,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_preferred_encoding(array $state, array $encodings, bool $explicit, $expected)
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
         $this->assertSame($expected, $header->preferred_encoding($encodings, $explicit));
     }
 
@@ -1240,7 +1245,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_accepts_language_at_quality(array $state, string $language, bool $explicit, float $expected)
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
         $this->assertSame($expected, $header->accepts_language_at_quality($language, $explicit));
     }
 
@@ -1309,7 +1314,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_preferred_language(array $state, array $languages, bool $explicit, string $expected)
     {
-        $header = new \Kohana\HTTP\Header($state);
+        $header = new Header($state);
         $this->assertSame($expected, $header->preferred_language($languages, $explicit));
     }
 
@@ -1320,7 +1325,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function provider_send_headers(): array
     {
-        $content_type = \Kohana\Kohana::$content_type . '; charset=' . \Kohana\Kohana::$charset;
+        $content_type = Kohana::$content_type . '; charset=' . Kohana::$charset;
 
         return [
             [
@@ -1336,7 +1341,7 @@ class HeaderTest extends \Kohana\Unittest\TestCase
                 [
                     'HTTP/1.1 200 OK',
                     'Content-Type: ' . $content_type,
-                    'X-Powered-By: ' . \Kohana\Kohana::version(),
+                    'X-Powered-By: ' . Kohana::version(),
                 ],
                 true
             ],
@@ -1394,9 +1399,9 @@ class HeaderTest extends \Kohana\Unittest\TestCase
      */
     public function test_send_headers(array $state, array $expected, $expose)
     {
-        \Kohana\Kohana::$expose = $expose;
+        Kohana::$expose = $expose;
 
-        $response = new \Kohana\Response;
+        $response = new Response;
         $response->headers($state);
 
         $this->assertSame($expected, $response->send_headers(false, function ($response, $headers) {

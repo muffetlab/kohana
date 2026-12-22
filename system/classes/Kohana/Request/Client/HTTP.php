@@ -2,6 +2,9 @@
 
 namespace Kohana\Request\Client;
 
+use HTTPEncodingException;
+use HTTPRequest;
+use HTTPRequestException;
 use Kohana\Exception;
 use Kohana\Request;
 use Kohana\Request\Exception as RequestException;
@@ -63,18 +66,18 @@ class HTTP extends External
     public function _send_message(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
     {
         $http_method_mapping = [
-            \Kohana\HTTP\Request::GET => \HTTPRequest::METH_GET,
-            \Kohana\HTTP\Request::HEAD => \HTTPRequest::METH_HEAD,
-            \Kohana\HTTP\Request::POST => \HTTPRequest::METH_POST,
-            \Kohana\HTTP\Request::PUT => \HTTPRequest::METH_PUT,
-            \Kohana\HTTP\Request::DELETE => \HTTPRequest::METH_DELETE,
-            \Kohana\HTTP\Request::OPTIONS => \HTTPRequest::METH_OPTIONS,
-            \Kohana\HTTP\Request::TRACE => \HTTPRequest::METH_TRACE,
-            \Kohana\HTTP\Request::CONNECT => \HTTPRequest::METH_CONNECT,
+            \Kohana\HTTP\Request::GET => HTTPRequest::METH_GET,
+            \Kohana\HTTP\Request::HEAD => HTTPRequest::METH_HEAD,
+            \Kohana\HTTP\Request::POST => HTTPRequest::METH_POST,
+            \Kohana\HTTP\Request::PUT => HTTPRequest::METH_PUT,
+            \Kohana\HTTP\Request::DELETE => HTTPRequest::METH_DELETE,
+            \Kohana\HTTP\Request::OPTIONS => HTTPRequest::METH_OPTIONS,
+            \Kohana\HTTP\Request::TRACE => HTTPRequest::METH_TRACE,
+            \Kohana\HTTP\Request::CONNECT => HTTPRequest::METH_CONNECT,
         ];
 
         // Create an http request object
-        $http_request = new \HTTPRequest($request->uri(), $http_method_mapping[$request->method()]);
+        $http_request = new HTTPRequest($request->uri(), $http_method_mapping[$request->method()]);
 
         if ($this->_options) {
             // Set custom options
@@ -99,11 +102,11 @@ class HTTP extends External
 
         try {
             $http_request->send();
-        } catch (\HTTPRequestException $e) {
+        } catch (HTTPRequestException $e) {
             throw new \Kohana\Request\Exception($e->getMessage());
         } catch (\HTTPMalformedHeaderException $e) {
             throw new \Kohana\Request\Exception($e->getMessage());
-        } catch (\HTTPEncodingException $e) {
+        } catch (HTTPEncodingException $e) {
             throw new \Kohana\Request\Exception($e->getMessage());
         }
 

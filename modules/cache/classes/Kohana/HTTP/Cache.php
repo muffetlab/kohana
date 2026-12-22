@@ -8,6 +8,8 @@ use Kohana\Exception as KohanaException;
 use Kohana\Request;
 use Kohana\Request\Client;
 use Kohana\Response;
+use Kohana\Arr;
+use Kohana\Cache\Arithmetic;
 
 /**
  * HTTP Caching adaptor class that provides caching services to the
@@ -304,7 +306,7 @@ class Cache
     {
         $headers = $response->headers()->getArrayCopy();
 
-        if ($cache_control = \Kohana\Arr::get($headers, 'cache-control')) {
+        if ($cache_control = Arr::get($headers, 'cache-control')) {
             // Parse the cache control
             $cache_control = \Kohana\HTTP\Header::parse_cache_control($cache_control);
 
@@ -326,7 +328,7 @@ class Cache
                 return false;
         }
 
-        if (($expires = \Kohana\Arr::get($headers, 'expires')) && !isset($cache_control['max-age'])) {
+        if (($expires = Arr::get($headers, 'expires')) && !isset($cache_control['max-age'])) {
             // Can't cache things that have expired already
             if (strtotime($expires) <= time())
                 return false;
@@ -369,7 +371,7 @@ class Cache
                 return false;
 
             // Do cache hit arithmetic, using fast arithmetic if available
-            if ($this->_cache instanceof \Kohana\Cache\Arithmetic) {
+            if ($this->_cache instanceof Arithmetic) {
                 $hit_count = $this->_cache->increment(Cache::CACHE_HIT_KEY . $key);
             } else {
                 $hit_count = $this->_cache->get(Cache::CACHE_HIT_KEY . $key);

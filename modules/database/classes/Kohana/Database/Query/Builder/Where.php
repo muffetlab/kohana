@@ -2,6 +2,8 @@
 
 namespace Kohana\Database\Query\Builder;
 
+use Kohana\Database\Query\Builder;
+
 /**
  * Database query builder for WHERE statements. See [Query Builder](/database/query/builder) for usage and examples.
  *
@@ -11,7 +13,7 @@ namespace Kohana\Database\Query\Builder;
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Where extends \Kohana\Database\Query\Builder
+abstract class Where extends Builder
 {
     // WHERE ...
     protected $_where = [];

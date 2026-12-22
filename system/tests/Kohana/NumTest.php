@@ -3,6 +3,8 @@
 namespace Kohana\Tests;
 
 use Kohana\Exception;
+use Kohana\Num;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests Num
@@ -17,7 +19,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class NumTest extends \Kohana\Unittest\TestCase
+class NumTest extends TestCase
 {
     protected $default_locale;
 
@@ -73,7 +75,7 @@ class NumTest extends \Kohana\Unittest\TestCase
      */
     public function test_bytes(float $expected, $size)
     {
-        $this->assertSame($expected, \Kohana\Num::bytes($size));
+        $this->assertSame($expected, Num::bytes($size));
     }
 
     /**
@@ -101,7 +103,7 @@ class NumTest extends \Kohana\Unittest\TestCase
      */
     public function test_ordinal(int $number, string $expected)
     {
-        $this->assertSame($expected, \Kohana\Num::ordinal($number));
+        $this->assertSame($expected, Num::ordinal($number));
     }
 
     /**
@@ -132,7 +134,7 @@ class NumTest extends \Kohana\Unittest\TestCase
      */
     public function test_format(float $number, int $places, bool $monetary, string $expected)
     {
-        $this->assertSame($expected, \Kohana\Num::format($number, $places, $monetary));
+        $this->assertSame($expected, Num::format($number, $places, $monetary));
     }
 
     /**
@@ -162,8 +164,8 @@ class NumTest extends \Kohana\Unittest\TestCase
      */
     function test_round($input, int $precision, $expected)
     {
-        foreach ([\Kohana\Num::ROUND_HALF_UP, \Kohana\Num::ROUND_HALF_DOWN, \Kohana\Num::ROUND_HALF_EVEN, \Kohana\Num::ROUND_HALF_ODD] as $i => $mode) {
-            $this->assertSame($expected[$i], \Kohana\Num::round($input, $precision, $mode, false));
+        foreach ([Num::ROUND_HALF_UP, Num::ROUND_HALF_DOWN, Num::ROUND_HALF_EVEN, Num::ROUND_HALF_ODD] as $i => $mode) {
+            $this->assertSame($expected[$i], Num::round($input, $precision, $mode, false));
         }
     }
 

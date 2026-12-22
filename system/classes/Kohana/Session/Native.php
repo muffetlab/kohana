@@ -2,6 +2,9 @@
 
 namespace Kohana\Session;
 
+use Kohana\Cookie;
+use Kohana\Session;
+
 /**
  * Native PHP session class.
  *
@@ -11,7 +14,7 @@ namespace Kohana\Session;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Native extends \Kohana\Session
+class Native extends Session
 {
     /**
      * @return  string
@@ -40,11 +43,11 @@ class Native extends \Kohana\Session
          *
          * set to \Kohana\Cookie::$domain if available, otherwise default to ini setting
          */
-        $session_cookie_domain = empty(\Kohana\Cookie::$domain) ? ini_get('session.cookie_domain') : \Kohana\Cookie::$domain;
+        $session_cookie_domain = empty(Cookie::$domain) ? ini_get('session.cookie_domain') : Cookie::$domain;
 
         // Sync up the session cookie with Cookie parameters
         session_set_cookie_params(
-            $this->_lifetime, \Kohana\Cookie::$path, $session_cookie_domain, \Kohana\Cookie::$secure, \Kohana\Cookie::$httponly
+            $this->_lifetime, Cookie::$path, $session_cookie_domain, Cookie::$secure, Cookie::$httponly
         );
 
         // Do not allow PHP to send Cache-Control headers
@@ -116,7 +119,7 @@ class Native extends \Kohana\Session
 
         if ($status) {
             // Make sure the session cannot be restarted
-            \Kohana\Cookie::delete($this->_name);
+            Cookie::delete($this->_name);
         }
 
         return $status;

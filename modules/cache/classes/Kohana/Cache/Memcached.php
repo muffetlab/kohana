@@ -2,6 +2,9 @@
 
 namespace Kohana\Cache;
 
+use Kohana\Arr;
+use Kohana\Cache;
+
 /**
  * [Kohana/Cache] Memcached driver. Provides a memcached based driver for the Kohana Cache library.
  *
@@ -75,7 +78,7 @@ namespace Kohana\Cache;
  * @copyright  (c) 2018 Kohana Group
  * @license    https://kohana.top/license
  */
-class Memcached extends \Kohana\Cache implements Arithmetic
+class Memcached extends Cache implements Arithmetic
 {
     // Memcached has a maximum cache lifetime of 30 days.
     const CACHE_CEILING = 2592000;
@@ -122,7 +125,7 @@ class Memcached extends \Kohana\Cache implements Arithmetic
         $this->memcached = new \Memcached;
 
         // Load servers from configuration.
-        $servers = \Kohana\Arr::get($this->_config, 'servers');
+        $servers = Arr::get($this->_config, 'servers');
 
         if (!$servers) {
             // Throw an exception if no server found.
@@ -203,7 +206,7 @@ class Memcached extends \Kohana\Cache implements Arithmetic
     {
         // If lifetime is null, set to the default expiry.
         if ($lifetime === null) {
-            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', \Kohana\Cache::DEFAULT_EXPIRE);
+            $lifetime = Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
         }
 
         // If the lifetime is greater than the ceiling.

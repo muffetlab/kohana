@@ -2,12 +2,14 @@
 
 namespace Kohana\Bench;
 
+use Kohana\Codebench;
+
 /**
  * @package    Kohana/Codebench
  * @category   Tests
  * @author     Geert De Deckere <geert@idoe.be>
  */
-class ArrCallback extends \Kohana\Codebench
+class ArrCallback extends Codebench
 {
     public $description = 'Parsing <em>command(param,param)</em> strings in <code>Arr::callback()</code>.';
     public $loops = 10000;

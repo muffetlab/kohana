@@ -3,6 +3,7 @@
 namespace Kohana\Config\File;
 
 use Kohana\Kohana;
+use Kohana\Arr;
 
 /**
  * File-based configuration reader. Multiple configuration directories can be
@@ -49,7 +50,7 @@ class Reader implements \Kohana\Config\Reader
         if ($files = \Kohana\Kohana::find_file($this->_directory, $group, null, true)) {
             foreach ($files as $file) {
                 // Merge each file to the configuration array
-                $config = \Kohana\Arr::merge($config, (array) \Kohana\Kohana::load($file));
+                $config = Arr::merge($config, (array) \Kohana\Kohana::load($file));
             }
         }
 

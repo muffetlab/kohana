@@ -4,6 +4,8 @@ namespace Kohana\Tests\Database\Query\Builder;
 
 use Kohana\Database\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\DB;
+use Kohana\Unittest\Database\TestCase;
 
 /**
  * @package    Kohana/Database
@@ -16,7 +18,7 @@ use Kohana\Exception as KohanaException;
  * @copyright  (c) 2025 Kohana Group
  * @license    https://kohana.top/license
  */
-class UpdateTest extends \Kohana\Unittest\Database\TestCase
+class UpdateTest extends TestCase
 {
     public function setUp(): void
     {
@@ -54,7 +56,7 @@ class UpdateTest extends \Kohana\Unittest\Database\TestCase
      */
     public function test_update_set(string $table, array $assignments, string $expected)
     {
-        $query = \Kohana\DB::update($table)->set($assignments);
+        $query = DB::update($table)->set($assignments);
 
         $this->assertEquals($expected, $query->compile());
     }
@@ -85,7 +87,7 @@ class UpdateTest extends \Kohana\Unittest\Database\TestCase
      */
     public function test_update_set_where(string $table, array $assignments, array $whereCondition, string $expected)
     {
-        $query = \Kohana\DB::update($table)->set($assignments)->where(...$whereCondition);
+        $query = DB::update($table)->set($assignments)->where(...$whereCondition);
 
         $this->assertEquals($expected, $query->compile());
     }

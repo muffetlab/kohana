@@ -3,6 +3,9 @@
 namespace Kohana\Tests;
 
 use Kohana\Exception;
+use Kohana\Security;
+use Kohana\Session;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests \Kohana\Security
@@ -14,7 +17,7 @@ use Kohana\Exception;
  * @package    Kohana
  * @category   Tests
  */
-class SecurityTest extends \Kohana\Unittest\TestCase
+class SecurityTest extends TestCase
 {
     /**
      * Provides test data for test_encode_php_tags()
@@ -37,7 +40,7 @@ class SecurityTest extends \Kohana\Unittest\TestCase
      */
     public function test_encode_php_tags($expected, $input)
     {
-        $this->assertSame($expected, \Kohana\Security::encode_php_tags($input));
+        $this->assertSame($expected, Security::encode_php_tags($input));
     }
 
     /**
@@ -50,10 +53,10 @@ class SecurityTest extends \Kohana\Unittest\TestCase
     {
         $array = [];
         for ($i = 0; $i <= 4; $i++) {
-            \Kohana\Security::$token_name = 'token_' . $i;
+            Security::$token_name = 'token_' . $i;
             $array[] = [
-                \Kohana\Security::token(true),
-                \Kohana\Security::check(\Kohana\Security::token()), $i
+                Security::token(true),
+                Security::check(Security::token()), $i
             ];
         }
         return $array;
@@ -69,10 +72,10 @@ class SecurityTest extends \Kohana\Unittest\TestCase
     public function test_csrf_token($expected, $input, $iteration)
     {
         //@todo: the \Kohana\Security::token tests need to be reviewed to check how much of the logic they're actually covering
-        \Kohana\Security::$token_name = 'token_' . $iteration;
+        Security::$token_name = 'token_' . $iteration;
         $this->assertSame(true, $input);
-        $this->assertSame($expected, \Kohana\Security::token());
-        \Kohana\Session::instance()->delete(\Kohana\Security::$token_name);
+        $this->assertSame($expected, Security::token());
+        Session::instance()->delete(Security::$token_name);
     }
 
 }

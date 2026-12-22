@@ -1,7 +1,9 @@
 <?php
 
+use Kohana\Route;
+
 // Static file serving
-\Kohana\Route::set('code-bench/media', 'code-bench-media(/<file>)', ['file' => '.+'])
+Route::set('code-bench/media', 'code-bench-media(/<file>)', ['file' => '.+'])
     ->defaults([
         'controller' => 'Codebench',
         'action' => 'media',
@@ -9,7 +11,7 @@
     ]);
 
 // Catch-all route for Codebench classes to run
-\Kohana\Route::set('codebench', 'codebench(/<class>)')
+Route::set('codebench', 'codebench(/<class>)')
     ->defaults([
         'controller' => 'Codebench',
         'action' => 'index',

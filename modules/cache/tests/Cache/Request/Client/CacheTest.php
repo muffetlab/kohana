@@ -5,6 +5,13 @@ namespace Kohana\Tests\Cache\Request\Client;
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
 use Kohana\Request\Exception as RequestException;
+use Kohana\HTTP\Cache;
+use Kohana\HTTP\Header;
+use Kohana\Request;
+use Kohana\Request\Client\Internal;
+use Kohana\Response;
+use Kohana\Route;
+use Kohana\Unittest\TestCase;
 
 /**
  * Unit tests for request client cache logic
@@ -20,7 +27,7 @@ use Kohana\Request\Exception as RequestException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class CacheTest extends \Kohana\Unittest\TestCase
+class CacheTest extends TestCase
 {
     /**
      * Sets up a test route for caching
@@ -29,7 +36,7 @@ class CacheTest extends \Kohana\Unittest\TestCase
      */
     public function setUp(): void
     {
-        \Kohana\Route::set('welcome', 'welcome/index')
+        Route::set('welcome', 'welcome/index')
             ->defaults([
                 'controller' => 'welcome',
                 'action' => 'index'
@@ -48,8 +55,8 @@ class CacheTest extends \Kohana\Unittest\TestCase
      */
     public function test_cache_not_called_with_no_cache()
     {
-        $request = new \Kohana\Request('welcome/index');
-        $response = new \Kohana\Response;
+        $request = new Request('welcome/index');
+        $response = new Response;
 
         $client_mock = $this->createMock('Kohana\Request\Client\Internal');
 
@@ -74,20 +81,20 @@ class CacheTest extends \Kohana\Unittest\TestCase
      */
     public function test_cache_miss()
     {
-        $baseClass = \Kohana\Request::$baseClass;
-        \Kohana\Request::$baseClass = 'Kohana\\Tests\\Cache\\Fixture';
+        $baseClass = Request::$baseClass;
+        Request::$baseClass = 'Kohana\\Tests\\Cache\\Fixture';
 
         try {
-            $route = new \Kohana\Route('welcome/index');
+            $route = new Route('welcome/index');
             $route->defaults([
                 'controller' => 'CacheTestDummy',
                 'action' => 'index',
             ]);
 
-            $request = new \Kohana\Request('welcome/index', [], [$route]);
+            $request = new Request('welcome/index', [], [$route]);
             $cache_mock = $this->createMock('Kohana\Cache\File');
 
-            $request->client()->cache(\Kohana\HTTP\Cache::factory($cache_mock));
+            $request->client()->cache(Cache::factory($cache_mock));
 
             $cache_mock->expects($this->once())
                 ->method('get')
@@ -96,9 +103,9 @@ class CacheTest extends \Kohana\Unittest\TestCase
 
             $response = $request->client()->execute($request);
 
-            $this->assertSame(\Kohana\HTTP\Cache::CACHE_STATUS_MISS, $response->headers(\Kohana\HTTP\Cache::CACHE_STATUS_KEY));
+            $this->assertSame(Cache::CACHE_STATUS_MISS, $response->headers(Cache::CACHE_STATUS_KEY));
         } finally {
-            \Kohana\Request::$baseClass = $baseClass;
+            Request::$baseClass = $baseClass;
         }
     }
 
@@ -112,11 +119,11 @@ class CacheTest extends \Kohana\Unittest\TestCase
     public function test_cache_save()
     {
         $lifetime = 800;
-        $request = new \Kohana\Request('welcome/index');
+        $request = new Request('welcome/index');
         $cache_mock = $this->createMock('Kohana\Cache\File');
-        $response = \Kohana\Response::factory();
+        $response = Response::factory();
 
-        $request->client()->cache(new \Kohana\HTTP\Cache(['cache' => $cache_mock]));
+        $request->client()->cache(new Cache(['cache' => $cache_mock]));
 
         $response->headers('cache-control', 'max-age=' . $lifetime);
 
@@ -136,7 +143,7 @@ class CacheTest extends \Kohana\Unittest\TestCase
                 ->cache_response($key, $request, $response)
         );
 
-        $this->assertSame(\Kohana\HTTP\Cache::CACHE_STATUS_SAVED, $response->headers(\Kohana\HTTP\Cache::CACHE_STATUS_KEY));
+        $this->assertSame(Cache::CACHE_STATUS_SAVED, $response->headers(Cache::CACHE_STATUS_KEY));
     }
 
     /**
@@ -149,16 +156,16 @@ class CacheTest extends \Kohana\Unittest\TestCase
     public function test_cache_hit()
     {
         $lifetime = 800;
-        $request = new \Kohana\Request('welcome/index');
+        $request = new Request('welcome/index');
         $cache_mock = $this->createMock('Kohana\Cache\File');
 
-        $request->client()->cache(new \Kohana\HTTP\Cache(['cache' => $cache_mock]));
+        $request->client()->cache(new Cache(['cache' => $cache_mock]));
 
-        $response = \Kohana\Response::factory();
+        $response = Response::factory();
 
         $response->headers([
             'cache-control' => 'max-age=' . $lifetime,
-            \Kohana\HTTP\Cache::CACHE_STATUS_KEY => \Kohana\HTTP\Cache::CACHE_STATUS_HIT
+            Cache::CACHE_STATUS_KEY => Cache::CACHE_STATUS_HIT
         ]);
 
         $key = $request->client()->cache()->create_cache_key($request);
@@ -170,7 +177,7 @@ class CacheTest extends \Kohana\Unittest\TestCase
 
         $request->client()->cache()->cache_response($key, $request);
 
-        $this->assertSame(\Kohana\HTTP\Cache::CACHE_STATUS_HIT, $response->headers(\Kohana\HTTP\Cache::CACHE_STATUS_KEY));
+        $this->assertSame(Cache::CACHE_STATUS_HIT, $response->headers(Cache::CACHE_STATUS_KEY));
     }
 
     /**
@@ -182,47 +189,47 @@ class CacheTest extends \Kohana\Unittest\TestCase
     {
         return [
             [
-                new \Kohana\HTTP\Header(['cache-control' => 'no-cache']),
+                new Header(['cache-control' => 'no-cache']),
                 ['no-cache' => null],
                 false,
             ],
             [
-                new \Kohana\HTTP\Header(['cache-control' => 'no-store']),
+                new Header(['cache-control' => 'no-store']),
                 ['no-store' => null],
                 false,
             ],
             [
-                new \Kohana\HTTP\Header(['cache-control' => 'max-age=100']),
+                new Header(['cache-control' => 'max-age=100']),
                 ['max-age' => '100'],
                 true
             ],
             [
-                new \Kohana\HTTP\Header(['cache-control' => 'private']),
+                new Header(['cache-control' => 'private']),
                 ['private' => null],
                 false
             ],
             [
-                new \Kohana\HTTP\Header(['cache-control' => 'private, max-age=100']),
+                new Header(['cache-control' => 'private, max-age=100']),
                 ['private' => null, 'max-age' => '100'],
                 false
             ],
             [
-                new \Kohana\HTTP\Header(['cache-control' => 'private, s-maxage=100']),
+                new Header(['cache-control' => 'private, s-maxage=100']),
                 ['private' => null, 's-maxage' => '100'],
                 true
             ],
             [
-                new \Kohana\HTTP\Header(['expires' => date('m/d/Y', strtotime('-1 day'))]),
+                new Header(['expires' => date('m/d/Y', strtotime('-1 day'))]),
                 [],
                 false
             ],
             [
-                new \Kohana\HTTP\Header(['expires' => date('m/d/Y', strtotime('+1 day'))]),
+                new Header(['expires' => date('m/d/Y', strtotime('+1 day'))]),
                 [],
                 true
             ],
             [
-                new \Kohana\HTTP\Header([]),
+                new Header([]),
                 [],
                 true
             ],
@@ -247,8 +254,8 @@ class CacheTest extends \Kohana\Unittest\TestCase
             ->method('headers')
             ->will($this->returnValue($headers));
 
-        $request = new \Kohana\Request\Client\Internal;
-        $request->cache(new \Kohana\HTTP\Cache);
+        $request = new Internal;
+        $request->cache(new Cache);
         $this->assertEquals($request->cache()->set_cache($response), $expected);
     }
 

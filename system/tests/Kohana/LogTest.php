@@ -2,6 +2,10 @@
 
 namespace Kohana\Tests;
 
+use Kohana\Log;
+use Kohana\Unittest\TestCase;
+use ReflectionClass;
+
 /**
  * Tests Kohana Logging API
  *
@@ -16,7 +20,7 @@ namespace Kohana\Tests;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class LogTest extends \Kohana\Unittest\TestCase
+class LogTest extends TestCase
 {
     /**
      * Tests that when a new logger is created the list of messages is initially
@@ -27,9 +31,9 @@ class LogTest extends \Kohana\Unittest\TestCase
      */
     public function test_messages_is_initially_empty()
     {
-        $logger = new \Kohana\Log;
+        $logger = new Log;
 
-        $reflection = new \ReflectionClass($logger);
+        $reflection = new ReflectionClass($logger);
         $property = $reflection->getProperty('_messages');
         $property->setAccessible(true);
 
@@ -45,9 +49,9 @@ class LogTest extends \Kohana\Unittest\TestCase
      */
     public function test_writers_is_initially_empty()
     {
-        $logger = new \Kohana\Log;
+        $logger = new Log;
 
-        $reflection = new \ReflectionClass($logger);
+        $reflection = new ReflectionClass($logger);
         $property = $reflection->getProperty('_writers');
         $property->setAccessible(true);
 
@@ -64,12 +68,12 @@ class LogTest extends \Kohana\Unittest\TestCase
      */
     public function test_attach_attaches_log_writer_and_returns_this()
     {
-        $logger = new \Kohana\Log;
+        $logger = new Log;
         $writer = $this->getMockForAbstractClass('Kohana\Log\Writer');
 
         $this->assertSame($logger, $logger->attach($writer));
 
-        $reflection = new \ReflectionClass($logger);
+        $reflection = new ReflectionClass($logger);
         $property = $reflection->getProperty('_writers');
         $property->setAccessible(true);
 
@@ -89,20 +93,20 @@ class LogTest extends \Kohana\Unittest\TestCase
      */
     public function test_attach_attaches_log_writer_min_max_and_returns_this()
     {
-        $logger = new \Kohana\Log;
+        $logger = new Log;
         $writer = $this->getMockForAbstractClass('Kohana\Log\Writer');
 
-        $this->assertSame($logger, $logger->attach($writer, \Kohana\Log::NOTICE, \Kohana\Log::CRITICAL));
+        $this->assertSame($logger, $logger->attach($writer, Log::NOTICE, Log::CRITICAL));
 
 
-        $reflection = new \ReflectionClass($logger);
+        $reflection = new ReflectionClass($logger);
         $property = $reflection->getProperty('_writers');
         $property->setAccessible(true);
 
         $this->assertSame([
             spl_object_hash($writer) => [
                 'object' => $writer,
-                'levels' => [\Kohana\Log::CRITICAL, \Kohana\Log::ERROR, \Kohana\Log::WARNING, \Kohana\Log::NOTICE]
+                'levels' => [Log::CRITICAL, Log::ERROR, Log::WARNING, Log::NOTICE]
             ]
         ], $property->getValue($logger));
     }
@@ -115,14 +119,14 @@ class LogTest extends \Kohana\Unittest\TestCase
      */
     public function test_detach_removes_log_writer_and_returns_this()
     {
-        $logger = new \Kohana\Log;
+        $logger = new Log;
         $writer = $this->getMockForAbstractClass('Kohana\Log\Writer');
 
         $logger->attach($writer);
 
         $this->assertSame($logger, $logger->detach($writer));
 
-        $reflection = new \ReflectionClass($logger);
+        $reflection = new ReflectionClass($logger);
         $property = $reflection->getProperty('_writers');
         $property->setAccessible(true);
 

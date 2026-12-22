@@ -2,7 +2,9 @@
 
 namespace Kohana\Tests\Cache\Fixture;
 
-class CacheTestDummy extends \Kohana\Controller
+use Kohana\Controller;
+
+class CacheTestDummy extends Controller
 {
     public function action_index()
     {

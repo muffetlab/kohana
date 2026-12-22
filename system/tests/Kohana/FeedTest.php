@@ -6,6 +6,9 @@ use Kohana\Exception;
 use Kohana\HTTP\Exception\Status404;
 use Kohana\Request\Exception as RequestException;
 use ReflectionException;
+use Kohana\Feed;
+use Kohana\Kohana;
+use Kohana\Unittest\TestCase;
 
 /**
  * Test for feed helper
@@ -21,7 +24,7 @@ use ReflectionException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class FeedTest extends \Kohana\Unittest\TestCase
+class FeedTest extends TestCase
 {
     /**
      * Sets up the environment
@@ -31,7 +34,7 @@ class FeedTest extends \Kohana\Unittest\TestCase
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
-        \Kohana\Kohana::$config->load('url')->set('trusted_hosts', ['localhost']);
+        Kohana::$config->load('url')->set('trusted_hosts', ['localhost']);
     }
 
     /**
@@ -74,7 +77,7 @@ class FeedTest extends \Kohana\Unittest\TestCase
     public function test_parse($source, $expected_titles)
     {
         $titles = [];
-        foreach (\Kohana\Feed::parse($source) as $item) {
+        foreach (Feed::parse($source) as $item) {
             $titles[] = $item['title'];
         }
 
@@ -147,10 +150,10 @@ class FeedTest extends \Kohana\Unittest\TestCase
     {
         $this->setEnvironment($enviroment);
 
-        $this->assertSelectEquals($matcher_item[0], $matcher_item[1], true, \Kohana\Feed::create($info, $items), '', false);
+        $this->assertSelectEquals($matcher_item[0], $matcher_item[1], true, Feed::create($info, $items), '', false);
 
         foreach ($matchers_image as $matcher_image) {
-            $this->assertSelectEquals($matcher_image[0], $matcher_image[1], true, \Kohana\Feed::create($info, $items), '', false);
+            $this->assertSelectEquals($matcher_image[0], $matcher_image[1], true, Feed::create($info, $items), '', false);
         }
     }
 

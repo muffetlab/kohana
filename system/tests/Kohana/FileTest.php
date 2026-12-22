@@ -3,6 +3,9 @@
 namespace Kohana\Tests;
 
 use Kohana\Exception;
+use Kohana\File;
+use Kohana\Kohana;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests Kohana File helper
@@ -18,7 +21,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class FileTest extends \Kohana\Unittest\TestCase
+class FileTest extends TestCase
 {
     /**
      * Provides test data for test_sanitize()
@@ -30,7 +33,7 @@ class FileTest extends \Kohana\Unittest\TestCase
         return [
             // $value, $result
             [
-                \Kohana\Kohana::find_file('tests', 'test_data/github', 'png'),
+                Kohana::find_file('tests', 'test_data/github', 'png'),
                 'image/png'
             ],
         ];
@@ -48,7 +51,7 @@ class FileTest extends \Kohana\Unittest\TestCase
     public function test_mime($input, string $expected)
     {
         //@todo: \Kohana\File::mime coverage needs significant improvement or to be dropped for a composer package - it's a "horribly unreliable" method with very little testing
-        $this->assertSame($expected, \Kohana\File::mime($input));
+        $this->assertSame($expected, File::mime($input));
     }
 
     /**
@@ -60,7 +63,7 @@ class FileTest extends \Kohana\Unittest\TestCase
     {
         return [
             // $value, $result
-            [\Kohana\Kohana::find_file('tests', 'test_data/github', 'png'), .01, 1],
+            [Kohana::find_file('tests', 'test_data/github', 'png'), .01, 1],
         ];
     }
 
@@ -75,10 +78,10 @@ class FileTest extends \Kohana\Unittest\TestCase
      */
     public function test_split_join($input, $peices, int $expected)
     {
-        $this->assertSame($expected, \Kohana\File::split($input, $peices));
-        $this->assertSame($expected, \Kohana\File::join($input));
+        $this->assertSame($expected, File::split($input, $peices));
+        $this->assertSame($expected, File::join($input));
 
-        foreach (glob(\Kohana\Kohana::find_file('tests', 'test_data/github', 'png') . '.*') as $file) {
+        foreach (glob(Kohana::find_file('tests', 'test_data/github', 'png') . '.*') as $file) {
             unlink($file);
         }
     }

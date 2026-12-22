@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\UTF8;
+
 /**
  * \Kohana\UTF8::str_ireplace
  *
@@ -11,12 +13,12 @@
  */
 function _str_ireplace($search, $replace, $str, &$count = null)
 {
-    if (\Kohana\UTF8::is_ascii($search) && \Kohana\UTF8::is_ascii($replace) && \Kohana\UTF8::is_ascii($str))
+    if (UTF8::is_ascii($search) && UTF8::is_ascii($replace) && UTF8::is_ascii($str))
         return str_ireplace($search, $replace, $str, $count);
 
     if (is_array($str)) {
         foreach ($str as $key => $val) {
-            $str[$key] = \Kohana\UTF8::str_ireplace($search, $replace, $val, $count);
+            $str[$key] = UTF8::str_ireplace($search, $replace, $val, $count);
         }
         return $str;
     }
@@ -27,19 +29,19 @@ function _str_ireplace($search, $replace, $str, &$count = null)
         foreach ($keys as $k) {
             if (is_array($replace)) {
                 if (array_key_exists($k, $replace)) {
-                    $str = \Kohana\UTF8::str_ireplace($search[$k], $replace[$k], $str, $count);
+                    $str = UTF8::str_ireplace($search[$k], $replace[$k], $str, $count);
                 } else {
-                    $str = \Kohana\UTF8::str_ireplace($search[$k], '', $str, $count);
+                    $str = UTF8::str_ireplace($search[$k], '', $str, $count);
                 }
             } else {
-                $str = \Kohana\UTF8::str_ireplace($search[$k], $replace, $str, $count);
+                $str = UTF8::str_ireplace($search[$k], $replace, $str, $count);
             }
         }
         return $str;
     }
 
-    $search = \Kohana\UTF8::strtolower($search);
-    $str_lower = \Kohana\UTF8::strtolower($str);
+    $search = UTF8::strtolower($search);
+    $str_lower = UTF8::strtolower($str);
 
     $total_matched_strlen = 0;
     $i = 0;

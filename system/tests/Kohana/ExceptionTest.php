@@ -3,6 +3,7 @@
 namespace Kohana\Tests;
 
 use Exception;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests Kohana Exception Class
@@ -17,7 +18,7 @@ use Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ExceptionTest extends \Kohana\Unittest\TestCase
+class ExceptionTest extends TestCase
 {
     /**
      * Provides test data for test_constructor()

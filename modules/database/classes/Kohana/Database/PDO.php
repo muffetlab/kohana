@@ -2,6 +2,11 @@
 
 namespace Kohana\Database;
 
+use Kohana\Database;
+use Kohana\Kohana;
+use Kohana\Profiler;
+use PDOException;
+
 /**
  * PDO database connection.
  *
@@ -11,7 +16,7 @@ namespace Kohana\Database;
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-class PDO extends \Kohana\Database
+class PDO extends Database
 {
     // PDO uses no quoting for identifiers
     protected $_identifier = '';
@@ -53,7 +58,7 @@ class PDO extends \Kohana\Database
         try {
             // Create a new PDO connection
             $this->_connection = new \PDO($dsn, $username, $password, $options);
-        } catch (\PDOException $e) {
+        } catch (PDOException $e) {
             throw new Exception(':error', [':error' => $e->getMessage()], $e->getCode());
         }
 
@@ -142,9 +147,9 @@ class PDO extends \Kohana\Database
         // Make sure the database is connected
         $this->_connection or $this->connect();
 
-        if (\Kohana\Kohana::$profiling) {
+        if (Kohana::$profiling) {
             // Benchmark this query for the current instance
-            $benchmark = \Kohana\Profiler::start("Database ($this->_instance)", $sql);
+            $benchmark = Profiler::start("Database ($this->_instance)", $sql);
         }
 
         try {
@@ -152,7 +157,7 @@ class PDO extends \Kohana\Database
         } catch (\Exception $e) {
             if (isset($benchmark)) {
                 // This benchmark is worthless
-                \Kohana\Profiler::delete($benchmark);
+                Profiler::delete($benchmark);
             }
 
             // Convert the exception in a database exception
@@ -163,13 +168,13 @@ class PDO extends \Kohana\Database
         }
 
         if (isset($benchmark)) {
-            \Kohana\Profiler::stop($benchmark);
+            Profiler::stop($benchmark);
         }
 
         // Set the last query
         $this->last_query = $sql;
 
-        if ($type === \Kohana\Database::SELECT) {
+        if ($type === Database::SELECT) {
             // Convert the result into an array, as PDOStatement::rowCount is not reliable
             if ($as_object === false) {
                 $result->setFetchMode(\PDO::FETCH_ASSOC);
@@ -183,7 +188,7 @@ class PDO extends \Kohana\Database
 
             // Return an iterator of results
             return new Result\Cached($result, $sql, $as_object);
-        } elseif ($type === \Kohana\Database::INSERT) {
+        } elseif ($type === Database::INSERT) {
             // Return a list of insert id and rows created
             return [
                 $this->_connection->lastInsertId(),

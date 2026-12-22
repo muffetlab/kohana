@@ -2,6 +2,7 @@
 
 namespace Kohana;
 
+use ErrorException;
 use Exception as PhpException;
 use Throwable;
 
@@ -192,7 +193,7 @@ class Exception extends \Exception
                 extract(array_shift($trace));
             }
 
-            if ($e instanceof \ErrorException) {
+            if ($e instanceof ErrorException) {
                 /**
                  * If XDebug is installed, and this is a fatal error,
                  * use XDebug to generate the stack trace

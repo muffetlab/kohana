@@ -4,6 +4,7 @@ namespace Kohana\Database\Query\Builder;
 
 use Kohana\Database\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\Database;
 
 /**
  * Database query builder for UPDATE statements. See [Query Builder](/database/query/builder) for usage and examples.
@@ -35,7 +36,7 @@ class Update extends Where
         }
 
         // Start the query with no SQL
-        parent::__construct(\Kohana\Database::UPDATE, '');
+        parent::__construct(Database::UPDATE, '');
     }
 
     /**
@@ -92,7 +93,7 @@ class Update extends Where
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = \Kohana\Database::instance($db);
+            $db = Database::instance($db);
         }
 
         // Start an update query

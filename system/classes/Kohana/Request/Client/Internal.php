@@ -7,6 +7,8 @@ use Kohana\Kohana;
 use Kohana\Profiler;
 use Kohana\Request;
 use Kohana\Response;
+use Kohana\Request\Client;
+use ReflectionClass;
 
 /**
  * Request Client for internal execution
@@ -18,7 +20,7 @@ use Kohana\Response;
  * @license    https://kohana.top/license
  * @since      3.1.0
  */
-class Internal extends \Kohana\Request\Client
+class Internal extends Client
 {
     /**
      * @var    array
@@ -80,7 +82,7 @@ class Internal extends \Kohana\Request\Client
             }
 
             // Load the controller using reflection
-            $reflection = new \ReflectionClass($class);
+            $reflection = new ReflectionClass($class);
 
             if ($reflection->isAbstract()) {
                 throw new \Kohana\Exception('Cannot create instances of abstract :controller', [':controller' => $class]);

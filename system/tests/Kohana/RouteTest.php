@@ -19,10 +19,13 @@ namespace Kohana\Tests;
 
 use Kohana\Exception;
 use PHPUnit\Framework\MockObject\MockObject;
+use ReflectionClass;
 use ReflectionException;
+use Kohana\Kohana;
+use Kohana\Route;
+use Kohana\Unittest\TestCase;
 
-
-class RouteTest extends \Kohana\Unittest\TestCase
+class RouteTest extends TestCase
 {
     /**
      * Remove all caches
@@ -33,7 +36,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
     {
         parent::setUp();
 
-        \Kohana\Kohana::$config->load('url')->set('trusted_hosts', [
+        Kohana::$config->load('url')->set('trusted_hosts', [
             'kohana\.top'
         ]);
 
@@ -63,7 +66,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
     {
         $this->expectException(\Kohana\Exception::class);
 
-        \Kohana\Route::get('HAHAHAHAHAHAHAHAHA');
+        Route::get('HAHAHAHAHAHAHAHAHA');
     }
 
     /**
@@ -74,11 +77,11 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_all_returns_all_defined_routes()
     {
-        $reflection = new \ReflectionClass('Kohana\Route');
+        $reflection = new ReflectionClass('Kohana\Route');
         $property = $reflection->getProperty('_routes');
         $property->setAccessible(true);
 
-        $this->assertSame($property->getValue(), \Kohana\Route::all());
+        $this->assertSame($property->getValue(), Route::all());
     }
 
     /**
@@ -91,13 +94,13 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_name_returns_routes_name_or_false_if_dnx()
     {
-        $route = \Kohana\Route::set('flamingo_people', 'flamingo/dance');
+        $route = Route::set('flamingo_people', 'flamingo/dance');
 
-        $this->assertSame('flamingo_people', \Kohana\Route::name($route));
+        $this->assertSame('flamingo_people', Route::name($route));
 
-        $route = new \Kohana\Route('dance/dance');
+        $route = new Route('dance/dance');
 
-        $this->assertFalse(\Kohana\Route::name($route));
+        $this->assertFalse(Route::name($route));
     }
 
     /**
@@ -109,22 +112,22 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_cache_stores_route_objects()
     {
-        $routes = \Kohana\Route::all();
+        $routes = Route::all();
 
         // First we create the cache
-        \Kohana\Route::cache(true);
+        Route::cache(true);
 
         // Now let's modify the "current" routes
-        \Kohana\Route::set('nonsensical_route', 'flabbadaga/ding_dong');
+        Route::set('nonsensical_route', 'flabbadaga/ding_dong');
 
         // Then try and load said cache
-        $this->assertTrue(\Kohana\Route::cache());
+        $this->assertTrue(Route::cache());
 
         // Check the route cache flag
-        $this->assertTrue(\Kohana\Route::$cache);
+        $this->assertTrue(Route::$cache);
 
         // And if all went ok the nonsensical route should be gone...
-        $this->assertEquals($routes, \Kohana\Route::all());
+        $this->assertEquals($routes, Route::all());
     }
 
     /**
@@ -135,24 +138,24 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_cache_append_routes()
     {
-        $cached = \Kohana\Route::all();
+        $cached = Route::all();
 
         // First we create the cache
-        \Kohana\Route::cache(true);
+        Route::cache(true);
 
         // Now let's modify the "current" routes
-        \Kohana\Route::set('nonsensical_route', 'flabbadaga/ding_dong');
+        Route::set('nonsensical_route', 'flabbadaga/ding_dong');
 
-        $modified = \Kohana\Route::all();
+        $modified = Route::all();
 
         // Then try and load said cache
-        $this->assertTrue(\Kohana\Route::cache(false, true));
+        $this->assertTrue(Route::cache(false, true));
 
         // Check the route cache flag
-        $this->assertTrue(\Kohana\Route::$cache);
+        $this->assertTrue(Route::$cache);
 
         // And if all went ok the nonsensical route should exist with the other routes...
-        $this->assertEquals(\Kohana\Route::all(), $cached + $modified);
+        $this->assertEquals(Route::all(), $cached + $modified);
     }
 
     /**
@@ -166,10 +169,10 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_cache_returns_false_if_cache_dnx()
     {
-        $this->assertSame(false, \Kohana\Route::cache(), 'Route cache was not empty');
+        $this->assertSame(false, Route::cache(), 'Route cache was not empty');
 
         // Check the route cache flag
-        $this->assertFalse(\Kohana\Route::$cache);
+        $this->assertFalse(Route::$cache);
     }
 
     /**
@@ -192,7 +195,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
 
         $route->__construct();
 
-        $reflection = new \ReflectionClass($route);
+        $reflection = new ReflectionClass($route);
         $uriProperty = $reflection->getProperty('_uri');
         $uriProperty->setAccessible(true);
         $regexProperty = $reflection->getProperty('_regex');
@@ -236,16 +239,16 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_constructor_only_changes_custom_regex_if_passed($uri, $uri2)
     {
-        $route = new \Kohana\Route($uri, []);
+        $route = new Route($uri, []);
 
-        $reflection = new \ReflectionClass($route);
+        $reflection = new ReflectionClass($route);
         $property = $reflection->getProperty('_regex');
         $property->setAccessible(true);
         $this->assertSame([], $property->getValue($route));
 
-        $route = new \Kohana\Route($uri2, null);
+        $route = new Route($uri2, null);
 
-        $reflection = new \ReflectionClass($route);
+        $reflection = new ReflectionClass($route);
         $property = $reflection->getProperty('_regex');
         $property->setAccessible(true);
 
@@ -264,15 +267,15 @@ class RouteTest extends \Kohana\Unittest\TestCase
     {
         $regex = ['id' => '[0-9]{1,2}'];
 
-        $route = new \Kohana\Route('<controller>(/<action>(/<id>))', $regex);
+        $route = new Route('<controller>(/<action>(/<id>))', $regex);
 
-        $reflection = new \ReflectionClass($route);
+        $reflection = new ReflectionClass($route);
         $property = $reflection->getProperty('_regex');
         $property->setAccessible(true);
 
         $this->assertSame($regex, $property->getValue($route));
 
-        $reflection = new \ReflectionClass($route);
+        $reflection = new ReflectionClass($route);
         $property = $reflection->getProperty('_route_regex');
         $property->setAccessible(true);
 
@@ -304,7 +307,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_matches_returns_false_on_failure($uri, $match)
     {
-        $route = new \Kohana\Route($uri);
+        $route = new Route($uri);
 
         // Mock a request class with the $match URI
         $stub = $this->get_request_mock($match);
@@ -340,7 +343,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_matches_returns_array_of_parameters_on_successful_match($uri, $m, $c, $a)
     {
-        $route = new \Kohana\Route($uri);
+        $route = new Route($uri);
 
         // Mock a request class with the $m URI
         $request = $this->get_request_mock($m);
@@ -398,7 +401,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_defaults_are_used_if_params_arent_specified($uri, $regex, $defaults, $c, $a, $test_uri, $test_uri_array, $default_uri)
     {
-        $route = new \Kohana\Route($uri, $regex);
+        $route = new Route($uri, $regex);
         $route->defaults($defaults);
 
         $this->assertSame($defaults, $route->defaults());
@@ -514,7 +517,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_optional_groups_containing_specified_params($uri, $defaults, $params, $expected)
     {
-        $route = new \Kohana\Route($uri, null);
+        $route = new Route($uri, null);
         $route->defaults($defaults);
 
         $this->assertSame($expected, $route->uri($params));
@@ -531,7 +534,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_defaults_are_not_used_if_param_is_identical()
     {
-        $route = new \Kohana\Route('(<controller>(/<action>(/<id>)))');
+        $route = new Route('(<controller>(/<action>(/<id>)))');
         $route->defaults([
             'controller' => 'welcome',
             'action' => 'index'
@@ -567,7 +570,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_required_parameters_are_needed($uri, $matches_route1, $matches_route2)
     {
-        $route = new \Kohana\Route($uri);
+        $route = new Route($uri);
 
         // Mock a request class that will return empty URI
         $request = $this->get_request_mock('');
@@ -622,7 +625,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_reverse_routing_returns_routes_uri_if_route_is_static($uri, $regex, $target_uri, $uri_params)
     {
-        $route = new \Kohana\Route($uri, $regex);
+        $route = new Route($uri, $regex);
 
         $this->assertSame($target_uri, $route->uri($uri_params));
     }
@@ -664,7 +667,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_uri_throws_exception_if_required_params_are_missing($uri, $regex, $uri_array)
     {
-        $route = new \Kohana\Route($uri, $regex);
+        $route = new Route($uri, $regex);
 
         $this->expectException('Kohana\Exception');
         $this->expectExceptionMessage('controller');
@@ -704,7 +707,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_uri_fills_required_uri_segments_from_params($uri, $regex, $uri_string1, $uri_array1, $uri_string2, $uri_array2)
     {
-        $route = new \Kohana\Route($uri, $regex);
+        $route = new Route($uri, $regex);
 
         $this->assertSame(
             $uri_string1, $route->uri($uri_array1)
@@ -752,7 +755,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_composing_url_from_route(string $expected, array $params = null, $protocol = null)
     {
-        \Kohana\Route::set('foobar', '(<controller>(/<action>(/<id>)))')
+        Route::set('foobar', '(<controller>(/<action>(/<id>)))')
             ->defaults(['controller' => 'welcome']);
 
         $this->setEnvironment([
@@ -761,7 +764,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
             'Kohana\Kohana::$index_file' => '',
         ]);
 
-        $this->assertSame($expected, \Kohana\Route::url('foobar', $params, $protocol));
+        $this->assertSame($expected, Route::url('foobar', $params, $protocol));
     }
 
     /**
@@ -774,7 +777,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_compile_uses_custom_regex_if_specificed()
     {
-        $compiled = \Kohana\Route::compile('<controller>(/<action>(/<id>))', [
+        $compiled = Route::compile('<controller>(/<action>(/<id>))', [
                 'controller' => '[a-z]+',
                 'id' => '\d+',
         ]);
@@ -789,14 +792,14 @@ class RouteTest extends \Kohana\Unittest\TestCase
     public function test_is_external_route_from_host()
     {
         // Setup local route
-        \Kohana\Route::set('internal', 'local/test/route')
+        Route::set('internal', 'local/test/route')
             ->defaults([
                 'controller' => 'foo',
                 'action' => 'bar'
         ]);
 
         // Setup external route
-        \Kohana\Route::set('external', 'local/test/route')
+        Route::set('external', 'local/test/route')
             ->defaults([
                 'controller' => 'foo',
                 'action' => 'bar',
@@ -804,10 +807,10 @@ class RouteTest extends \Kohana\Unittest\TestCase
         ]);
 
         // Test internal route
-        $this->assertFalse(\Kohana\Route::get('internal')->is_external());
+        $this->assertFalse(Route::get('internal')->is_external());
 
         // Test external route
-        $this->assertTrue(\Kohana\Route::get('external')->is_external());
+        $this->assertTrue(Route::get('external')->is_external());
     }
 
     /**
@@ -854,10 +857,10 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_external_route_includes_params_in_uri($route, $defaults, $expected_uri)
     {
-        \Kohana\Route::set('test', $route)
+        Route::set('test', $route)
             ->defaults($defaults);
 
-        $this->assertSame($expected_uri, \Kohana\Route::get('test')->uri());
+        $this->assertSame($expected_uri, Route::get('test')->uri());
     }
 
     /**
@@ -893,7 +896,7 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_route_filter_modify_params($route, $defaults, $filter, $uri, $expected_params)
     {
-        $route = new \Kohana\Route($route);
+        $route = new Route($route);
 
         // Mock a request class
         $request = $this->get_request_mock($uri);
@@ -932,9 +935,9 @@ class RouteTest extends \Kohana\Unittest\TestCase
      */
     public function test_route_uri_encode_parameters($name, $uri_callback, $defaults, $uri_key, $uri_value, $expected)
     {
-        \Kohana\Route::set($name, $uri_callback)->defaults($defaults);
+        Route::set($name, $uri_callback)->defaults($defaults);
 
-        $get_route_uri = \Kohana\Route::get($name)->uri([$uri_key => $uri_value]);
+        $get_route_uri = Route::get($name)->uri([$uri_key => $uri_value]);
 
         $this->assertSame($expected, $get_route_uri);
     }

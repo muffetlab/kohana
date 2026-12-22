@@ -1,7 +1,14 @@
+<?php
+
+use Kohana\Debug;
+use Kohana\HTML;
+use Kohana\View;
+
+?>
 <h1>
     <?php echo $doc->modifiers, $doc->class->name ?>
     <?php foreach ($doc->parents as $parent): ?>
-        <br/><small>extends <?php echo \Kohana\HTML::anchor($route->uri(['class' => $parent->name]), $parent->name) ?></small>
+        <br/><small>extends <?php echo HTML::anchor($route->uri(['class' => $parent->name]), $parent->name) ?></small>
     <?php endforeach; ?>
 </h1>
 
@@ -10,7 +17,7 @@
             Implements:
             <?php
             for ($i = 0, $split = false, $count = count($interfaces); $i < $count; $i++, $split = " | ") {
-                echo $split . \Kohana\HTML::anchor($route->uri(['class' => $interfaces[$i]]), $interfaces[$i]);
+                echo $split . HTML::anchor($route->uri(['class' => $interfaces[$i]]), $interfaces[$i]);
             }
             ?></small>
     </p>
@@ -31,9 +38,9 @@
 
 <p class="note">
     <?php if ($path = $doc->class->getFilename()): ?>
-        Class declared in <samp><?php echo \Kohana\Debug::path($path) ?></samp> on line <?php echo $doc->class->getStartLine() ?>.
+        Class declared in <samp><?php echo Debug::path($path) ?></samp> on line <?php echo $doc->class->getStartLine() ?>.
 <?php else: ?>
-    Class is not declared in a file, it is probably an internal <?php echo \Kohana\HTML::anchor('https://www.php.net/manual/en/class.' . strtolower($doc->class->name) . '.php', 'PHP class') ?>.
+    Class is not declared in a file, it is probably an internal <?php echo HTML::anchor('https://www.php.net/manual/en/class.' . strtolower($doc->class->name) . '.php', 'PHP class') ?>.
 <?php endif ?>
 </p>
 
@@ -110,7 +117,7 @@
     <h1 id="methods"><?php echo 'Methods'; ?></h1>
     <div class="methods">
         <?php foreach ($methods as $method): ?>
-            <?php echo \Kohana\View::factory('userguide/api/method')->set('doc', $method)->set('route', $route) ?>
+            <?php echo View::factory('userguide/api/method')->set('doc', $method)->set('route', $route) ?>
         <?php endforeach ?>
     </div>
     <?php

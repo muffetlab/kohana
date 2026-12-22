@@ -7,6 +7,8 @@ use Kohana\Profiler;
 use Kohana\Request;
 use Kohana\Request\Exception;
 use Kohana\Response;
+use Kohana\Arr;
+use Kohana\Request\Client;
 
 /**
  * [Kohana/Request/Client/External] provides a wrapper for all external request
@@ -38,7 +40,7 @@ use Kohana\Response;
  * @license    https://kohana.top/license
  * @uses       [PECL HTTP](https://wiki.php.net/rfc/pecl_http)
  */
-abstract class External extends \Kohana\Request\Client
+abstract class External extends Client
 {
     /**
      * Use:
@@ -178,7 +180,7 @@ abstract class External extends \Kohana\Request\Client
         if (is_array($key)) {
             $this->_options = $key;
         } elseif ($value === null) {
-            return \Kohana\Arr::get($this->_options, $key);
+            return Arr::get($this->_options, $key);
         } else {
             $this->_options[$key] = $value;
         }

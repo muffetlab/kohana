@@ -4,6 +4,7 @@ namespace Kohana\Database;
 
 use Kohana\Exception;
 use Kohana\Kohana;
+use Kohana\Database;
 
 /**
  * Database query wrapper.  See [Parameterized Statements](database/query/parameterized) for usage and examples.
@@ -52,7 +53,7 @@ class Query
     {
         try {
             // Return the SQL string
-            return $this->compile(\Kohana\Database::instance());
+            return $this->compile(Database::instance());
         } catch (\Exception $e) {
             return \Kohana\Exception::text($e);
         }
@@ -178,7 +179,7 @@ class Query
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = \Kohana\Database::instance($db);
+            $db = Database::instance($db);
         }
 
         // Import the SQL locally
@@ -208,7 +209,7 @@ class Query
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = \Kohana\Database::instance($db);
+            $db = Database::instance($db);
         }
 
         if ($as_object === null) {
@@ -222,7 +223,7 @@ class Query
         // Compile the SQL query
         $sql = $this->compile($db);
 
-        if ($this->_lifetime !== null && $this->_type === \Kohana\Database::SELECT) {
+        if ($this->_lifetime !== null && $this->_type === Database::SELECT) {
             // Set the cache key based on the database instance name and SQL
             $cache_key = 'Database::query("' . $db . '", "' . $sql . '")';
 

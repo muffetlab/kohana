@@ -3,6 +3,8 @@
 namespace Kohana\Tests;
 
 use Kohana\Exception;
+use Kohana\Inflector;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests Kohana inflector class
@@ -18,7 +20,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class InflectorTest extends \Kohana\Unittest\TestCase
+class InflectorTest extends TestCase
 {
     /**
      * Provides test data for test_lang()
@@ -48,7 +50,7 @@ class InflectorTest extends \Kohana\Unittest\TestCase
      */
     public function test_uncountable(string $input, bool $expected)
     {
-        $this->assertSame($expected, \Kohana\Inflector::uncountable($input));
+        $this->assertSame($expected, Inflector::uncountable($input));
     }
 
     /**
@@ -86,7 +88,7 @@ class InflectorTest extends \Kohana\Unittest\TestCase
      */
     public function test_singular(string $input, $count, string $expected)
     {
-        $this->assertSame($expected, \Kohana\Inflector::singular($input, $count));
+        $this->assertSame($expected, Inflector::singular($input, $count));
     }
 
     /**
@@ -124,7 +126,7 @@ class InflectorTest extends \Kohana\Unittest\TestCase
      */
     public function test_plural(string $input, $count, string $expected)
     {
-        $this->assertSame($expected, \Kohana\Inflector::plural($input, $count));
+        $this->assertSame($expected, Inflector::plural($input, $count));
     }
 
     /**
@@ -156,7 +158,7 @@ class InflectorTest extends \Kohana\Unittest\TestCase
      */
     public function test_camelize(string $input, string $method, string $expected)
     {
-        $this->assertSame($expected, \Kohana\Inflector::$method($input));
+        $this->assertSame($expected, Inflector::$method($input));
     }
 
     /**
@@ -191,7 +193,7 @@ class InflectorTest extends \Kohana\Unittest\TestCase
      */
     public function test_decamelize(string $input, string $glue, string $expected)
     {
-        $this->assertSame($expected, \Kohana\Inflector::decamelize($input, $glue));
+        $this->assertSame($expected, Inflector::decamelize($input, $glue));
     }
 
 }

@@ -2,7 +2,9 @@
 
 namespace Kohana\HTTP\Exception;
 
-class Status503 extends \Kohana\HTTP\Exception
+use Kohana\HTTP\Exception;
+
+class Status503 extends Exception
 {
     /**
      * @var int HTTP 503 Service Unavailable

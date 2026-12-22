@@ -3,6 +3,11 @@
 namespace Kohana\Tests;
 
 use Kohana\Exception;
+use Kohana\HTTP;
+use Kohana\HTTP\Exception\Redirect;
+use Kohana\Kohana;
+use Kohana\Request;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests HTTP
@@ -17,7 +22,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class HTTPTest extends \Kohana\Unittest\TestCase
+class HTTPTest extends TestCase
 {
     protected $_inital_request;
 
@@ -29,11 +34,11 @@ class HTTPTest extends \Kohana\Unittest\TestCase
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
-        \Kohana\Kohana::$config->load('url')->set('trusted_hosts', [
+        Kohana::$config->load('url')->set('trusted_hosts', [
             'www\.example\.com'
         ]);
-        $this->_initial_request = \Kohana\Request::$initial;
-        \Kohana\Request::$initial = new \Kohana\Request('/');
+        $this->_initial_request = Request::$initial;
+        Request::$initial = new Request('/');
     }
 
     /**
@@ -43,7 +48,7 @@ class HTTPTest extends \Kohana\Unittest\TestCase
     public function tearDown(): void
     // @codingStandardsIgnoreEnd
     {
-        \Kohana\Request::$initial = $this->_initial_request;
+        Request::$initial = $this->_initial_request;
         parent::tearDown();
     }
 
@@ -103,8 +108,8 @@ class HTTPTest extends \Kohana\Unittest\TestCase
     public function test_redirect(string $location, int $code, string $expected_exception, string $expected_location)
     {
         try {
-            \Kohana\HTTP::redirect($location, $code);
-        } catch (\Kohana\HTTP\Exception\Redirect $e) {
+            HTTP::redirect($location, $code);
+        } catch (Redirect $e) {
             $response = $e->get_response();
 
             $this->assertInstanceOf($expected_exception, $e);
@@ -170,7 +175,7 @@ class HTTPTest extends \Kohana\Unittest\TestCase
         $tmp_server = $_SERVER;
 
         $_SERVER = array_replace_recursive($_SERVER, $server_globals);
-        $headers = \Kohana\HTTP::request_headers();
+        $headers = HTTP::request_headers();
 
         $actual_headers = array_intersect_key($headers->getArrayCopy(), $expected_headers);
 

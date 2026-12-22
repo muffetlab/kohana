@@ -3,6 +3,8 @@
 namespace Kohana\Auth;
 
 use Kohana\Exception;
+use Kohana\Arr;
+use Kohana\Auth;
 
 /**
  * File Auth driver.
@@ -13,7 +15,7 @@ use Kohana\Exception;
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class File extends \Kohana\Auth
+class File extends Auth
 {
     // User list
     protected $_users;
@@ -26,7 +28,7 @@ class File extends \Kohana\Auth
         parent::__construct($config);
 
         // Load user list
-        $this->_users = \Kohana\Arr::get($config, 'users', []);
+        $this->_users = Arr::get($config, 'users', []);
     }
 
     /**
@@ -74,7 +76,7 @@ class File extends \Kohana\Auth
      */
     public function password($username): string
     {
-        return \Kohana\Arr::get($this->_users, $username, false);
+        return Arr::get($this->_users, $username, false);
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace Kohana\Unittest;
 
 use Kohana\Exception;
+use Kohana\Kohana;
 
 /**
  * PHPUnit testsuite for kohana application
@@ -31,7 +32,7 @@ class Tests
         restore_exception_handler();
         restore_error_handler();
 
-        Tests::$cache = ($cache = \Kohana\Kohana::cache('unittest_whitelist_cache')) === null ? [] : $cache;
+        Tests::$cache = ($cache = Kohana::cache('unittest_whitelist_cache')) === null ? [] : $cache;
     }
 
     /**
@@ -53,7 +54,7 @@ class Tests
         $suite = new TestSuite;
 
         // Load the whitelist and blacklist for code coverage
-        $config = \Kohana\Kohana::$config->load('unittest');
+        $config = Kohana::$config->load('unittest');
 
         if ($config->use_whitelist) {
             Tests::whitelist(null, $suite);
@@ -64,7 +65,7 @@ class Tests
         }
 
         // Add tests
-        $files = \Kohana\Kohana::list_files('tests');
+        $files = Kohana::list_files('tests');
         self::addTests($suite, $files);
 
         return $suite;
@@ -141,7 +142,7 @@ class Tests
             unset($directory);
 
             // Only whitelist the "top" files in the PSR-4 roots
-            self::set_whitelist(\Kohana\Kohana::psr4Files(), $suite, $directories);
+            self::set_whitelist(Kohana::psr4Files(), $suite, $directories);
         }
     }
 
@@ -153,7 +154,7 @@ class Tests
      */
     static protected function get_config_whitelist()
     {
-        $config = \Kohana\Kohana::$config->load('unittest');
+        $config = Kohana::$config->load('unittest');
         $directories = [];
 
         if ($config->whitelist['app']) {
@@ -161,7 +162,7 @@ class Tests
         }
 
         if ($modules = $config->whitelist['modules']) {
-            $k_modules = \Kohana\Kohana::modules();
+            $k_modules = Kohana::modules();
 
             // Have to do this because kohana merges config...
             // If you want to include all modules & override defaults then true must be the first
@@ -213,7 +214,7 @@ class Tests
             if (!isset(Tests::$cache[$file])) {
                 // The theory is that if this file is the one Composer resolves for the class then it's safe to
                 // whitelist.
-                $cascading_file = \Kohana\Kohana::$loader->findFile($class);
+                $cascading_file = Kohana::$loader->findFile($class);
                 Tests::$cache[$file] = $cascading_file !== false && realpath($cascading_file) === $file;
             }
 

@@ -3,6 +3,13 @@
 namespace Kohana\Kodoc;
 
 use Michelf\MarkdownExtra;
+use Kohana\Exception;
+use Kohana\Kodoc;
+use Kohana\Kohana;
+use Kohana\Request;
+use Kohana\Route;
+use Kohana\URL;
+use Kohana\View;
 
 /**
  * Custom Markdown parser for Kohana documentation.
@@ -140,7 +147,7 @@ class Markdown extends MarkdownExtra
      */
     function make_heading_id(string $heading): string
     {
-        $id = \Kohana\URL::title($heading, '-', true);
+        $id = URL::title($heading, '-', true);
 
         if (isset($this->_heading_ids[$id])) {
             $id .= '-';
@@ -163,16 +170,16 @@ class Markdown extends MarkdownExtra
             foreach ($matches as $set) {
                 list($search, $view) = $set;
 
-                if (\Kohana\Kohana::find_file('views', $view)) {
+                if (Kohana::find_file('views', $view)) {
                     try {
-                        $replace[$search] = \Kohana\View::factory($view)->render();
+                        $replace[$search] = View::factory($view)->render();
                     } catch (\Exception $e) {
                         /**
                          * Capture the exception handler output and insert it instead.
                          *
                          * NOTE: Is this really the correct way to handle an exception?
                          */
-                        $response = \Kohana\Exception::_handler($e);
+                        $response = Exception::_handler($e);
 
                         $replace[$search] = $response->body();
                     }
@@ -223,7 +230,7 @@ class Markdown extends MarkdownExtra
      */
     public function doAPI(string $text): string
     {
-        return preg_replace_callback('/\[' . \Kohana\Kodoc::$regex_class_member . '\]/i', 'Kohana\Kodoc::link_class_member', $text);
+        return preg_replace_callback('/\[' . Kodoc::$regex_class_member . '\]/i', 'Kohana\Kodoc::link_class_member', $text);
     }
 
     /**
@@ -255,8 +262,8 @@ class Markdown extends MarkdownExtra
     public function doTOC($text)
     {
         // Only add the toc do userguide pages, not api since they already have one
-        if (self::$show_toc && \Kohana\Route::name(\Kohana\Request::current()->route()) === "docs/guide") {
-            $toc = \Kohana\View::factory('userguide/page-toc')
+        if (self::$show_toc && Route::name(Request::current()->route()) === "docs/guide") {
+            $toc = View::factory('userguide/page-toc')
                 ->set('array', self::$_toc)
                 ->render();
 

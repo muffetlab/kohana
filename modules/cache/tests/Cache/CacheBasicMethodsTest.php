@@ -4,6 +4,8 @@ namespace Kohana\Tests\Cache;
 
 use Kohana\Cache;
 use Kohana\Cache\Exception;
+use PHPUnit\Framework\TestCase;
+use StdClass;
 
 /**
  * @package    Kohana/Cache
@@ -14,7 +16,7 @@ use Kohana\Cache\Exception;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class CacheBasicMethodsTest extends \PHPUnit\Framework\TestCase
+abstract class CacheBasicMethodsTest extends TestCase
 {
     /**
      * @var     Cache driver for this test
@@ -59,7 +61,7 @@ abstract class CacheBasicMethodsTest extends \PHPUnit\Framework\TestCase
      */
     public function provider_set_get(): array
     {
-        $object = new \StdClass;
+        $object = new StdClass;
         $object->foo = 'foo';
         $object->bar = 'bar';
 

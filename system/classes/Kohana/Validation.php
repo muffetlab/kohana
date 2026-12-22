@@ -2,7 +2,10 @@
 
 namespace Kohana;
 
+use ArrayAccess;
 use ReflectionException;
+use ReflectionFunction;
+use ReflectionMethod;
 
 /**
  * Array and variable validation.
@@ -13,7 +16,7 @@ use ReflectionException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Validation implements \ArrayAccess
+class Validation implements ArrayAccess
 {
     /**
      * Creates a new \Kohana\Validation instance.
@@ -353,13 +356,13 @@ class Validation implements \ArrayAccess
                     $passed = call_user_func_array($rule, $params);
                 } elseif (method_exists('Kohana\Valid', $rule)) {
                     // Use a method in this object
-                    $method = new \ReflectionMethod('Kohana\Valid', $rule);
+                    $method = new ReflectionMethod('Kohana\Valid', $rule);
 
                     // Call static::$rule($this[$field], $param, ...) with Reflection
                     $passed = $method->invokeArgs(null, $params);
                 } elseif (strpos($rule, '::') === false) {
                     // Use a function call
-                    $function = new \ReflectionFunction($rule);
+                    $function = new ReflectionFunction($rule);
 
                     // Call $function($this[$field], $param, ...) with Reflection
                     $passed = $function->invokeArgs($params);
@@ -368,7 +371,7 @@ class Validation implements \ArrayAccess
                     list($class, $method) = explode('::', $rule, 2);
 
                     // Use a static method call
-                    $method = new \ReflectionMethod($class, $method);
+                    $method = new ReflectionMethod($class, $method);
 
                     // Call $Class::$method($this[$field], $param, ...) with Reflection
                     $passed = $method->invokeArgs(null, $params);

@@ -2,6 +2,9 @@
 
 namespace Kohana\Tests\Cache\Arithmetic;
 
+use Kohana\Cache;
+use Kohana\Tests\Cache\CacheBasicMethodsTest;
+
 /**
  * @package    Kohana/Cache
  * @group      kohana
@@ -11,7 +14,7 @@ namespace Kohana\Tests\Cache\Arithmetic;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class CacheArithmeticMethodsTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
+abstract class CacheArithmeticMethodsTest extends CacheBasicMethodsTest
 {
     public function tearDown(): void
     {
@@ -20,7 +23,7 @@ abstract class CacheArithmeticMethodsTest extends \Kohana\Tests\Cache\CacheBasic
         // Cleanup
         $cache = $this->cache();
 
-        if ($cache instanceof \Kohana\Cache) {
+        if ($cache instanceof Cache) {
             $cache->delete_all();
         }
     }

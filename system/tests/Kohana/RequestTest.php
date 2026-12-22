@@ -7,6 +7,15 @@ use Kohana\Request;
 use Kohana\Request\Client;
 use Kohana\Request\Exception as RequestException;
 use ReflectionException;
+use Kohana\Kohana;
+use Kohana\Num;
+use Kohana\Request\Client\External;
+use Kohana\Request\Client\Internal;
+use Kohana\Request\Client\Stream;
+use Kohana\Route;
+use Kohana\Tests\Request\HeaderSpyingRequestClientExternal;
+use Kohana\Tests\Request\RequestTestDummy;
+use Kohana\Unittest\TestCase;
 
 /**
  * Unit tests for request class
@@ -22,7 +31,7 @@ use ReflectionException;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class RequestTest extends \Kohana\Unittest\TestCase
+class RequestTest extends TestCase
 {
     protected $_inital_request;
 
@@ -31,7 +40,7 @@ class RequestTest extends \Kohana\Unittest\TestCase
     // @codingStandardsIgnoreEnd
     {
         parent::setUp();
-        \Kohana\Kohana::$config->load('url')->set('trusted_hosts', ['localhost']);
+        Kohana::$config->load('url')->set('trusted_hosts', ['localhost']);
         $this->_initial_request = Request::$initial;
         Request::$initial = new Request('/');
     }
@@ -155,14 +164,14 @@ class RequestTest extends \Kohana\Unittest\TestCase
         // Resolve the dummy controller from the test namespace instead of App\Controller
         $this->setEnvironment(['Kohana\Request::$baseClass' => 'Kohana\\Tests\\Request']);
 
-        $route = new \Kohana\Route('(<controller>(/<action>(/<id>)))');
+        $route = new Route('(<controller>(/<action>(/<id>)))');
 
         $uri = 'RequestTestDummy/foobar/some_id';
         $request = Request::factory($uri, [], [$route]);
 
         // We need to execute the request before it has matched a route
         $response = $request->execute();
-        $controller = new \Kohana\Tests\Request\RequestTestDummy($request, $response);
+        $controller = new RequestTestDummy($request, $response);
 
         $this->assertSame(200, $response->status());
         $this->assertSame($controller->get_expected_response(), $response->body());
@@ -180,7 +189,7 @@ class RequestTest extends \Kohana\Unittest\TestCase
         $this->assertArrayNotHasKey('uri', $params);
         $this->assertArrayNotHasKey('route', $params);
 
-        $route = new \Kohana\Route('(<uri>)', ['uri' => '.+']);
+        $route = new Route('(<uri>)', ['uri' => '.+']);
         $route->defaults([
             'controller' => 'RequestTestDummy',
             'action' => 'foobar'
@@ -189,7 +198,7 @@ class RequestTest extends \Kohana\Unittest\TestCase
 
         // We need to execute the request before it has matched a route
         $response = $request->execute();
-        $controller = new \Kohana\Tests\Request\RequestTestDummy($request, $response);
+        $controller = new RequestTestDummy($request, $response);
 
         $this->assertSame(200, $response->status());
         $this->assertSame($controller->get_expected_response(), $response->body());
@@ -283,7 +292,7 @@ class RequestTest extends \Kohana\Unittest\TestCase
         ]);
 
         // issue #3967: inject the route so that we don't conflict with the application's default route
-        $route = new \Kohana\Route('(<controller>(/<action>))');
+        $route = new Route('(<controller>(/<action>))');
         $route->defaults([
             'controller' => 'welcome',
             'action' => 'index',
@@ -340,7 +349,7 @@ class RequestTest extends \Kohana\Unittest\TestCase
     public function provider_post_max_size_exceeded(): array
     {
         // Get the post max size
-        $post_max_size = \Kohana\Num::bytes(ini_get('post_max_size'));
+        $post_max_size = Num::bytes(ini_get('post_max_size'));
 
         return [
             [$post_max_size + 200000, true],
@@ -380,7 +389,7 @@ class RequestTest extends \Kohana\Unittest\TestCase
     public function provider_uri_only_trimed_on_internal(): array
     {
         // issue #3967: inject the route so that we don't conflict with the application's default route
-        $route = new \Kohana\Route('(<controller>(/<action>))');
+        $route = new Route('(<controller>(/<action>))');
         $route->defaults([
             'controller' => 'welcome',
             'action' => 'index',
@@ -453,7 +462,7 @@ class RequestTest extends \Kohana\Unittest\TestCase
      */
     public function test_options_set_to_external_client(array $settings, array $expected)
     {
-        $request_client = \Kohana\Request\Client\External::factory([], 'Kohana\Request\Client\Curl');
+        $request_client = External::factory([], 'Kohana\Request\Client\Curl');
 
         // Test for empty array
         $this->assertSame([], $request_client->options());
@@ -645,8 +654,8 @@ class RequestTest extends \Kohana\Unittest\TestCase
      */
     public function provider_client(): array
     {
-        $internal_client = new \Kohana\Request\Client\Internal;
-        $external_client = new \Kohana\Request\Client\Stream;
+        $internal_client = new Internal;
+        $external_client = new Stream;
 
         return [
             [
@@ -701,7 +710,7 @@ class RequestTest extends \Kohana\Unittest\TestCase
     public function test_content_length_after_render()
     {
         $request = Request::factory('https://example.org/post')
-            ->client(new \Kohana\Tests\Request\HeaderSpyingRequestClientExternal)
+            ->client(new HeaderSpyingRequestClientExternal)
             ->method(Request::POST)
             ->post(['aaa' => 'bbb']);
 
@@ -721,7 +730,7 @@ class RequestTest extends \Kohana\Unittest\TestCase
     public function test_content_length_after_changing_post()
     {
         $request = Request::factory('https://example.org/post')
-            ->client(new \Kohana\Tests\Request\HeaderSpyingRequestClientExternal)
+            ->client(new HeaderSpyingRequestClientExternal)
             ->method(Request::POST)
             ->post(['aaa' => 'bbb']);
 

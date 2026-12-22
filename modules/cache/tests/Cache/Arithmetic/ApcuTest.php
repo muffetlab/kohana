@@ -4,6 +4,8 @@ namespace Kohana\Tests\Cache\Arithmetic;
 
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\Cache;
+use Kohana\Kohana;
 
 /**
  * @package    Kohana/Cache
@@ -43,8 +45,8 @@ class ApcuTest extends CacheArithmeticMethodsTest
                 'set "apc.enabled=1" and "apc.enable_cli=1" in your php.ini file');
         }
 
-        if (!\Kohana\Kohana::$config->load('cache.apcu')) {
-            \Kohana\Kohana::$config->load('cache')
+        if (!Kohana::$config->load('cache.apcu')) {
+            Kohana::$config->load('cache')
                 ->set(
                     'apcu', [
                     'driver' => 'apcu',
@@ -53,7 +55,7 @@ class ApcuTest extends CacheArithmeticMethodsTest
             );
         }
 
-        $this->cache(\Kohana\Cache::instance('apcu'));
+        $this->cache(Cache::instance('apcu'));
     }
 
     /**

@@ -2,6 +2,11 @@
 
 namespace Kohana\Kodoc;
 
+use Kohana\Debug;
+use Kohana\Kodoc;
+use Reflection;
+use ReflectionProperty;
+
 /**
  * Class property documentation generator.
  *
@@ -11,7 +16,7 @@ namespace Kohana\Kodoc;
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class Property extends \Kohana\Kodoc
+class Property extends Kodoc
 {
     /**
      * @var  object  ReflectionProperty
@@ -45,14 +50,14 @@ class Property extends \Kohana\Kodoc
 
     public function __construct($class, $property, $default = null)
     {
-        $property = new \ReflectionProperty($class, $property);
+        $property = new ReflectionProperty($class, $property);
 
-        list($description, $tags) = \Kohana\Kodoc::parse($property->getDocComment());
+        list($description, $tags) = Kodoc::parse($property->getDocComment());
 
         $this->description = $description === '' ? '' : Markdown::markdown($description);
 
         if ($modifiers = $property->getModifiers()) {
-            $this->modifiers = '<small>' . implode(' ', \Reflection::getModifierNames($modifiers)) . '</small> ';
+            $this->modifiers = '<small>' . implode(' ', Reflection::getModifierNames($modifiers)) . '</small> ';
         }
 
         if (isset($tags['var'])) {
@@ -76,12 +81,12 @@ class Property extends \Kohana\Kodoc
             if (is_object($property->getValue($class))) {
                 $this->value = '<pre>object ' . get_class($property->getValue($class)) . '()</pre>';
             } else {
-                $this->value = \Kohana\Debug::vars($property->getValue($class));
+                $this->value = Debug::vars($property->getValue($class));
             }
         }
 
         // Store the default property
-        $this->default = \Kohana\Debug::vars($default);
+        $this->default = Debug::vars($default);
     }
 
 }

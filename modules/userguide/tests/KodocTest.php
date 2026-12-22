@@ -6,6 +6,7 @@ use Kohana\Kodoc;
 use Kohana\Route;
 use Kohana\URL;
 use Kohana\Exception;
+use PHPUnit\Framework\TestCase;
 
 /**
  * @group kohana
@@ -16,7 +17,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class KodocTest extends \PHPUnit\Framework\TestCase
+class KodocTest extends TestCase
 {
     public function provider_parse_basic(): array
     {

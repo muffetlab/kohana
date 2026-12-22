@@ -2,6 +2,7 @@
 
 namespace Kohana;
 
+use DirectoryIterator;
 use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -596,7 +597,7 @@ class Core
         foreach ($paths as $path) {
             if (is_dir($path . $directory)) {
                 // Create a new directory iterator
-                $dir = new \DirectoryIterator($path . $directory);
+                $dir = new DirectoryIterator($path . $directory);
 
                 foreach ($dir as $file) {
                     // Get the file name

@@ -4,6 +4,8 @@ namespace Kohana\Tests\Image;
 
 use Kohana\Exception;
 use Kohana\Image;
+use Kohana\Kohana;
+use PHPUnit\Framework\TestCase;
 
 /**
  * @package    Kohana/Image
@@ -14,7 +16,7 @@ use Kohana\Image;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    http://https://kohana.top/license
  */
-class ImageTest extends \PHPUnit\Framework\TestCase
+class ImageTest extends TestCase
 {
     protected function setUp(): void
     {
@@ -32,9 +34,9 @@ class ImageTest extends \PHPUnit\Framework\TestCase
     public function test_save_without_extension()
     {
         $image = Image::factory(MODPATH . 'image/tests/test_data/test_image');
-        $this->assertTrue($image->save(\Kohana\Kohana::$cache_dir . '/test_image'));
+        $this->assertTrue($image->save(Kohana::$cache_dir . '/test_image'));
 
-        unlink(\Kohana\Kohana::$cache_dir . '/test_image');
+        unlink(Kohana::$cache_dir . '/test_image');
     }
 
     /**

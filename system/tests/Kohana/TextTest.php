@@ -2,6 +2,9 @@
 
 namespace Kohana\Tests;
 
+use Kohana\Text;
+use Kohana\Unittest\TestCase;
+
 /**
  * Tests the kohana text class (\Kohana\Text)
  *
@@ -12,7 +15,7 @@ namespace Kohana\Tests;
  * @package    Kohana
  * @category   Tests
  */
-class TextTest extends \Kohana\Unittest\TestCase
+class TextTest extends TestCase
 {
     /**
      * Sets up the test environment
@@ -23,7 +26,7 @@ class TextTest extends \Kohana\Unittest\TestCase
     {
         parent::setUp();
 
-        \Kohana\Text::alternate();
+        Text::alternate();
     }
 
     /**
@@ -35,7 +38,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     function test_auto_para_returns_empty_string_on_empty_input()
     {
-        $this->assertSame('', \Kohana\Text::auto_p(''));
+        $this->assertSame('', Text::auto_p(''));
     }
 
     /**
@@ -60,7 +63,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     function test_auto_para_does_not_enclose_html_tags_in_paragraphs($text)
     {
-        $output = \Kohana\Text::auto_p($text);
+        $output = Text::auto_p($text);
 
         $this->assertSelectEquals('p', null, false, $output);
     }
@@ -76,7 +79,7 @@ class TextTest extends \Kohana\Unittest\TestCase
     {
         $text = 'Pick a pinch of purple pepper';
 
-        $this->assertSame('<p>' . $text . '</p>', \Kohana\Text::auto_p($text));
+        $this->assertSame('<p>' . $text . '</p>', Text::auto_p($text));
     }
 
     /**
@@ -88,7 +91,7 @@ class TextTest extends \Kohana\Unittest\TestCase
     public function test_auto_para_replaces_multiple_newlines_with_paragraph()
     {
         $this->assertSame(
-            "<p>My name is john</p>\n\n<p>I'm a developer</p>", \Kohana\Text::auto_p("My name is john\n\n\n\nI'm a developer")
+            "<p>My name is john</p>\n\n<p>I'm a developer</p>", Text::auto_p("My name is john\n\n\n\nI'm a developer")
         );
     }
 
@@ -114,7 +117,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     function test_limit_words($expected, $str, $limit, $end_char)
     {
-        $this->assertSame($expected, \Kohana\Text::limit_words($str, $limit, $end_char));
+        $this->assertSame($expected, Text::limit_words($str, $limit, $end_char));
     }
 
     /**
@@ -200,7 +203,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     function test_limit_chars($expected, $str, $limit, $end_char, $preserve_words)
     {
-        $this->assertSame($expected, \Kohana\Text::limit_chars($str, $limit, $end_char, $preserve_words));
+        $this->assertSame($expected, Text::limit_chars($str, $limit, $end_char, $preserve_words));
     }
 
     /**
@@ -212,11 +215,11 @@ class TextTest extends \Kohana\Unittest\TestCase
     {
         list($val_a, $val_b, $val_c) = ['good', 'bad', 'ugly'];
 
-        $this->assertSame('good', \Kohana\Text::alternate($val_a, $val_b, $val_c));
-        $this->assertSame('bad', \Kohana\Text::alternate($val_a, $val_b, $val_c));
-        $this->assertSame('ugly', \Kohana\Text::alternate($val_a, $val_b, $val_c));
+        $this->assertSame('good', Text::alternate($val_a, $val_b, $val_c));
+        $this->assertSame('bad', Text::alternate($val_a, $val_b, $val_c));
+        $this->assertSame('ugly', Text::alternate($val_a, $val_b, $val_c));
 
-        $this->assertSame('good', \Kohana\Text::alternate($val_a, $val_b, $val_c));
+        $this->assertSame('good', Text::alternate($val_a, $val_b, $val_c));
     }
 
     /**
@@ -229,11 +232,11 @@ class TextTest extends \Kohana\Unittest\TestCase
     {
         list($val_a, $val_b, $val_c) = ['yes', 'no', 'maybe'];
 
-        $this->assertSame('yes', \Kohana\Text::alternate($val_a, $val_b, $val_c));
+        $this->assertSame('yes', Text::alternate($val_a, $val_b, $val_c));
 
-        $this->assertSame('', \Kohana\Text::alternate());
+        $this->assertSame('', Text::alternate());
 
-        $this->assertSame('yes', \Kohana\Text::alternate($val_a, $val_b, $val_c));
+        $this->assertSame('yes', Text::alternate($val_a, $val_b, $val_c));
     }
 
     /**
@@ -257,7 +260,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     public function test_ucfirst($expected, $string, $delimiter)
     {
-        $this->assertSame($expected, \Kohana\Text::ucfirst($string, $delimiter));
+        $this->assertSame($expected, Text::ucfirst($string, $delimiter));
     }
 
     /**
@@ -281,7 +284,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     function test_reduce_slashes($expected, $str)
     {
-        $this->assertSame($expected, \Kohana\Text::reduce_slashes($str));
+        $this->assertSame($expected, Text::reduce_slashes($str));
     }
 
     /**
@@ -333,7 +336,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     function test_censor($expected, $str, $badwords, $replacement, $replace_partial_words)
     {
-        $this->assertSame($expected, \Kohana\Text::censor($str, $badwords, $replacement, $replace_partial_words));
+        $this->assertSame($expected, Text::censor($str, $badwords, $replacement, $replace_partial_words));
     }
 
     /**
@@ -398,7 +401,7 @@ class TextTest extends \Kohana\Unittest\TestCase
                 break;
         }
 
-        $this->assertMatchesRegularExpression('/^[' . $pool . ']{' . $length . '}$/u', \Kohana\Text::random($type, $length));
+        $this->assertMatchesRegularExpression('/^[' . $pool . ']{' . $length . '}$/u', Text::random($type, $length));
     }
 
     /**
@@ -423,7 +426,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     function test_similar($expected, $words)
     {
-        $this->assertSame($expected, \Kohana\Text::similar($words));
+        $this->assertSame($expected, Text::similar($words));
     }
 
     /**
@@ -452,7 +455,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     function test_bytes($expected, $bytes, $force_unit, $format, $si)
     {
-        $this->assertSame($expected, \Kohana\Text::bytes($bytes, $force_unit, $format, $si));
+        $this->assertSame($expected, Text::bytes($bytes, $force_unit, $format, $si));
     }
 
     /**
@@ -558,7 +561,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     function test_widont($expected, $string)
     {
-        $this->assertSame($expected, \Kohana\Text::widont($string));
+        $this->assertSame($expected, Text::widont($string));
     }
 
     /**
@@ -581,7 +584,7 @@ class TextTest extends \Kohana\Unittest\TestCase
 						<li>vicevoorzitter@xxxx.com</li>
 					</ul>';
 
-        $this->assertFalse(strpos('vice', \Kohana\Text::auto_link_emails($original)));
+        $this->assertFalse(strpos('vice', Text::auto_link_emails($original)));
     }
 
     /**
@@ -611,7 +614,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     public function test_number($expected, $number)
     {
-        $this->assertSame($expected, \Kohana\Text::number($number));
+        $this->assertSame($expected, Text::number($number));
     }
 
     /**
@@ -704,7 +707,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     public function test_auto_link_urls($expected, $text)
     {
-        $this->assertSame($expected, \Kohana\Text::auto_link_urls($text));
+        $this->assertSame($expected, Text::auto_link_urls($text));
     }
 
     /**
@@ -741,7 +744,7 @@ class TextTest extends \Kohana\Unittest\TestCase
     public function test_auto_link_emails($expected, $text)
     {
         // Use html_entity_decode because emails will be randomly encoded by \Kohana\HTML::mailto
-        $this->assertSame($expected, html_entity_decode(\Kohana\Text::auto_link_emails($text)));
+        $this->assertSame($expected, html_entity_decode(Text::auto_link_emails($text)));
     }
 
     /**
@@ -772,14 +775,14 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     public function test_auto_link($text, $urls = [], $emails = [])
     {
-        $linked_text = \Kohana\Text::auto_link($text);
+        $linked_text = Text::auto_link($text);
 
         if ($urls === false) {
             $this->assertStringNotContainsString('http://', $linked_text);
         } elseif (count($urls)) {
             foreach ($urls as $url) {
                 // Assert that all the URLs have been caught by text auto_link_urls()
-                $this->assertStringContainsString(\Kohana\Text::auto_link_urls($url), $linked_text);
+                $this->assertStringContainsString(Text::auto_link_urls($url), $linked_text);
             }
         }
 
@@ -834,7 +837,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     public function test_user_agent_returns_correct_browser($userAgent, $expectedData)
     {
-        $browser = \Kohana\Text::user_agent($userAgent, 'browser');
+        $browser = Text::user_agent($userAgent, 'browser');
 
         $this->assertEquals($expectedData['browser'], $browser);
     }
@@ -847,7 +850,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     public function test_user_agent_returns_correct_version($userAgent, $expectedData)
     {
-        $version = \Kohana\Text::user_agent($userAgent, 'version');
+        $version = Text::user_agent($userAgent, 'version');
 
         $this->assertEquals($expectedData['version'], $version);
     }
@@ -858,7 +861,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     public function test_user_agent_recognizes_robots()
     {
-        $bot = \Kohana\Text::user_agent('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'robot');
+        $bot = Text::user_agent('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'robot');
 
         $this->assertEquals('Googlebot', $bot);
     }
@@ -871,7 +874,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     public function test_user_agent_returns_correct_platform($userAgent, $expectedData)
     {
-        $platform = \Kohana\Text::user_agent($userAgent, 'platform');
+        $platform = Text::user_agent($userAgent, 'platform');
 
         $this->assertEquals($expectedData['platform'], $platform);
     }
@@ -882,7 +885,7 @@ class TextTest extends \Kohana\Unittest\TestCase
      */
     public function test_user_agent_accepts_array()
     {
-        $agent_info = \Kohana\Text::user_agent('Mozilla/5.0 (Windows NT 6.3; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2049.0 Safari/537.36', [
+        $agent_info = Text::user_agent('Mozilla/5.0 (Windows NT 6.3; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2049.0 Safari/537.36', [
                 'browser',
                 'version',
                 'platform'

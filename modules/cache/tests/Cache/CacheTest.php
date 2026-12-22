@@ -4,7 +4,11 @@ namespace Kohana\Tests\Cache;
 
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
+use ReflectionClass;
 use ReflectionException;
+use Kohana\Cache;
+use Kohana\Kohana;
+use PHPUnit\Framework\TestCase;
 
 /**
  * @package    Kohana/Cache
@@ -15,7 +19,7 @@ use ReflectionException;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class CacheTest extends \PHPUnit\Framework\TestCase
+class CacheTest extends TestCase
 {
     const BAD_GROUP_DEFINITION = 1010;
     const EXPECT_SELF = 1001;
@@ -31,17 +35,17 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     {
         $base = [];
 
-        if (\Kohana\Kohana::$config->load('cache.file')) {
+        if (Kohana::$config->load('cache.file')) {
             $base = [
                 // Test default group
                 [
                     null,
-                    \Kohana\Cache::instance('file')
+                    Cache::instance('file')
                 ],
                 // Test defined group
                 [
                     'file',
-                    \Kohana\Cache::instance('file')
+                    Cache::instance('file')
                 ],
             ];
         }
@@ -70,7 +74,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
         }
 
         try {
-            $cache = \Kohana\Cache::instance($group);
+            $cache = Cache::instance($group);
         } catch (\Kohana\Cache\Exception $e) {
             $this->assertSame($expected, $e->getMessage());
             throw $e;
@@ -219,7 +223,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     {
         $cache = $this->createMock('Kohana\Cache');
 
-        $cache_reflection = new \ReflectionClass($cache);
+        $cache_reflection = new ReflectionClass($cache);
         $sanitize_id = $cache_reflection->getMethod('_sanitize_id');
         $sanitize_id->setAccessible(true);
 

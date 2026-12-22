@@ -2,7 +2,11 @@
 
 namespace Kohana\HTTP;
 
+use ArrayObject;
 use Kohana\Exception;
+use Kohana\Cookie;
+use Kohana\Kohana;
+use Kohana\Text;
 
 /**
  * The \Kohana\HTTP\Header class provides an Object-Orientated interface
@@ -17,7 +21,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Header extends \ArrayObject
+class Header extends ArrayObject
 {
     // Default Accept-* quality value if none supplied
     const DEFAULT_QUALITY = 1;
@@ -294,7 +298,7 @@ class Header extends \ArrayObject
 
         foreach ($this as $key => $value) {
             // Put the keys back the Case-Convention expected
-            $key = \Kohana\Text::ucfirst($key);
+            $key = Text::ucfirst($key);
 
             if (is_array($value)) {
                 $header .= $key . ': ' . (implode(', ', $value)) . "\r\n";
@@ -454,7 +458,7 @@ class Header extends \ArrayObject
 
         // If not a real mime, try and find it in config
         if (strpos($type, '/') === false) {
-            $mime = \Kohana\Kohana::$config->load('mimes.' . $type);
+            $mime = Kohana::$config->load('mimes.' . $type);
 
             if ($mime === null)
                 return false;
@@ -789,15 +793,15 @@ class Header extends \ArrayObject
                 $value = implode(', ', $value);
             }
 
-            $processed_headers[] = \Kohana\Text::ucfirst($header) . ': ' . $value;
+            $processed_headers[] = Text::ucfirst($header) . ': ' . $value;
         }
 
         if (!isset($headers['content-type'])) {
-            $processed_headers[] = 'Content-Type: ' . \Kohana\Kohana::$content_type . '; charset=' . \Kohana\Kohana::$charset;
+            $processed_headers[] = 'Content-Type: ' . Kohana::$content_type . '; charset=' . Kohana::$charset;
         }
 
-        if (\Kohana\Kohana::$expose && !isset($headers['x-powered-by'])) {
-            $processed_headers[] = 'X-Powered-By: ' . \Kohana\Kohana::version();
+        if (Kohana::$expose && !isset($headers['x-powered-by'])) {
+            $processed_headers[] = 'X-Powered-By: ' . Kohana::version();
         }
 
         // Get the cookies and apply
@@ -834,7 +838,7 @@ class Header extends \ArrayObject
             if ($key === 'Set-Cookie' && is_array($line)) {
                 // Send cookies
                 foreach ($line as $name => $value) {
-                    \Kohana\Cookie::set($name, $value['value'], $value['expiration']);
+                    Cookie::set($name, $value['value'], $value['expiration']);
                 }
 
                 continue;

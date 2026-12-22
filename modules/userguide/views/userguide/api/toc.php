@@ -1,3 +1,9 @@
+<?php
+
+use Kohana\HTML;
+use Kohana\Text;
+
+?>
 <h1><?php echo 'Available Classes' ?></h1>
 
 <label for="kodoc-api-filter-box">Filter:</label>
@@ -58,11 +64,11 @@
 <div class="class-list">
 
     <?php foreach ($classes as $class => $methods): $link = $route->uri(['class' => $class]) ?>
-        <div class="class <?php echo \Kohana\Text::alternate('left', 'right') ?>">
-            <h2><?php echo \Kohana\HTML::anchor($link, $class) ?></h2>
+        <div class="class <?php echo Text::alternate('left', 'right') ?>">
+            <h2><?php echo HTML::anchor($link, $class) ?></h2>
             <ul class="methods">
                 <?php foreach ($methods as $method): ?>
-                    <li><?php echo \Kohana\HTML::anchor("$link#$method", "$class::$method") ?></li>
+                    <li><?php echo HTML::anchor("$link#$method", "$class::$method") ?></li>
                 <?php endforeach ?>
             </ul>
         </div>

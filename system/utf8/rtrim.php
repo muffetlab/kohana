@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\UTF8;
+
 /**
  * \Kohana\UTF8::rtrim
  *
@@ -14,7 +16,7 @@ function _rtrim($str, $charlist = null)
     if ($charlist === null)
         return rtrim($str);
 
-    if (\Kohana\UTF8::is_ascii($charlist))
+    if (UTF8::is_ascii($charlist))
         return rtrim($str, $charlist);
 
     $charlist = preg_replace('#[-\[\]:\\\\^/]#', '\\\\$0', $charlist);

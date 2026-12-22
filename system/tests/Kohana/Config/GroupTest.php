@@ -4,6 +4,7 @@ namespace Kohana\Tests\Config;
 
 use Kohana\Config;
 use Kohana\Config\Group;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests the Config group lib
@@ -18,7 +19,7 @@ use Kohana\Config\Group;
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class GroupTest extends \Kohana\Unittest\TestCase
+class GroupTest extends TestCase
 {
     /**
      * Create a mock \Kohana\Config instance

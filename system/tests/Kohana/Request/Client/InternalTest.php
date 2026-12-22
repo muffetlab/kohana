@@ -3,6 +3,9 @@
 namespace Kohana\Tests\Request\Client;
 
 use Kohana\Exception;
+use Kohana\Kohana;
+use Kohana\Request\Client\Internal;
+use Kohana\Unittest\TestCase;
 
 /**
  * Unit tests for internal request client
@@ -19,7 +22,7 @@ use Kohana\Exception;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class InternalTest extends \Kohana\Unittest\TestCase
+class InternalTest extends TestCase
 {
     protected $_log_object;
 
@@ -30,8 +33,8 @@ class InternalTest extends \Kohana\Unittest\TestCase
         parent::setUp();
 
         // temporarily save $log object
-        $this->_log_object = \Kohana\Kohana::$log;
-        \Kohana\Kohana::$log = null;
+        $this->_log_object = Kohana::$log;
+        Kohana::$log = null;
     }
 
     // @codingStandardsIgnoreStart
@@ -39,7 +42,7 @@ class InternalTest extends \Kohana\Unittest\TestCase
     // @codingStandardsIgnoreEnd
     {
         // re-assign log object
-        \Kohana\Kohana::$log = $this->_log_object;
+        Kohana::$log = $this->_log_object;
 
         parent::tearDown();
     }
@@ -113,7 +116,7 @@ class InternalTest extends \Kohana\Unittest\TestCase
             ->method('method')
             ->withAnyParameters();
 
-        $internal_client = new \Kohana\Request\Client\Internal;
+        $internal_client = new Internal;
 
         $response = $internal_client->execute($request);
 

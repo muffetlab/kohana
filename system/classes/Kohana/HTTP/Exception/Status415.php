@@ -2,7 +2,9 @@
 
 namespace Kohana\HTTP\Exception;
 
-class Status415 extends \Kohana\HTTP\Exception
+use Kohana\HTTP\Exception;
+
+class Status415 extends Exception
 {
     /**
      * @var int HTTP 415 Unsupported Media Type

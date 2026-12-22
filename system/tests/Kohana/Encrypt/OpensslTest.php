@@ -3,7 +3,11 @@
 namespace Kohana\Tests\Encrypt;
 
 use Kohana\Exception;
+use ReflectionClass;
 use ReflectionException;
+use Kohana\Encrypt;
+use Kohana\Kohana;
+use Kohana\Unittest\TestCase;
 
 /**
  * Tests the \Kohana\Encrypt\Openssl class.
@@ -22,7 +26,7 @@ use ReflectionException;
  * @copyright   (c) 2018 Kohana Group
  * @license     https://kohana.top/license
  */
-class OpensslTest extends \Kohana\Unittest\TestCase
+class OpensslTest extends TestCase
 {
     /**
      * Provider for test_encode.
@@ -494,7 +498,7 @@ class OpensslTest extends \Kohana\Unittest\TestCase
         $this->expectException(\Kohana\Exception::class);
         $this->expectExceptionMessage('No encryption key is defined in the encryption configuration group: default');
 
-        \Kohana\Encrypt::instance('default', ['driver' => 'openssl']);
+        Encrypt::instance('default', ['driver' => 'openssl']);
     }
 
     /**
@@ -545,9 +549,9 @@ class OpensslTest extends \Kohana\Unittest\TestCase
     public function testInstanceReturnsSingleton(string $instanceName, array $configArray)
     {
         // Load config.
-        $config = \Kohana\Kohana::$config->load('encrypt');
+        $config = Kohana::$config->load('encrypt');
         // If instance name is null the config group should be the default.
-        $configGroup = $instanceName ?: \Kohana\Encrypt::$default;
+        $configGroup = $instanceName ?: Encrypt::$default;
         // If config group does not exist, create one.
         if (!isset($config[$configGroup])) {
             $config[$configGroup] = [];
@@ -556,8 +560,8 @@ class OpensslTest extends \Kohana\Unittest\TestCase
         $config[$configGroup] = $config[$configGroup] + $configArray;
 
         // Call instance twice.
-        $e = \Kohana\Encrypt::instance($instanceName);
-        $e2 = \Kohana\Encrypt::instance($instanceName);
+        $e = Encrypt::instance($instanceName);
+        $e2 = Encrypt::instance($instanceName);
 
         // Assert instances.
         $this->assertInstanceOf('Kohana\Encrypt\Openssl', $e);
@@ -583,7 +587,7 @@ class OpensslTest extends \Kohana\Unittest\TestCase
      */
     protected function assertSameProtectedProperty($expect, $object, string $name)
     {
-        $refl = new \ReflectionClass($object);
+        $refl = new ReflectionClass($object);
         $property = $refl->getProperty($name);
         $property->setAccessible(true);
         $this->assertSame($expect, $property->getValue($object));

@@ -7,6 +7,9 @@ use Kohana\ORM;
 use Kohana\ORM\Validation\Exception as ValidationException;
 use Kohana\Validation;
 use ReflectionException;
+use Kohana\Auth;
+use Kohana\DB;
+use Kohana\Valid;
 
 /**
  * Default auth user
@@ -66,7 +69,7 @@ class User extends \Kohana\ORM
     {
         return [
             'password' => [
-                [[\Kohana\Auth::instance(), 'hash']]
+                [[Auth::instance(), 'hash']]
             ]
         ];
     }
@@ -122,7 +125,7 @@ class User extends \Kohana\ORM
             $field = $this->unique_key($value);
         }
 
-        return (bool) \Kohana\DB::select([\Kohana\DB::expr('COUNT(*)'), 'total_count'])
+        return (bool) DB::select([DB::expr('COUNT(*)'), 'total_count'])
                 ->from($this->_table_name)
                 ->where($field, '=', $value)
                 ->where($this->_primary_key, '!=', $this->pk())
@@ -138,7 +141,7 @@ class User extends \Kohana\ORM
      */
     public function unique_key(string $value): string
     {
-        return \Kohana\Valid::email($value) ? 'email' : 'username';
+        return Valid::email($value) ? 'email' : 'username';
     }
 
     /**

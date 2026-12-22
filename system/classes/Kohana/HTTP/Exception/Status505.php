@@ -2,7 +2,9 @@
 
 namespace Kohana\HTTP\Exception;
 
-class Status505 extends \Kohana\HTTP\Exception
+use Kohana\HTTP\Exception;
+
+class Status505 extends Exception
 {
     /**
      * @var int HTTP 505 HTTP Version Not Supported

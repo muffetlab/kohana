@@ -4,6 +4,8 @@ namespace Kohana\Tests\Database\Query\Builder;
 
 use Kohana\Database\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\DB;
+use Kohana\Unittest\Database\TestCase;
 
 /**
  * @package    Kohana/Database
@@ -16,7 +18,7 @@ use Kohana\Exception as KohanaException;
  * @copyright  (c) 2025 Kohana Group
  * @license    https://kohana.top/license
  */
-class SelectTest extends \Kohana\Unittest\Database\TestCase
+class SelectTest extends TestCase
 {
     public function setUp(): void
     {
@@ -58,7 +60,7 @@ class SelectTest extends \Kohana\Unittest\Database\TestCase
      */
     public function test_select(array $columns, ?array $modifiers, string $expected)
     {
-        $query = \Kohana\DB::select(...$columns);
+        $query = DB::select(...$columns);
 
         if ($modifiers) {
             foreach ($modifiers as $key => $value) {
@@ -108,7 +110,7 @@ class SelectTest extends \Kohana\Unittest\Database\TestCase
      */
     public function test_select_from(array $columns, array $tables, string $expected)
     {
-        $query = \Kohana\DB::select(...$columns)->from(...$tables);
+        $query = DB::select(...$columns)->from(...$tables);
 
         $this->assertEquals($expected, $query->compile());
     }
@@ -167,7 +169,7 @@ class SelectTest extends \Kohana\Unittest\Database\TestCase
      */
     public function test_select_from_where(array $tables, array $whereConditions, array $clauses, string $expected)
     {
-        $query = \Kohana\DB::select()->from(...$tables);
+        $query = DB::select()->from(...$tables);
 
         foreach ($whereConditions as $where) {
             if (isset($where[1])) {
@@ -234,7 +236,7 @@ class SelectTest extends \Kohana\Unittest\Database\TestCase
      */
     public function test_select_from_join(array $columns, array $tables, array $joins, string $expected)
     {
-        $query = \Kohana\DB::select(...$columns)->from(...$tables);
+        $query = DB::select(...$columns)->from(...$tables);
 
         foreach ($joins as $join) {
             $query->join($join[0]);

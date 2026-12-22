@@ -2,6 +2,9 @@
 
 namespace Kohana;
 
+use DateTime;
+use DateTimeZone;
+
 /**
  * Date helper.
  *
@@ -61,16 +64,16 @@ class Date
 
         if (is_int($now)) {
             // Convert the timestamp into a string
-            $now = date(\DateTime::RFC2822, $now);
+            $now = date(DateTime::RFC2822, $now);
         }
 
         // Create timezone objects
-        $zone_remote = new \DateTimeZone($remote);
-        $zone_local = new \DateTimeZone($local);
+        $zone_remote = new DateTimeZone($remote);
+        $zone_local = new DateTimeZone($local);
 
         // Create date objects from timezones
-        $time_remote = new \DateTime($now, $zone_remote);
-        $time_local = new \DateTime($now, $zone_local);
+        $time_remote = new DateTime($now, $zone_remote);
+        $time_local = new DateTime($now, $zone_local);
 
         // Find the offset
         return $zone_remote->getOffset($time_remote) - $zone_local->getOffset($time_local);
@@ -508,8 +511,8 @@ class Date
         $timestamp_format = $timestamp_format === null ? Date::$timestamp_format : $timestamp_format;
         $timezone = $timezone === null ? Date::$timezone : $timezone;
 
-        $tz = new \DateTimeZone($timezone ?: date_default_timezone_get());
-        $time = new \DateTime($datetime_str, $tz);
+        $tz = new DateTimeZone($timezone ?: date_default_timezone_get());
+        $time = new DateTime($datetime_str, $tz);
 
         // Convert the time back to the expected timezone if required (in case the datetime_str provided a timezone,
         // offset or unix timestamp).

@@ -3,6 +3,7 @@
 namespace Kohana\Config\Database;
 
 use Kohana\Exception;
+use Kohana\DB;
 
 /**
  * Database writer for the config system
@@ -91,7 +92,7 @@ class Writer extends Reader implements \Kohana\Config\Writer
      */
     protected function _insert(string $group, string $key, string $config): Writer
     {
-        \Kohana\DB::insert($this->_table_name, ['group_name', 'config_key', 'config_value'])
+        DB::insert($this->_table_name, ['group_name', 'config_key', 'config_value'])
             ->values([$group, $key, $config])
             ->execute($this->_db_instance);
 
@@ -109,7 +110,7 @@ class Writer extends Reader implements \Kohana\Config\Writer
      */
     protected function _update(string $group, string $key, string $config): Writer
     {
-        \Kohana\DB::update($this->_table_name)
+        DB::update($this->_table_name)
             ->set(['config_value' => $config])
             ->where('group_name', '=', $group)
             ->where('config_key', '=', $key)

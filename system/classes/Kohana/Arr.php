@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use Traversable;
+
 /**
  * Array helper.
  *
@@ -62,7 +64,7 @@ class Arr
             return true;
         } else {
             // Possibly a Traversable object, functionally the same as an array
-            return $value instanceof \Traversable;
+            return $value instanceof Traversable;
         }
     }
 
@@ -139,7 +141,7 @@ class Arr
                 $values = [];
                 foreach ($array as $arr) {
                     if (!is_array($arr)) {
-                        if ($arr instanceof \Traversable) {
+                        if ($arr instanceof Traversable) {
                             $arr = iterator_to_array($arr);
                         } else {
                             continue;

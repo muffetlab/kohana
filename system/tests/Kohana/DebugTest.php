@@ -2,6 +2,10 @@
 
 namespace Kohana\Tests;
 
+use Kohana\Debug;
+use Kohana\Unittest\TestCase;
+use StdClass;
+
 /**
  * Tests Kohana Core
  *
@@ -16,7 +20,7 @@ namespace Kohana\Tests;
  * @copyright  (c) 2008-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class DebugTest extends \Kohana\Unittest\TestCase
+class DebugTest extends TestCase
 {
     /**
      * Provides test data for test_debug()
@@ -45,7 +49,7 @@ class DebugTest extends \Kohana\Unittest\TestCase
      */
     public function test_var($thing, string $expected)
     {
-        $this->assertEquals($expected, \Kohana\Debug::vars($thing));
+        $this->assertEquals($expected, Debug::vars($thing));
     }
 
     /**
@@ -78,7 +82,7 @@ class DebugTest extends \Kohana\Unittest\TestCase
      */
     public function test_debug_path(string $path, string $expected)
     {
-        $this->assertEquals($expected, \Kohana\Debug::path($path));
+        $this->assertEquals($expected, Debug::path($path));
     }
 
     /**
@@ -120,7 +124,7 @@ class DebugTest extends \Kohana\Unittest\TestCase
                 "<small>array</small><span>(1)</span> <span>(\n    0 => <small>string</small><span>(6)</span> \"foobar\"\n)</span>"
             ],
             [
-                new \StdClass,
+                new StdClass,
                 128,
                 10,
                 "<small>object</small> <span>stdClass(0)</span> <code>{\n}</code>"
@@ -164,7 +168,7 @@ class DebugTest extends \Kohana\Unittest\TestCase
      */
     public function test_dump($input, int $length, int $limit, string $expected)
     {
-        $this->assertEquals($expected, \Kohana\Debug::dump($input, $length, $limit));
+        $this->assertEquals($expected, Debug::dump($input, $length, $limit));
     }
 
 }

@@ -4,6 +4,8 @@ namespace Kohana\Log;
 
 use Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\Debug;
+use Kohana\Kohana;
 
 /**
  * File log writer. Writes out messages and stores them in a YYYY/MM directory.
@@ -34,7 +36,7 @@ class File extends Writer
     public function __construct(string $directory)
     {
         if (!is_dir($directory) || !is_writable($directory)) {
-            throw new \Kohana\Exception('Directory :dir must be writable', [':dir' => \Kohana\Debug::path($directory)]);
+            throw new \Kohana\Exception('Directory :dir must be writable', [':dir' => Debug::path($directory)]);
         }
 
         // Determine the directory path
@@ -81,7 +83,7 @@ class File extends Writer
 
         if (!file_exists($filename)) {
             // Create the log file
-            file_put_contents($filename, \Kohana\Kohana::FILE_SECURITY . ' ?>' . PHP_EOL);
+            file_put_contents($filename, Kohana::FILE_SECURITY . ' ?>' . PHP_EOL);
 
             // Allow anyone to write to log files
             chmod($filename, 0666);

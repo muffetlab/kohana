@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use ArrayObject;
+
 /**
  * Validation rules.
  *
@@ -21,7 +23,7 @@ class Valid
      */
     public static function not_empty($value): bool
     {
-        if ($value instanceof \ArrayObject) {
+        if ($value instanceof ArrayObject) {
             // Get the array from the ArrayObject
             $value = $value->getArrayCopy();
         }

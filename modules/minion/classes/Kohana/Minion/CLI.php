@@ -3,6 +3,7 @@
 namespace Kohana\Minion;
 
 use Kohana\Exception;
+use Kohana\Kohana;
 
 /**
  * Minion CLI helper class for command-line interaction utilities.
@@ -168,7 +169,7 @@ class CLI
     {
         $text .= ': ';
 
-        if (\Kohana\Kohana::$is_windows) {
+        if (Kohana::$is_windows) {
             $vbscript = sys_get_temp_dir() . 'Minion_CLI_Password.vbs';
 
             // Create temporary file
@@ -277,7 +278,7 @@ class CLI
     public static function color(string $text, string $foreground, string $background = null): string
     {
 
-        if (\Kohana\Kohana::$is_windows) {
+        if (Kohana::$is_windows) {
             return $text;
         }
 

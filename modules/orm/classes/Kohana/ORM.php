@@ -7,6 +7,8 @@ use Kohana\Database\Result;
 use Kohana\Database\Result\Cached;
 use Kohana\ORM\Validation\Exception;
 use ReflectionException;
+use ReflectionFunction;
+use Serializable;
 
 /**
  * [Object Relational Mapping][ref-orm] (ORM) is a method of abstracting database
@@ -22,7 +24,7 @@ use ReflectionException;
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ORM extends \Kohana\Model implements \Serializable
+class ORM extends \Kohana\Model implements Serializable
 {
     /**
      * Stores column information for ORM models
@@ -1065,7 +1067,7 @@ class ORM extends \Kohana\Model implements \Serializable
                 $value = call_user_func_array($filter, $params);
             } else {
                 // Call $function($this[$field], $param, ...) with Reflection
-                $value = (new \ReflectionFunction($filter))->invokeArgs($params);
+                $value = (new ReflectionFunction($filter))->invokeArgs($params);
             }
         }
 

@@ -4,6 +4,8 @@ namespace Kohana\Tests\Cache\Arithmetic;
 
 use Kohana\Cache\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\Cache;
+use Kohana\Kohana;
 
 /**
  * @package    Kohana/Cache/Memcached
@@ -39,8 +41,8 @@ class MemcachedTest extends CacheArithmeticMethodsTest
             $this->markTestSkipped('Memcached PHP Extension is not available');
         }
 
-        if (!\Kohana\Kohana::$config->load('cache.memcached')) {
-            \Kohana\Kohana::$config->load('cache')->set('memcached', [
+        if (!Kohana::$config->load('cache.memcached')) {
+            Kohana::$config->load('cache')->set('memcached', [
                 'driver' => 'memcached',
                 'default_expire' => 3600,
                 'servers' => [
@@ -51,10 +53,10 @@ class MemcachedTest extends CacheArithmeticMethodsTest
                     ],
                 ]
             ]);
-            \Kohana\Kohana::$config->load('cache.memcached');
+            Kohana::$config->load('cache.memcached');
         }
 
-        $this->cache(\Kohana\Cache::instance('memcached'));
+        $this->cache(Cache::instance('memcached'));
     }
 
 }

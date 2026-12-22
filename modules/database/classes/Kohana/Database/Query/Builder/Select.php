@@ -4,6 +4,8 @@ namespace Kohana\Database\Query\Builder;
 
 use Kohana\Database\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\DB;
+use Kohana\Database;
 
 /**
  * Database query builder for SELECT statements. See [Query Builder](/database/query/builder) for usage and examples.
@@ -48,7 +50,7 @@ class Select extends Where
         }
 
         // Start the query with no actual SQL statement
-        parent::__construct(\Kohana\Database::SELECT, '');
+        parent::__construct(Database::SELECT, '');
     }
 
     /**
@@ -281,7 +283,7 @@ class Select extends Where
     public function union($select, bool $all = true): Select
     {
         if (is_string($select)) {
-            $select = \Kohana\DB::select()->from($select);
+            $select = DB::select()->from($select);
         }
         if (!$select instanceof Select)
             throw new \Kohana\Exception('first parameter must be a string or an instance of Kohana\Database\Query\Builder\Select');
@@ -314,7 +316,7 @@ class Select extends Where
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = \Kohana\Database::instance($db);
+            $db = Database::instance($db);
         }
 
         // Callback to quote columns

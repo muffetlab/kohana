@@ -5,6 +5,10 @@ namespace Kohana\Auth;
 use Kohana\Exception;
 use Kohana\ORM\Validation\Exception as ValidationException;
 use ReflectionException;
+use Kohana\Auth;
+use Kohana\Cookie;
+use Kohana\Model\User;
+use Kohana\Request;
 
 /**
  * ORM Auth driver.
@@ -14,7 +18,7 @@ use ReflectionException;
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ORM extends \Kohana\Auth
+class ORM extends Auth
 {
     /**
      * Checks if a session is active.
@@ -33,7 +37,7 @@ class ORM extends \Kohana\Auth
         if (!$user)
             return false;
 
-        if ($user instanceof \Kohana\Model\User && $user->loaded()) {
+        if ($user instanceof User && $user->loaded()) {
             // If we don't have a roll no further checking is needed
             if (!$role)
                 return true;
@@ -101,7 +105,7 @@ class ORM extends \Kohana\Auth
                 $data = [
                     'user_id' => $user->pk(),
                     'expires' => time() + $this->_config['lifetime'],
-                    'user_agent' => sha1(\Kohana\Request::$user_agent),
+                    'user_agent' => sha1(Request::$user_agent),
                 ];
 
                 // Create a new autologin token
@@ -110,7 +114,7 @@ class ORM extends \Kohana\Auth
                     ->create();
 
                 // Set the autologin cookie
-                \Kohana\Cookie::set('authautologin', $token->token, $this->_config['lifetime']);
+                Cookie::set('authautologin', $token->token, $this->_config['lifetime']);
             }
 
             // Finish the login
@@ -160,17 +164,17 @@ class ORM extends \Kohana\Auth
      */
     public function auto_login()
     {
-        if ($token = \Kohana\Cookie::get('authautologin')) {
+        if ($token = Cookie::get('authautologin')) {
             // Load the token and user
             $token = \Kohana\ORM::factory('User_Token', ['token' => $token]);
 
             if ($token->loaded() && $token->user->loaded()) {
-                if ($token->user_agent === sha1(\Kohana\Request::$user_agent)) {
+                if ($token->user_agent === sha1(Request::$user_agent)) {
                     // Save the token to create a new unique token
                     $token->save();
 
                     // Set the new token
-                    \Kohana\Cookie::set('authautologin', $token->token, $token->expires - time());
+                    Cookie::set('authautologin', $token->token, $token->expires - time());
 
                     // Complete the login with the found data
                     $this->complete_login($token->user);
@@ -223,9 +227,9 @@ class ORM extends \Kohana\Auth
         // Set by force_login()
         $this->_session->delete('auth_forced');
 
-        if ($token = \Kohana\Cookie::get('authautologin')) {
+        if ($token = Cookie::get('authautologin')) {
             // Delete the autologin cookie to prevent re-login
-            \Kohana\Cookie::delete('authautologin');
+            Cookie::delete('authautologin');
 
             // Clear the autologin token from the database
             $token = \Kohana\ORM::factory('User_Token', ['token' => $token]);

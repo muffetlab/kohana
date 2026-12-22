@@ -2,12 +2,15 @@
 
 namespace Kohana\Bench;
 
+use Kohana\Codebench;
+use Kohana\HTML;
+
 /**
  * @package    Kohana/Codebench
  * @category   Tests
  * @author     Geert De Deckere <geert@idoe.be>
  */
-class AutoLinkEmails extends \Kohana\Codebench
+class AutoLinkEmails extends Codebench
 {
     public $description = 'Fixing <a href="http://dev.kohanaphp.com/issues/2772">#2772</a>, and comparing some possibilities.';
     public $loops = 1000;
@@ -23,7 +26,7 @@ class AutoLinkEmails extends \Kohana\Codebench
     {
         if (preg_match_all('~\b(?<!href="mailto:|">|58;)(?!\.)[-+_a-z0-9.]++(?<!\.)@(?![-.])[-a-z0-9.]+(?<!\.)\.[a-z]{2,6}\b~i', $subject, $matches)) {
             foreach ($matches[0] as $match) {
-                $subject = preg_replace('!\b' . preg_quote($match) . '\b!', \Kohana\HTML::mailto($match), $subject);
+                $subject = preg_replace('!\b' . preg_quote($match) . '\b!', HTML::mailto($match), $subject);
             }
         }
 
@@ -40,7 +43,7 @@ class AutoLinkEmails extends \Kohana\Codebench
 
     protected function _callback_external($matches): string
     {
-        return \Kohana\HTML::mailto($matches[0]);
+        return HTML::mailto($matches[0]);
     }
 
     // This one clearly is the ugliest, the slowest and consumes a lot of memory!
@@ -49,7 +52,7 @@ class AutoLinkEmails extends \Kohana\Codebench
         return preg_replace_callback(
             '~\b(?<!href="mailto:|">|58;)(?!\.)[-+_a-z0-9.]++(?<!\.)@(?![-.])[-a-z0-9.]+(?<!\.)\.[a-z]{2,6}\b~i',
             function ($matches) {
-                return \Kohana\HTML::mailto($matches[0]);
+                return HTML::mailto($matches[0]);
             }, // Yuck!
             $subject
         );

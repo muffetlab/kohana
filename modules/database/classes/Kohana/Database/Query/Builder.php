@@ -5,6 +5,7 @@ namespace Kohana\Database\Query;
 use Kohana\Database;
 use Kohana\Database\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\Database\Query;
 
 /**
  * Database query builder. See [Query Builder](/database/query/builder) for usage and examples.
@@ -15,7 +16,7 @@ use Kohana\Exception as KohanaException;
  * @copyright  (c) 2008-2009 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Builder extends \Kohana\Database\Query
+abstract class Builder extends Query
 {
     /**
      * Compiles an array of JOIN statements into an SQL partial.

@@ -1,5 +1,7 @@
 <?php
 
+use Kohana\UTF8;
+
 /**
  * \Kohana\UTF8::strcspn
  *
@@ -14,11 +16,11 @@ function _strcspn($str, $mask, $offset = null, $length = null): int
     if ($str === '' || $mask === '')
         return 0;
 
-    if (\Kohana\UTF8::is_ascii($str) && \Kohana\UTF8::is_ascii($mask))
+    if (UTF8::is_ascii($str) && UTF8::is_ascii($mask))
         return $offset === null ? strcspn($str, $mask) : ($length === null ? strcspn($str, $mask, $offset) : strcspn($str, $mask, $offset, $length));
 
     if ($offset !== null || $length !== null) {
-        $str = \Kohana\UTF8::substr($str, $offset, $length);
+        $str = UTF8::substr($str, $offset, $length);
     }
 
     // Escape these characters:  - [ ] . : \ ^ /
@@ -26,5 +28,5 @@ function _strcspn($str, $mask, $offset = null, $length = null): int
     $mask = preg_replace('#[-[\].:\\\\^/]#', '\\\\$0', $mask);
     preg_match('/^[^' . $mask . ']+/u', $str, $matches);
 
-    return isset($matches[0]) ? \Kohana\UTF8::strlen($matches[0]) : 0;
+    return isset($matches[0]) ? UTF8::strlen($matches[0]) : 0;
 }

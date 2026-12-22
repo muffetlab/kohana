@@ -2,7 +2,9 @@
 
 namespace Kohana\HTTP\Exception;
 
-class Status501 extends \Kohana\HTTP\Exception
+use Kohana\HTTP\Exception;
+
+class Status501 extends Exception
 {
     /**
      * @var int HTTP 501 Not Implemented

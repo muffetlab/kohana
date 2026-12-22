@@ -2,6 +2,10 @@
 
 namespace Kohana\Tests;
 
+use Kohana\Cookie;
+use Kohana\Response;
+use Kohana\Unittest\TestCase;
+
 /**
  * Unit tests for response class
  *
@@ -15,7 +19,7 @@ namespace Kohana\Tests;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ResponseTest extends \Kohana\Unittest\TestCase
+class ResponseTest extends TestCase
 {
     /**
      * Provider for test_body
@@ -45,7 +49,7 @@ class ResponseTest extends \Kohana\Unittest\TestCase
      */
     public function test_body($source, $expected)
     {
-        $response = new \Kohana\Response;
+        $response = new Response;
         $response->body($source);
         $this->assertSame($response->body(), $expected);
 
@@ -78,7 +82,7 @@ class ResponseTest extends \Kohana\Unittest\TestCase
      */
     public function test_body_string_zero($string, string $expected)
     {
-        $response = new \Kohana\Response;
+        $response = new Response;
         $response->body($string);
 
         $this->assertSame($expected, $response->body());
@@ -98,7 +102,7 @@ class ResponseTest extends \Kohana\Unittest\TestCase
                 [
                     'test1' => [
                         'value' => 'foo',
-                        'expiration' => \Kohana\Cookie::$expiration
+                        'expiration' => Cookie::$expiration
                     ],
                 ]
             ],
@@ -111,7 +115,7 @@ class ResponseTest extends \Kohana\Unittest\TestCase
                 [
                     'test2' => [
                         'value' => 'stfu',
-                        'expiration' => \Kohana\Cookie::$expiration
+                        'expiration' => Cookie::$expiration
                     ],
                     'test3' => [
                         'value' => 'snafu',
@@ -136,7 +140,7 @@ class ResponseTest extends \Kohana\Unittest\TestCase
     public function test_cookie_set($key, ?string $value, array $expected)
     {
         // Set up the Response and apply cookie
-        $response = new \Kohana\Response;
+        $response = new Response;
         $response->cookie($key, $value);
 
         foreach ($expected as $_key => $_value) {
@@ -154,7 +158,7 @@ class ResponseTest extends \Kohana\Unittest\TestCase
      */
     public function test_cookie_get()
     {
-        $response = new \Kohana\Response;
+        $response = new Response;
 
         // Test for empty cookies
         $this->assertSame([], $response->cookie());
@@ -166,7 +170,7 @@ class ResponseTest extends \Kohana\Unittest\TestCase
         $cookie = $response->cookie('foo');
 
         $this->assertSame('bar', $cookie['value']);
-        $this->assertSame(\Kohana\Cookie::$expiration, $cookie['expiration']);
+        $this->assertSame(Cookie::$expiration, $cookie['expiration']);
     }
 
     /**
@@ -177,7 +181,7 @@ class ResponseTest extends \Kohana\Unittest\TestCase
     public function test_content_type_when_set()
     {
         $content_type = 'application/json';
-        $response = new \Kohana\Response;
+        $response = new Response;
         $response->headers('content-type', $content_type);
         $headers = $response->send_headers()->headers();
         $this->assertSame($content_type, (string) $headers['content-type']);

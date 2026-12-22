@@ -8,6 +8,7 @@ use Kohana\Kohana;
 use Kohana\Profiler;
 use Kohana\Request;
 use Kohana\Response;
+use Kohana\Arr;
 
 /**
  * Request Client. Processes a [Kohana/Request] and handles [Kohana/HTTP/Cache] if
@@ -334,7 +335,7 @@ abstract class Client
         }
         // Getter for single value
         elseif ($value === null) {
-            return \Kohana\Arr::get($this->_callback_params, $param);
+            return Arr::get($this->_callback_params, $param);
         }
         // Setter for single value
         else {
@@ -401,7 +402,7 @@ abstract class Client
             // Prepare the additional request, copying any follow_headers that were present on the original request
             $orig_headers = $request->headers()->getArrayCopy();
             $follow_header_keys = array_intersect(array_keys($orig_headers), $client->follow_headers());
-            $follow_headers = \Kohana\Arr::extract($orig_headers, $follow_header_keys);
+            $follow_headers = Arr::extract($orig_headers, $follow_header_keys);
 
             $follow_request = \Kohana\Request::factory($response->headers('Location'))
                 ->method($follow_method)

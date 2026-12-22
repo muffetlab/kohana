@@ -3,8 +3,12 @@
 namespace Kohana\Kodoc;
 
 use Kohana\Exception;
+use Reflection;
 use ReflectionClass;
 use ReflectionException;
+use Kohana\Arr;
+use Kohana\Debug;
+use Kohana\Kodoc;
 
 /**
  * Class documentation generator.
@@ -15,7 +19,7 @@ use ReflectionException;
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class ClassDoc extends \Kohana\Kodoc
+class ClassDoc extends Kodoc
 {
     /**
      * @var  ReflectionClass The ReflectionClass for this class
@@ -58,10 +62,10 @@ class ClassDoc extends \Kohana\Kodoc
      */
     public function __construct($class)
     {
-        $this->class = \Kohana\Kodoc::reflect($class);
+        $this->class = Kodoc::reflect($class);
 
         if ($modifiers = $this->class->getModifiers()) {
-            $this->modifiers = '<small>' . implode(' ', \Reflection::getModifierNames($modifiers)) . '</small> ';
+            $this->modifiers = '<small>' . implode(' ', Reflection::getModifierNames($modifiers)) . '</small> ';
         }
 
         $this->constants = $this->class->getConstants();
@@ -87,7 +91,7 @@ class ClassDoc extends \Kohana\Kodoc
             }
         }
 
-        list($this->description, $this->tags) = \Kohana\Kodoc::parse($comment);
+        list($this->description, $this->tags) = Kodoc::parse($comment);
     }
 
     /**
@@ -98,7 +102,7 @@ class ClassDoc extends \Kohana\Kodoc
     public function constants(): array
     {
         return array_map(function ($value) {
-            return \Kohana\Debug::vars($value);
+            return Debug::vars($value);
         }, $this->constants);
     }
 
@@ -141,7 +145,7 @@ class ClassDoc extends \Kohana\Kodoc
 
         foreach ($props as $key => $property) {
             // Create Kodoc Properties for each property
-            $props[$key] = new Property($this->class->name, $property->name, \Kohana\Arr::get($defaults, $property->name));
+            $props[$key] = new Property($this->class->name, $property->name, Arr::get($defaults, $property->name));
         }
 
         return $props;
@@ -257,8 +261,8 @@ class ClassDoc extends \Kohana\Kodoc
 
         foreach ($this->tags as $name => $set) {
             foreach ($set as $text) {
-                $result[$name][] = \Kohana\Kodoc::format_tag(
-                    $name, $text, $this->class->getNamespaceName(), \Kohana\Kodoc::nameContext($this->class)
+                $result[$name][] = Kodoc::format_tag(
+                    $name, $text, $this->class->getNamespaceName(), Kodoc::nameContext($this->class)
                 );
             }
         }

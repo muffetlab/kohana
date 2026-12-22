@@ -3,6 +3,7 @@
 namespace Kohana\Log;
 
 use Exception;
+use Kohana\Date;
 
 /**
  * Log writer abstract class. All [Kohana/Log] writers must extend this class.
@@ -80,7 +81,7 @@ abstract class Writer
      */
     public function format_message(array $message, string $format = "time --- level: body in file:line"): string
     {
-        $message['time'] = \Kohana\Date::formatted_time('@' . $message['time'], Writer::$timestamp, Writer::$timezone);
+        $message['time'] = Date::formatted_time('@' . $message['time'], Writer::$timestamp, Writer::$timezone);
         $message['level'] = $this->_log_levels[$message['level']];
 
         $string = strtr($format, array_filter($message, 'is_scalar'));

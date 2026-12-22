@@ -1,11 +1,13 @@
 <?php
 
+use Kohana\Session;
+
 return [
     'driver' => 'File',
     'hash_method' => 'sha256',
     'hash_key' => null,
     'lifetime' => 1209600,
-    'session_type' => \Kohana\Session::$default,
+    'session_type' => Session::$default,
     'session_key' => 'auth_user',
     // Username/password combinations for the Auth File driver
     'users' => [

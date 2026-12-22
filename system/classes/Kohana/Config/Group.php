@@ -2,6 +2,7 @@
 
 namespace Kohana\Config;
 
+use ArrayObject;
 use Kohana\Config;
 
 /**
@@ -18,7 +19,7 @@ use Kohana\Config;
  * @copyright  (c) 2012-2014 Kohana Team
  * @license    https://kohana.top/license
  */
-class Group extends \ArrayObject
+class Group extends ArrayObject
 {
     /**
      * Reference the config object that created this group
@@ -47,7 +48,7 @@ class Group extends \ArrayObject
         $this->_parent_instance = $instance;
         $this->_group_name = $group;
 
-        parent::__construct($config, \ArrayObject::ARRAY_AS_PROPS);
+        parent::__construct($config, ArrayObject::ARRAY_AS_PROPS);
     }
 
     /**

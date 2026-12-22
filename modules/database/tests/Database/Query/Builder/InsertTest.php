@@ -4,6 +4,8 @@ namespace Kohana\Tests\Database\Query\Builder;
 
 use Kohana\Database\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\DB;
+use Kohana\Unittest\Database\TestCase;
 
 /**
  * @package    Kohana/Database
@@ -16,7 +18,7 @@ use Kohana\Exception as KohanaException;
  * @copyright  (c) 2025 Kohana Group
  * @license    https://kohana.top/license
  */
-class InsertTest extends \Kohana\Unittest\Database\TestCase
+class InsertTest extends TestCase
 {
     public function setUp(): void
     {
@@ -53,9 +55,9 @@ class InsertTest extends \Kohana\Unittest\Database\TestCase
      * @throws Exception
      * @throws KohanaException
      */
-    public function test_insert_values(string $table, array $columns, array $values, string $expected)
+     public function test_insert_values(string $table, array $columns, array $values, string $expected)
     {
-        $query = \Kohana\DB::insert($table, $columns)->values($values);
+        $query = DB::insert($table, $columns)->values($values);
 
         $this->assertEquals($expected, $query->compile());
     }

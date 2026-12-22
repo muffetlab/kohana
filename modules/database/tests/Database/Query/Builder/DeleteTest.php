@@ -4,6 +4,8 @@ namespace Kohana\Tests\Database\Query\Builder;
 
 use Kohana\Database\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\DB;
+use Kohana\Unittest\Database\TestCase;
 
 /**
  * @package    Kohana/Database
@@ -16,7 +18,7 @@ use Kohana\Exception as KohanaException;
  * @copyright  (c) 2025 Kohana Group
  * @license    https://kohana.top/license
  */
-class DeleteTest extends \Kohana\Unittest\Database\TestCase
+class DeleteTest extends TestCase
 {
     public function setUp(): void
     {
@@ -54,7 +56,7 @@ class DeleteTest extends \Kohana\Unittest\Database\TestCase
      */
     public function test_delete_where(string $table, array $whereConditions, string $expected)
     {
-        $query = \Kohana\DB::delete($table)->where(...$whereConditions);
+        $query = DB::delete($table)->where(...$whereConditions);
 
         $this->assertEquals($expected, $query->compile());
     }

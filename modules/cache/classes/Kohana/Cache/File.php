@@ -2,8 +2,14 @@
 
 namespace Kohana\Cache;
 
+use DirectoryIterator;
 use ErrorException;
+use RuntimeException;
 use SplFileInfo;
+use Kohana\Arr;
+use Kohana\Cache;
+use Kohana\Kohana;
+use UnexpectedValueException;
 
 /**
  * [Kohana/Cache] File driver. Provides a file based driver for the Kohana Cache library. This is one of the slowest
@@ -46,7 +52,7 @@ use SplFileInfo;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class File extends \Kohana\Cache implements GarbageCollect
+class File extends Cache implements GarbageCollect
 {
     /**
      * Creates a hashed filename based on the string. This is used
@@ -81,9 +87,9 @@ class File extends \Kohana\Cache implements GarbageCollect
         parent::__construct($config);
 
         try {
-            $directory = \Kohana\Arr::get($this->_config, 'cache_dir', \Kohana\Kohana::$cache_dir);
+            $directory = Arr::get($this->_config, 'cache_dir', Kohana::$cache_dir);
             $this->_cache_dir = new \SplFileInfo($directory);
-        } catch (\UnexpectedValueException $e) {
+        } catch (UnexpectedValueException $e) {
             $this->_cache_dir = $this->_make_directory($directory, 0777, true);
         }
 
@@ -163,7 +169,7 @@ class File extends \Kohana\Cache implements GarbageCollect
 
             // Otherwise throw the exception
             throw $e;
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             // Catch RuntimeException when cache file deleted between isFile and openFile
             return $default;
         }
@@ -195,7 +201,7 @@ class File extends \Kohana\Cache implements GarbageCollect
         // If lifetime is null
         if ($lifetime === null) {
             // Set to the default expiry
-            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', \Kohana\Cache::DEFAULT_EXPIRE);
+            $lifetime = Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
         }
 
         // Open directory
@@ -321,7 +327,7 @@ class File extends \Kohana\Cache implements GarbageCollect
                 }
             } elseif ($file->isDir()) {
                 // Create new DirectoryIterator
-                $files = new \DirectoryIterator($file->getPathname());
+                $files = new DirectoryIterator($file->getPathname());
 
                 // Iterate over each entry
                 while ($files->valid()) {

@@ -3,6 +3,7 @@
 namespace Kohana;
 
 use ReflectionException;
+use ReflectionMethod;
 
 /**
  * Codebench — A benchmarking module.
@@ -91,7 +92,7 @@ abstract class Codebench
 
             // Using Reflection because simply calling $this->$method($subject) in the loop below
             // results in buggy benchmark times correlating to the length of the method name.
-            $reflection = new \ReflectionMethod(get_class($this), $method);
+            $reflection = new ReflectionMethod(get_class($this), $method);
 
             // Benchmark each subject on each method
             foreach ($this->subjects as $subject_key => $subject) {

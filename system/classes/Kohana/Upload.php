@@ -2,6 +2,8 @@
 
 namespace Kohana;
 
+use ErrorException;
+
 /**
  * Upload helper class for working with uploaded files and [Kohana/Validation].
  *
@@ -206,7 +208,7 @@ class Upload
             try {
                 // Get the width and height from the uploaded image
                 list($width, $height) = getimagesize($file['tmp_name']);
-            } catch (\ErrorException $e) {
+            } catch (ErrorException $e) {
                 // Ignore read errors
             }
 

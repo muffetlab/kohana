@@ -2,6 +2,9 @@
 
 namespace Kohana\Cache;
 
+use Kohana\Arr;
+use Kohana\Cache;
+
 /**
  * [Kohana/Cache] APCu data store driver for Kohana Cache library.
  *
@@ -40,7 +43,7 @@ namespace Kohana\Cache;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Apcu extends \Kohana\Cache implements Arithmetic
+class Apcu extends Cache implements Arithmetic
 {
     /**
      * Check for existence of the APCu extension This method cannot be invoked externally. The driver must
@@ -97,7 +100,7 @@ class Apcu extends \Kohana\Cache implements Arithmetic
     public function set(string $id, $data, int $lifetime = null): bool
     {
         if ($lifetime === null) {
-            $lifetime = \Kohana\Arr::get($this->_config, 'default_expire', \Kohana\Cache::DEFAULT_EXPIRE);
+            $lifetime = Arr::get($this->_config, 'default_expire', Cache::DEFAULT_EXPIRE);
         }
 
         return apcu_store($this->_sanitize_id($id), $data, $lifetime);

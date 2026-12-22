@@ -4,6 +4,7 @@ namespace Kohana\Database\Query\Builder;
 
 use Kohana\Database\Exception;
 use Kohana\Exception as KohanaException;
+use Kohana\Database;
 
 /**
  * Database query builder for DELETE statements. See [Query Builder](/database/query/builder) for usage and examples.
@@ -33,7 +34,7 @@ class Delete extends Where
         }
 
         // Start the query with no SQL
-        parent::__construct(\Kohana\Database::DELETE, '');
+        parent::__construct(Database::DELETE, '');
     }
 
     /**
@@ -61,7 +62,7 @@ class Delete extends Where
     {
         if (!is_object($db)) {
             // Get the database instance
-            $db = \Kohana\Database::instance($db);
+            $db = Database::instance($db);
         }
 
         // Start a deletion query

@@ -4,6 +4,9 @@ namespace Kohana\Model\Auth\User;
 
 use Kohana\Exception;
 use Kohana\ORM;
+use Kohana\DB;
+use Kohana\Text;
+use Kohana\Validation;
 
 /**
  * Default auth user toke
@@ -54,14 +57,14 @@ class Token extends \Kohana\ORM
     public function delete_expired(): \Kohana\ORM
     {
         // Delete all expired tokens
-        \Kohana\DB::delete($this->_table_name)
+        DB::delete($this->_table_name)
             ->where('expires', '<', time())
             ->execute($this->_db);
 
         return $this;
     }
 
-    public function create(\Kohana\Validation $validation = null): \Kohana\ORM
+    public function create(Validation $validation = null): \Kohana\ORM
     {
         $this->token = $this->create_token();
 
@@ -71,7 +74,7 @@ class Token extends \Kohana\ORM
     protected function create_token(): string
     {
         do {
-            $token = sha1(uniqid(\Kohana\Text::random('alnum', 32), true));
+            $token = sha1(uniqid(Text::random('alnum', 32), true));
         } while (\Kohana\ORM::factory('User_Token', ['token' => $token])->loaded());
 
         return $token;
