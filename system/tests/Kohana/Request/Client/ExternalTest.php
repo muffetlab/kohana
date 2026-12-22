@@ -45,10 +45,6 @@ class ExternalTest extends TestCase
             $return[] = [[], 'Kohana\Request\Client\Curl', 'Kohana\Request\Client\Curl'];
         }
 
-        if (extension_loaded('http')) {
-            $return[] = [[], 'Kohana\Request\Client\HTTP', 'Kohana\Request\Client\HTTP'];
-        }
-
         return $return;
     }
 

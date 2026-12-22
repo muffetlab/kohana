@@ -396,7 +396,7 @@ Members deprecated in 3.4/3.5 have been removed in 4.0:
 | `Kohana_Request_Client` | `Kohana\Request\Client` |
 | `Kohana_Request_Client_Curl` | `Kohana\Request\Client\Curl` |
 | `Kohana_Request_Client_External` | `Kohana\Request\Client\External` |
-| `Kohana_Request_Client_HTTP` | `Kohana\Request\Client\HTTP` |
+| `Kohana_Request_Client_HTTP` | — (removed in 4.0) |
 | `Kohana_Request_Client_Internal` | `Kohana\Request\Client\Internal` |
 | `Kohana_Request_Client_Recursion_Exception` | `Kohana\Request\Client\Recursion\Exception` |
 | `Kohana_Request_Client_Stream` | `Kohana\Request\Client\Stream` |
@@ -431,7 +431,7 @@ Members deprecated in 3.4/3.5 have been removed in 4.0:
 | `Request_Client` | `Kohana\Request\Client` |
 | `Request_Client_Curl` | `Kohana\Request\Client\Curl` |
 | `Request_Client_External` | `Kohana\Request\Client\External` |
-| `Request_Client_HTTP` | `Kohana\Request\Client\HTTP` |
+| `Request_Client_HTTP` | — (removed in 4.0) |
 | `Request_Client_Internal` | `Kohana\Request\Client\Internal` |
 | `Request_Client_Recursion_Exception` | `Kohana\Request\Client\Recursion\Exception` |
 | `Request_Client_Stream` | `Kohana\Request\Client\Stream` |

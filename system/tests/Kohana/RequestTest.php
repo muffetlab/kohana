@@ -450,11 +450,10 @@ class RequestTest extends TestCase
     }
 
     /**
-     * Test for \Kohana\Request\Client\External::options() to ensure options
-     * can be set to the external client (for cURL and PECL_HTTP)
+     * Test for \Kohana\Request\Client\External::options() to ensure options can be set to the external client (for
+     * cURL).
      *
      * @dataProvider provider_options_set_to_external_client
-     *
      * @param array $settings settings
      * @param array $expected expected
      * @return void

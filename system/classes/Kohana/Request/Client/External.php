@@ -17,7 +17,6 @@ use Kohana\Request\Client;
  *
  * Supported out of the box:
  *  - Curl (default)
- *  - PECL HTTP
  *  - Streams
  *
  * To select a specific external driver to use as the default driver, set the
@@ -31,21 +30,19 @@ use Kohana\Request\Client;
  *
  *       // Add client to request
  *       $request = \Kohana\Request::factory('http://some.host.tld/foo/bar')
- *           ->client(\Kohana\Request\Client\External::factory('\Kohana\Request\Client\HTTP'));
+ *           ->client(\Kohana\Request\Client\External::factory('\Kohana\Request\Client\Stream'));
  *
  * @package    Kohana
  * @category   Base
  * @author     Kohana Team
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
- * @uses       [PECL HTTP](https://wiki.php.net/rfc/pecl_http)
  */
 abstract class External extends Client
 {
     /**
      * Use:
      *  - \Kohana\Request\Client\Curl (default)
-     *  - \Kohana\Request\Client\HTTP
      *  - \Kohana\Request\Client\Stream
      *
      * @var     string    defines the external client to use by default
