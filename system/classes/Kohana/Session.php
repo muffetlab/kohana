@@ -62,7 +62,7 @@ abstract class Session
             // Set the session class name (explicit map, no ucfirst fallback)
             $driver = strtolower($type);
             if (!isset(Session::$drivers[$driver])) {
-                throw new \Kohana\Exception(
+                throw new Exception(
                     'Unknown session driver ":driver" for :class; registered drivers: :drivers',
                     [':driver' => $type, ':class' => Session::class, ':drivers' => implode(', ', array_keys(Session::$drivers))]
                 );

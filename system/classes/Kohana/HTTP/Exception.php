@@ -7,7 +7,7 @@ use Kohana\Exception as KohanaException;
 use Kohana\Request;
 use Kohana\Response;
 
-abstract class Exception extends \Kohana\Exception
+abstract class Exception extends KohanaException
 {
     /**
      * Creates an \Kohana\HTTP\Exception of the specified type.
@@ -18,7 +18,7 @@ abstract class Exception extends \Kohana\Exception
      * @param PhpException|null $previous
      * @return  Exception
      */
-    public static function factory(int $code, string $message = '', array $variables = null, \Exception $previous = null): Exception
+    public static function factory(int $code, string $message = '', array $variables = null, PhpException $previous = null): Exception
     {
         $class = 'Kohana\HTTP\Exception\Status' . $code;
 
@@ -44,7 +44,7 @@ abstract class Exception extends \Kohana\Exception
      * @param array|null $variables translation variables
      * @param PhpException|null $previous
      */
-    public function __construct(string $message = '', array $variables = null, \Exception $previous = null)
+    public function __construct(string $message = '', array $variables = null, PhpException $previous = null)
     {
         parent::__construct($message, $variables, $this->_code, $previous);
     }
@@ -55,7 +55,7 @@ abstract class Exception extends \Kohana\Exception
      * @param Request|null $request Request object that triggered this exception.
      * @return  Exception|Request
      */
-    public function request(\Kohana\Request $request = null)
+    public function request(Request $request = null)
     {
         if ($request === null)
             return $this->_request;
@@ -72,9 +72,9 @@ abstract class Exception extends \Kohana\Exception
      * @throws KohanaException
      * @uses   KohanaException::response()
      */
-    public function get_response(): \Kohana\Response
+    public function get_response(): Response
     {
-        return \Kohana\Exception::response($this);
+        return KohanaException::response($this);
     }
 
 }

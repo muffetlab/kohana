@@ -58,7 +58,7 @@ class Kodoc
             }
         }
 
-        return \Kohana\HTML::anchor(\Kohana\Route::get('docs/api')->uri(['class' => $class]) . $member, $link);
+        return HTML::anchor(Route::get('docs/api')->uri(['class' => $class]) . $member, $link);
     }
 
     public static function factory($class): Kodoc\ClassDoc
@@ -211,7 +211,7 @@ class Kodoc
      * @return View The View object for rendering the menu
      * @throws Exception
      */
-    public static function menu(): \Kohana\View
+    public static function menu(): View
     {
         $files = Kohana::psr4Files();
         $classes = Kodoc::classes($files);
@@ -220,7 +220,7 @@ class Kodoc
 
         $menu = [];
 
-        $route = \Kohana\Route::get('docs/api');
+        $route = Route::get('docs/api');
 
         foreach ($classes as $class) {
             $class_doc = Kodoc::factory($class);
@@ -229,7 +229,7 @@ class Kodoc
             if (!Kodoc::show_class($class_doc))
                 continue;
 
-            $link = \Kohana\HTML::anchor($route->uri(['class' => $class]), $class);
+            $link = HTML::anchor($route->uri(['class' => $class]), $class);
 
             $separator = strrpos($class, '\\');
             $namespace = $separator === false ? 'Global' : substr($class, 0, $separator);
@@ -244,7 +244,7 @@ class Kodoc
         }
         unset($namespaces);
 
-        return \Kohana\View::factory('userguide/api/menu')
+        return View::factory('userguide/api/menu')
                 ->bind('menu', $menu);
     }
 
@@ -351,31 +351,31 @@ class Kodoc
     {
         if ($tag === 'license') {
             if (strpos($text, '://') !== false)
-                return \Kohana\HTML::anchor($text);
+                return HTML::anchor($text);
         }
         elseif ($tag === 'link') {
             $split = preg_split('/\s+/', $text, 2);
 
-            return \Kohana\HTML::anchor(
+            return HTML::anchor(
                     $split[0], $split[1] ?? $split[0]
             );
         } elseif ($tag === 'copyright') {
             // Convert the copyright symbol
             return str_replace('(c)', '&copy;', $text);
         } elseif ($tag === 'throws') {
-            $route = \Kohana\Route::get('docs/api');
+            $route = Route::get('docs/api');
 
             if (preg_match('/^([\w\\\\]+)(?:\W(.*))?$/D', $text, $matches)) {
                 // Short names and aliases are resolved through the file's `use` map.
                 $class = Kodoc::resolveDocName($matches[1], $namespace, $context);
                 $description = isset($matches[2]) ? ' ' . $matches[2] : '';
 
-                return \Kohana\HTML::anchor(
+                return HTML::anchor(
                         $route->uri(['class' => $class]), $matches[1]
                     ) . $description;
             }
 
-            return \Kohana\HTML::anchor(
+            return HTML::anchor(
                     $route->uri(['class' => ltrim($text, '\\')]), $text
             );
         } elseif ($tag === 'see' || $tag === 'uses') {
@@ -504,7 +504,7 @@ class Kodoc
             return true;
 
         // Get the package tags for this class (as an array)
-        $packages = \Kohana\Arr::get($class->tags, 'package', ['None']);
+        $packages = Arr::get($class->tags, 'package', ['None']);
 
         $show_this = false;
 

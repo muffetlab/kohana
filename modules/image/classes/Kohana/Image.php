@@ -49,17 +49,17 @@ abstract class Image
     {
         if ($driver === null) {
             // Use the driver from configuration file
-            $driver = \Kohana\Kohana::$config->load('image.default_driver');
+            $driver = Kohana::$config->load('image.default_driver');
         }
 
         if (!isset($driver)) {
-            throw new \Kohana\Exception('Image driver not defined');
+            throw new Exception('Image driver not defined');
         }
 
         // Set the class name (explicit map, no ucfirst fallback)
         $type = strtolower($driver);
         if (!isset(Image::$drivers[$type])) {
-            throw new \Kohana\Exception('Unknown image driver ":driver" for :class; registered drivers: :drivers', [
+            throw new Exception('Unknown image driver ":driver" for :class; registered drivers: :drivers', [
                 ':driver' => $driver,
                 ':class' => Image::class,
                 ':drivers' => implode(', ', array_keys(Image::$drivers))
@@ -116,7 +116,7 @@ abstract class Image
         }
 
         if (empty($file) || empty($info)) {
-            throw new \Kohana\Exception('Not an image or invalid image: :file', [':file' => \Kohana\Debug::path($file)]);
+            throw new Exception('Not an image or invalid image: :file', [':file' => Debug::path($file)]);
         }
 
         // Store the image information
@@ -143,12 +143,12 @@ abstract class Image
             // Render the current image
             return $this->render();
         } catch (\Exception $e) {
-            if (is_object(\Kohana\Kohana::$log)) {
+            if (is_object(Kohana::$log)) {
                 // Get the text of the exception
-                $error = \Kohana\Exception::text($e);
+                $error = Exception::text($e);
 
                 // Add this exception to the log
-                \Kohana\Kohana::$log->add(\Kohana\Log::ERROR, $error);
+                Kohana::$log->add(Log::ERROR, $error);
             }
 
             // Showing any kind of error will be "inside" image data
@@ -554,14 +554,14 @@ abstract class Image
 
         if (is_file($file)) {
             if (!is_writable($file)) {
-                throw new \Kohana\Exception('File must be writable: :file', [':file' => \Kohana\Debug::path($file)]);
+                throw new Exception('File must be writable: :file', [':file' => Debug::path($file)]);
             }
         } else {
             // Get the directory of the file
             $directory = realpath(pathinfo($file, PATHINFO_DIRNAME));
 
             if (!is_dir($directory) || !is_writable($directory)) {
-                throw new \Kohana\Exception('Directory must be writable: :directory', [':directory' => \Kohana\Debug::path($directory)]);
+                throw new Exception('Directory must be writable: :directory', [':directory' => Debug::path($directory)]);
             }
         }
 

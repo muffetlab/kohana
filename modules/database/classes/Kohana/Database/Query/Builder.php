@@ -25,7 +25,7 @@ abstract class Builder extends Query
      * @param array $joins join statements
      * @return  string
      */
-    protected function _compile_join(\Kohana\Database $db, array $joins): string
+    protected function _compile_join(Database $db, array $joins): string
     {
         $statements = [];
 
@@ -46,7 +46,7 @@ abstract class Builder extends Query
      * @return  string
      * @throws KohanaException
      */
-    protected function _compile_conditions(\Kohana\Database $db, array $conditions): string
+    protected function _compile_conditions(Database $db, array $conditions): string
     {
         $last_condition = null;
 
@@ -135,7 +135,7 @@ abstract class Builder extends Query
      * @return  string
      * @throws KohanaException
      */
-    protected function _compile_set(\Kohana\Database $db, array $values): string
+    protected function _compile_set(Database $db, array $values): string
     {
         $set = [];
         foreach ($values as $group) {
@@ -164,7 +164,7 @@ abstract class Builder extends Query
      * @return  string
      * @throws KohanaException
      */
-    protected function _compile_group_by(\Kohana\Database $db, array $columns): string
+    protected function _compile_group_by(Database $db, array $columns): string
     {
         $group = [];
 
@@ -192,7 +192,7 @@ abstract class Builder extends Query
      * @throws Exception
      * @throws KohanaException
      */
-    protected function _compile_order_by(\Kohana\Database $db, array $columns): string
+    protected function _compile_order_by(Database $db, array $columns): string
     {
         $sort = [];
         foreach ($columns as $group) {
@@ -211,7 +211,7 @@ abstract class Builder extends Query
                 $direction = strtoupper($direction);
 
                 if (!in_array($direction, ['ASC', 'DESC'])) {
-                    throw new \Kohana\Database\Exception('Order direction must be "ASC" or "DESC".');
+                    throw new Exception('Order direction must be "ASC" or "DESC".');
                 }
 
                 $direction = ' ' . $direction;

@@ -19,10 +19,10 @@ if (!function_exists('__')) {
      */
     function __(string $string, array $values = null, string $lang = 'en-us'): string
     {
-        if ($lang !== \Kohana\I18n::$lang) {
+        if ($lang !== I18n::$lang) {
             // The message and target languages are different
             // Get the translation for this message
-            $string = \Kohana\I18n::get($string);
+            $string = I18n::get($string);
         }
 
         return empty($values) ? $string : strtr($string, $values);

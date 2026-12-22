@@ -23,7 +23,7 @@ class RouteHolder
      * @param array $params
      * @return array
      */
-    public static function route_filter_modify_params_array(\Kohana\Route $route, array $params): array
+    public static function route_filter_modify_params_array(Route $route, array $params): array
     {
         $params['action'] = 'modified';
 

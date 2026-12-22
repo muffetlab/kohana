@@ -35,7 +35,7 @@ class Status401 extends Expected
     public function check(): bool
     {
         if ($this->headers('www-authenticate') === null)
-            throw new \Kohana\Exception('A \'www-authenticate\' header must be specified for a HTTP 401 Unauthorized');
+            throw new Exception('A \'www-authenticate\' header must be specified for a HTTP 401 Unauthorized');
 
         return true;
     }

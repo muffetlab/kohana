@@ -36,7 +36,7 @@ class File extends Writer
     public function __construct(string $directory)
     {
         if (!is_dir($directory) || !is_writable($directory)) {
-            throw new \Kohana\Exception('Directory :dir must be writable', [':dir' => Debug::path($directory)]);
+            throw new KohanaException('Directory :dir must be writable', [':dir' => Debug::path($directory)]);
         }
 
         // Determine the directory path

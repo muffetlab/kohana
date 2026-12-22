@@ -50,8 +50,8 @@ class Cache
      */
     public static function factory($cache, array $options = []): Cache
     {
-        if (!$cache instanceof \Kohana\Cache) {
-            $cache = \Kohana\Cache::instance($cache);
+        if (!$cache instanceof KohanaCache) {
+            $cache = KohanaCache::instance($cache);
         }
 
         $options['cache'] = $cache;
@@ -70,7 +70,7 @@ class Cache
      * @param   Request $request
      * @return  string
      */
-    public static function basic_cache_key_generator(\Kohana\Request $request): string
+    public static function basic_cache_key_generator(Request $request): string
     {
         $uri = $request->uri();
         $query = $request->query();
@@ -139,9 +139,9 @@ class Cache
      * @return false|Header|mixed|Response
      * @throws Exception
      */
-    public function execute(\Kohana\Request\Client $client, \Kohana\Request $request, \Kohana\Response $response)
+    public function execute(Client $client, Request $request, Response $response)
     {
-        if (!$this->_cache instanceof \Kohana\Cache)
+        if (!$this->_cache instanceof KohanaCache)
             return $client->execute_request($request, $response);
 
         // If this is a destructive request, by-pass cache completely
@@ -155,7 +155,7 @@ class Cache
 
             $response = $client->execute_request($request, $response);
 
-            $cache_control = \Kohana\HTTP\Header::create_cache_control([
+            $cache_control = Header::create_cache_control([
                     'no-cache',
                     'must-revalidate'
             ]);
@@ -168,7 +168,7 @@ class Cache
         $cache_key = $this->create_cache_key($request, $this->_cache_key_callback);
 
         // Try and return cached version
-        if (($cached_response = $this->cache_response($cache_key, $request)) instanceof \Kohana\Response)
+        if (($cached_response = $this->cache_response($cache_key, $request)) instanceof Response)
             return $cached_response;
 
         // Start request time
@@ -196,9 +196,9 @@ class Cache
      * @param   Request  $request Response to remove from cache
      * @return  void
      */
-    public function invalidate_cache(\Kohana\Request $request)
+    public function invalidate_cache(Request $request)
     {
-        if (($cache = $this->cache()) instanceof \Kohana\Cache) {
+        if (($cache = $this->cache()) instanceof KohanaCache) {
             $cache->delete($this->create_cache_key($request, $this->_cache_key_callback));
         }
     }
@@ -210,7 +210,7 @@ class Cache
      * @param KohanaCache|null $cache engine to use for caching
      * @return KohanaCache|Cache
      */
-    public function cache(\Kohana\Cache $cache = null)
+    public function cache(KohanaCache $cache = null)
     {
         if ($cache === null)
             return $this->_cache;
@@ -269,7 +269,7 @@ class Cache
             return $this->_cache_key_callback;
 
         if (!is_callable($callback))
-            throw new \Kohana\Exception('cache_key_callback must be callable!');
+            throw new KohanaException('cache_key_callback must be callable!');
 
         $this->_cache_key_callback = $callback;
         return $this;
@@ -286,7 +286,7 @@ class Cache
      * @param   callable    $callback   optional callback to use instead of built-in method
      * @return  string
      */
-    public function create_cache_key(\Kohana\Request $request, $callback = false): string
+    public function create_cache_key(Request $request, $callback = false): string
     {
         if (is_callable($callback))
             return call_user_func($callback, $request);
@@ -302,13 +302,13 @@ class Cache
      * @param   Response  $response The Response
      * @return  bool
      */
-    public function set_cache(\Kohana\Response $response): bool
+    public function set_cache(Response $response): bool
     {
         $headers = $response->headers()->getArrayCopy();
 
         if ($cache_control = Arr::get($headers, 'cache-control')) {
             // Parse the cache control
-            $cache_control = \Kohana\HTTP\Header::parse_cache_control($cache_control);
+            $cache_control = Header::parse_cache_control($cache_control);
 
             // If the no-cache or no-store directive is set, return
             if (array_intersect($cache_control, ['no-cache', 'no-store']))
@@ -350,9 +350,9 @@ class Cache
      * @return bool|Response
      * @throws Exception
      */
-    public function cache_response(string $key, \Kohana\Request $request, \Kohana\Response $response = null)
+    public function cache_response(string $key, Request $request, Response $response = null)
     {
-        if (!$this->_cache instanceof \Kohana\Cache)
+        if (!$this->_cache instanceof KohanaCache)
             return false;
 
         // Check for Pragma: no-cache
@@ -367,7 +367,7 @@ class Cache
         if ($response === null) {
             $response = $this->_cache->get($key);
 
-            if (!$response instanceof \Kohana\Response)
+            if (!$response instanceof Response)
                 return false;
 
             // Do cache hit arithmetic, using fast arithmetic if available
@@ -403,7 +403,7 @@ class Cache
      * @param   Response  $response  Response to evaluate
      * @return  mixed  TTL value or false if the response should not be cached
      */
-    public function cache_lifetime(\Kohana\Response $response)
+    public function cache_lifetime(Response $response)
     {
         // Get out of here if this cannot be cached
         if (!$this->set_cache($response))
@@ -438,7 +438,7 @@ class Cache
         // Cache control overrides
         if ($cache_control = $response->headers('cache-control')) {
             // Parse the cache control header
-            $cache_control = \Kohana\HTTP\Header::parse_cache_control($cache_control);
+            $cache_control = Header::parse_cache_control($cache_control);
 
             if (isset($cache_control['max-age'])) {
                 $ttl = $cache_control['max-age'];

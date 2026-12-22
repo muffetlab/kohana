@@ -16,7 +16,7 @@ use Kohana\Validation;
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Token extends \Kohana\ORM
+class Token extends ORM
 {
     // Relationships
     protected $_belongs_to = [
@@ -54,7 +54,7 @@ class Token extends \Kohana\ORM
      * @return  ORM
      * @throws Exception
      */
-    public function delete_expired(): \Kohana\ORM
+    public function delete_expired(): ORM
     {
         // Delete all expired tokens
         DB::delete($this->_table_name)
@@ -64,7 +64,7 @@ class Token extends \Kohana\ORM
         return $this;
     }
 
-    public function create(Validation $validation = null): \Kohana\ORM
+    public function create(Validation $validation = null): ORM
     {
         $this->token = $this->create_token();
 
@@ -75,7 +75,7 @@ class Token extends \Kohana\ORM
     {
         do {
             $token = sha1(uniqid(Text::random('alnum', 32), true));
-        } while (\Kohana\ORM::factory('User_Token', ['token' => $token])->loaded());
+        } while (ORM::factory('User_Token', ['token' => $token])->loaded());
 
         return $token;
     }

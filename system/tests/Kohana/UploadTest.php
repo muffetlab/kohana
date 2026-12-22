@@ -119,7 +119,7 @@ class UploadTest extends TestCase
      */
     public function test_size_throws_exception_for_invalid_size()
     {
-        $this->expectException(\Kohana\Exception::class);
+        $this->expectException(Exception::class);
 
         $this->setEnvironment([
             '_FILES' => [

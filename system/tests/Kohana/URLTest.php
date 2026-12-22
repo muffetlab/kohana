@@ -582,7 +582,7 @@ class URLTest extends TestCase
      */
     public function test_if_invalid_host_throws_exception()
     {
-        $this->expectException(\Kohana\Exception::class);
+        $this->expectException(Exception::class);
         $this->expectExceptionMessage('Invalid host <invalid>');
 
         // set the global HTTP_HOST to <invalid>
@@ -598,7 +598,7 @@ class URLTest extends TestCase
      */
     public function test_if_untrusted_host_throws_exception()
     {
-        $this->expectException(\Kohana\Exception::class);
+        $this->expectException(Exception::class);
         $this->expectExceptionMessage('Untrusted host untrusted.com');
 
         // set the global HTTP_HOST to a valid but untrusted host

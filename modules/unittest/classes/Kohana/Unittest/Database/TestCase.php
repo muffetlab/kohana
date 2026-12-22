@@ -57,7 +57,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      */
     public function setUp(): void
     {
-        $this->_helpers = new \Kohana\Unittest\Helpers;
+        $this->_helpers = new Helpers;
 
         $this->setEnvironment($this->environmentDefault);
 
@@ -87,7 +87,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return PDO
      * @throws Exception
      */
-    public function getConnection(): \PDO
+    public function getConnection(): PDO
     {
         // Get the unittesting db connection
         $config = Kohana::$config->load('database.' . $this->_database_connection);
@@ -98,12 +98,12 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
                 'dbname=' . $config['connection']['database'];
         }
 
-        $pdo = new \PDO(
+        $pdo = new PDO(
             $config['connection']['dsn'],
             $config['connection']['username'],
             $config['connection']['password']
         );
-        $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         return $pdo;
     }
@@ -114,9 +114,9 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return Database The database connection
      * @throws Exception
      */
-    public function getKohanaConnection(): \Kohana\Database
+    public function getKohanaConnection(): Database
     {
-        return \Kohana\Database::instance(Kohana::$config->load('unittest')->db_connection);
+        return Database::instance(Kohana::$config->load('unittest')->db_connection);
     }
 
     /**
@@ -126,7 +126,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      */
     public function cleanCacheDir()
     {
-        \Kohana\Unittest\Helpers::clean_cache_dir();
+        Helpers::clean_cache_dir();
     }
 
     /**
@@ -138,7 +138,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      */
     public function dirSeparator(string $path): string
     {
-        return \Kohana\Unittest\Helpers::dir_separator($path);
+        return Helpers::dir_separator($path);
     }
 
     /**
@@ -167,7 +167,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      */
     public function hasInternet(): bool
     {
-        return \Kohana\Unittest\Helpers::has_internet();
+        return Helpers::has_internet();
     }
 
 }

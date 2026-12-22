@@ -43,7 +43,7 @@ class Group extends ArrayObject
      * @param string         $group    The group name
      * @param array          $config   Group's config
      */
-    public function __construct(\Kohana\Config $instance, $group, array $config = [])
+    public function __construct(Config $instance, $group, array $config = [])
     {
         $this->_parent_instance = $instance;
         $this->_group_name = $group;

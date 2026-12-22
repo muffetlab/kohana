@@ -16,7 +16,7 @@ use Kohana\Route;
  * @copyright  (c) 2009 Kohana Team
  * @license    https://kohana.top/license.html
  */
-class Codebench extends \Kohana\Controller\Template
+class Codebench extends Template
 {
     // The codebench view
     public $template = 'codebench';

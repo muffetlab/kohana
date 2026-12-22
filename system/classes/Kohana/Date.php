@@ -446,9 +446,9 @@ class Date
     }
 
     /**
-     * Converts a UNIX timestamp to DOS format. There are very few cases where
-     * this is needed, but some binary formats use it (e.g., zip files).
-     * Converting the other direction is done using {@link \Kohana\Date::dos2unix}.
+     * Converts a UNIX timestamp to DOS format. There are very few cases where this is needed, but some binary formats
+     * use it (e.g., zip files).
+     * Converting the other direction is done using {@link Date::dos2unix}.
      *
      *     $dos = \Kohana\Date::unix2dos($unix);
      *
@@ -475,7 +475,7 @@ class Date
     /**
      * Converts a DOS timestamp to UNIX format.There are very few cases where
      * this is needed, but some binary formats use it (e.g., zip files).
-     * Converting the other direction is done using {@link \Kohana\Date::unix2dos}.
+     * Converting the other direction is done using {@link Date::unix2dos}.
      *
      *     $unix = \Kohana\Date::dos2unix($dos);
      *

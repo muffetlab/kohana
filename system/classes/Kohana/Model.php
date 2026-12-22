@@ -26,7 +26,7 @@ abstract class Model
         $class = Kohana::resolveClass(str_replace('_', '\\', $name), ['App\\Model', 'Kohana\\Model']);
 
         if ($class === null) {
-            throw new \Kohana\Exception('Model :name was not found', [':name' => $name]);
+            throw new Exception('Model :name was not found', [':name' => $name]);
         }
 
         return new $class;

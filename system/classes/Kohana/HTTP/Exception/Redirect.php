@@ -50,7 +50,7 @@ abstract class Redirect extends Expected
     public function check(): bool
     {
         if ($this->headers('location') === null)
-            throw new \Kohana\Exception('A \'location\' must be specified for a redirect');
+            throw new Exception('A \'location\' must be specified for a redirect');
 
         return true;
     }

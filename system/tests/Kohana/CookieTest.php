@@ -190,7 +190,7 @@ class CookieTest extends TestCase
      */
     public function test_salt_throws_with_no_configured_salt()
     {
-        $this->expectException(\Kohana\Exception::class);
+        $this->expectException(Exception::class);
 
         Cookie::$salt = null;
         Cookie::salt('key', 'value');

@@ -19,7 +19,7 @@ use Kohana\Valid;
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class User extends \Kohana\ORM
+class User extends ORM
 {
     /**
      * A user has many tokens and roles
@@ -150,9 +150,9 @@ class User extends \Kohana\ORM
      * @param array $values
      * @return Validation
      */
-    public static function get_password_validation(array $values): \Kohana\Validation
+    public static function get_password_validation(array $values): Validation
     {
-        return \Kohana\Validation::factory($values)
+        return Validation::factory($values)
                 ->rule('password', 'min_length', [':value', 8])
                 ->rule('password_confirm', 'matches', [
                     ':validation',
@@ -179,7 +179,7 @@ class User extends \Kohana\ORM
      * @throws ValidationException
      * @throws ReflectionException
      */
-    public function create_user(array $values, array $expected): \Kohana\ORM
+    public function create_user(array $values, array $expected): ORM
     {
         // Validation for passwords
         $extra_validation = \Kohana\Model\User::get_password_validation($values)
@@ -212,7 +212,7 @@ class User extends \Kohana\ORM
      * @throws ValidationException
      * @throws ReflectionException
      */
-    public function update_user(array $values, array $expected = null): \Kohana\ORM
+    public function update_user(array $values, array $expected = null): ORM
     {
         if (empty($values['password'])) {
             unset($values['password'], $values['password_confirm']);

@@ -680,7 +680,7 @@ class RequestTest extends TestCase
      * @param   Client $expected
      * @return  void
      */
-    public function test_client(Request $request, \Kohana\Request\Client $client, \Kohana\Request\Client $expected)
+    public function test_client(Request $request, Client $client, Client $expected)
     {
         $request->client($client);
         $this->assertSame($expected, $request->client());

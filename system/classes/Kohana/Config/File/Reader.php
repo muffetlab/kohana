@@ -47,10 +47,10 @@ class Reader implements \Kohana\Config\Reader
     {
         $config = [];
 
-        if ($files = \Kohana\Kohana::find_file($this->_directory, $group, null, true)) {
+        if ($files = Kohana::find_file($this->_directory, $group, null, true)) {
             foreach ($files as $file) {
                 // Merge each file to the configuration array
-                $config = Arr::merge($config, (array) \Kohana\Kohana::load($file));
+                $config = Arr::merge($config, (array) Kohana::load($file));
             }
         }
 

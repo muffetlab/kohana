@@ -211,7 +211,7 @@ abstract class Task
      *
      * @return Validation
      */
-    public function build_validation(\Kohana\Validation $validation): \Kohana\Validation
+    public function build_validation(Validation $validation): Validation
     {
         // Add a rule to each key making sure it's in the task
         foreach ($validation->data() as $key => $value) {
@@ -243,7 +243,7 @@ abstract class Task
         $options = $this->get_options();
 
         // Validate $options
-        $validation = \Kohana\Validation::factory($options);
+        $validation = Validation::factory($options);
         $validation = $this->build_validation($validation);
 
         if ($this->_method !== '_help' && !$validation->check()) {
@@ -281,7 +281,7 @@ abstract class Task
         echo $view;
     }
 
-    public function valid_option(\Kohana\Validation $validation, $option)
+    public function valid_option(Validation $validation, $option)
     {
         if (!in_array($option, $this->_accepted_options)) {
             $validation->error($option, 'minion_option');

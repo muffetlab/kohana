@@ -232,7 +232,7 @@ abstract class Result implements Countable, Iterator, SeekableIterator, ArrayAcc
      */
     final public function offsetSet($offset, $value)
     {
-        throw new \Kohana\Exception('Database results are read-only');
+        throw new Exception('Database results are read-only');
     }
 
     /**
@@ -246,7 +246,7 @@ abstract class Result implements Countable, Iterator, SeekableIterator, ArrayAcc
      */
     final public function offsetUnset($offset)
     {
-        throw new \Kohana\Exception('Database results are read-only');
+        throw new Exception('Database results are read-only');
     }
 
     /**

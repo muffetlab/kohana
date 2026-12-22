@@ -75,7 +75,7 @@ class CacheTest extends TestCase
 
         try {
             $cache = Cache::instance($group);
-        } catch (\Kohana\Cache\Exception $e) {
+        } catch (Exception $e) {
             $this->assertSame($expected, $e->getMessage());
             throw $e;
         }
@@ -91,7 +91,7 @@ class CacheTest extends TestCase
      */
     public function test_cloning_fails()
     {
-        $this->expectException(\Kohana\Cache\Exception::class);
+        $this->expectException(Exception::class);
         $this->expectExceptionMessage('Cloning of Kohana\Cache objects is forbidden');
 
         $cache = $this->getMockBuilder('Kohana\Cache')

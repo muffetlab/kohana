@@ -63,7 +63,7 @@ abstract class Encrypt
             // Set the driver class name (explicit map, no ucfirst fallback)
             $type = strtolower($config['driver']);
             if (!isset(Encrypt::$drivers[$type])) {
-                throw new \Kohana\Exception(
+                throw new Exception(
                     'Unknown encrypt driver ":driver" for :class; registered drivers: :drivers',
                     [':driver' => $config['driver'], ':class' => Encrypt::class, ':drivers' => implode(', ', array_keys(Encrypt::$drivers))]
                 );

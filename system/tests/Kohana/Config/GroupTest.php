@@ -26,9 +26,9 @@ class GroupTest extends TestCase
      *
      * @return Config
      */
-    public function get_mock_config(): \Kohana\Config
+    public function get_mock_config(): Config
     {
-        return new \Kohana\Config;
+        return new Config;
     }
 
     /**
@@ -39,13 +39,13 @@ class GroupTest extends TestCase
      * @param Config|null $instance Instance of \Kohana\Config
      * @return Group
      */
-    public function get_mock_group(string $group, array $config = [], \Kohana\Config $instance = null): \Kohana\Config\Group
+    public function get_mock_group(string $group, array $config = [], Config $instance = null): Group
     {
         if ($instance === null) {
             $instance = $this->get_mock_config();
         }
 
-        return new \Kohana\Config\Group($instance, $group, $config);
+        return new Group($instance, $group, $config);
     }
 
     /**
@@ -53,7 +53,7 @@ class GroupTest extends TestCase
      * by the constructor
      *
      * @test
-     * @covers \Kohana\Config\Group
+     * @covers Group
      */
     public function test_loads_group_name_and_values_in_constructor()
     {
@@ -75,7 +75,7 @@ class GroupTest extends TestCase
      * The config group should allow for this situation and not complain
      *
      * @test
-     * @covers \Kohana\Config\Group
+     * @covers Group
      */
     public function test_allows_empty_group_values()
     {
@@ -88,7 +88,7 @@ class GroupTest extends TestCase
      * When get() is called it should fetch the config value specified
      *
      * @test
-     * @covers \Kohana\Config\Group::get
+     * @covers Group::get
      */
     public function test_get_fetches_config_value()
     {
@@ -102,7 +102,7 @@ class GroupTest extends TestCase
      * null by default
      *
      * @test
-     * @covers \Kohana\Config\Group::get
+     * @covers Group::get
      */
     public function test_get_returns_default_value_if_config_option_dnx()
     {
@@ -116,7 +116,7 @@ class GroupTest extends TestCase
      * We should be able to modify existing configuration items using set()
      *
      * @test
-     * @covers \Kohana\Config\Group::set
+     * @covers Group::set
      */
     public function test_set_modifies_existing_config()
     {
@@ -134,7 +134,7 @@ class GroupTest extends TestCase
      * The modification to the config should also stick
      *
      * @test
-     * @covers \Kohana\Config\Group::offsetSet
+     * @covers Group::offsetSet
      */
     public function test_writes_changes_to_config()
     {
@@ -159,7 +159,7 @@ class GroupTest extends TestCase
      * Calling as_array() should return the full array, inc. any modifications
      *
      * @test
-     * @covers \Kohana\Config\Group::as_array
+     * @covers Group::as_array
      */
     public function test_as_array_returns_full_array()
     {
@@ -185,7 +185,7 @@ class GroupTest extends TestCase
      * Casting the object to a string should serialize the output of as_array
      *
      * @test
-     * @covers \Kohana\Config\Group::__toString
+     * @covers Group::__toString
      */
     public function test_to_string_serializes_array_output()
     {

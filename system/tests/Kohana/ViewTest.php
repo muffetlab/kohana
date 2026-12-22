@@ -97,7 +97,7 @@ class ViewTest extends TestCase
         try {
             new View($path);
             $this->assertSame(false, $expects_exception);
-        } catch (\Kohana\View\Exception $e) {
+        } catch (ViewException $e) {
             $this->assertSame(true, $expects_exception);
         }
     }

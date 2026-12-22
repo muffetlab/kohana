@@ -74,7 +74,7 @@ abstract class Database
         if (!isset(Database::$instances[$name])) {
             if ($config === null) {
                 // Load the configuration for this database
-                $config = \Kohana\Kohana::$config->load('database')->$name;
+                $config = Kohana::$config->load('database')->$name;
             }
 
             if (!isset($config['type'])) {

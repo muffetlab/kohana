@@ -495,7 +495,7 @@ class OpensslTest extends TestCase
      */
     public function testInstanceThrowExceptionWhenNoKeyProvided()
     {
-        $this->expectException(\Kohana\Exception::class);
+        $this->expectException(Exception::class);
         $this->expectExceptionMessage('No encryption key is defined in the encryption configuration group: default');
 
         Encrypt::instance('default', ['driver' => 'openssl']);

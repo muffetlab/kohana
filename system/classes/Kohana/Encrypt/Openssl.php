@@ -68,7 +68,7 @@ class Openssl extends Encrypt
     {
         if (!isset($config['key'])) {
             // No default encryption key is provided!
-            throw new \Kohana\Exception('No encryption key is defined in the encryption configuration group: :group', [':group' => $name]);
+            throw new Exception('No encryption key is defined in the encryption configuration group: :group', [':group' => $name]);
         }
 
         if (!isset($config['method'])) {

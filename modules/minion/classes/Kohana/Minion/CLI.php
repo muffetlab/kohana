@@ -283,11 +283,11 @@ class CLI
         }
 
         if (!array_key_exists($foreground, CLI::$foreground_colors)) {
-            throw new \Kohana\Exception('Invalid CLI foreground color: ' . $foreground);
+            throw new Exception('Invalid CLI foreground color: ' . $foreground);
         }
 
         if ($background !== null && !array_key_exists($background, CLI::$background_colors)) {
-            throw new \Kohana\Exception('Invalid CLI background color: ' . $background);
+            throw new Exception('Invalid CLI background color: ' . $background);
         }
 
         $string = "\033[" . CLI::$foreground_colors[$foreground] . "m";

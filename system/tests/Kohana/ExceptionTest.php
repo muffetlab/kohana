@@ -94,7 +94,7 @@ class ExceptionTest extends TestCase
      * @param Exception $exception Exception to test
      * @param string $expected  expected output
      */
-    public function test_text(\Exception $exception, string $expected)
+    public function test_text(Exception $exception, string $expected)
     {
         $this->assertEquals($expected, \Kohana\Exception::text($exception));
     }

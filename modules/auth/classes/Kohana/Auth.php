@@ -34,7 +34,7 @@ abstract class Auth
     {
         if (!isset(Auth::$_instance)) {
             // Load the configuration for this type
-            $config = \Kohana\Kohana::$config->load('auth');
+            $config = Kohana::$config->load('auth');
 
             if (!$type = $config->get('driver')) {
                 $type = 'file';
@@ -43,7 +43,7 @@ abstract class Auth
             // Set the authentication class name (explicit map, no ucfirst fallback)
             $driver = strtolower($type);
             if (!isset(Auth::$drivers[$driver])) {
-                throw new \Kohana\Exception('Unknown auth driver ":driver" for :class; registered drivers: :drivers', [
+                throw new Exception('Unknown auth driver ":driver" for :class; registered drivers: :drivers', [
                     ':driver' => $type,
                     ':class' => Auth::class,
                     ':drivers' => implode(', ', array_keys(Auth::$drivers))
@@ -73,7 +73,7 @@ abstract class Auth
         // Save the config in the object
         $this->_config = $config;
 
-        $this->_session = \Kohana\Session::instance($this->_config['session_type']);
+        $this->_session = Session::instance($this->_config['session_type']);
     }
 
     abstract protected function _login($username, $password, $remember);
@@ -153,7 +153,7 @@ abstract class Auth
     public function hash(string $str): string
     {
         if (!$this->_config['hash_key'])
-            throw new \Kohana\Exception('A valid hash key must be set in your auth config.');
+            throw new Exception('A valid hash key must be set in your auth config.');
 
         return hash_hmac($this->_config['hash_method'], $str, $this->_config['hash_key']);
     }

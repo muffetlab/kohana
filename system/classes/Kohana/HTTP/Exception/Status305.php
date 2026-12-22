@@ -35,10 +35,10 @@ class Status305 extends Expected
     public function check(): bool
     {
         if (($location = $this->headers('location')) === null)
-            throw new \Kohana\Exception('A \'location\' must be specified for a redirect');
+            throw new Exception('A \'location\' must be specified for a redirect');
 
         if (strpos($location, '://') === false)
-            throw new \Kohana\Exception('An absolute URI to the proxy server must be specified');
+            throw new Exception('An absolute URI to the proxy server must be specified');
 
         return true;
     }

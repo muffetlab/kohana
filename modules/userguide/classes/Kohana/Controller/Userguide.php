@@ -20,7 +20,7 @@ use Kohana\View;
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class Userguide extends \Kohana\Controller\Template
+class Userguide extends Template
 {
     public $template = 'userguide/template';
     // Routes

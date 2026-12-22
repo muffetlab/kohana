@@ -59,7 +59,7 @@ class Join extends Builder
     public function on($c1, string $op, $c2): Join
     {
         if (!empty($this->_using)) {
-            throw new \Kohana\Exception('JOIN ... ON ... cannot be combined with JOIN ... USING ...');
+            throw new Exception('JOIN ... ON ... cannot be combined with JOIN ... USING ...');
         }
 
         $this->_on[] = [$c1, $op, $c2];
@@ -77,7 +77,7 @@ class Join extends Builder
     public function using(...$columns): Join
     {
         if (!empty($this->_on)) {
-            throw new \Kohana\Exception('JOIN ... ON ... cannot be combined with JOIN ... USING ...');
+            throw new Exception('JOIN ... ON ... cannot be combined with JOIN ... USING ...');
         }
 
         $this->_using = array_merge($this->_using, $columns);

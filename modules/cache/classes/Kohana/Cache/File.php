@@ -88,7 +88,7 @@ class File extends Cache implements GarbageCollect
 
         try {
             $directory = Arr::get($this->_config, 'cache_dir', Kohana::$cache_dir);
-            $this->_cache_dir = new \SplFileInfo($directory);
+            $this->_cache_dir = new SplFileInfo($directory);
         } catch (UnexpectedValueException $e) {
             $this->_cache_dir = $this->_make_directory($directory, 0777, true);
         }
@@ -132,7 +132,7 @@ class File extends Cache implements GarbageCollect
         // Wrap operations in try/catch to handle notices
         try {
             // Open file
-            $file = new \SplFileInfo($directory . $filename);
+            $file = new SplFileInfo($directory . $filename);
 
             // If file does not exist
             if (!$file->isFile()) {
@@ -161,7 +161,7 @@ class File extends Cache implements GarbageCollect
 
                 return unserialize($cache);
             }
-        } catch (\ErrorException $e) {
+        } catch (ErrorException $e) {
             // Handle ErrorException caused by failed unserialization
             if ($e->getCode() === E_NOTICE) {
                 throw new Exception(__METHOD__ . ' failed to unserialize cached object with message : ' . $e->getMessage());
@@ -205,7 +205,7 @@ class File extends Cache implements GarbageCollect
         }
 
         // Open directory
-        $dir = new \SplFileInfo($directory);
+        $dir = new SplFileInfo($directory);
 
         // If the directory path is not a directory
         if (!$dir->isDir()) {
@@ -213,14 +213,14 @@ class File extends Cache implements GarbageCollect
         }
 
         // Open file to inspect
-        $resouce = new \SplFileInfo($directory . $filename);
+        $resouce = new SplFileInfo($directory . $filename);
         $file = $resouce->openFile('w');
 
         try {
             $data = $lifetime . "\n" . serialize($data);
             $file->fwrite($data, strlen($data));
             return $file->fflush();
-        } catch (\ErrorException $e) {
+        } catch (ErrorException $e) {
             // If serialize through an error exception
             if ($e->getCode() === E_NOTICE) {
                 // Throw a caching error
@@ -247,7 +247,7 @@ class File extends Cache implements GarbageCollect
         $filename = File::filename($this->_sanitize_id($id));
         $directory = $this->_resolve_directory($filename);
 
-        return $this->_delete_file(new \SplFileInfo($directory . $filename), false, true);
+        return $this->_delete_file(new SplFileInfo($directory . $filename), false, true);
     }
 
     /**
@@ -293,7 +293,7 @@ class File extends Cache implements GarbageCollect
      * @return  bool
      * @throws  Exception
      */
-    protected function _delete_file(\SplFileInfo $file, bool $retain_parent_directory = false, bool $ignore_errors = false, bool $only_expired = false): bool
+    protected function _delete_file(SplFileInfo $file, bool $retain_parent_directory = false, bool $ignore_errors = false, bool $only_expired = false): bool
     {
         // Allow graceful error handling
         try {
@@ -319,7 +319,7 @@ class File extends Cache implements GarbageCollect
                         return unlink($file->getRealPath());
                     else
                         return false;
-                } catch (\ErrorException $e) {
+                } catch (ErrorException $e) {
                     // Catch any delete file warnings
                     if ($e->getCode() === E_WARNING) {
                         throw new Exception(__METHOD__ . ' failed to delete file : :file', [':file' => $file->getRealPath()]);
@@ -337,7 +337,7 @@ class File extends Cache implements GarbageCollect
                     // If the name is not a dot
                     if ($name !== '.' && $name !== '..') {
                         // Create new file resource
-                        $fp = new \SplFileInfo($files->getRealPath());
+                        $fp = new SplFileInfo($files->getRealPath());
                         // Delete the file
                         $this->_delete_file($fp, $retain_parent_directory, $ignore_errors, $only_expired);
                     }
@@ -358,7 +358,7 @@ class File extends Cache implements GarbageCollect
 
                     // Try to remove the parent directory
                     return rmdir($file->getRealPath());
-                } catch (\ErrorException $e) {
+                } catch (ErrorException $e) {
                     // Catch any delete directory warnings
                     if ($e->getCode() === E_WARNING) {
                         throw new Exception(__METHOD__ . ' failed to delete directory : :directory', [':directory' => $file->getRealPath()]);
@@ -410,7 +410,7 @@ class File extends Cache implements GarbageCollect
      * @return  SplFileInfo
      * @throws  Exception
      */
-    protected function _make_directory(string $directory, int $mode = 0777, bool $recursive = false, $context = null): \SplFileInfo
+    protected function _make_directory(string $directory, int $mode = 0777, bool $recursive = false, $context = null): SplFileInfo
     {
         // call mkdir according to the availability of a passed $context param
         $mkdir_result = $context ?
@@ -425,7 +425,7 @@ class File extends Cache implements GarbageCollect
         // chmod to solve potential umask issues
         chmod($directory, $mode);
 
-        return new \SplFileInfo($directory);
+        return new SplFileInfo($directory);
     }
 
     /**
@@ -435,7 +435,7 @@ class File extends Cache implements GarbageCollect
      * @return bool true if expired false otherwise
      * @throws Exception
      */
-    protected function _is_expired(\SplFileInfo $file): bool
+    protected function _is_expired(SplFileInfo $file): bool
     {
         // Open the file and parse data
         $created = $file->getMTime();

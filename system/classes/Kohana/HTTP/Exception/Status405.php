@@ -36,7 +36,7 @@ class Status405 extends Expected
     public function check(): bool
     {
         if ($this->headers('allow') === null)
-            throw new \Kohana\Exception('A list of allowed methods must be specified');
+            throw new Exception('A list of allowed methods must be specified');
 
         return true;
     }

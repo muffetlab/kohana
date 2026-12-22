@@ -45,7 +45,7 @@ class Sqlite extends Cache implements Tagging, GarbageCollect
         }
 
         // Load new Sqlite DB
-        $this->_db = new \PDO('sqlite:' . $database);
+        $this->_db = new PDO('sqlite:' . $database);
 
         // Test for existing DB
         $result = $this->_db->query("SELECT * FROM sqlite_master WHERE name = 'caches' AND type = 'table'")->fetchAll();
@@ -87,7 +87,7 @@ class Sqlite extends Cache implements Tagging, GarbageCollect
             throw new Exception('There was a problem querying the local SQLite3 cache. :error', [':error' => $e->getMessage()]);
         }
 
-        if (!$result = $statement->fetch(\PDO::FETCH_OBJ)) {
+        if (!$result = $statement->fetch(PDO::FETCH_OBJ)) {
             return $default;
         }
 

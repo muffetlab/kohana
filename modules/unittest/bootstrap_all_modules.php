@@ -5,7 +5,7 @@ use Kohana\Kohana;
 include_once('bootstrap.php');
 
 // Enable all modules we can find
-$modules_iterator = new \DirectoryIterator(MODPATH);
+$modules_iterator = new DirectoryIterator(MODPATH);
 
 $modules = [];
 

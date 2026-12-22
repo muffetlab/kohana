@@ -70,7 +70,7 @@ abstract class External extends Client
         $client = new $client($params);
 
         if (!$client instanceof External) {
-            throw new \Kohana\Request\Exception('Selected client is not a Kohana\Request\Client\External object.');
+            throw new Exception('Selected client is not a Kohana\Request\Client\External object.');
         }
 
         return $client;
@@ -103,47 +103,47 @@ abstract class External extends Client
      * @uses    Kohana::$profiling
      * @uses    Profiler
      */
-    public function execute_request(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
+    public function execute_request(Request $request, Response $response): Response
     {
-        if (\Kohana\Kohana::$profiling) {
+        if (Kohana::$profiling) {
             // Set the benchmark name
             $benchmark = '"' . $request->uri() . '"';
 
-            if ($request !== \Kohana\Request::$initial && \Kohana\Request::$current) {
+            if ($request !== Request::$initial && Request::$current) {
                 // Add the parent request URI
-                $benchmark .= ' « "' . \Kohana\Request::$current->uri() . '"';
+                $benchmark .= ' « "' . Request::$current->uri() . '"';
             }
 
             // Start benchmarking
-            $benchmark = \Kohana\Profiler::start('Requests', $benchmark);
+            $benchmark = Profiler::start('Requests', $benchmark);
         }
 
         // Store the current active request and replace current with new request
-        $previous = \Kohana\Request::$current;
-        \Kohana\Request::$current = $request;
+        $previous = Request::$current;
+        Request::$current = $request;
 
         // Resolve the POST fields
         if ($post = $request->post()) {
             $request->body(http_build_query($post, null, '&'))
-                ->headers('content-type', 'application/x-www-form-urlencoded; charset=' . \Kohana\Kohana::$charset);
+                ->headers('content-type', 'application/x-www-form-urlencoded; charset=' . Kohana::$charset);
         }
 
         $request->headers('content-length', (string) $request->content_length());
 
         // If Kohana expose, set the user-agent
-        if (\Kohana\Kohana::$expose) {
-            $request->headers('user-agent', \Kohana\Kohana::version());
+        if (Kohana::$expose) {
+            $request->headers('user-agent', Kohana::version());
         }
 
         try {
             $response = $this->_send_message($request, $response);
         } catch (\Exception $e) {
             // Restore the previous request
-            \Kohana\Request::$current = $previous;
+            Request::$current = $previous;
 
             if (isset($benchmark)) {
                 // Delete the benchmark, it is invalid
-                \Kohana\Profiler::delete($benchmark);
+                Profiler::delete($benchmark);
             }
 
             // Re-throw the exception
@@ -151,11 +151,11 @@ abstract class External extends Client
         }
 
         // Restore the previous request
-        \Kohana\Request::$current = $previous;
+        Request::$current = $previous;
 
         if (isset($benchmark)) {
             // Stop the benchmark
-            \Kohana\Profiler::stop($benchmark);
+            Profiler::stop($benchmark);
         }
 
         // Return the response
@@ -193,5 +193,5 @@ abstract class External extends Client
      * @param   Response  $response   Response to send
      * @return  Response
      */
-    abstract protected function _send_message(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response;
+    abstract protected function _send_message(Request $request, Response $response): Response;
 }

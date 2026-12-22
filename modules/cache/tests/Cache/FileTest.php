@@ -19,7 +19,7 @@ use SplFileInfo;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class FileTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
+class FileTest extends CacheBasicMethodsTest
 {
     /**
      * This method MUST be implemented by each driver to set up the `Cache`

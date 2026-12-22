@@ -24,7 +24,7 @@ use Serializable;
  * @copyright  (c) 2007-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class ORM extends \Kohana\Model implements Serializable
+class ORM extends Model implements Serializable
 {
     /**
      * Stores column information for ORM models
@@ -49,7 +49,7 @@ class ORM extends \Kohana\Model implements Serializable
      * @param   mixed   $id     Parameter for find()
      * @return  ORM
      */
-    public static function factory(string $name, $id = null): \Kohana\Model
+    public static function factory(string $name, $id = null): Model
     {
         $model = Kohana::resolveClass(str_replace('_', '\\', $name), ['App\\Model', 'Kohana\\Model']);
 
@@ -297,7 +297,7 @@ class ORM extends \Kohana\Model implements Serializable
         }
 
         // Check if this model has already been initialized
-        if (!$init = \Kohana\Arr::get(ORM::$_init_cache, $this->_object_name, false)) {
+        if (!$init = Arr::get(ORM::$_init_cache, $this->_object_name, false)) {
             $init = [
                 '_belongs_to' => [],
                 '_has_one' => [],
@@ -306,7 +306,7 @@ class ORM extends \Kohana\Model implements Serializable
 
             // Set the object plural name if none predefined
             if (!isset($this->_object_plural)) {
-                $init['_object_plural'] = \Kohana\Inflector::plural($this->_object_name);
+                $init['_object_plural'] = Inflector::plural($this->_object_name);
             }
 
             if (!$this->_errors_filename) {
@@ -324,7 +324,7 @@ class ORM extends \Kohana\Model implements Serializable
 
                 if ($this->_table_names_plural === true) {
                     // Make the table name plural
-                    $init['_table_name'] = \Kohana\Arr::get($init, '_object_plural', $this->_object_plural);
+                    $init['_table_name'] = Arr::get($init, '_object_plural', $this->_object_plural);
                 }
             }
 
@@ -352,14 +352,14 @@ class ORM extends \Kohana\Model implements Serializable
 
             foreach ($this->_has_many as $alias => $details) {
                 if (!isset($details['model'])) {
-                    $defaults['model'] = str_replace(' ', '_', ucwords(str_replace('_', ' ', \Kohana\Inflector::singular($alias))));
+                    $defaults['model'] = str_replace(' ', '_', ucwords(str_replace('_', ' ', Inflector::singular($alias))));
                 }
 
                 $defaults['foreign_key'] = $this->_object_name . $this->_foreign_key_suffix;
                 $defaults['through'] = null;
 
                 if (!isset($details['far_key'])) {
-                    $defaults['far_key'] = \Kohana\Inflector::singular($alias) . $this->_foreign_key_suffix;
+                    $defaults['far_key'] = Inflector::singular($alias) . $this->_foreign_key_suffix;
                 }
 
                 $init['_has_many'][$alias] = array_merge($defaults, $details);
@@ -385,7 +385,7 @@ class ORM extends \Kohana\Model implements Serializable
     protected function _validation()
     {
         // Build the validation object with its rules
-        $this->_validation = \Kohana\Validation::factory($this->_object)
+        $this->_validation = Validation::factory($this->_object)
             ->bind(':model', $this)
             ->bind(':original_values', $this->_original_values)
             ->bind(':changes', $this->_changes);
@@ -1053,7 +1053,7 @@ class ORM extends \Kohana\Model implements Serializable
 
             // Filters are defined as [$filter, $params]
             $filter = $array[0];
-            $params = \Kohana\Arr::get($array, 1, [':value']);
+            $params = Arr::get($array, 1, [':value']);
 
             foreach ($params as $key => $param) {
                 if (is_string($param) && array_key_exists($param, $_bound)) {
@@ -1102,7 +1102,7 @@ class ORM extends \Kohana\Model implements Serializable
      * @throws Exception
      * @throws ReflectionException
      */
-    public function check(\Kohana\Validation $extra_validation = null): ORM
+    public function check(Validation $extra_validation = null): ORM
     {
         // Determine if any external validation failed
         $extra_errors = $extra_validation && !$extra_validation->check();
@@ -1133,7 +1133,7 @@ class ORM extends \Kohana\Model implements Serializable
      * @throws Exception
      * @throws ReflectionException
      */
-    public function create(\Kohana\Validation $validation = null): ORM
+    public function create(Validation $validation = null): ORM
     {
         if ($this->_loaded)
             throw new \Kohana\Exception('Cannot create :model model because it is already loaded.', [':model' => $this->_object_name]);
@@ -1189,7 +1189,7 @@ class ORM extends \Kohana\Model implements Serializable
      * @throws Exception
      * @throws ReflectionException
      */
-    public function update(\Kohana\Validation $validation = null): ORM
+    public function update(Validation $validation = null): ORM
     {
         if (!$this->_loaded)
             throw new \Kohana\Exception('Cannot update :model model because it is not loaded.', [':model' => $this->_object_name]);
@@ -1252,7 +1252,7 @@ class ORM extends \Kohana\Model implements Serializable
      * @throws Exception
      * @throws ReflectionException
      */
-    public function save(\Kohana\Validation $validation = null): ORM
+    public function save(Validation $validation = null): ORM
     {
         return $this->loaded() ? $this->update($validation) : $this->create($validation);
     }
@@ -1634,7 +1634,7 @@ class ORM extends \Kohana\Model implements Serializable
         return $this->_updated_column;
     }
 
-    public function validation(): ?\Kohana\Validation
+    public function validation(): ?Validation
     {
         if (!isset($this->_validation)) {
             // Initialize the validation object

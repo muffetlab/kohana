@@ -286,7 +286,7 @@ class Select extends Where
             $select = DB::select()->from($select);
         }
         if (!$select instanceof Select)
-            throw new \Kohana\Exception('first parameter must be a string or an instance of Kohana\Database\Query\Builder\Select');
+            throw new KohanaException('first parameter must be a string or an instance of Kohana\Database\Query\Builder\Select');
         $this->_union [] = ['select' => $select, 'all' => $all];
         return $this;
     }

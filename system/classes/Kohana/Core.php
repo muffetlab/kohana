@@ -204,14 +204,14 @@ class Core
 
         if (Kohana::$errors === true) {
             // Enable Kohana exception handling, adds stack traces and error source.
-            set_exception_handler([\Kohana\Exception::class, 'handler']);
+            set_exception_handler([Exception::class, 'handler']);
 
             // Enable Kohana error handling, converts all PHP errors to exceptions.
-            set_error_handler([\Kohana\Kohana::class, 'error_handler']);
+            set_error_handler([Kohana::class, 'error_handler']);
         }
 
         // Enable the Kohana shutdown handler, which catches E_FATAL errors.
-        register_shutdown_function([\Kohana\Kohana::class, 'shutdown_handler']);
+        register_shutdown_function([Kohana::class, 'shutdown_handler']);
 
         if (ini_get('register_globals')) {
             // Reverse the effects of register_globals
@@ -518,7 +518,7 @@ class Core
             return Kohana::$_files[$path . ($array ? '_array' : '_path')];
         }
 
-        if (Kohana::$profiling === true && class_exists(\Kohana\Profiler::class, false)) {
+        if (Kohana::$profiling === true && class_exists(Profiler::class, false)) {
             // Start a new benchmark
             $benchmark = Profiler::start('Kohana', __FUNCTION__);
         }
@@ -866,7 +866,7 @@ class Core
         if (error_reporting() & $code) {
             // This error is not suppressed by current error reporting settings
             // Convert the error into an ErrorException
-            throw new \ErrorException($error, $code, 0, $file, $line);
+            throw new ErrorException($error, $code, 0, $file, $line);
         }
 
         // Do not execute the PHP error handler
@@ -902,7 +902,7 @@ class Core
             ob_get_level() and ob_clean();
 
             // Fake an exception for nice debugging
-            Exception::handler(new \ErrorException($error['message'], $error['type'], 0, $error['file'], $error['line']));
+            Exception::handler(new ErrorException($error['message'], $error['type'], 0, $error['file'], $error['line']));
 
             // Shutdown now to avoid a "death loop"
             exit(1);

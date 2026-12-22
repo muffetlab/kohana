@@ -14,7 +14,7 @@ use Kohana\Model;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-abstract class Database extends \Kohana\Model
+abstract class Database extends Model
 {
     /**
      * Create a new model instance. A [Kohana/Database] instance or configuration
@@ -27,7 +27,7 @@ abstract class Database extends \Kohana\Model
      * @param   mixed    $db    Database instance object or string
      * @return  Model
      */
-    public static function factory(string $name, $db = null): \Kohana\Model
+    public static function factory(string $name, $db = null): Model
     {
         // Add the model prefix
         $class = 'Model_' . $name;

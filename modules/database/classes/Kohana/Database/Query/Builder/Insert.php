@@ -58,7 +58,7 @@ class Insert extends Builder
     public function table(string $table): Insert
     {
         if (!is_string($table))
-            throw new \Kohana\Exception('INSERT INTO syntax does not allow table aliasing');
+            throw new Exception('INSERT INTO syntax does not allow table aliasing');
 
         $this->_table = $table;
 
@@ -88,7 +88,7 @@ class Insert extends Builder
     public function values(array ...$values): Insert
     {
         if (!is_array($this->_values)) {
-            throw new \Kohana\Exception('INSERT INTO ... SELECT statements cannot be combined with INSERT INTO ... VALUES');
+            throw new Exception('INSERT INTO ... SELECT statements cannot be combined with INSERT INTO ... VALUES');
         }
 
         foreach ($values as $value) {
@@ -105,10 +105,10 @@ class Insert extends Builder
      * @return  $this
      * @throws Exception
      */
-    public function select(\Kohana\Database\Query $query): Insert
+    public function select(Query $query): Insert
     {
         if ($query->type() !== Database::SELECT) {
-            throw new \Kohana\Exception('Only SELECT queries can be combined with INSERT queries');
+            throw new Exception('Only SELECT queries can be combined with INSERT queries');
         }
 
         $this->_values = $query;

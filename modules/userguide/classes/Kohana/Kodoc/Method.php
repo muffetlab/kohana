@@ -66,7 +66,7 @@ class Method extends Kodoc
      */
     public function __construct($class, $method)
     {
-        $this->method = new \ReflectionMethod($class, $method);
+        $this->method = new ReflectionMethod($class, $method);
 
         $this->class = $parent = $this->method->getDeclaringClass();
 

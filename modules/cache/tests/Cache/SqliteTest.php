@@ -16,7 +16,7 @@ use Kohana\Kohana;
  * @copyright  (c) 2009-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class SqliteTest extends \Kohana\Tests\Cache\CacheBasicMethodsTest
+class SqliteTest extends CacheBasicMethodsTest
 {
     /**
      * This method MUST be implemented by each driver to set up the `Cache`

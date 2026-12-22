@@ -45,7 +45,7 @@ abstract class CacheBasicMethodsTest extends TestCase
      *
      * @return Cache|CacheBasicMethodsTest
      */
-    public function cache(\Kohana\Cache $cache = null)
+    public function cache(Cache $cache = null)
     {
         if ($cache === null)
             return $this->_cache_driver;

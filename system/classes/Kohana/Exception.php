@@ -15,7 +15,7 @@ use Throwable;
  * @copyright  (c) 2008-2012 Kohana Team
  * @license    https://kohana.top/license
  */
-class Exception extends \Exception
+class Exception extends PhpException
 {
     /**
      * @var  array  PHP error code => human-readable name
@@ -52,7 +52,7 @@ class Exception extends \Exception
      * @param int|string $code the exception code
      * @param PhpException|null $previous Previous exception
      */
-    public function __construct(string $message = '', array $variables = null, $code = 0, \Exception $previous = null)
+    public function __construct(string $message = '', array $variables = null, $code = 0, PhpException $previous = null)
     {
         // Set the message
         $message = __($message, $variables);
@@ -87,7 +87,7 @@ class Exception extends \Exception
      * @throws Exception
      * @uses    Exception::response
      */
-    public static function handler(\Throwable $e)
+    public static function handler(Throwable $e)
     {
         $response = Exception::_handler($e);
 
@@ -105,7 +105,7 @@ class Exception extends \Exception
      * @return  Response
      * @uses    Exception::response
      */
-    public static function _handler(\Throwable $e): Response
+    public static function _handler(Throwable $e): Response
     {
         try {
             // Log the exception
@@ -113,7 +113,7 @@ class Exception extends \Exception
 
             // Generate the response
             return Exception::response($e);
-        } catch (\Exception $e) {
+        } catch (PhpException $e) {
             /**
              * Things are going *really* badly for us, We now have no choice
              * but to bail. Hard.
@@ -138,7 +138,7 @@ class Exception extends \Exception
      * @return  void
      * @uses    Exception::text
      */
-    public static function log(\Throwable $e, int $level = Log::EMERGENCY)
+    public static function log(Throwable $e, int $level = Log::EMERGENCY)
     {
         if (is_object(Kohana::$log)) {
             // Create a text version of the exception
@@ -160,7 +160,7 @@ class Exception extends \Exception
      * @param Throwable $e
      * @return  string
      */
-    public static function text(\Throwable $e): string
+    public static function text(Throwable $e): string
     {
         return sprintf('%s [ %s ]: %s ~ %s [ %d ]', get_class($e), $e->getCode(), strip_tags($e->getMessage()), Debug::path($e->getFile()), $e->getLine());
     }
@@ -173,7 +173,7 @@ class Exception extends \Exception
      * @throws Exception
      * @uses    Exception::text
      */
-    public static function response(\Throwable $e): Response
+    public static function response(Throwable $e): Response
     {
         try {
             // Get the exception information
@@ -258,7 +258,7 @@ class Exception extends \Exception
 
             // Set the response body
             $response->body($view->render());
-        } catch (\Exception $e) {
+        } catch (PhpException $e) {
             /**
              * Things are going badly for us, Lets try to keep things under control by
              * generating a simpler response object.

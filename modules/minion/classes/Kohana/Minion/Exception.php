@@ -14,7 +14,7 @@ use Throwable;
  * @copyright  (c) 2009-2011 Kohana Team
  * @license    https://kohana.top/license
  */
-class Exception extends \Kohana\Exception
+class Exception extends KohanaException
 {
     /**
      * Inline exception handler, displays the error message, source of the
@@ -26,16 +26,16 @@ class Exception extends \Kohana\Exception
      * @return  void
      * @uses    KohanaException::text
      */
-    public static function handler(\Throwable $e)
+    public static function handler(Throwable $e)
     {
         try {
             // Log the exception
-            \Kohana\Exception::log($e);
+            KohanaException::log($e);
 
-            if ($e instanceof \Kohana\Minion\Exception) {
+            if ($e instanceof Exception) {
                 echo $e->format_for_cli();
             } else {
-                echo \Kohana\Exception::text($e);
+                echo KohanaException::text($e);
             }
 
             $exit_code = $e->getCode();
@@ -51,7 +51,7 @@ class Exception extends \Kohana\Exception
             ob_get_level() and ob_clean();
 
             // Display the exception text
-            echo \Kohana\Exception::text($e), "\n";
+            echo KohanaException::text($e), "\n";
 
             // Exit with an error status
             exit(1);
@@ -60,7 +60,7 @@ class Exception extends \Kohana\Exception
 
     public function format_for_cli(): string
     {
-        return \Kohana\Exception::text($this);
+        return KohanaException::text($this);
     }
 
 }

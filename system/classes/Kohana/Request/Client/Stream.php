@@ -35,7 +35,7 @@ class Stream extends External
      * @throws Exception
      * @uses    [PHP cURL](https://www.php.net/manual/en/book.curl.php)
      */
-    public function _send_message(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
+    public function _send_message(Request $request, Response $response): Response
     {
         // Calculate stream mode
         $mode = $request->method() === \Kohana\HTTP\Request::GET ? 'r' : 'r+';

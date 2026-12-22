@@ -64,7 +64,7 @@ class RouteTest extends TestCase
      */
     public function test_get_throws_exception_if_route_dnx()
     {
-        $this->expectException(\Kohana\Exception::class);
+        $this->expectException(Exception::class);
 
         Route::get('HAHAHAHAHAHAHAHAHA');
     }

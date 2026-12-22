@@ -30,7 +30,7 @@ class Curl extends External
      * @throws Exception
      * @throws RequestException
      */
-    public function _send_message(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
+    public function _send_message(Request $request, Response $response): Response
     {
         $options = [];
 
@@ -84,7 +84,7 @@ class Curl extends External
 
         // Set connection options
         if (!curl_setopt_array($curl, $options)) {
-            throw new \Kohana\Request\Exception('Failed to set CURL options, check CURL documentation: :url', [':url' => 'https://www.php.net/curl_setopt_array']);
+            throw new RequestException('Failed to set CURL options, check CURL documentation: :url', [':url' => 'https://www.php.net/curl_setopt_array']);
         }
 
         // Get the response body
@@ -101,7 +101,7 @@ class Curl extends External
         curl_close($curl);
 
         if (isset($error)) {
-            throw new \Kohana\Request\Exception('Error fetching remote :url [ status :code ] :error', [':url' => $request->url(), ':code' => $code, ':error' => $error]);
+            throw new RequestException('Error fetching remote :url [ status :code ] :error', [':url' => $request->url(), ':code' => $code, ':error' => $error]);
         }
 
         $response->status($code)
@@ -118,10 +118,10 @@ class Curl extends External
      * @param array $options
      * @return array
      */
-    public function _set_curl_request_method(\Kohana\Request $request, array $options): array
+    public function _set_curl_request_method(Request $request, array $options): array
     {
         switch ($request->method()) {
-            case \Kohana\Request::POST:
+            case Request::POST:
                 $options[CURLOPT_POST] = true;
                 break;
             default:

@@ -40,7 +40,7 @@ class Internal extends Client
      * @uses    Kohana::$profiling
      * @uses    Profiler
      */
-    public function execute_request(\Kohana\Request $request, \Kohana\Response $response): \Kohana\Response
+    public function execute_request(Request $request, Response $response): Response
     {
         // Build the namespace-relative controller name
         $segments = [];
@@ -55,26 +55,26 @@ class Internal extends Client
         $name = implode('\\', $segments);
 
         // Resolve the controller through the App -> Kohana fallback chain
-        $class = \Kohana\Kohana::resolveClass($name, [\Kohana\Request::$baseClass, 'Kohana\\Controller']);
+        $class = Kohana::resolveClass($name, [Request::$baseClass, 'Kohana\\Controller']);
 
-        if (\Kohana\Kohana::$profiling) {
+        if (Kohana::$profiling) {
             // Set the benchmark name
             $benchmark = '"' . $request->uri() . '"';
 
-            if ($request !== \Kohana\Request::$initial && \Kohana\Request::$current) {
+            if ($request !== Request::$initial && Request::$current) {
                 // Add the parent request URI
-                $benchmark .= ' « "' . \Kohana\Request::$current->uri() . '"';
+                $benchmark .= ' « "' . Request::$current->uri() . '"';
             }
 
             // Start benchmarking
-            $benchmark = \Kohana\Profiler::start('Requests', $benchmark);
+            $benchmark = Profiler::start('Requests', $benchmark);
         }
 
         // Store the currently active request
-        $previous = \Kohana\Request::$current;
+        $previous = Request::$current;
 
         // Change the current request to this request
-        \Kohana\Request::$current = $request;
+        Request::$current = $request;
 
         try {
             if ($class === null) {
@@ -85,7 +85,7 @@ class Internal extends Client
             $reflection = new ReflectionClass($class);
 
             if ($reflection->isAbstract()) {
-                throw new \Kohana\Exception('Cannot create instances of abstract :controller', [':controller' => $class]);
+                throw new Exception('Cannot create instances of abstract :controller', [':controller' => $class]);
             }
 
             // Create a new instance of the controller
@@ -94,9 +94,9 @@ class Internal extends Client
             // Run the controller's execute() method
             $response = $reflection->getMethod('execute')->invoke($controller);
 
-            if (!$response instanceof \Kohana\Response) {
+            if (!$response instanceof Response) {
                 // Controller failed to return a Response.
-                throw new \Kohana\Exception('Controller failed to return a Response');
+                throw new Exception('Controller failed to return a Response');
             }
         } catch (\Kohana\HTTP\Exception $e) {
             // Store the request context in the Exception
@@ -108,15 +108,15 @@ class Internal extends Client
             $response = $e->get_response();
         } catch (\Exception $e) {
             // Generate an appropriate Response object
-            $response = \Kohana\Exception::_handler($e);
+            $response = Exception::_handler($e);
         }
 
         // Restore the previous request
-        \Kohana\Request::$current = $previous;
+        Request::$current = $previous;
 
         if (isset($benchmark)) {
             // Stop the benchmark
-            \Kohana\Profiler::stop($benchmark);
+            Profiler::stop($benchmark);
         }
 
         // Return the response

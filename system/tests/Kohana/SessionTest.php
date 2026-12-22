@@ -31,7 +31,7 @@ class SessionTest extends TestCase
      * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
-    public function getMockSession(array $config = []): \Kohana\Session
+    public function getMockSession(array $config = []): Session
         // @codingStandardsIgnoreEnd
     {
         return $this->getMockForAbstractClass('Kohana\Session', [$config]);
@@ -81,7 +81,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @dataProvider provider_constructor_uses_settings_from_config_and_casts
-     * @covers \Kohana\Session::__construct
+     * @covers Session::__construct
      */
     public function test_constructor_uses_settings_from_config_and_casts($expected, $config)
     {
@@ -101,8 +101,8 @@ class SessionTest extends TestCase
      * with a session id
      *
      * @test
-     * @covers \Kohana\Session::__construct
-     * @covers \Kohana\Session::read
+     * @covers Session::__construct
+     * @covers Session::read
      */
     public function test_constructor_loads_session_with_session_id()
     {
@@ -128,7 +128,7 @@ class SessionTest extends TestCase
      * to a session variable
      *
      * @test
-     * @covers \Kohana\Session::bind
+     * @covers Session::bind
      * @ticket 3164
      */
     public function test_bind_actually_binds_variable()
@@ -149,8 +149,8 @@ class SessionTest extends TestCase
      *
      *
      * @test
-     * @covers \Kohana\Session::__construct
-     * @covers \Kohana\Session::set
+     * @covers Session::__construct
+     * @covers Session::set
      */
     public function test_initially_session_has_no_data()
     {
@@ -164,7 +164,7 @@ class SessionTest extends TestCase
      * driver does not set one) is 'session'
      *
      * @test
-     * @covers \Kohana\Session::__construct
+     * @covers Session::__construct
      */
     public function test_default_session_name_is_set()
     {
@@ -177,7 +177,7 @@ class SessionTest extends TestCase
      * By default, sessions are unencrypted
      *
      * @test
-     * @covers \Kohana\Session::__construct
+     * @covers Session::__construct
      */
     public function test_default_session_is_unencrypted()
     {
@@ -194,7 +194,7 @@ class SessionTest extends TestCase
      * A new session should not be classed as destroyed
      *
      * @test
-     * @covers \Kohana\Session::__construct
+     * @covers Session::__construct
      */
     public function test_default_session_is_not_classed_as_destroyed()
     {
@@ -227,7 +227,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @dataProvider provider_get_returns_default_if_var_dnx
-     * @covers \Kohana\Session::get
+     * @covers Session::get
      */
     public function test_get_returns_default_if_var_dnx($var, $default)
     {
@@ -240,7 +240,7 @@ class SessionTest extends TestCase
      * By default, get() should be using null as the var DNX return value
      *
      * @test
-     * @covers \Kohana\Session::get
+     * @covers Session::get
      */
     public function test_get_uses_null_as_default_return_value()
     {
@@ -254,7 +254,7 @@ class SessionTest extends TestCase
      * as isset will return false if the value is null
      *
      * @test
-     * @covers \Kohana\Session::get
+     * @covers Session::get
      */
     public function test_get_returns_value_if_it_equals_null()
     {
@@ -271,7 +271,7 @@ class SessionTest extends TestCase
      * i.e. if we modify the returned data, the session data also changes
      *
      * @test
-     * @covers \Kohana\Session::as_array
+     * @covers Session::as_array
      */
     public function test_as_array_returns_data_by_ref_or_copy()
     {
@@ -296,7 +296,7 @@ class SessionTest extends TestCase
      * Also makes sure that set() returns $this
      *
      * @test
-     * @covers \Kohana\Session::set
+     * @covers Session::set
      */
     public function test_set_adds_and_modifies_to_session_data()
     {
@@ -315,7 +315,7 @@ class SessionTest extends TestCase
      * This tests that delete() removes specified session data
      *
      * @test
-     * @covers \Kohana\Session::delete
+     * @covers Session::delete
      */
     public function test_delete_removes_select_session_data()
     {
@@ -390,7 +390,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @dataProvider provider_read_loads_session_data
-     * @covers \Kohana\Session::read
+     * @covers Session::read
      */
     public function test_read_loads_session_data($expected_data, $session_id, $driver_data, array $config = [])
     {
@@ -409,7 +409,7 @@ class SessionTest extends TestCase
      * regenerate() should tell the driver to regenerate its id
      *
      * @test
-     * @covers \Kohana\Session::regenerate
+     * @covers Session::regenerate
      */
     public function test_regenerate_tells_driver_to_regenerate()
     {
@@ -430,7 +430,7 @@ class SessionTest extends TestCase
      * removed
      *
      * @test
-     * @covers \Kohana\Session::destroy
+     * @covers Session::destroy
      */
     public function test_destroy_deletes_data_if_driver_destroys_session()
     {
@@ -456,7 +456,7 @@ class SessionTest extends TestCase
      * that the session was destroyed ok
      *
      * @test
-     * @covers \Kohana\Session::destroy
+     * @covers Session::destroy
      */
     public function test_destroy_only_deletes_data_if_driver_destroys_session()
     {
@@ -481,7 +481,7 @@ class SessionTest extends TestCase
      * If the variable does not exist then it should return the default
      *
      * @test
-     * @covers \Kohana\Session::get_once
+     * @covers Session::get_once
      */
     public function test_get_once_gets_once_or_returns_default()
     {

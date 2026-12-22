@@ -37,12 +37,12 @@ abstract class Expected extends \Kohana\HTTP\Exception
      * @param Exception|null $previous
      * @throws KohanaException
      */
-    public function __construct(string $message = '', array $variables = null, \Exception $previous = null)
+    public function __construct(string $message = '', array $variables = null, Exception $previous = null)
     {
         parent::__construct($message, $variables, $previous);
 
         // Prepare our response object and set the correct status code.
-        $this->_response = \Kohana\Response::factory()
+        $this->_response = Response::factory()
             ->status($this->_code);
     }
 
@@ -58,7 +58,7 @@ abstract class Expected extends \Kohana\HTTP\Exception
     {
         $result = $this->_response->headers($key, $value);
 
-        if (!$result instanceof \Kohana\Response)
+        if (!$result instanceof Response)
             return $result;
 
         return $this;
@@ -80,7 +80,7 @@ abstract class Expected extends \Kohana\HTTP\Exception
      * @return Response
      * @uses   KohanaException::response()
      */
-    public function get_response(): \Kohana\Response
+    public function get_response(): Response
     {
         $this->check();
 

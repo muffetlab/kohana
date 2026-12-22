@@ -35,7 +35,7 @@ abstract class Template extends Controller
 
         if ($this->auto_render === true) {
             // Load the template
-            $this->template = \Kohana\View::factory($this->template);
+            $this->template = View::factory($this->template);
         }
     }
 

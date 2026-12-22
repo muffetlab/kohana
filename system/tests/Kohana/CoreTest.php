@@ -329,7 +329,7 @@ class CoreTest extends TestCase
      */
     public function test_modules_detects_invalid_modules(array $source)
     {
-        $this->expectException(\Kohana\Exception::class);
+        $this->expectException(Exception::class);
 
         $modules = Kohana::modules();
 
