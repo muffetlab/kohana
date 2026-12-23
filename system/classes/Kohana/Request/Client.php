@@ -250,7 +250,7 @@ abstract class Client
      *     ];
      *
      * @param array|null $header_callbacks Array of callbacks to trigger on presence of given headers
-     * @return array|Kohana\Request\Client|string[]
+     * @return array|Client|string[]
      */
     public function header_callbacks(array $header_callbacks = null)
     {

@@ -18,6 +18,7 @@ namespace Kohana\Tests;
  */
 
 use Kohana\Exception;
+use Kohana\Request;
 use PHPUnit\Framework\MockObject\MockObject;
 use ReflectionClass;
 use ReflectionException;
@@ -949,7 +950,7 @@ class RouteTest extends TestCase
      * in order to avoid the fatal errors
      *
      * @param string $uri
-     * @return PHPUnit_Framework_MockObject_MockObject|(Kohana\Request&MockObject)
+     * @return Request&MockObject
      */
     public function get_request_mock(string $uri)
     {
