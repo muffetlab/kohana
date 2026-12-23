@@ -37,7 +37,7 @@ class ControllerTest extends TestCase
     public function test_file_finds_markdown_files(string $page, string $expected_file)
     {
         $controller = $this->getMockBuilder('Kohana\Controller\Userguide')
-            ->setMethods(['__construct'])
+            ->onlyMethods(['__construct'])
             ->disableOriginalConstructor()
             ->getMock();
 

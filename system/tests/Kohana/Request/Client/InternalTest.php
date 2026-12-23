@@ -87,7 +87,7 @@ class InternalTest extends TestCase
     {
         // Mock for request object
         $request = $this->getMockBuilder('Kohana\Request')
-            ->setMethods(['directory', 'controller', 'action', 'uri', 'execute', 'method'])
+            ->onlyMethods(['directory', 'controller', 'action', 'uri', 'execute', 'method'])
             ->setConstructorArgs([$uri])
             ->getMock();
 

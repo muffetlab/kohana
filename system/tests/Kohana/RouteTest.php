@@ -197,7 +197,7 @@ class RouteTest extends TestCase
     {
         // We use a mock object to make sure that the route wasn't recompiled
         $route = $this->getMockBuilder('Kohana\Route')
-            ->setMethods(['_compile'])
+            ->addMethods(['_compile'])
             ->getMock();
 
         $route->expects($this->never())
@@ -975,7 +975,7 @@ class RouteTest extends TestCase
     {
         // Mock a request class with the $uri URI
         $request = $this->getMockBuilder('Kohana\Request')
-            ->setMethods(['uri', 'method'])
+            ->onlyMethods(['uri', 'method'])
             ->setConstructorArgs([$uri])
             ->getMock();
 

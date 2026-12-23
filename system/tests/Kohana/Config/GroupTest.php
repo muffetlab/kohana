@@ -139,7 +139,7 @@ class GroupTest extends TestCase
     public function test_writes_changes_to_config()
     {
         $mock = $this->getMockBuilder('Kohana\Config')
-            ->setMethods(['_write_config'])
+            ->onlyMethods(['_write_config'])
             ->getMock();
 
         $mock->expects($this->exactly(3))

@@ -115,7 +115,7 @@ class SessionTest extends TestCase
         // Don't auto-call constructor, we need to set up the mock first
         $session = $this->getMockBuilder('Kohana\Session')
             ->disableOriginalConstructor()
-            ->setMethods(['read'])
+            ->onlyMethods(['read'])
             ->getMockForAbstractClass();
 
         $session

@@ -160,7 +160,7 @@ class CacheTest extends TestCase
     public function test_config($key, $value, $expected_result, array $expected_config)
     {
         $cache = $this->getMockBuilder('Kohana\Cache\File')
-            ->setMethods(['__construct'])
+            ->onlyMethods(['__construct'])
             ->disableOriginalConstructor()
             ->getMock();
 

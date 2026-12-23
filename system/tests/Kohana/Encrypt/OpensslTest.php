@@ -181,7 +181,7 @@ class OpensslTest extends TestCase
         $e = $this->getMockBuilder('Kohana\Encrypt\Openssl')
             ->enableOriginalConstructor()
             ->setConstructorArgs(['name' => 'openssl', 'config' => ['driver' => 'openssl', 'method' => $method, 'key' => $key, 'iv' => $iv]])
-            ->setMethods()
+            ->onlyMethods([])
             ->getMock();
 
         // Prepare data.
@@ -345,7 +345,7 @@ class OpensslTest extends TestCase
         $e = $this->getMockBuilder('Kohana\Encrypt\Openssl')
             ->enableOriginalConstructor()
             ->setConstructorArgs(['name' => 'openssl', 'config' => ['driver' => 'openssl', 'method' => $method, 'key' => $key]])
-            ->setMethods()
+            ->onlyMethods([])
             ->getMock();
 
         // Prepare data.
@@ -400,7 +400,7 @@ class OpensslTest extends TestCase
         $e = $this->getMockBuilder('Kohana\Encrypt\Openssl')
             ->enableOriginalConstructor()
             ->setConstructorArgs(['name' => 'openssl', 'config' => ['driver' => 'openssl', 'method' => $method, 'key' => $key]])
-            ->setMethods()
+            ->onlyMethods([])
             ->getMock();
 
         // Encode.
@@ -457,7 +457,7 @@ class OpensslTest extends TestCase
         $e = $this->getMockBuilder('Kohana\Encrypt\Openssl')
             ->enableOriginalConstructor()
             ->setConstructorArgs(['name' => 'openssl', 'config' => ['driver' => 'openssl', 'cipher' => $method, 'key' => $key]])
-            ->setMethods()
+            ->onlyMethods([])
             ->getMock();
 
         // Assert.
@@ -480,7 +480,7 @@ class OpensslTest extends TestCase
         $e = $this->getMockBuilder('Kohana\Encrypt\Openssl')
             ->enableOriginalConstructor()
             ->setConstructorArgs(['name' => 'openssl', 'config' => ['driver' => 'openssl', 'cipher' => $method, 'key' => $key]])
-            ->setMethods()
+            ->onlyMethods([])
             ->getMock();
 
         $txtEncodedFirst = $e->encode($txtPlain);

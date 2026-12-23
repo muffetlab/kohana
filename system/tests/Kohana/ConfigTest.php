@@ -172,7 +172,7 @@ class ConfigTest extends TestCase
         $config = new Config;
 
         $reader = $this->getMockBuilder('Kohana\Config\Reader')
-            ->setMethods(['load'])
+            ->onlyMethods(['load'])
             ->getMock();
 
         $reader
@@ -200,7 +200,7 @@ class ConfigTest extends TestCase
         $config = new Config;
 
         $reader = $this->getMockBuilder('Kohana\Config\Reader')
-            ->setMethods(['load'])
+            ->onlyMethods(['load'])
             ->getMock();
 
         $reader->expects($this->once())
@@ -264,10 +264,10 @@ class ConfigTest extends TestCase
 
         $reader1 = $this->createMock('Kohana\Config\Reader');
         $writer1 = $this->getMockBuilder('Kohana\Config\Writer')
-            ->setMethods(['write'])
+            ->onlyMethods(['write'])
             ->getMock();
         $writer2 = $this->getMockBuilder('Kohana\Config\Writer')
-            ->setMethods(['write'])
+            ->onlyMethods(['write'])
             ->getMock();
 
         $writer1->expects($this->once())
@@ -296,11 +296,11 @@ class ConfigTest extends TestCase
         $group_name = 'lolumns';
 
         $reader1 = $this->getMockBuilder('Kohana\Config\Reader')
-            ->setMethods(['load'])
+            ->onlyMethods(['load'])
             ->setMockClassName('Unittest_Config_Reader_1')
             ->getMock();
         $reader2 = $this->getMockBuilder('Kohana\Config\Reader')
-            ->setMethods(['load'])
+            ->onlyMethods(['load'])
             ->setMockClassName('Unittest_Config_Reader_2')
             ->getMock();
 
@@ -346,7 +346,7 @@ class ConfigTest extends TestCase
     public function test_load_reuses_config_groups()
     {
         $reader = $this->getMockBuilder('Kohana\Config\Reader')
-            ->setMethods(['load'])
+            ->onlyMethods(['load'])
             ->getMock();
 
         $reader->expects($this->once())
@@ -376,10 +376,10 @@ class ConfigTest extends TestCase
         $config = new Config;
 
         $reader1 = $this->getMockBuilder('Kohana\Config\Reader')
-            ->setMethods(['load'])
+            ->onlyMethods(['load'])
             ->getMock();
         $reader2 = $this->getMockBuilder('Kohana\Config\Reader')
-            ->setMethods(['load'])
+            ->onlyMethods(['load'])
             ->getMock();
 
         $reader1->expects($this->once())
@@ -396,10 +396,10 @@ class ConfigTest extends TestCase
             ->will($this->returnValue(['kohana' => 'good']));
 
         $writer1 = $this->getMockBuilder('Kohana\Config\Writer')
-            ->setMethods(['write'])
+            ->onlyMethods(['write'])
             ->getMock();
         $writer2 = $this->getMockBuilder('Kohana\Config\Writer')
-            ->setMethods(['write'])
+            ->onlyMethods(['write'])
             ->getMock();
 
         // Due to crazy limitations in phpunit's mocking engine we have to be fairly
