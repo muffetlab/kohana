@@ -132,14 +132,13 @@ class CacheTest extends TestCase
 
         $key = $request->client()->cache()->create_cache_key($request);
 
-        $cache_mock->expects($this->at(0))
+        $calls = [];
+        $cache_mock->expects($this->exactly(2))
             ->method('set')
-            ->with($this->stringEndsWith($key), $this->identicalTo(0));
-
-        $cache_mock->expects($this->at(1))
-            ->method('set')
-            ->with($this->identicalTo($key), $this->anything(), $this->identicalTo($lifetime))
-            ->will($this->returnValue(true));
+            ->willReturnCallback(function (...$args) use (&$calls): bool {
+                $calls[] = $args;
+                return true;
+            });
 
         $this->assertTrue(
             $request->client()->cache()
@@ -147,6 +146,7 @@ class CacheTest extends TestCase
         );
 
         $this->assertSame(Cache::CACHE_STATUS_SAVED, $response->headers(Cache::CACHE_STATUS_KEY));
+        $this->assertSame([[Cache::CACHE_HIT_KEY . $key, 0, null], [$key, $response, $lifetime]], $calls);
     }
 
     /**
