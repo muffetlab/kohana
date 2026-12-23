@@ -550,7 +550,6 @@ class RequestTest extends TestCase
      * @param array $headers header(s) to set to the request object
      * @param string $expected expected http header
      * @return  void
-     * @throws RequestException
      */
     public function test_headers_set(array $headers, string $expected)
     {

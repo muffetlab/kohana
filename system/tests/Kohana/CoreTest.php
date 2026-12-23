@@ -75,8 +75,6 @@ class CoreTest extends TestCase
      * @covers       \Kohana\Kohana::sanitize
      * @param string $value Input for \Kohana\Kohana::sanitize
      * @param string $result Output for \Kohana\Kohana::sanitize
-     * @throws Exception
-     * @throws ReflectionException
      */
     public function test_sanitize(string $value, string $result)
     {
