@@ -125,7 +125,7 @@ abstract class Controller
      * @param int $code HTTP Status code to use for the redirect
      * @return mixed
      * @throws Redirect
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public static function redirect(string $uri = '', int $code = 302)
     {

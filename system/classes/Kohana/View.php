@@ -2,7 +2,6 @@
 
 namespace Kohana;
 
-use Kohana\View\Exception as ViewException;
 use Traversable;
 
 /**
@@ -29,8 +28,8 @@ class View
      *
      * @param string|null $file view filename
      * @param array|null $data array of values
-     * @return  View
-     * @throws ViewException
+     * @return View
+     * @throws View\Exception
      */
     public static function factory(string $file = null, array $data = null): View
     {
@@ -45,9 +44,9 @@ class View
      *     $output = \Kohana\View::capture($file, $data);
      *
      * @param string $kohana_view_filename Filename
-     * @param   array   $kohana_view_data       variables
-     * @return  string
-     * @throws  Exception
+     * @param array $kohana_view_data Variables
+     * @return string
+     * @throws \Exception
      */
     protected static function capture(string $kohana_view_filename, array $kohana_view_data): string
     {
@@ -134,8 +133,8 @@ class View
      *
      * @param string|null $file view filename
      * @param array|null $data array of values
-     * @throws ViewException
-     * @uses    View::set_filename
+     * @throws View\Exception
+     * @uses View::set_filename
      */
     public function __construct(string $file = null, array $data = null)
     {
@@ -243,8 +242,8 @@ class View
      *     $view->set_filename($file);
      *
      * @param string $file View filename
-     * @return  View
-     * @throws  ViewException
+     * @return View
+     * @throws View\Exception
      */
     public function set_filename(string $file): View
     {
@@ -320,9 +319,10 @@ class View
      * overwritten by the local variable.
      *
      * @param string|null $file View filename
-     * @return  string
-     * @throws  ViewException
-     * @uses    View::capture
+     * @return string
+     * @throws View\Exception
+     * @throws \Exception
+     * @uses View::capture
      */
     public function render(string $file = null): string
     {

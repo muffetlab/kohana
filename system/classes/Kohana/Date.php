@@ -53,7 +53,7 @@ class Date
      * @param string|null $local Timezone used as the baseline
      * @param mixed $now UNIX timestamp or date string
      * @return int
-     * @throws Exception
+     * @throws \Exception
      */
     public static function offset(string $remote, string $local = null, $now = null): int
     {
@@ -503,8 +503,8 @@ class Date
      * @param string $datetime_str datetime string
      * @param string|null $timestamp_format Timestamp format
      * @param string|null $timezone Timezone identifier
-     * @return  string
-     * @throws Exception
+     * @return string
+     * @throws \Exception
      */
     public static function formatted_time(string $datetime_str = 'now', string $timestamp_format = null, string $timezone = null): string
     {

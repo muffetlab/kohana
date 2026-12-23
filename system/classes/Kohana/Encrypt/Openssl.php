@@ -103,7 +103,8 @@ class Openssl extends Encrypt
      * displayed, and passed using most other means without corruption.
      *
      * @param string $data Data to be encrypted.
-     * @return  string
+     * @return string
+     * @throws \Exception
      */
     public function encode(string $data): string
     {

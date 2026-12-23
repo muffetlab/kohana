@@ -121,9 +121,9 @@ abstract class Cache
      *     $foo_group = \Kohana\Cache::$instances['default'];
      *
      * @param string|null $group The name of the cache group to use
-     * @return  Cache
+     * @return Cache
      * @throws Exception
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public static function instance(string $group = null): Cache
     {

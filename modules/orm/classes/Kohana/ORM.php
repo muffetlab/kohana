@@ -46,8 +46,9 @@ class ORM extends Model implements Serializable
      *
      * @chainable
      * @param string $name Model name
-     * @param   mixed   $id     Parameter for find()
-     * @return  ORM
+     * @param mixed $id Parameter for find()
+     * @return ORM
+     * @throws \Kohana\Exception
      */
     public static function factory(string $name, $id = null): Model
     {
@@ -256,7 +257,7 @@ class ORM extends Model implements Serializable
      * Constructs a new model and loads a record if given
      *
      * @param mixed $id Parameter for find or object to load
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function __construct($id = null)
     {
@@ -287,7 +288,7 @@ class ORM extends Model implements Serializable
      * and loads column information.
      *
      * @return void
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     protected function _initialize()
     {
@@ -409,6 +410,7 @@ class ORM extends Model implements Serializable
      *
      * @chainable
      * @return ORM
+     * @throws \Kohana\Exception
      */
     public function clear(): ORM
     {
@@ -437,7 +439,7 @@ class ORM extends Model implements Serializable
      *
      * @chainable
      * @return ORM
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function reload(): ORM
     {
@@ -534,8 +536,8 @@ class ORM extends Model implements Serializable
      * Prepares the database connection and reloads the object.
      *
      * @param string $data String for unserialization
-     * @return  void
-     * @throws Exception
+     * @return void
+     * @throws \Kohana\Exception
      */
     public function unserialize($data)
     {
@@ -557,8 +559,8 @@ class ORM extends Model implements Serializable
      * [!!] This should not be overridden.
      *
      * @param string $column Column name
-     * @return  mixed
-     * @throws Exception
+     * @return mixed
+     * @throws \Kohana\Exception
      */
     public function __get(string $column)
     {
@@ -571,7 +573,7 @@ class ORM extends Model implements Serializable
      *
      * @param string $column Column name
      * @return mixed
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function get(string $column)
     {
@@ -730,7 +732,7 @@ class ORM extends Model implements Serializable
      * models that have already been loaded using with()
      *
      * @return array
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function as_array(): array
     {
@@ -755,6 +757,7 @@ class ORM extends Model implements Serializable
      *
      * @param string $target_path Target model to bind to
      * @return ORM
+     * @throws \Kohana\Exception
      */
     public function with(string $target_path): ORM
     {
@@ -861,7 +864,7 @@ class ORM extends Model implements Serializable
      *
      * @chainable
      * @return Cached|ORM|object
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function find()
     {
@@ -883,8 +886,8 @@ class ORM extends Model implements Serializable
     /**
      * Finds multiple database rows and returns an iterator of the rows found.
      *
-     * @throws Exception
      * @return Result
+     * @throws \Kohana\Exception
      */
     public function find_all()
     {
@@ -910,7 +913,7 @@ class ORM extends Model implements Serializable
      * @chainable
      * @param bool $multiple Return an iterator or load a single row
      * @return Cached|ORM|object
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     protected function _load_result(bool $multiple = false)
     {
@@ -964,8 +967,9 @@ class ORM extends Model implements Serializable
      * Loads an array of values into the current object.
      *
      * @chainable
-     * @param  array $values Values to load
+     * @param array $values Values to load
      * @return ORM
+     * @throws \Kohana\Exception
      */
     protected function _load_values(array $values): ORM
     {
@@ -1130,7 +1134,7 @@ class ORM extends Model implements Serializable
      * @param Validation|null $validation Validation object
      * @return ORM
      * @throws Exception
-     * @throws Exception
+     * @throws \Kohana\Exception
      * @throws ReflectionException
      */
     public function create(Validation $validation = null): ORM
@@ -1186,7 +1190,7 @@ class ORM extends Model implements Serializable
      * @param Validation|null $validation Validation object
      * @return ORM
      * @throws Exception
-     * @throws Exception
+     * @throws \Kohana\Exception
      * @throws ReflectionException
      */
     public function update(Validation $validation = null): ORM
@@ -1248,7 +1252,7 @@ class ORM extends Model implements Serializable
      * @chainable
      * @param Validation|null $validation Validation object
      * @return ORM
-     * @throws Exception
+     * @throws \Kohana\Exception
      * @throws Exception
      * @throws ReflectionException
      */
@@ -1262,7 +1266,7 @@ class ORM extends Model implements Serializable
      *
      * @chainable
      * @return ORM
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function delete(): ORM
     {
@@ -1298,7 +1302,7 @@ class ORM extends Model implements Serializable
      * @param string $alias Alias of the has_many "through" relationship
      * @param mixed $far_keys Related model, primary key, or an array of primary keys
      * @return bool
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function has(string $alias, $far_keys = null): bool
     {
@@ -1327,7 +1331,7 @@ class ORM extends Model implements Serializable
      * @param string $alias Alias of the has_many "through" relationship
      * @param mixed $far_keys Related model, primary key, or an array of primary keys
      * @return bool
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function has_any(string $alias, $far_keys = null): bool
     {
@@ -1349,7 +1353,7 @@ class ORM extends Model implements Serializable
      * @param string $alias Alias of the has_many "through" relationship
      * @param mixed $far_keys Related model, primary key, or an array of primary keys
      * @return int
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function count_relations(string $alias, $far_keys = null): int
     {
@@ -1391,7 +1395,7 @@ class ORM extends Model implements Serializable
      * @param string $alias Alias of the has_many "through" relationship
      * @param mixed $far_keys Related model, primary key, or an array of primary keys
      * @return ORM
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function add(string $alias, $far_keys): ORM
     {
@@ -1426,7 +1430,7 @@ class ORM extends Model implements Serializable
      * @param string $alias Alias of the has_many "through" relationship
      * @param mixed $far_keys Related model, primary key, or an array of primary keys
      * @return ORM
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function remove(string $alias, $far_keys = null): ORM
     {
@@ -1449,7 +1453,7 @@ class ORM extends Model implements Serializable
      * Count the number of records in the table.
      *
      * @return int
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function count_all(): int
     {
@@ -1502,6 +1506,7 @@ class ORM extends Model implements Serializable
      *
      * @param string $alias Alias name
      * @return ORM
+     * @throws \Kohana\Exception
      */
     protected function _related(string $alias): ?ORM
     {
@@ -2147,8 +2152,8 @@ class ORM extends Model implements Serializable
      *
      * @param string $field the field to check for uniqueness
      * @param mixed $value the value to check for uniqueness
-     * @return  bool     whether the value is unique
-     * @throws Exception
+     * @return bool Whether the value is unique
+     * @throws \Kohana\Exception
      */
     public function unique(string $field, $value): bool
     {

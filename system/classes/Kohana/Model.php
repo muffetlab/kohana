@@ -19,7 +19,8 @@ abstract class Model
      *     $model = \Kohana\Model::factory($name);
      *
      * @param string $name Model name
-     * @return  Model
+     * @return Model
+     * @throws Exception
      */
     public static function factory(string $name): Model
     {

@@ -61,8 +61,8 @@ abstract class Database
      *
      * @param string|null $name instance name
      * @param array|null $config configuration parameters
-     * @return  Database
-     * @throws Exception
+     * @return Database
+     * @throws \Kohana\Exception
      */
     public static function instance(string $name = null, array $config = null): Database
     {
@@ -265,7 +265,7 @@ abstract class Database
      *
      * @param mixed $table table name string or [query, alias]
      * @return int
-     * @throws Exception
+     * @throws \Kohana\Exception
      */
     public function count_records($table): int
     {
@@ -428,9 +428,9 @@ abstract class Database
      * All other objects will be converted using the `__toString` method.
      *
      * @param mixed $value any value to quote
-     * @return  string
-     * @throws Exception
-     * @uses    Database::escape
+     * @return string
+     * @throws \Kohana\Exception
+     * @uses Database::escape
      */
     public function quote($value)
     {
@@ -478,10 +478,10 @@ abstract class Database
      * All other objects will be converted using the `__toString` method.
      *
      * @param mixed $column column name or [column, alias]
-     * @return  string
-     * @throws Exception
-     * @uses    Database::table_prefix
-     * @uses    Database::quote_identifier
+     * @return string
+     * @throws \Kohana\Exception
+     * @uses Database::table_prefix
+     * @uses Database::quote_identifier
      */
     public function quote_column($column): string
     {
@@ -549,10 +549,10 @@ abstract class Database
      * All other objects will be converted using the `__toString` method.
      *
      * @param mixed $table table name or [table, alias]
-     * @return  string
-     * @throws Exception
-     * @uses    Database::table_prefix
-     * @uses    Database::quote_identifier
+     * @return string
+     * @throws \Kohana\Exception
+     * @uses Database::table_prefix
+     * @uses Database::quote_identifier
      */
     public function quote_table($table): string
     {
@@ -616,8 +616,8 @@ abstract class Database
      * All other objects will be converted using the `__toString` method.
      *
      * @param mixed $value any identifier
-     * @return  string
-     * @throws Exception
+     * @return string
+     * @throws \Kohana\Exception
      */
     public function quote_identifier($value): string
     {

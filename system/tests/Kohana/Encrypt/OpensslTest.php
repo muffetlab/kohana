@@ -166,14 +166,14 @@ class OpensslTest extends TestCase
     /**
      * Test encode.
      *
-     * @param string $method     Encryption cipher.
-     * @param string $key        Encryption key.
-     * @param string $iv         Initialization vector.
-     * @param string $txtPlain   Plain text to be encrypted.
-     * @param string $txtEncoded Known ecrypted text.
-     *
+     * @param string $method Encryption cipher
+     * @param string $key Encryption key
+     * @param string $iv Initialization vector
+     * @param string $txtPlain Plain text to be encrypted
+     * @param string $txtEncoded Known ecrypted text
      * @dataProvider providerEncode
-     * @covers \Kohana\Encrypt\Openssl::encode
+     * @covers       \Kohana\Encrypt\Openssl::encode
+     * @throws \Exception
      */
     public function testEncode(string $method, string $key, string $iv, string $txtPlain, string $txtEncoded)
     {
@@ -386,13 +386,13 @@ class OpensslTest extends TestCase
     /**
      * Test encode/decode.
      *
-     * @param string $key        Encryption key.
-     * @param string $method     Encryption cipher.
-     * @param string $txtPlain   Plain text to encode and then decode back.
-     *
+     * @param string $key Encryption key
+     * @param string $method Encryption cipher
+     * @param string $txtPlain Plain text to encode and then decode back
      * @dataProvider providerEncodeDecode
-     * @covers \Kohana\Encrypt\Openssl::encode
-     * @covers \Kohana\Encrypt\Openssl::decode
+     * @covers       \Kohana\Encrypt\Openssl::encode
+     * @covers       \Kohana\Encrypt\Openssl::decode
+     * @throws \Exception
      */
     public function testEncodeDecode(string $key, string $method, string $txtPlain)
     {
@@ -467,12 +467,12 @@ class OpensslTest extends TestCase
     /**
      * Validate consecutive encode produce different results.
      *
-     * @param string $key        Encryption key.
-     * @param string $method     Encryption cipher.
-     * @param string $txtPlain   Plain text to encode and then decode back.
-     *
+     * @param string $key Encryption key
+     * @param string $method Encryption cipher
+     * @param string $txtPlain Plain text to encode and then decode back
      * @dataProvider providerEncodeDecode
-     * @covers \Kohana\Encrypt\Openssl::encode
+     * @covers       \Kohana\Encrypt\Openssl::encode
+     * @throws \Exception
      */
     public function testConsecutiveEncodeProduceDifferentResults(string $key, string $method, string $txtPlain)
     {

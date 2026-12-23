@@ -9,6 +9,7 @@ use ReflectionException;
 use Kohana\Arr;
 use Kohana\Debug;
 use Kohana\Kodoc;
+use Throwable;
 
 /**
  * Class documentation generator.
@@ -59,6 +60,7 @@ class ClassDoc extends Kodoc
      * @param mixed $class Class name
      * @throws Exception
      * @throws ReflectionException
+     * @throws Throwable
      */
     public function __construct($class)
     {
@@ -172,7 +174,9 @@ class ClassDoc extends Kodoc
     /**
      * Gets a list of the class properties as [Kohana/Kodoc/Method] objects.
      *
-     * @return  array
+     * @return array
+     * @throws Exception
+     * @throws ReflectionException
      */
     public function methods(): array
     {
