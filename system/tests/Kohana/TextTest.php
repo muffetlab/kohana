@@ -2,8 +2,10 @@
 
 namespace Kohana\Tests;
 
+use Kohana\Exception;
 use Kohana\Text;
 use Kohana\Unittest\TestCase;
+use ReflectionException;
 
 /**
  * Tests the kohana text class (\Kohana\Text)
@@ -19,6 +21,9 @@ class TextTest extends TestCase
 {
     /**
      * Sets up the test environment
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     function setUp(): void
@@ -834,6 +839,7 @@ class TextTest extends TestCase
      *
      * @dataProvider provider_user_agents
      * @group current
+     * @throws Exception
      */
     public function test_user_agent_returns_correct_browser($userAgent, $expectedData)
     {
@@ -847,6 +853,7 @@ class TextTest extends TestCase
      *
      * @dataProvider provider_user_agents
      * @test
+     * @throws Exception
      */
     public function test_user_agent_returns_correct_version($userAgent, $expectedData)
     {
@@ -858,6 +865,7 @@ class TextTest extends TestCase
     /**
      * Tests \Kohana\Text::user_agent
      * @test
+     * @throws Exception
      */
     public function test_user_agent_recognizes_robots()
     {
@@ -871,6 +879,7 @@ class TextTest extends TestCase
      *
      * @dataProvider provider_user_agents
      * @test
+     * @throws Exception
      */
     public function test_user_agent_returns_correct_platform($userAgent, $expectedData)
     {
@@ -882,6 +891,7 @@ class TextTest extends TestCase
     /**
      * Tests \Kohana\Text::user_agent
      * @test
+     * @throws Exception
      */
     public function test_user_agent_accepts_array()
     {

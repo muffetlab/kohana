@@ -35,6 +35,10 @@ class RequestTest extends TestCase
 {
     protected $_inital_request;
 
+    /**
+     * @throws Exception
+     * @throws ReflectionException
+     */
     // @codingStandardsIgnoreStart
     public function setUp(): void
     // @codingStandardsIgnoreEnd
@@ -53,6 +57,11 @@ class RequestTest extends TestCase
         parent::tearDown();
     }
 
+    /**
+     * @throws ReflectionException
+     * @throws RequestException
+     * @throws Exception
+     */
     public function test_initial()
     {
         $this->setEnvironment([
@@ -146,6 +155,7 @@ class RequestTest extends TestCase
      *
      * @test
      * @dataProvider provider_create
+     * @throws Exception
      */
     public function test_create($uri, $client_class)
     {
@@ -158,6 +168,8 @@ class RequestTest extends TestCase
      * Ensure that parameters can be read
      *
      * @test
+     * @throws Exception
+     * @throws ReflectionException
      */
     public function test_param()
     {
@@ -209,6 +221,7 @@ class RequestTest extends TestCase
      * Tests \Kohana\Request::method()
      *
      * @test
+     * @throws Exception
      */
     public function test_method()
     {
@@ -223,6 +236,7 @@ class RequestTest extends TestCase
      * Tests \Kohana\Request::route()
      *
      * @test
+     * @throws Exception
      */
     public function test_route()
     {
@@ -241,6 +255,7 @@ class RequestTest extends TestCase
      * Tests \Kohana\Request::route()
      *
      * @test
+     * @throws Exception
      */
     public function test_route_is_not_set_before_execute()
     {
@@ -688,6 +703,8 @@ class RequestTest extends TestCase
     /**
      * Tests that the Request constructor passes client params on to the
      * \Kohana\Request\Client once created.
+     *
+     * @throws Exception
      */
     public function test_passes_client_params()
     {
@@ -704,6 +721,8 @@ class RequestTest extends TestCase
 
     /**
      * Tests correctness request content-length header after calling render
+     *
+     * @throws Exception
      */
     public function test_content_length_after_render()
     {
@@ -724,6 +743,8 @@ class RequestTest extends TestCase
     /**
      * Tests correctness request content-length header after calling render
      * and changing post
+     *
+     * @throws Exception
      */
     public function test_content_length_after_changing_post()
     {

@@ -128,6 +128,7 @@ class Tests
      *
      * @param array|null $directories Optional directories to whitelist
      * @param TestSuite|null $suite Suite to load the whitelist into
+     * @throws Exception
      */
     static public function whitelist(array $directories = null, TestSuite $suite = null)
     {
@@ -151,6 +152,7 @@ class Tests
      * Used only on the CLI
      *
      * @returns array Array of directories to whitelist
+     * @throws Exception
      */
     static protected function get_config_whitelist(): array
     {

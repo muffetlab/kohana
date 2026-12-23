@@ -2,6 +2,7 @@
 
 namespace Kohana;
 
+use Kohana\View\Exception;
 use PhpParser\Error;
 use PhpParser\NameContext;
 use PhpParser\Node;
@@ -37,8 +38,8 @@ class Kodoc
      * Make a class#member API link using an array of matches from [Kohana/Kodoc::$regex_class_member]
      *
      * @param array $matches [1 => 'link text', 2 => 'class name', [3 => 'member name']]
-     * @return  string
-     * @throws Exception
+     * @return string
+     * @throws \Kohana\Exception
      */
     public static function link_class_member(array $matches): string
     {
@@ -61,6 +62,11 @@ class Kodoc
         return HTML::anchor(Route::get('docs/api')->uri(['class' => $class]) . $member, $link);
     }
 
+    /**
+     * @throws ReflectionException
+     * @throws Exception
+     * @throws Throwable
+     */
     public static function factory($class): Kodoc\ClassDoc
     {
         return new Kodoc\ClassDoc($class);
@@ -210,6 +216,9 @@ class Kodoc
      *
      * @return View The View object for rendering the menu
      * @throws Exception
+     * @throws ReflectionException
+     * @throws Throwable
+     * @throws Exception
      */
     public static function menu(): View
     {
@@ -311,6 +320,11 @@ class Kodoc
      * >  For example:  class_methods(\Kohana\Kohana::psr4Files('Sprig')) could make a nice index page for the sprig package in the api browser
      * >     ~bluehawk
      *
+     * @param array|null $list
+     * @return array
+     * @throws Exception
+     * @throws ReflectionException
+     * @throws Throwable
      */
     public static function class_methods(array $list = null): array
     {
@@ -344,8 +358,8 @@ class Kodoc
      * @param string $text Content of the tag
      * @param string $namespace Namespace of the declaring class, used as a fallback
      * @param NameContext|null $context Import table of the declaring file
-     * @return  string  HTML
-     * @throws Exception
+     * @return string HTML
+     * @throws \Kohana\Exception
      */
     public static function format_tag(string $tag, string $text, string $namespace = '', ?NameContext $context = null): string
     {
@@ -492,8 +506,8 @@ class Kodoc
      * Test whether a class should be shown, based on the api_packages config option
      *
      * @param ClassDoc $class the class to test
-     * @return  bool  whether this class should be shown
-     * @throws Exception
+     * @return bool Whether this class should be shown
+     * @throws \Kohana\Exception
      */
     public static function show_class(Kodoc\ClassDoc $class): bool
     {

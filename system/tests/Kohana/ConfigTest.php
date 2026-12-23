@@ -165,6 +165,7 @@ class ConfigTest extends TestCase
      *
      * @test
      * @covers \Kohana\Config::load
+     * @throws Exception
      */
     public function test_load_can_get_var_from_dot_path()
     {
@@ -192,6 +193,7 @@ class ConfigTest extends TestCase
      *
      * @test
      * @covers \Kohana\Config::load
+     * @throws Exception
      */
     public function test_load_can_get_var_from_dot_path_for_loaded_group()
     {
@@ -287,6 +289,7 @@ class ConfigTest extends TestCase
      *
      * @test
      * @covers \Kohana\Config::load
+     * @throws Exception
      */
     public function test_config_is_loaded_from_top_to_bottom_of_stack()
     {
@@ -338,6 +341,7 @@ class ConfigTest extends TestCase
      *
      * @test
      * @covers \Kohana\Config::load
+     * @throws Exception
      */
     public function test_load_reuses_config_groups()
     {
@@ -365,6 +369,7 @@ class ConfigTest extends TestCase
      * @TODO This test sucks due to limitations in the phpunit mock generator.  MAKE THIS AWESOME AGAIN!
      * @test
      * @covers \Kohana\Config::copy
+     * @throws Exception
      */
     public function test_copy_copies_merged_config_to_all_writers()
     {

@@ -480,6 +480,7 @@ class UTF8Test extends TestCase
      *
      * @test
      * @dataProvider provider_str_pad
+     * @throws Exception
      */
     public function test_str_pad($input, $length, $pad, $type, $expected)
     {
@@ -630,6 +631,7 @@ class UTF8Test extends TestCase
      *
      * @test
      * @dataProvider provider_ord
+     * @throws Exception
      */
     public function test_ord($input, $expected)
     {

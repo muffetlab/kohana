@@ -4,6 +4,7 @@ namespace Kohana\Kodoc;
 
 use Kohana\Debug;
 use Kohana\Kodoc;
+use ReflectionException;
 use ReflectionParameter;
 
 /**
@@ -52,6 +53,9 @@ class MethodParam extends Kodoc
      */
     public $optional = false;
 
+    /**
+     * @throws ReflectionException
+     */
     public function __construct($method, $param)
     {
         $this->param = new ReflectionParameter($method, $param);

@@ -38,9 +38,10 @@ class Security
      * This provides a basic, but effective, method of preventing CSRF attacks.
      *
      * @param bool $new force a new token to be generated?
-     * @return  string
+     * @return string
      * @throws Exception
-     * @uses    Session::instance
+     * @throws \Exception
+     * @uses Session::instance
      */
     public static function token(bool $new = false): string
     {

@@ -259,6 +259,9 @@ class Markdown extends MarkdownExtra
         ];
     }
 
+    /**
+     * @throws View\Exception
+     */
     public function doTOC($text)
     {
         // Only add the toc do userguide pages, not api since they already have one

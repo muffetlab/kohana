@@ -358,11 +358,17 @@ class Text
         return preg_replace_callback('~\b(?<!://|">)www(?:\.[a-z0-9][-a-z0-9]*+)+\.[a-z]{2,6}[^<\s]*\b~i', 'Kohana\Text::_auto_link_urls_callback2', $text);
     }
 
+    /**
+     * @throws Exception
+     */
     protected static function _auto_link_urls_callback1($matches): string
     {
         return HTML::anchor($matches[0]);
     }
 
+    /**
+     * @throws Exception
+     */
     protected static function _auto_link_urls_callback2($matches): string
     {
         return HTML::anchor('http://' . $matches[0], $matches[0]);

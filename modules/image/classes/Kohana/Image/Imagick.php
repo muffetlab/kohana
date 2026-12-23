@@ -4,6 +4,7 @@ namespace Kohana\Image;
 
 use ImagickException;
 use ImagickPixel;
+use ImagickPixelException;
 use Kohana\Exception;
 use Kohana\Image;
 
@@ -216,6 +217,9 @@ class Imagick extends Image
         return $this->im->compositeImage($watermark, Imagick::COMPOSITE_DISSOLVE, $offset_x, $offset_y);
     }
 
+    /**
+     * @throws ImagickPixelException
+     */
     protected function _do_background(int $r, int $g, int $b, int $opacity): bool
     {
         // Create an RGB color for the background
@@ -249,6 +253,9 @@ class Imagick extends Image
         return false;
     }
 
+    /**
+     * @throws Exception
+     */
     protected function _do_save(string $file, int $quality): bool
     {
         // Get the image format and type
@@ -271,6 +278,9 @@ class Imagick extends Image
         return false;
     }
 
+    /**
+     * @throws Exception
+     */
     protected function _do_render(string $type, int $quality): string
     {
         // Get the image format and type

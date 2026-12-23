@@ -4,6 +4,7 @@ namespace Kohana\Database;
 
 use Kohana\Arr;
 use Kohana\Database;
+use Kohana\Exception;
 use Kohana\Kohana;
 use Kohana\Profiler;
 
@@ -27,6 +28,9 @@ class MySQLi extends Database
     // MySQL uses a backtick for identifiers
     protected $_identifier = '`';
 
+    /**
+     * @throws Exception
+     */
     public function connect()
     {
         if ($this->_connection)
@@ -118,6 +122,9 @@ class MySQLi extends Database
         return $status;
     }
 
+    /**
+     * @throws Exception
+     */
     public function set_charset(string $charset)
     {
         // Make sure the database is connected
@@ -293,6 +300,9 @@ class MySQLi extends Database
         return (bool) $this->_connection->query('ROLLBACK');
     }
 
+    /**
+     * @throws Exception
+     */
     public function list_tables(string $like = null): array
     {
         if (is_string($like)) {
@@ -311,6 +321,9 @@ class MySQLi extends Database
         return $tables;
     }
 
+    /**
+     * @throws Exception
+     */
     public function list_columns(string $table, string $like = null, bool $add_prefix = true): array
     {
         // Quote the table name
@@ -387,6 +400,9 @@ class MySQLi extends Database
         return $columns;
     }
 
+    /**
+     * @throws Exception
+     */
     public function escape(string $value): string
     {
         // Make sure the database is connected

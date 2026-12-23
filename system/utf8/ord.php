@@ -5,11 +5,12 @@ use Kohana\UTF8\Exception;
 /**
  * \Kohana\UTF8::ord
  *
- * @package    Kohana
+ * @throws Exception
  * @author     Kohana Team
  * @copyright  (c) 2007-2012 Kohana Team
  * @copyright  (c) 2005 Harry Fuecks
  * @license    https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+ * @package    Kohana
  */
 function _ord($chr)
 {

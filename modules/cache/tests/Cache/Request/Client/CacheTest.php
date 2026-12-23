@@ -12,6 +12,7 @@ use Kohana\Request\Client\Internal;
 use Kohana\Response;
 use Kohana\Route;
 use Kohana\Unittest\TestCase;
+use ReflectionException;
 
 /**
  * Unit tests for request client cache logic
@@ -33,6 +34,8 @@ class CacheTest extends TestCase
      * Sets up a test route for caching
      *
      * @return void
+     * @throws KohanaException
+     * @throws ReflectionException
      */
     public function setUp(): void
     {

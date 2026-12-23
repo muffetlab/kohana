@@ -3,6 +3,7 @@
 namespace Kohana\Tests;
 
 use Kohana\Cookie;
+use Kohana\Exception;
 use Kohana\Response;
 use Kohana\Unittest\TestCase;
 
@@ -175,6 +176,7 @@ class ResponseTest extends TestCase
      * Test the content type is sent when set
      *
      * @test
+     * @throws Exception
      */
     public function test_content_type_when_set()
     {

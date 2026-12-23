@@ -3,6 +3,7 @@
 namespace Kohana\Database;
 
 use Kohana\Database;
+use Kohana\Exception;
 use Kohana\Kohana;
 use Kohana\Profiler;
 use PDOException;
@@ -31,6 +32,9 @@ class PDO extends Database
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function connect()
     {
         if ($this->_connection)
@@ -123,6 +127,9 @@ class PDO extends Database
         return parent::disconnect();
     }
 
+    /**
+     * @throws Exception
+     */
     public function set_charset(string $charset)
     {
         // Make sure the database is connected
@@ -200,6 +207,9 @@ class PDO extends Database
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function begin(string $mode = null): bool
     {
         // Make sure the database is connected
@@ -208,6 +218,9 @@ class PDO extends Database
         return $this->_connection->beginTransaction();
     }
 
+    /**
+     * @throws Exception
+     */
     public function commit(): bool
     {
         // Make sure the database is connected
@@ -216,6 +229,9 @@ class PDO extends Database
         return $this->_connection->commit();
     }
 
+    /**
+     * @throws Exception
+     */
     public function rollback(): bool
     {
         // Make sure the database is connected
@@ -224,16 +240,25 @@ class PDO extends Database
         return $this->_connection->rollBack();
     }
 
+    /**
+     * @throws Exception
+     */
     public function list_tables(string $like = null): array
     {
         throw new \Kohana\Exception('Database method :method is not supported by :class', [':method' => __FUNCTION__, ':class' => __CLASS__]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function list_columns(string $table, string $like = null, bool $add_prefix = true): array
     {
         throw new \Kohana\Exception('Database method :method is not supported by :class', [':method' => __FUNCTION__, ':class' => __CLASS__]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function escape(string $value): string
     {
         // Make sure the database is connected

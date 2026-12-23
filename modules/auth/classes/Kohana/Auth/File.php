@@ -22,6 +22,8 @@ class File extends Auth
 
     /**
      * Constructor loads the user list into the class.
+     *
+     * @throws Exception
      */
     public function __construct($config = [])
     {

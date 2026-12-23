@@ -67,7 +67,8 @@ class SecurityTest extends TestCase
      *
      * @test
      * @dataProvider provider_csrf_token
-     * @covers \Kohana\Security::token
+     * @covers       \Kohana\Security::token
+     * @throws Exception
      */
     public function test_csrf_token($expected, $input, $iteration)
     {

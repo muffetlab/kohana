@@ -6,11 +6,12 @@ use Kohana\UTF8\Exception;
 /**
  * \Kohana\UTF8::str_pad
  *
- * @package    Kohana
+ * @throws Exception
  * @author     Kohana Team
  * @copyright  (c) 2007-2012 Kohana Team
  * @copyright  (c) 2005 Harry Fuecks
  * @license    https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+ * @package    Kohana
  */
 function _str_pad($str, $final_str_length, $pad_str = ' ', $pad_type = STR_PAD_RIGHT)
 {

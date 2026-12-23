@@ -3,6 +3,7 @@
 namespace Kohana\Controller;
 
 use Kohana\File;
+use Kohana\HTTP\Exception\Redirect;
 use Kohana\Kodoc;
 use Kohana\Kodoc\ClassDoc;
 use Kohana\Kodoc\Markdown;
@@ -10,6 +11,9 @@ use Kohana\Kohana;
 use Kohana\Route;
 use Kohana\URL;
 use Kohana\View;
+use Kohana\View\Exception;
+use ReflectionException;
+use Throwable;
 
 /**
  * Kohana user guide and api browser.
@@ -28,6 +32,10 @@ class Userguide extends Template
     protected $api;
     protected $guide;
 
+    /**
+     * @throws Exception
+     * @throws \Kohana\Exception
+     */
     public function before()
     {
         parent::before();
@@ -49,7 +57,12 @@ class Userguide extends Template
         $this->template->show_comments = Kohana::$config->load('userguide.show_comments');
     }
 
-    // List all modules that have userguides
+    /**
+     * List all modules that have userguides.
+     *
+     * @throws Exception
+     * @throws \Kohana\Exception
+     */
     public function index()
     {
         $this->template->title = "Userguide";
@@ -61,7 +74,15 @@ class Userguide extends Template
         $this->template->show_comments = false;
     }
 
-    // Display an error if a page isn't found
+    /**
+     * Display an error if a page isn't found.
+     *
+     * @param $message
+     * @throws Exception
+     * @throws ReflectionException
+     * @throws Throwable
+     * @throws \Kohana\Exception
+     */
     public function error($message)
     {
         $this->response->status(404);
@@ -102,6 +123,12 @@ class Userguide extends Template
         }
     }
 
+    /**
+     * @throws Exception
+     * @throws ReflectionException
+     * @throws Throwable
+     * @throws \Kohana\Exception
+     */
     public function action_docs()
     {
         $module = $this->request->param('module');
@@ -175,6 +202,13 @@ class Userguide extends Template
         $this->template->bind('breadcrumb', $breadcrumb);
     }
 
+    /**
+     * @throws Throwable
+     * @throws \Kohana\Exception
+     * @throws Exception
+     * @throws Redirect
+     * @throws ReflectionException
+     */
     public function action_api()
     {
         // Get the class from the request; the slash convention is accepted too.
@@ -233,6 +267,10 @@ class Userguide extends Template
         $this->template->bind('breadcrumb', $breadcrumb);
     }
 
+    /**
+     * @throws \Kohana\Request\Exception
+     * @throws \Kohana\Exception
+     */
     public function action_media()
     {
         // Get the file path from the request
@@ -260,6 +298,10 @@ class Userguide extends Template
         }
     }
 
+    /**
+     * @throws Exception
+     * @throws \Kohana\Exception
+     */
     public function after()
     {
         if ($this->auto_render) {
@@ -358,7 +400,12 @@ class Userguide extends Template
         return $markdown;
     }
 
-    // Get the list of modules from the config, and reverses it, so it displays in the order the modules are added, but move Kohana to the top.
+    /**
+     * Get the list of modules from the config, and reverses it, so it displays in the order the modules are added, but
+     * move Kohana to the top.
+     *
+     * @throws \Kohana\Exception
+     */
     protected function _modules()
     {
         $modules = array_reverse(Kohana::$config->load('userguide.modules'));

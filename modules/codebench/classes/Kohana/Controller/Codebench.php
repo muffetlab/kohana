@@ -6,6 +6,7 @@ use Kohana\File;
 use Kohana\HTTP\Exception;
 use Kohana\Kohana;
 use Kohana\Route;
+use ReflectionException;
 
 /**
  * Codebench — A benchmarking module.
@@ -31,6 +32,9 @@ class Codebench extends Template
         }
     }
 
+    /**
+     * @throws \Kohana\Exception
+     */
     public function after()
     {
         if ($this->auto_render) {
@@ -46,6 +50,10 @@ class Codebench extends Template
         parent::after();
     }
 
+    /**
+     * @throws ReflectionException
+     * @throws \Kohana\Exception
+     */
     public function action_index()
     {
         $class = $this->request->param('class', '');
@@ -70,6 +78,10 @@ class Codebench extends Template
         }
     }
 
+    /**
+     * @throws \Kohana\Request\Exception
+     * @throws \Kohana\Exception
+     */
     public function action_media()
     {
         // Get the file path from the request

@@ -11,6 +11,7 @@ use Kohana\Request\Client\Recursion\Exception;
 use Kohana\Route;
 use Kohana\Unittest\TestCase;
 use ReflectionClass;
+use ReflectionException;
 
 /**
  * Unit tests for generic \Kohana\Request\Client class
@@ -79,6 +80,10 @@ class ClientTest extends TestCase
         parent::tearDownAfterClass();
     }
 
+    /**
+     * @throws ReflectionException
+     * @throws KohanaException
+     */
     // @codingStandardsIgnoreStart - PHPUnit does not follow standards
     public function setUp(): void
     {
@@ -186,6 +191,8 @@ class ClientTest extends TestCase
 
     /**
      * Tests that only specified headers are resent following a redirect
+     *
+     * @throws KohanaException
      */
     public function test_follows_with_headers()
     {
@@ -213,6 +220,7 @@ class ClientTest extends TestCase
      * Tests that the follow_headers are only added to a redirect request if they were present in the original
      *
      * @ticket 4790
+     * @throws KohanaException
      */
     public function test_follow_does_not_add_extra_headers()
     {
@@ -420,6 +428,7 @@ class ClientTest extends TestCase
      * Tests that the \Kohana\Request\Client is protected from too many recursions of
      * requests triggered by header callbacks.
      *
+     * @throws KohanaException
      */
     public function test_deep_recursive_callbacks_are_aborted()
     {
@@ -470,6 +479,8 @@ class ClientTest extends TestCase
     /**
      * Test that arbitrary callback_params can be passed to the callback through
      * the \Kohana\Request\Client and are assigned to subsequent requests
+     *
+     * @throws KohanaException
      */
     public function test_client_can_hold_params_for_callbacks()
     {

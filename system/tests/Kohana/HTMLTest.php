@@ -26,6 +26,9 @@ class HTMLTest extends TestCase
 {
     /**
      * Sets up the environment
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function setUp(): void
@@ -342,6 +345,7 @@ class HTMLTest extends TestCase
      *
      * @test
      * @dataProvider provider_anchor
+     * @throws Exception
      */
     public function test_anchor($expected, array $options, $uri, $title = null, array $attributes = null, $protocol = null, $index = true)
     {
@@ -397,8 +401,9 @@ class HTMLTest extends TestCase
      * Test for \Kohana\HTML::file_anchor()
      *
      * @test
-     * @covers \Kohana\HTML::file_anchor
+     * @covers       \Kohana\HTML::file_anchor
      * @dataProvider provider_file_anchor
+     * @throws Exception
      */
     public function test_file_anchor($expected, array $attributes, $file, $title = null, $protocol = null, $index = false)
     {

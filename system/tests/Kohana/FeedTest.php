@@ -28,6 +28,9 @@ class FeedTest extends TestCase
 {
     /**
      * Sets up the environment
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function setUp(): void

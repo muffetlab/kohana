@@ -28,6 +28,9 @@ class URLTest extends TestCase
 {
     /**
      * Sets up the environment
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function setUp(): void
@@ -328,6 +331,7 @@ class URLTest extends TestCase
      *
      * @test
      * @dataProvider provider_site_url_encode_uri
+     * @throws Exception
      */
     public function test_site_url_encode_uri($expected, $uri)
     {

@@ -2,6 +2,7 @@
 
 namespace Kohana\Tests;
 
+use Kohana\Exception;
 use Kohana\Tests\Fixture\ModelFoobar;
 use Kohana\Model;
 use Kohana\Unittest\TestCase;
@@ -37,6 +38,7 @@ class ModelTest extends TestCase
      *
      * @test
      * @covers \Kohana\Model::factory
+     * @throws Exception
      */
     public function test_create()
     {

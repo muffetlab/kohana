@@ -289,6 +289,7 @@ COMMENT
      * Namespace separators and the slash convention are both linkable.
      *
      * @group kohana.userguide
+     * @throws Exception
      */
     public function testLinkClassMemberWithNamespaces()
     {

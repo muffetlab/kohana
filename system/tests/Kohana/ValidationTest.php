@@ -56,6 +56,7 @@ class ValidationTest extends TestCase
      *
      * @test
      * @covers \Kohana\Validation::copy
+     * @throws ReflectionException
      */
     public function test_copy_copies_all_attributes_except_data()
     {
@@ -191,6 +192,7 @@ class ValidationTest extends TestCase
      *
      * @test
      * @covers \Kohana\Validation::check
+     * @throws ReflectionException
      */
     public function test_bound_callback()
     {
@@ -335,6 +337,7 @@ class ValidationTest extends TestCase
      *
      * @test
      * @covers \Kohana\Validation::check
+     * @throws ReflectionException
      */
     public function test_check_stops_when_error_added_by_callback()
     {
@@ -481,6 +484,7 @@ class ValidationTest extends TestCase
      *
      * @test
      * @covers \Kohana\Validation::errors
+     * @throws ReflectionException
      */
     public function test_parameter_labels()
     {
@@ -513,6 +517,7 @@ class ValidationTest extends TestCase
      *
      * @test
      * @covers \Kohana\Validation::errors
+     * @throws ReflectionException
      */
     public function test_arrays_in_parameters()
     {
@@ -531,6 +536,7 @@ class ValidationTest extends TestCase
      *
      * @test
      * @covers \Kohana\Validation::check
+     * @throws ReflectionException
      */
     public function test_data_stays_unaltered()
     {
@@ -552,6 +558,7 @@ class ValidationTest extends TestCase
      *
      * @test
      * @covers \Kohana\Validation::errors
+     * @throws ReflectionException
      */
     public function test_object_parameters_not_in_messages()
     {
@@ -635,6 +642,7 @@ class ValidationTest extends TestCase
      *
      * @test
      * @covers \Kohana\Validation::errors
+     * @throws ReflectionException
      */
     public function test_error_type_check()
     {
@@ -674,8 +682,9 @@ class ValidationTest extends TestCase
      *
      * @test
      * @ticket 4201
-     * @covers \Kohana\Validation::rule
+     * @covers       \Kohana\Validation::rule
      * @dataProvider provider_rule_label_regex
+     * @throws ReflectionException
      */
     public function test_rule_label_regex($data, $field, $rules, $expected)
     {

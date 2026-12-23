@@ -135,7 +135,8 @@ class ClassDoc extends Kodoc
     /**
      * Gets a list of the class properties as [Kohana/Kodoc/Property] objects.
      *
-     * @return  array
+     * @return array
+     * @throws ReflectionException
      */
     public function properties(): array
     {

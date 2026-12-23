@@ -30,6 +30,7 @@ class CoreTest extends TestCase
      *
      * @return void
      * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function setUp(): void
@@ -387,6 +388,7 @@ class CoreTest extends TestCase
      *
      * @test
      * @covers \Kohana\Kohana::modules
+     * @throws Exception
      */
     public function test_modules_returns_array_of_modules()
     {
@@ -403,6 +405,7 @@ class CoreTest extends TestCase
      * The include paths must contain the apppath and syspath
      * @test
      * @covers \Kohana\Kohana::include_paths
+     * @throws Exception
      */
     public function test_include_paths()
     {

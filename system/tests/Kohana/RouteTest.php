@@ -30,6 +30,9 @@ class RouteTest extends TestCase
 {
     /**
      * Remove all caches
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function setUp(): void
@@ -46,6 +49,9 @@ class RouteTest extends TestCase
 
     /**
      * Removes cache files created during tests
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function tearDown(): void
@@ -110,6 +116,7 @@ class RouteTest extends TestCase
      *
      * @test
      * @covers \Kohana\Route::cache
+     * @throws Exception
      */
     public function test_cache_stores_route_objects()
     {
@@ -136,6 +143,7 @@ class RouteTest extends TestCase
      *
      * @test
      * @covers \Kohana\Route::cache
+     * @throws Exception
      */
     public function test_cache_append_routes()
     {
@@ -167,6 +175,7 @@ class RouteTest extends TestCase
      *
      * @test
      * @covers \Kohana\Route::cache
+     * @throws Exception
      */
     public function test_cache_returns_false_if_cache_dnx()
     {
@@ -398,7 +407,8 @@ class RouteTest extends TestCase
      * @dataProvider provider_defaults_are_used_if_params_arent_specified
      *
      * @test
-     * @covers \Kohana\Route::matches
+     * @covers       \Kohana\Route::matches
+     * @throws Exception
      */
     public function test_defaults_are_used_if_params_arent_specified($uri, $regex, $defaults, $c, $a, $test_uri, $test_uri_array, $default_uri)
     {
@@ -515,6 +525,7 @@ class RouteTest extends TestCase
      *
      * @ticket 4113
      * @ticket 4630
+     * @throws Exception
      */
     public function test_optional_groups_containing_specified_params($uri, $defaults, $params, $expected)
     {
@@ -532,6 +543,7 @@ class RouteTest extends TestCase
      *
      * @test
      * @covers \Kohana\Route::uri
+     * @throws Exception
      */
     public function test_defaults_are_not_used_if_param_is_identical()
     {
@@ -622,7 +634,8 @@ class RouteTest extends TestCase
      * @dataProvider provider_reverse_routing_returns_routes_uri_if_route_is_static
      *
      * @test
-     * @covers \Kohana\Route::uri
+     * @covers       \Kohana\Route::uri
+     * @throws Exception
      */
     public function test_reverse_routing_returns_routes_uri_if_route_is_static($uri, $regex, $target_uri, $uri_params)
     {
@@ -704,7 +717,8 @@ class RouteTest extends TestCase
      * @dataProvider provider_uri_fills_required_uri_segments_from_params
      *
      * @test
-     * @covers \Kohana\Route::uri
+     * @covers       \Kohana\Route::uri
+     * @throws Exception
      */
     public function test_uri_fills_required_uri_segments_from_params($uri, $regex, $uri_string1, $uri_array1, $uri_string2, $uri_array2)
     {
@@ -789,6 +803,8 @@ class RouteTest extends TestCase
     /**
      * Tests \Kohana\Route::is_external(), ensuring the host can return
      * whether internal or external host
+     *
+     * @throws Exception
      */
     public function test_is_external_route_from_host()
     {
@@ -855,6 +871,7 @@ class RouteTest extends TestCase
      * Tests the external route include route parameters
      *
      * @dataProvider provider_external_route_includes_params_in_uri
+     * @throws Exception
      */
     public function test_external_route_includes_params_in_uri($route, $defaults, $expected_uri)
     {
@@ -892,8 +909,9 @@ class RouteTest extends TestCase
     /**
      * Tests that route filters can modify parameters
      *
-     * @covers \Kohana\Route::filter
+     * @covers       \Kohana\Route::filter
      * @dataProvider provider_route_filter_modify_params
+     * @throws Exception
      */
     public function test_route_filter_modify_params($route, $defaults, $filter, $uri, $expected_params)
     {
@@ -930,9 +948,10 @@ class RouteTest extends TestCase
      * http://dev.kohanaframework.org/issues/4079
      *
      * @test
-     * @covers \Kohana\Route::get
+     * @covers       \Kohana\Route::get
      * @ticket 4079
      * @dataProvider provider_route_uri_encode_parameters
+     * @throws Exception
      */
     public function test_route_uri_encode_parameters($name, $uri_callback, $defaults, $uri_key, $uri_value, $expected)
     {

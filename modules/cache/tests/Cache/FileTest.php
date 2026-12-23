@@ -124,6 +124,7 @@ class FileTest extends CacheBasicMethodsTest
      * Tests if non-expired cache files withstand garbage collection
      *
      * @test
+     * @throws ReflectionException
      */
     public function test_garbage_collection()
     {

@@ -5,6 +5,7 @@ namespace Kohana\Session;
 use Kohana\Cookie;
 use Kohana\DB;
 use Kohana\Date;
+use Kohana\Exception;
 use Kohana\Session;
 
 /**
@@ -45,6 +46,9 @@ class Database extends Session
     // The old session id
     protected $_update_id;
 
+    /**
+     * @throws Exception
+     */
     public function __construct(array $config = null, $id = null)
     {
         if (!isset($config['group'])) {
@@ -84,6 +88,9 @@ class Database extends Session
         return $this->_session_id;
     }
 
+    /**
+     * @throws Exception
+     */
     protected function _read(string $id = null)
     {
         if ($id || $id = Cookie::get($this->_name)) {
@@ -109,6 +116,9 @@ class Database extends Session
         return null;
     }
 
+    /**
+     * @throws Exception
+     */
     protected function _regenerate(): string
     {
         // Create the query to find an ID
@@ -129,6 +139,9 @@ class Database extends Session
         return $this->_session_id = $id;
     }
 
+    /**
+     * @throws Exception
+     */
     protected function _write(): bool
     {
         if ($this->_update_id === null) {
@@ -167,7 +180,8 @@ class Database extends Session
     }
 
     /**
-     * @return  bool
+     * @return bool
+     * @throws Exception
      */
     protected function _restart(): bool
     {
@@ -205,6 +219,9 @@ class Database extends Session
         return true;
     }
 
+    /**
+     * @throws Exception
+     */
     protected function _gc()
     {
         if ($this->_lifetime) {

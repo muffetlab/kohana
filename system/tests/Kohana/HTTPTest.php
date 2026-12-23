@@ -8,6 +8,7 @@ use Kohana\HTTP\Exception\Redirect;
 use Kohana\Kohana;
 use Kohana\Request;
 use Kohana\Unittest\TestCase;
+use ReflectionException;
 
 /**
  * Tests HTTP
@@ -28,6 +29,9 @@ class HTTPTest extends TestCase
 
     /**
      * Sets up the environment
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function setUp(): void
@@ -43,6 +47,9 @@ class HTTPTest extends TestCase
 
     /**
      * Tears down whatever is set up
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function tearDown(): void

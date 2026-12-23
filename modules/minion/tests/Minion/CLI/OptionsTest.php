@@ -2,8 +2,10 @@
 
 namespace Kohana\Tests\Minion\CLI;
 
+use Kohana\Exception;
 use Kohana\Minion\CLI;
 use Kohana\Unittest\TestCase;
+use ReflectionException;
 
 /**
  * Tests \Kohana\Minion\CLI::options().
@@ -30,6 +32,9 @@ class OptionsTest extends TestCase
 
     /**
      * Back up CLI arguments before each test.
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     public function setUp(): void
     {
@@ -41,6 +46,9 @@ class OptionsTest extends TestCase
 
     /**
      * Restore CLI arguments after each test.
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     public function tearDown(): void
     {

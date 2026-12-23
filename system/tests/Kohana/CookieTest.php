@@ -30,6 +30,9 @@ class CookieTest extends TestCase
 
     /**
      * Sets up the environment
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function setUp(): void
@@ -48,6 +51,8 @@ class CookieTest extends TestCase
      * Tests that cookies are set with the global path, domain, and other options.
      *
      * @covers \Kohana\Cookie::set
+     * @throws Exception
+     * @throws ReflectionException
      */
     public function test_set_creates_cookie_with_configured_cookie_options()
     {
@@ -102,6 +107,7 @@ class CookieTest extends TestCase
 
     /**
      * @covers \Kohana\Cookie::get
+     * @throws Exception
      */
     public function test_get_returns_default_if_cookie_missing()
     {
@@ -111,6 +117,7 @@ class CookieTest extends TestCase
 
     /**
      * @covers \Kohana\Cookie::get
+     * @throws Exception
      */
     public function test_get_returns_value_if_cookie_present_and_signed()
     {
@@ -155,6 +162,7 @@ class CookieTest extends TestCase
      * If a cookie looks like a signed cookie but the signature no longer matches, it should be deleted.
      *
      * @covers \Kohana\Cookie::get
+     * @throws Exception
      */
     public function test_get_returns_default_and_deletes_tampered_signed_cookie()
     {
@@ -165,6 +173,7 @@ class CookieTest extends TestCase
 
     /**
      * @covers \Kohana\Cookie::delete
+     * @throws Exception
      */
     public function test_delete_removes_cookie_from_globals_and_expires_cookie()
     {
@@ -198,6 +207,7 @@ class CookieTest extends TestCase
 
     /**
      * @covers \Kohana\Cookie::salt
+     * @throws Exception
      */
     public function test_salt_creates_same_hash_for_same_values_and_state()
     {

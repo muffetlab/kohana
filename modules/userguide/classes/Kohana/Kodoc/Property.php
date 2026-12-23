@@ -5,6 +5,7 @@ namespace Kohana\Kodoc;
 use Kohana\Debug;
 use Kohana\Kodoc;
 use Reflection;
+use ReflectionException;
 use ReflectionProperty;
 
 /**
@@ -48,6 +49,9 @@ class Property extends Kodoc
      */
     public $description;
 
+    /**
+     * @throws ReflectionException
+     */
     public function __construct($class, $property, $default = null)
     {
         $property = new ReflectionProperty($class, $property);

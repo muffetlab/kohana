@@ -4,6 +4,7 @@ namespace Kohana\Controller;
 
 use Kohana\View;
 use Kohana\Controller;
+use Kohana\View\Exception;
 
 /**
  * Abstract controller class for automatic templating.
@@ -28,6 +29,8 @@ abstract class Template extends Controller
 
     /**
      * Loads the template [Kohana/View] object.
+     *
+     * @throws Exception
      */
     public function before()
     {
@@ -41,6 +44,8 @@ abstract class Template extends Controller
 
     /**
      * Assigns the template [Kohana/View] as the request response.
+     *
+     * @throws Exception
      */
     public function after()
     {

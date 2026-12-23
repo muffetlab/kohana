@@ -3,6 +3,7 @@
 namespace Kohana\Tests;
 
 use Kohana\Session;
+use Kohana\Session\Exception;
 use ReflectionClass;
 use ReflectionException;
 use Kohana\Unittest\TestCase;
@@ -81,7 +82,8 @@ class SessionTest extends TestCase
      *
      * @test
      * @dataProvider provider_constructor_uses_settings_from_config_and_casts
-     * @covers Session::__construct
+     * @covers       Session::__construct
+     * @throws ReflectionException
      */
     public function test_constructor_uses_settings_from_config_and_casts($expected, $config)
     {
@@ -103,6 +105,7 @@ class SessionTest extends TestCase
      * @test
      * @covers Session::__construct
      * @covers Session::read
+     * @throws Exception
      */
     public function test_constructor_loads_session_with_session_id()
     {
@@ -151,6 +154,7 @@ class SessionTest extends TestCase
      * @test
      * @covers Session::__construct
      * @covers Session::set
+     * @throws ReflectionException
      */
     public function test_initially_session_has_no_data()
     {
@@ -165,6 +169,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::__construct
+     * @throws ReflectionException
      */
     public function test_default_session_name_is_set()
     {
@@ -178,6 +183,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::__construct
+     * @throws ReflectionException
      */
     public function test_default_session_is_unencrypted()
     {
@@ -195,6 +201,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::__construct
+     * @throws ReflectionException
      */
     public function test_default_session_is_not_classed_as_destroyed()
     {
@@ -227,7 +234,8 @@ class SessionTest extends TestCase
      *
      * @test
      * @dataProvider provider_get_returns_default_if_var_dnx
-     * @covers Session::get
+     * @covers       Session::get
+     * @throws ReflectionException
      */
     public function test_get_returns_default_if_var_dnx($var, $default)
     {
@@ -241,6 +249,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::get
+     * @throws ReflectionException
      */
     public function test_get_uses_null_as_default_return_value()
     {
@@ -255,6 +264,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::get
+     * @throws ReflectionException
      */
     public function test_get_returns_value_if_it_equals_null()
     {
@@ -272,6 +282,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::as_array
+     * @throws ReflectionException
      */
     public function test_as_array_returns_data_by_ref_or_copy()
     {
@@ -297,6 +308,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::set
+     * @throws ReflectionException
      */
     public function test_set_adds_and_modifies_to_session_data()
     {
@@ -316,6 +328,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::delete
+     * @throws ReflectionException
      */
     public function test_delete_removes_select_session_data()
     {
@@ -390,7 +403,9 @@ class SessionTest extends TestCase
      *
      * @test
      * @dataProvider provider_read_loads_session_data
-     * @covers Session::read
+     * @covers       Session::read
+     * @throws ReflectionException
+     * @throws Exception
      */
     public function test_read_loads_session_data($expected_data, $session_id, $driver_data, array $config = [])
     {
@@ -410,6 +425,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::regenerate
+     * @throws ReflectionException
      */
     public function test_regenerate_tells_driver_to_regenerate()
     {
@@ -431,6 +447,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::destroy
+     * @throws ReflectionException
      */
     public function test_destroy_deletes_data_if_driver_destroys_session()
     {
@@ -457,6 +474,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::destroy
+     * @throws ReflectionException
      */
     public function test_destroy_only_deletes_data_if_driver_destroys_session()
     {
@@ -482,6 +500,7 @@ class SessionTest extends TestCase
      *
      * @test
      * @covers Session::get_once
+     * @throws ReflectionException
      */
     public function test_get_once_gets_once_or_returns_default()
     {

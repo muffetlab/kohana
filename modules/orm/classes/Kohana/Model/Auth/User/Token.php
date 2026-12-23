@@ -71,6 +71,9 @@ class Token extends ORM
         return parent::create($validation);
     }
 
+    /**
+     * @throws Exception
+     */
     protected function create_token(): string
     {
         do {

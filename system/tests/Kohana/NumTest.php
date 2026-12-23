@@ -5,6 +5,7 @@ namespace Kohana\Tests;
 use Kohana\Exception;
 use Kohana\Num;
 use Kohana\Unittest\TestCase;
+use ReflectionException;
 
 /**
  * Tests Num
@@ -25,6 +26,9 @@ class NumTest extends TestCase
 
     /**
      * SetUp test environment
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function setUp(): void
@@ -38,6 +42,9 @@ class NumTest extends TestCase
 
     /**
      * Tear down environment
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function tearDown(): void

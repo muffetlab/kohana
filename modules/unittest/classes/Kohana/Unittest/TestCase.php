@@ -38,6 +38,9 @@ abstract class TestCase extends DOMTestCase
      *
      * Extending classes that have their own setUp() should call
      * parent::setUp()
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     public function setUp(): void
     {
@@ -51,6 +54,9 @@ abstract class TestCase extends DOMTestCase
      *
      * Extending classes that have their own tearDown()
      * should call parent::tearDown()
+     *
+     * @throws Exception
+     * @throws ReflectionException
      */
     public function tearDown(): void
     {

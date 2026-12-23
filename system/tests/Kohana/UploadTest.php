@@ -116,6 +116,7 @@ class UploadTest extends TestCase
      *
      * @test
      * @covers upload::size
+     * @throws ReflectionException
      */
     public function test_size_throws_exception_for_invalid_size()
     {
@@ -207,7 +208,9 @@ class UploadTest extends TestCase
      *
      * @test
      * @dataProvider provider_valid
-     * @covers \Kohana\Upload::valid
+     * @covers       \Kohana\Upload::valid
+     * @throws Exception
+     * @throws ReflectionException
      */
     public function test_valid($expected, $file)
     {
@@ -225,6 +228,8 @@ class UploadTest extends TestCase
      *
      * @test
      * @covers \Kohana\Upload::type
+     * @throws Exception
+     * @throws ReflectionException
      */
     public function test_type()
     {

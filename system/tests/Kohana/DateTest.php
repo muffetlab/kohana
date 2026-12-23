@@ -5,6 +5,7 @@ namespace Kohana\Tests;
 use Exception;
 use Kohana\Date;
 use Kohana\Unittest\TestCase;
+use ReflectionException;
 
 /**
  * Tests Date class
@@ -27,6 +28,9 @@ class DateTest extends TestCase
 
     /**
      * Ensures we have a consistent timezone for testing.
+     *
+     * @throws \Kohana\Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function setUp(): void
@@ -43,6 +47,9 @@ class DateTest extends TestCase
 
     /**
      * Restores original timezone after testing.
+     *
+     * @throws \Kohana\Exception
+     * @throws ReflectionException
      */
     // @codingStandardsIgnoreStart
     public function tearDown(): void
