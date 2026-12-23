@@ -22,7 +22,7 @@
 function start_daemon()
 {
 	echo "Starting"
-	./minion $ARGS & # This assumes miniond is sitting next to minion
+	./minion "${ARGS[@]}" & # This assumes miniond is sitting next to minion
 	pid=$! # Store pid (globally) for later use..
 }
 
@@ -51,7 +51,7 @@ function handle_SIGTERM_SIGINT()
 trap handle_SIGHUP SIGHUP
 trap handle_SIGTERM_SIGINT SIGTERM SIGINT
 
-ARGS=$@
+ARGS=("$@")
 
 start_daemon
 
