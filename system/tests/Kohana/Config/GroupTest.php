@@ -53,7 +53,7 @@ class GroupTest extends TestCase
      * by the constructor
      *
      * @test
-     * @covers Group
+     * @covers \Kohana\Config\Group
      */
     public function test_loads_group_name_and_values_in_constructor()
     {
@@ -75,7 +75,7 @@ class GroupTest extends TestCase
      * The config group should allow for this situation and not complain
      *
      * @test
-     * @covers Group
+     * @covers \Kohana\Config\Group
      */
     public function test_allows_empty_group_values()
     {

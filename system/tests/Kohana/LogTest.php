@@ -27,7 +27,7 @@ class LogTest extends TestCase
      * empty
      *
      * @test
-     * @covers Log
+     * @covers \Kohana\Log
      */
     public function test_messages_is_initially_empty()
     {
@@ -45,7 +45,7 @@ class LogTest extends TestCase
      * empty
      *
      * @test
-     * @covers Log
+     * @covers \Kohana\Log
      */
     public function test_writers_is_initially_empty()
     {

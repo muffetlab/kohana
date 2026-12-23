@@ -29,7 +29,7 @@ class ConfigTest extends TestCase
      * no readers attached
      *
      * @test
-     * @covers Config
+     * @covers \Kohana\Config
      */
     public function test_initially_there_are_no_sources()
     {
