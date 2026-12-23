@@ -118,11 +118,12 @@ class File extends Cache implements GarbageCollect
      *     // Retrieve cache entry from file group and return 'bar' if missing
      *     $data = \Kohana\Cache::instance('file')->get('foo', 'bar');
      *
-     * @param string $id id of cache to entry
+     * @param string $id ID of cache to entry
      * @param mixed $default Default value to return if cache miss
-     * @return  mixed
+     * @return mixed
      * @throws Exception
      * @throws ErrorException
+     * @noinspection PhpRedundantCatchClauseInspection
      */
     public function get(string $id, $default = null)
     {
@@ -162,7 +163,8 @@ class File extends Cache implements GarbageCollect
                 return unserialize($cache);
             }
         } catch (ErrorException $e) {
-            // Handle ErrorException caused by failed unserialization
+            // Handle ErrorException caused by failed unserialization (Core::error_handler converts the E_NOTICE raised
+            // by unserialize())
             if ($e->getCode() === E_NOTICE) {
                 throw new Exception(__METHOD__ . ' failed to unserialize cached object with message : ' . $e->getMessage());
             }
@@ -186,12 +188,13 @@ class File extends Cache implements GarbageCollect
      *     // Set 'bar' to 'foo' in file group for 30 seconds
      *     \Kohana\Cache::instance('file')->set('foo', $data, 30);
      *
-     * @param string $id id of cache entry
-     * @param string $data data to set to cache
+     * @param string $id ID of cache entry
+     * @param string $data Data to set to cache
      * @param int|null $lifetime Lifetime in seconds
      * @return bool
      * @throws Exception
      * @throws ErrorException
+     * @noinspection PhpRedundantCatchClauseInspection
      */
     public function set(string $id, $data, int $lifetime = null): bool
     {
@@ -286,12 +289,13 @@ class File extends Cache implements GarbageCollect
      *     // Delete a file or folder whilst retaining parent directory and ignore all errors
      *     $this->_delete_file($folder, true, true);
      *
-     * @param   SplFileInfo  $file                     file
+     * @param SplFileInfo $file File
      * @param bool $retain_parent_directory Retain the parent directory
      * @param bool $ignore_errors Ignore_errors to prevent all exceptions interrupting exec
      * @param bool $only_expired Only expired files
-     * @return  bool
-     * @throws  Exception
+     * @return bool
+     * @throws Exception
+     * @noinspection PhpRedundantCatchClauseInspection
      */
     protected function _delete_file(SplFileInfo $file, bool $retain_parent_directory = false, bool $ignore_errors = false, bool $only_expired = false): bool
     {

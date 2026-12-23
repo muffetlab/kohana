@@ -196,11 +196,12 @@ class Upload
      *     $array->rule('image', '\Kohana\Upload::image', [':value', 100, 100, true]);
      *
      *
-     * @param   array   $file       $_FILES item
+     * @param array $file $_FILES item
      * @param int|null $max_width Maximum width of image
      * @param int|null $max_height Maximum height of image
      * @param bool $exact Match width and height exactly?
-     * @return  bool
+     * @return bool
+     * @noinspection PhpRedundantCatchClauseInspection
      */
     public static function image(array $file, int $max_width = null, int $max_height = null, bool $exact = false): bool
     {
@@ -209,7 +210,7 @@ class Upload
                 // Get the width and height from the uploaded image
                 list($width, $height) = getimagesize($file['tmp_name']);
             } catch (ErrorException $e) {
-                // Ignore read errors
+                // Ignore read errors (Core::error_handler converts PHP warnings into ErrorException)
             }
 
             if (empty($width) || empty($height)) {
