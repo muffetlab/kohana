@@ -74,7 +74,7 @@ class FeedTest extends TestCase
      * @throws Exception
      * @throws RequestException
      */
-    public function test_parse($source, $expected_titles)
+    public function test_parse(string $source, $expected_titles)
     {
         $titles = [];
         foreach (Feed::parse($source) as $item) {

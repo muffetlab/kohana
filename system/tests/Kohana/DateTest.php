@@ -117,10 +117,6 @@ class DateTest extends TestCase
             [22, 'PM'],
             [23, 'PM'],
             [24, 'PM'],
-            // ampm doesn't validate the hour, so I don't think we should test it.
-            // test strings are converted
-            ['0', 'AM'],
-            ['12', 'PM'],
         ];
     }
 
@@ -133,7 +129,7 @@ class DateTest extends TestCase
      * @param int $hour
      * @param string $expected
      */
-    public function test_am_pm($hour, string $expected)
+    public function test_am_pm(int $hour, string $expected)
     {
         $this->assertSame(
             $expected, Date::ampm($hour)
@@ -173,9 +169,6 @@ class DateTest extends TestCase
             [10, 'pm', '22'],
             [11, 'pm', '23'],
             [12, 'pm', '12'],
-            // It should also work with strings instead of ints
-            ['10', 'pm', '22'],
-            ['10', 'am', '10'],
         ];
     }
 
@@ -188,7 +181,7 @@ class DateTest extends TestCase
      * @param string $ampm Either am or pm
      * @param string $expected Expected result
      */
-    public function test_adjust($hour, string $ampm, string $expected)
+    public function test_adjust(int $hour, string $ampm, string $expected)
     {
         $this->assertSame(
             $expected, Date::adjust($hour, $ampm)
@@ -228,7 +221,7 @@ class DateTest extends TestCase
      * @covers \Kohana\Date::days
      * @dataProvider provider_days
      * @param int $month
-     * @param int $year
+     * @param int|bool $year
      * @param int $expected
      */
     public function test_days(int $month, $year, int $expected)

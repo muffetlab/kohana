@@ -58,7 +58,7 @@ class NumTest extends TestCase
         return [
             [204800.0, '200K'],
             [5242880.0, '5MiB'],
-            [1000.0, 1000],
+            [1000.0, '1000'],
             [2684354560.0, '2.5GB'],
         ];
     }
@@ -73,7 +73,7 @@ class NumTest extends TestCase
      * @param string $size Input value
      * @throws Exception
      */
-    public function test_bytes(float $expected, $size)
+    public function test_bytes(float $expected, string $size)
     {
         $this->assertSame($expected, Num::bytes($size));
     }

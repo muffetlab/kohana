@@ -130,7 +130,9 @@ class ClientTest extends TestCase
      */
     protected function _dummy_redirect_uri(string $status): string
     {
-        return $this->_dummy_uri($status, ['Location' => $this->_dummy_uri(200, [], 'followed')], 'not-followed');
+        return $this->_dummy_uri($status, [
+            'Location' => $this->_dummy_uri('200', [], 'followed')
+        ], 'not-followed');
     }
 
     /**
@@ -235,12 +237,12 @@ class ClientTest extends TestCase
     public function provider_follows_with_strict_method(): array
     {
         return [
-            [201, null, Request::POST, Request::GET],
-            [301, null, Request::GET, Request::GET],
-            [302, true, Request::POST, Request::POST],
-            [302, false, Request::POST, Request::GET],
-            [303, null, Request::POST, Request::GET],
-            [307, null, Request::POST, Request::POST],
+            ['201', null, Request::POST, Request::GET],
+            ['301', null, Request::GET, Request::GET],
+            ['302', true, Request::POST, Request::POST],
+            ['302', false, Request::POST, Request::GET],
+            ['303', null, Request::POST, Request::GET],
+            ['307', null, Request::POST, Request::POST],
         ];
     }
 
@@ -257,7 +259,7 @@ class ClientTest extends TestCase
      * @throws KohanaException
      * @throws RequestException
      */
-    public function test_follows_with_strict_method($status_code, ?bool $strict_redirect, string $orig_method, string $expect_method)
+    public function test_follows_with_strict_method(string $status_code, ?bool $strict_redirect, string $orig_method, string $expect_method)
     {
         $response = Request::factory($this->_dummy_redirect_uri($status_code), [
                 'follow' => true,

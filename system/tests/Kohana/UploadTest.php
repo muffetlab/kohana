@@ -35,7 +35,7 @@ class UploadTest extends TestCase
             // $field, $bytes, $environment, $expected
             [
                 'unit_test',
-                5,
+                '5',
                 [
                     '_FILES' => [
                         'unit_test' => [
@@ -47,7 +47,7 @@ class UploadTest extends TestCase
             ],
             [
                 'unit_test',
-                5,
+                '5',
                 [
                     '_FILES' => [
                         'unit_test' => [
@@ -98,13 +98,13 @@ class UploadTest extends TestCase
      * @dataProvider provider_size
      * @covers       upload::size
      * @param string $field the files field to test
-     * @param string $bytes valid bite size
+     * @param string $bytes Valid byte size
      * @param array $environment set the $_FILES array
      * @param bool $expected what to expect
      * @throws Exception
      * @throws ReflectionException
      */
-    public function test_size(string $field, $bytes, array $environment, bool $expected)
+    public function test_size(string $field, string $bytes, array $environment, bool $expected)
     {
         $this->setEnvironment($environment);
 

@@ -62,23 +62,23 @@ class FileTest extends TestCase
     public function provider_split_join(): array
     {
         return [
-            // $value, $result
-            [Kohana::find_file('tests', 'test_data/github', 'png'), .01, 1],
+            // $input, $pieces, $expected
+            [Kohana::find_file('tests', 'test_data/github', 'png'), 1, 1],
         ];
     }
 
     /**
-     * Tests \Kohana\File::mime()
+     * Tests \Kohana\File::split() and \Kohana\File::join().
      *
      * @test
      * @dataProvider provider_split_join
      * @param array|string $input Input for \Kohana\File::split
-     * @param int $peices Input for \Kohana\File::split
+     * @param int $pieces Input for \Kohana\File::split
      * @param int $expected Output for \Kohana\File::split
      */
-    public function test_split_join($input, $peices, int $expected)
+    public function test_split_join($input, int $pieces, int $expected)
     {
-        $this->assertSame($expected, File::split($input, $peices));
+        $this->assertSame($expected, File::split($input, $pieces));
         $this->assertSame($expected, File::join($input));
 
         foreach (glob(Kohana::find_file('tests', 'test_data/github', 'png') . '.*') as $file) {

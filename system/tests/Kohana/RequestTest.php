@@ -349,7 +349,7 @@ class RequestTest extends TestCase
     public function provider_post_max_size_exceeded(): array
     {
         // Get the post max size
-        $post_max_size = Num::bytes(ini_get('post_max_size'));
+        $post_max_size = (int) Num::bytes(ini_get('post_max_size'));
 
         return [
             [$post_max_size + 200000, true],
@@ -368,7 +368,7 @@ class RequestTest extends TestCase
      * @return  void
      * @throws Exception
      */
-    public function test_post_max_size_exceeded($content_length, bool $expected)
+    public function test_post_max_size_exceeded(int $content_length, bool $expected)
     {
         // Ensure the request method is set to POST
         Request::$initial->method(\Kohana\HTTP\Request::POST);

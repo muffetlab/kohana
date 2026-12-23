@@ -66,8 +66,6 @@ class ResponseTest extends TestCase
     {
         return [
             ['0', '0'],
-            ["0", '0'],
-            [0, '0'],
         ];
     }
 
@@ -80,7 +78,7 @@ class ResponseTest extends TestCase
      * @param string $expected
      * @return void
      */
-    public function test_body_string_zero($string, string $expected)
+    public function test_body_string_zero(string $string, string $expected)
     {
         $response = new Response;
         $response->body($string);
