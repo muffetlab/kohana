@@ -152,7 +152,7 @@ class Tests
      *
      * @returns array Array of directories to whitelist
      */
-    static protected function get_config_whitelist()
+    static protected function get_config_whitelist(): array
     {
         $config = Kohana::$config->load('unittest');
         $directories = [];
