@@ -37,7 +37,7 @@ ORM will automatically bind the following values with `\Kohana\Validation::bind(
 
 ## Automatic Validation
 
-All models automatically validate their own data when `\Kohana\ORM::save()`, `\Kohana\ORM::update()`, or `\Kohana\ORM::create()` is called. Because of this, you should always expect these methods to throw an [Kohana/ORM/Validation/Exception] when the model's data is invalid.
+All models automatically validate their own data when `\Kohana\ORM::save()`, `\Kohana\ORM::update()`, or `\Kohana\ORM::create()` is called. Because of this, you should always expect these methods to throw a [Kohana/ORM/Validation/Exception] when the model's data is invalid.
 
     public function action_create()
     {

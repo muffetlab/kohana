@@ -10,7 +10,7 @@ use Kohana\Response;
 abstract class Exception extends KohanaException
 {
     /**
-     * Creates an \Kohana\HTTP\Exception of the specified type.
+     * Creates a \Kohana\HTTP\Exception of the specified type.
      *
      * @param int $code the http status code
      * @param string $message Status message, custom content to display with error

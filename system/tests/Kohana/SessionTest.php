@@ -25,7 +25,7 @@ use Kohana\Unittest\TestCase;
 class SessionTest extends TestCase
 {
     /**
-     * Gets a mock of the session class
+     * Gets a mock object of the Session class.
      *
      * @param array $config
      * @return Session

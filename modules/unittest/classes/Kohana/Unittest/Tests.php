@@ -88,7 +88,7 @@ class Tests
                     self::addTests($suite, $file);
                 }
             } else {
-                // Make sure we only include php files
+                // Make sure we only include PHP files
                 if (is_file($file) && substr($file, -4) === '.php') {
                     // The default PHPUnit TestCase extension
                     if (!strpos($file, 'TestCase.php')) {

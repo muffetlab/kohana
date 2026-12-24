@@ -365,9 +365,8 @@ class UTF8
     }
 
     /**
-     * Case-insensitive UTF-8 version of strstr. Returns all of input string
-     * from the first occurrence of needle to the end. This is a UTF8-aware
-     * version of [stristr](https://www.php.net/stristr).
+     * Case-insensitive UTF-8 version of strstr. Returns all of the input string from the first occurrence of needle to
+     * the end. This is a UTF8-aware version of [stristr](https://www.php.net/stristr).
      *
      *     $found = \Kohana\UTF8::stristr($str, $search);
      *

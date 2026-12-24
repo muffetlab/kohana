@@ -123,7 +123,7 @@ class Helpers
                 // PHPUnit makes a backup of superglobals automatically
                 $$option = $value;
             }
-            // If this is a static property i.e. Html::$windowed_urls
+            // If this is a static property i.e. \Kohana\HTML::$windowed_urls
             elseif (strpos($option, '::$') !== false) {
                 list($class, $var) = explode('::$', $option, 2);
 

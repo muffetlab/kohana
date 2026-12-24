@@ -428,8 +428,6 @@ class ValidTest extends TestCase
      * Validate the domain of an email address by checking if the domain has a
      * valid MX record.
      *
-     * Test skips on windows
-     *
      * @test
      * @dataProvider provider_email_domain
      * @param string $email Email domain to check

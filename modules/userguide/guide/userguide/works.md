@@ -1,6 +1,6 @@
 # How the Userguide works
 
-The userguide uses [Markdown](markdown) for the documentation. Both the userguide pages, and the in code comments for the API browser are written in markdown.
+The userguide uses [Markdown](markdown) for the documentation. Both the userguide pages, and the in code comments for the API browser are written in Markdown.
 
 ## Userguide pages
 

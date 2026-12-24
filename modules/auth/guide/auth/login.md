@@ -18,7 +18,7 @@ if ($success) {
 }
 ~~~
 
-## Logged in User
+## Logged-in User
 
 There are two ways to check if a user is logged in. If you just need to check if the user is logged in use [Kohana/Auth::logged_in].
 

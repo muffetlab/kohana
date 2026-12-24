@@ -260,8 +260,8 @@ class Exception extends PhpException
             $response->body($view->render());
         } catch (PhpException $e) {
             /**
-             * Things are going badly for us, Lets try to keep things under control by
-             * generating a simpler response object.
+             * Things are going badly for us, Let's try to keep things under control by generating a simpler response
+             * object.
              */
             $response = Response::factory();
             $response->status(500);

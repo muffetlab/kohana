@@ -758,7 +758,7 @@ class RouteTest extends TestCase
     /**
      * Tests \Kohana\Route::url()
      *
-     * Checks the URL composing from specific route via \Kohana\Route::url() shortcut
+     * Checks the URL composed from a specific route via \Kohana\Route::url() shortcut.
      *
      * @test
      * @dataProvider provider_composing_url_from_route
@@ -963,7 +963,7 @@ class RouteTest extends TestCase
     }
 
     /**
-     * Get a mock of the Request class with a mocked `uri` method
+     * Get a mock object of the Request class with a mocked `uri` method.
      *
      * We are also mocking `method` method as it conflicts with newer PHPUnit,
      * in order to avoid the fatal errors

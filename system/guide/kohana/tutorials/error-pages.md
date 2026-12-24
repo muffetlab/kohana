@@ -67,7 +67,7 @@ Finally, to override the default [Kohana/Response] for all [Kohana/HTTP/Exceptio
     class \Kohana\HTTP\Exception extends \Kohana\HTTP\Exception
     {
         /**
-         * Generate a Response for all Exceptions without a more specific override
+         * Generate a Response for all exceptions without a more specific override.
          *
          * The user should see a nice error page, however, if we are in development
          * mode we should show the normal Kohana error page.
@@ -76,7 +76,7 @@ Finally, to override the default [Kohana/Response] for all [Kohana/HTTP/Exceptio
          */
         public function get_response()
         {
-            // Lets log the Exception, Just in case it's important!
+            // Let's log the exception, just in case it's important!
             \Kohana\Exception::log($this);
 
             if (\Kohana\Kohana::$environment >= \Kohana\Kohana::DEVELOPMENT) {

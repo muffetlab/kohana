@@ -192,7 +192,7 @@ class Userguide extends Template
         $breadcrumb[$this->guide->uri()] = 'User Guide';
         $breadcrumb[$this->guide->uri(['module' => $module])] = Kohana::$config->load('userguide.modules.' . $module . '.name');
 
-        // TODO try and get parent category names (from menu).  Regex magic or javascript dom stuff perhaps?
+        // TODO try and get parent category names (from menu). Regex magic or JavaScript dom stuff perhaps?
         // Only add the current page title to breadcrumbs if it isn't the index, otherwise we get repeats.
         if ($page !== 'index') {
             $breadcrumb[] = $this->template->title;

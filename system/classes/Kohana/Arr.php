@@ -196,7 +196,7 @@ class Arr
             throw new Exception('Invalid path provided');
         }
 
-        // Set current $array to inner-most array path
+        // Set current $array to innermost array path
         while (count($keys) > 1) {
             $key = array_shift($keys);
 
@@ -212,7 +212,7 @@ class Arr
             $array = &$array[$key];
         }
 
-        // Set key on inner-most array
+        // Set key on innermost array
         $array[array_shift($keys)] = $value;
     }
 
@@ -487,7 +487,7 @@ class Arr
     }
 
     /**
-     * Convert a multi-dimensional array into a single-dimensional array.
+     * Convert a multidimensional array into a single-dimensional array.
      *
      *     $array = ['set' => ['one' => 'something'], 'two' => 'other'];
      *

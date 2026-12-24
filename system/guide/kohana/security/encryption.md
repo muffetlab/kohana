@@ -28,7 +28,7 @@ The structure of each configuration group looks like this:
     ],
 
 Notice there is no key provided. **You need to add that.**
-It is strongly recommended that you choose a high-strength random key using the [pwgen linux program](http://linux.die.net/man/1/pwgen)...
+It is strongly recommended that you choose a high-strength random key using the [pwgen Linux program](http://linux.die.net/man/1/pwgen)...
 
     shell> pwgen 63 1
     trwQwVXX96TIJoKxyBHB9AJkwAOHixuV1ENZmIWyanI0j1zNgSVvqywy044Agaj

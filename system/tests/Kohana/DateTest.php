@@ -242,7 +242,7 @@ class DateTest extends TestCase
         // This should be a mirrored array, days => days
         for ($i = 1; $i <= $expected; ++$i) {
             $this->assertArrayHasKey($i, $days);
-            // Combining the type check into this saves about 400-500 assertions!
+            // Combining the type check into it saves about 400-500 assertions!
             $this->assertSame((string) $i, $days[$i]);
         }
     }

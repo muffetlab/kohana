@@ -28,7 +28,7 @@ class MDDoBaseURL extends Codebench
     public function bench_original($subject)
     {
         // The original regex contained a bug, which is fixed here for benchmarking purposes.
-        // At the very start of the regex, (?!!) has been replace by (?<!!)
+        // At the very start of the regex, (?!!) has been replaced by (?<!!).
         return preg_replace_callback('~(?<!!)\[(.+?)\]\(([^#]\S*(?:\s*".+?")?)\)~', [$this, '_add_base_url_original'], $subject);
     }
 

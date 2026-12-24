@@ -84,8 +84,8 @@ class Exception extends \Kohana\Exception
     }
 
     /**
-     * Merges an \Kohana\ORM\Validation\Exception object into the current exception
-     * Useful when you want to combine errors into one array
+     * Merges a \Kohana\ORM\Validation\Exception object into the current exception. Useful when you want to combine
+     * errors into one array.
      *
      * @param  PhpException $object The exception to merge
      * @param  mixed                    $has_many The array key to use if this exception can be merged multiple times

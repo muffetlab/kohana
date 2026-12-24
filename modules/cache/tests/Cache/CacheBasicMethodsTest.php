@@ -262,7 +262,7 @@ TESTTEXT;
         $this->assertTrue($cache->set($id, $value, $ttl));
 
         if ($wait !== false) {
-            // Lets let the cache expire
+            // Let's let the cache expire
             sleep($wait);
         }
 

@@ -16,7 +16,7 @@ In order to function, a controller must do the following:
 Controllers are resolved App-first: `App\Controller\Foobar` is tried before `Kohana\Controller\Foobar`. See
 [Loading Classes](autoloading) and [Conventions and Coding Style](conventions).
 
-Some examples of controller names and file locations (each file declares the namespace shown by its path):
+Examples of controller names and file locations (each file declares the namespace shown by its path):
 
     // application/classes/Controller/Foobar.php — App\Controller\Foobar
     class Foobar extends \Kohana\Controller
