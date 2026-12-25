@@ -16,15 +16,15 @@ Only commit when the user explicitly says "commit" or similar unambiguous approv
 All commit messages MUST follow the [Conventional Commits](mdc:https:/www.conventionalcommits.org) specification:
 
 ```
-<type>[optional scope]: <description>
+<type>[optional scope][!]: <description>
 ```
 
 Use a title line only by default. Add a body only when essential information cannot be conveyed in the title.
 
 ### Types
 
-- `build`: Changes that affect the build system or external dependencies
-- `chore`: Changes to the build process or auxiliary tools
+- `build`: Changes that affect the build system, build configuration, or external dependencies
+- `chore`: Maintenance tasks that do not modify application functionality or the build system
 - `ci`: Changes to CI configuration files and scripts
 - `docs`: Documentation only changes
 - `feat`: A new feature
@@ -33,6 +33,7 @@ Use a title line only by default. Add a body only when essential information can
 - `refactor`: A code change that neither fixes a bug nor adds a feature
 - `style`: Changes that do not affect the meaning of the code (formatting, etc.)
 - `test`: Adding missing tests or correcting existing tests
+- `revert`: Reverts a previous commit
 
 ### Scope
 
@@ -62,32 +63,42 @@ The scope MUST be enclosed in parentheses and specify the name of the affected r
 
 ### Breaking Changes
 
-Changes that break backward compatibility MUST be marked as BREAKING CHANGE:
+Changes that break backward compatibility MUST be marked with `!` after the type/scope.
 
-- **Renaming public properties or methods**: If you rename a public property or method (e.g., `Shortcode::parseAttrs()`), this is a BREAKING CHANGE because external code may depend on the original name
-- **Renaming protected properties or methods**: If the class is widely inherited, this is also a BREAKING CHANGE
-- **Private members**: Renaming private properties or methods is NOT a BREAKING CHANGE
+A change is considered breaking if it can cause existing applications, integrations, or extensions to behave incompatibly or require modifications to continue working as expected.
 
-To mark a BREAKING CHANGE:
-1. Add a `!` after the type/scope: `refactor(application)!: rename parse_attrs to parseAttrs`
-2. Or add `BREAKING CHANGE:` in the commit message footer with details
+Common examples include:
+
+- **Public API changes**: Renaming or removing public classes, interfaces, traits, methods, properties, or constants; changing method signatures or behavior in ways that break existing usage
+- **Protected members**: Renaming or removing protected members, or changing their signatures, when they are part of a class's intended extension interface
+- **Configuration changes**: Renaming or removing configuration options, or changing their expected structure or behavior in incompatible ways
+- **Other compatibility changes**: Changing existing behavior, defaults, or requirements in ways that break existing applications
+
+Changes to private members and internal implementation details are NOT breaking changes unless they introduce incompatible changes to externally observable behavior.
+
+The `!` marker applies to any commit type (`feat`, `fix`, `refactor`, `docs`, etc.) when compatibility is broken: `refactor(application)!: rename parse_attrs to parseAttrs`.
+Do not use a `BREAKING CHANGE:` footer as the marker; a footer may be added only when the impact needs extra explanation.
 
 ## Examples
 
 - `feat(auth): add Google OAuth2 login provider`
 - `fix(database): resolve memory leak in user ORM query`
-- `docs(userguide): update installation steps for Windows setup`
-- `style(system): reformat routing middleware according to linter`
+- `docs(userguide): update Windows installation instructions`
+- `style(system): format routing middleware to comply with coding standards`
 - `test(unittest): add missing test cases for captcha verification`
 - `chore: update dependencies and bump npm package version`
 - `refactor(application)!: rename parse_attrs to parseAttrs`
-- `refactor(application): rename $xmlrpc to $xmlRpc` (NOT a breaking change, internal variable only)
+- `refactor(application): rename local $xmlrpc variable to $xmlRpc`
 - `docs(system): update DocBlock @package annotations for ORM classes`
+- `build: update Composer autoload configuration`
+- `perf(database): optimize query result hydration`
+- `ci: add PHP 7.4 to the test matrix`
+- `revert: revert "feat(auth): add Google OAuth2 login provider"`
 
-Breaking change using footer:
+Breaking change with extra details:
 
 ```
-refactor(application): rename parse_attrs to parseAttrs
+refactor(application)!: rename parse_attrs to parseAttrs
 
 BREAKING CHANGE: the parse_attrs method has been renamed to parseAttrs
 ```
