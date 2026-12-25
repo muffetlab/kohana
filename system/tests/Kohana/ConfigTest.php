@@ -366,7 +366,6 @@ class ConfigTest extends TestCase
     /**
      * When we call copy() we expect it to copy the merged config to all writers
      *
-     * @TODO This test sucks due to limitations in the phpunit mock generator.  MAKE THIS AWESOME AGAIN!
      * @test
      * @covers \Kohana\Config::copy
      * @throws Exception
@@ -395,37 +394,44 @@ class ConfigTest extends TestCase
             ->with('something')
             ->will($this->returnValue(['kohana' => 'good']));
 
+        // Record each write() call so we can assert the exact merged key/value pairs without depending on the order in
+        // which they are written.
+        $writes = ['writer1' => [], 'writer2' => []];
+        $record = function (string $name) use (&$writes): callable {
+            return function (string $group, string $key, $value) use (&$writes, $name): bool {
+                $writes[$name][] = [$group, $key, $value];
+                return true;
+            };
+        };
+
         $writer1 = $this->getMockBuilder('Kohana\Config\Writer')
             ->onlyMethods(['write'])
             ->getMock();
+        $writer1->expects($this->exactly(2))
+            ->method('write')
+            ->willReturnCallback($record('writer1'));
+
         $writer2 = $this->getMockBuilder('Kohana\Config\Writer')
             ->onlyMethods(['write'])
             ->getMock();
-
-        // Due to crazy limitations in phpunit's mocking engine we have to be fairly
-        // liberal here as to what order we receive the config items
-        // Good news is that order shouldn't matter *yay*
-        //
-        // Now save your eyes and skip the next... 13 lines!
-        $key = $this->logicalOr('pie', 'kohana');
-        $val = $this->logicalOr('good', 'awesome');
-
-        $writer1
-            ->expects($this->exactly(2))
+        $writer2->expects($this->exactly(2))
             ->method('write')
-            ->with('something', clone $key, clone $val);
-
-        $writer2
-            ->expects($this->exactly(2))
-            ->method('write')
-            ->with('something', clone $key, clone $val);
+            ->willReturnCallback($record('writer2'));
 
         $config
             ->attach($reader1)->attach($reader2, false)
             ->attach($writer1)->attach($writer2);
 
-        // Now let's get this thing going!
         $config->copy('something');
+
+        // reader1 overrides reader2's "kohana" value; both keys reach both writers.
+        $expected = [
+            ['something', 'kohana', 'awesome'],
+            ['something', 'pie', 'good'],
+        ];
+
+        $this->assertEqualsCanonicalizing($expected, $writes['writer1']);
+        $this->assertEqualsCanonicalizing($expected, $writes['writer2']);
     }
 
 }
