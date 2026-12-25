@@ -101,7 +101,7 @@ class File
      * @return  array   File extensions matching MIME type
      * @throws Exception
      */
-    public static function exts_by_mime(string $type): array
+    public static function extensionsByMime(string $type): array
     {
         static $types = [];
 
@@ -135,7 +135,7 @@ class File
      */
     public static function ext_by_mime(string $type)
     {
-        return current(File::exts_by_mime($type));
+        return current(File::extensionsByMime($type));
     }
 
     /**

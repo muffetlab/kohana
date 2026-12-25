@@ -108,9 +108,12 @@ The `$allow_external` argument has been removed from `\Kohana\Request::factory()
 request from turning into an open proxy, `\Kohana\Request::detect_uri()` now strips scheme separators from server-detected
 URIs; all front controllers get this protection without extra code. Explicitly supplied URIs may still be external.
 
-## Renamed properties
+## Renamed members
 
-`\Kohana\Cookie::$httponly` has been renamed to `$httpOnly`. Update assignments in `application/bootstrap.php` and any `\Kohana\Cookie` subclass overrides accordingly.
+| 3.5 | 4.0 |
+|---|---|
+| `Kohana_Cookie::$httponly` | `\Kohana\Cookie::$httpOnly` |
+| `Kohana_File::exts_by_mime()` | `\Kohana\File::extensionsByMime()` |
 
 ## Removed members
 
