@@ -273,8 +273,8 @@ class CookieTest extends TestCase
     }
 
     /**
-     * Verify that a cookie was deleted from the global $_COOKIE array, and that a setcookie call was made to remove it
-     * from the client.
+     * Verify that a cookie was deleted from the global $_COOKIE array, and that a set_cookie call was made to remove
+     * it from the client.
      *
      * @param string $name
      */
@@ -296,7 +296,7 @@ class CookieTest extends TestCase
     }
 
     /**
-     * Verify that there was a single call to setcookie including the provided named arguments
+     * Verify that there was a single call to set_cookie including the provided named arguments.
      *
      * @param array $expected
      */
