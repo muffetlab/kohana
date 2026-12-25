@@ -216,8 +216,7 @@ class File extends Cache implements GarbageCollect
         }
 
         // Open file to inspect
-        $resouce = new SplFileInfo($directory . $filename);
-        $file = $resouce->openFile('w');
+        $file = (new SplFileInfo($directory . $filename))->openFile('w');
 
         try {
             $data = $lifetime . "\n" . serialize($data);
