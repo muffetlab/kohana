@@ -47,7 +47,11 @@ class Native extends Session
 
         // Sync up the session cookie with Cookie parameters
         session_set_cookie_params(
-            $this->_lifetime, Cookie::$path, $session_cookie_domain, Cookie::$secure, Cookie::$httponly
+            $this->_lifetime,
+            Cookie::$path,
+            $session_cookie_domain,
+            Cookie::$secure,
+            Cookie::$httpOnly
         );
 
         // Do not allow PHP to send Cache-Control headers

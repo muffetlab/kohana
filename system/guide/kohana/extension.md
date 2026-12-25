@@ -34,7 +34,7 @@ If you want to change how [Kohana/Cookie] behaves, create `application/classes/K
     class Cookie
     {
         public static $salt = 'a long random string';
-        public static $httponly = true;
+        public static $httpOnly = true;
 
         // ... the rest of the implementation ...
     }

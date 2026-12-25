@@ -108,6 +108,10 @@ The `$allow_external` argument has been removed from `\Kohana\Request::factory()
 request from turning into an open proxy, `\Kohana\Request::detect_uri()` now strips scheme separators from server-detected
 URIs; all front controllers get this protection without extra code. Explicitly supplied URIs may still be external.
 
+## Renamed properties
+
+`\Kohana\Cookie::$httponly` has been renamed to `$httpOnly`. Update assignments in `application/bootstrap.php` and any `\Kohana\Cookie` subclass overrides accordingly.
+
 ## Removed deprecated members
 
 Members deprecated in 3.4/3.5 have been removed in 4.0:

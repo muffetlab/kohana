@@ -94,7 +94,7 @@ To only allow the cookie to be accessed over a secure (HTTPS) connection, use th
     // Allow cookies to be accessed on any connection
     \Kohana\Cookie::$secure = false;
 
-To prevent cookies from being accessed using JavaScript, you can change the [Kohana/Cookie::$httponly] setting.
+To prevent cookies from being accessed using JavaScript, you can change the [Kohana/Cookie::$httpOnly] setting.
 
     // Make cookies inaccessible to Javascript
-    \Kohana\Cookie::$httponly = true;
+    \Kohana\Cookie::$httpOnly = true;

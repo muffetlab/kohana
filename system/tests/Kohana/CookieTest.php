@@ -60,7 +60,7 @@ class CookieTest extends TestCase
             'Kohana\Cookie::$path' => '/path',
             'Kohana\Cookie::$domain' => 'my.domain',
             'Kohana\Cookie::$secure' => true,
-            'Kohana\Cookie::$httponly' => false,
+            'Kohana\Cookie::$httpOnly' => false,
         ]);
 
         TestableCookie::set('cookie', 'value');
@@ -291,7 +291,7 @@ class CookieTest extends TestCase
             'path' => Cookie::$path,
             'domain' => Cookie::$domain,
             'secure' => Cookie::$secure,
-            'httponly' => Cookie::$httponly
+            'httponly' => Cookie::$httpOnly
         ]);
     }
 

@@ -41,7 +41,7 @@ class Cookie
     /**
      * @var bool Only transmit cookies over HTTP, disabling Javascript access
      */
-    public static $httponly = false;
+    public static $httpOnly = false;
 
     /**
      * Gets the value of a signed cookie. Cookies without signatures will not
@@ -119,7 +119,7 @@ class Cookie
         // Add the salt to the cookie value
         $value = Cookie::salt($name, $value) . '~' . $value;
 
-        return static::set_cookie($name, $value, $lifetime, Cookie::$path, Cookie::$domain, Cookie::$secure, Cookie::$httponly);
+        return static::set_cookie($name, $value, $lifetime, Cookie::$path, Cookie::$domain, Cookie::$secure, Cookie::$httpOnly);
     }
 
     /**
@@ -136,7 +136,7 @@ class Cookie
         unset($_COOKIE[$name]);
 
         // Nullify the cookie and make it expire
-        return static::set_cookie($name, '', -86400, Cookie::$path, Cookie::$domain, Cookie::$secure, Cookie::$httponly);
+        return static::set_cookie($name, '', -86400, Cookie::$path, Cookie::$domain, Cookie::$secure, Cookie::$httpOnly);
     }
 
     /**
