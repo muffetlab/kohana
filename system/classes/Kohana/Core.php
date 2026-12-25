@@ -301,40 +301,6 @@ class Core
     }
 
     /**
-     * Cleans up the environment:
-     *
-     * - Restore the previous error and exception handlers
-     * - Destroy the \Kohana\Kohana::$log and \Kohana\Kohana::$config objects
-     *
-     * @return  void
-     */
-    public static function deinit()
-    {
-        if (Kohana::$_init) {
-            if (Kohana::$errors) {
-                // Go back to the previous error handler
-                restore_error_handler();
-
-                // Go back to the previous exception handler
-                restore_exception_handler();
-            }
-
-            // Destroy objects created by init
-            Kohana::$log = Kohana::$config = null;
-
-            // Reset internal storage
-            Kohana::$_modules = Kohana::$_files = [];
-            Kohana::$_paths = [APPPATH, SYSPATH];
-
-            // Reset file cache status
-            Kohana::$_files_changed = false;
-
-            // Kohana is no longer initialized
-            Kohana::$_init = false;
-        }
-    }
-
-    /**
      * Reverts the effects of the `register_globals` PHP setting by unsetting
      * all global variables except for the default super globals (GPCS, etc.),
      * which is a [potential security hole.][ref-wikibooks]

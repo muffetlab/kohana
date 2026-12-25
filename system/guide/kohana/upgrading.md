@@ -112,10 +112,9 @@ URIs; all front controllers get this protection without extra code. Explicitly s
 
 `\Kohana\Cookie::$httponly` has been renamed to `$httpOnly`. Update assignments in `application/bootstrap.php` and any `\Kohana\Cookie` subclass overrides accordingly.
 
-## Removed deprecated members
+## Removed members
 
-Members deprecated in 3.4/3.5 have been removed in 4.0:
-
+- `\Kohana\Core::deinit()` has been removed; `\Kohana\Kohana::init()` runs once per request and has no teardown counterpart.
 - `\Kohana\Core::$magic_quotes`, `\Kohana\Core::$safe_mode`, `\Kohana\Core::$server_name`, `\Kohana\Core::$hostnames`, and the `FILE_CACHE` constant have been removed. `\Kohana\Core::sanitize()` no longer strips slashes from strings because `$magic_quotes` relied on `get_magic_quotes_gpc()`, which always returns `false` on supported PHP versions. `\Kohana\Response::send_file()` now calls `set_time_limit(0)` unconditionally because PHP's `safe_mode` feature has been removed.
 - `\Kohana\Database\Query\Builder::reset()` and its overrides in the Select, Insert, Update, Delete, and Join builders have been removed. Create a new builder instance instead of reusing and resetting an existing one.
 - The deprecated `Memcache` and `Wincache` cache drivers have been removed. Use `Memcached` or `Apcu` instead.
