@@ -32,26 +32,6 @@ $(document).ready(function ()
 	});
     });
 
-// Show source links
-
-    $('#kodoc-main .method-source').each(function ()
-    {
-		const self = $(this);
-		const togg = $(' <a class="sourcecode-toggle">[show]</a>').appendTo($('h4', self));
-		const code = self.find('pre').hide();
-
-		togg.toggle(function ()
-	{
-	    togg.html('[hide]');
-	    code.stop(true, true).slideDown();
-	},
-		function ()
-		{
-		    togg.html('[show]');
-		    code.stop(true, true).slideUp();
-		});
-    });
-
     // "Link to this" link that appears when you hover over a header
     $('#kodoc-body')
 	    .find('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]')
