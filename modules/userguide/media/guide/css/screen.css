@@ -74,7 +74,7 @@ th, td { border-bottom: 1px solid #ddd; border-right: 1px solid #ccc; }
 
 blockquote *:first-child { margin: .8em 0; }
 hr, p, ul, ol, dl, pre, blockquote, address, table, form { margin-bottom: 1.6em; }
-/* NOTE: Calulate header margins: TOP: 1.6em/size, BOTTOM: 1.6em/size/2 */
+/* NOTE: Calculate header margins: TOP: 1.6em/size, BOTTOM: 1.6em/size/2 */
 h1 { margin: 1em 0 .5em;  }
 h2 { margin: 1.07em 0 .535em; }
 h3 { margin: 1.14em 0 .57em; }
@@ -110,7 +110,6 @@ code, pre { color: #c33; } /* very optional, but still useful. W3C uses about th
 /* 24 COLUMN GRID */
 
 .container {width:950px;margin:0 auto;overflow:hidden;}
-.showgrid {background:url(../img/grid.png);}
 body {margin:1.5em 0;}
 div.span-1, div.span-2, div.span-3, div.span-4, div.span-5, div.span-6, div.span-7, div.span-8, div.span-9, div.span-10, div.span-11, div.span-12, div.span-13, div.span-14, div.span-15, div.span-16, div.span-17, div.span-18, div.span-19, div.span-20, div.span-21, div.span-22, div.span-23 {float:left;margin-right:10px;}
 div.span-24 {float:left;}
@@ -185,8 +184,6 @@ div.last {margin-right:0;}
 .prefix-21 {padding-left:840px;}
 .prefix-22 {padding-left:880px;}
 .prefix-23 {padding-left:920px;}
-div.border {padding-right:4px;margin-right:5px;border-right:1px solid #eee;}
-div.colborder {padding-right:24px;margin-right:25px;border-right:1px solid #eee;}
 .pull-1 {margin-left:-40px;}
 .pull-2 {margin-left:-80px;}
 .pull-3 {margin-left:-120px;}

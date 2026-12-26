@@ -57,10 +57,6 @@ table tr:nth-child(even) {
     background: #fff;
 }
 
-.caps { text-transform: uppercase; font-size: 0.8em; font-weight: normal; }
-.status { text-transform: lowercase; font-variant: small-caps; font-weight: bold; color: #911; }
-.container .colborder { border-color: #d3d8bc; }
-
 .note {
     padding: 1.5em 1.5em 1.5em 5em;
     background: #e8efcf url('../img/lightbulb_48.png') no-repeat 1em center;
