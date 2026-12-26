@@ -587,8 +587,7 @@ class OpensslTest extends TestCase
      */
     protected function assertSameProtectedProperty($expect, $object, string $name)
     {
-        $refl = new ReflectionClass($object);
-        $property = $refl->getProperty($name);
+        $property = (new ReflectionClass($object))->getProperty($name);
         $property->setAccessible(true);
         $this->assertSame($expect, $property->getValue($object));
     }
