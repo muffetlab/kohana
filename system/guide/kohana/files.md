@@ -70,7 +70,7 @@ If the file doesn't have a `.php` extension, pass the extension as the third par
 
 ## Vendor Extensions
 
-We call extensions or external libraries that are not specific to Kohana "vendor" extensions. Install them with `composer require` and let [Composer](autoloading) autoload them; framework classes, application classes and third-party packages all share the one generated loader. Some examples of such libraries are [Markdown](https://daringfireball.net/projects/markdown/), [DOMPDF](http://code.google.com/p/dompdf), [Mustache](https://github.com/bobthecow/mustache.php) and [Swiftmailer](http://swiftmailer.org/).
+We call extensions or external libraries that are not specific to Kohana "vendor" extensions. Install them with `composer require` and let [Composer](autoloading) autoload them; framework classes, application classes and third-party packages all share the one generated loader. Some examples of such libraries are [Markdown](https://daringfireball.net/projects/markdown/), [DOMPDF](http://code.google.com/p/dompdf), [Mustache](https://github.com/bobthecow/mustache.php) and [Symfony Mailer](https://symfony.com/doc/current/mailer.html).
 
 For example, to use [DOMPDF](http://code.google.com/p/dompdf), add it to your project with `composer require` and run `composer dump-autoload` if you changed any mapping by hand. `application/bootstrap.php` already registers the generated loader, so no extra `require` or manual autoloader registration is needed.
 
