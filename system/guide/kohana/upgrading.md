@@ -114,6 +114,7 @@ URIs; all front controllers get this protection without extra code. Explicitly s
 |---|---|
 | `Kohana_Cookie::$httponly` | `\Kohana\Cookie::$httpOnly` |
 | `Kohana_File::exts_by_mime()` | `\Kohana\File::extensionsByMime()` |
+| `Kohana_Image_Imagick::_get_imagetype()` | `\Kohana\Image\Imagick::getImageType()` |
 
 ## Removed members
 

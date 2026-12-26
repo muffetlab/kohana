@@ -259,7 +259,7 @@ class Imagick extends Image
     protected function _do_save(string $file, int $quality): bool
     {
         // Get the image format and type
-        list($format, $type) = $this->_get_imagetype(pathinfo($file, PATHINFO_EXTENSION));
+        list($format, $type) = $this->getImageType(pathinfo($file, PATHINFO_EXTENSION));
 
         // Set the output image type
         $this->im->setFormat($format);
@@ -284,7 +284,7 @@ class Imagick extends Image
     protected function _do_render(string $type, int $quality): string
     {
         // Get the image format and type
-        list($format, $type) = $this->_get_imagetype($type);
+        list($format, $type) = $this->getImageType($type);
 
         // Set the output image type
         $this->im->setFormat($format);
@@ -306,7 +306,7 @@ class Imagick extends Image
      * @return array Array with normalized format and IMAGETYPE_* constant.
      * @throws  Exception
      */
-    protected function _get_imagetype(string $extension): array
+    protected function getImageType(string $extension): array
     {
         // Normalize the extension to a format
         $format = strtolower($extension);
