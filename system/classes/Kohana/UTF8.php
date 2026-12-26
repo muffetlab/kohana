@@ -506,12 +506,12 @@ class UTF8
      *
      *     $str = \Kohana\UTF8::trim($str);
      *
-     * @param   string  $str        input string
-     * @param string|null $charlist String of characters to remove
+     * @param string $str Input string
+     * @param string|null $characters String of characters to remove
      * @return  string
      * @author  Andreas Gohr <andi@splitbrain.org>
      */
-    public static function trim(string $str, string $charlist = null): string
+    public static function trim(string $str, string $characters = null): string
     {
         if (!isset(UTF8::$called[__FUNCTION__])) {
             require Kohana::find_file('utf8', __FUNCTION__);
@@ -520,7 +520,7 @@ class UTF8
             UTF8::$called[__FUNCTION__] = true;
         }
 
-        return _trim($str, $charlist);
+        return _trim($str, $characters);
     }
 
     /**
@@ -529,12 +529,12 @@ class UTF8
      *
      *     $str = \Kohana\UTF8::ltrim($str);
      *
-     * @param   string  $str        input string
-     * @param string|null $charlist String of characters to remove
+     * @param string $str Input string
+     * @param string|null $characters String of characters to remove
      * @return  string
      * @author  Andreas Gohr <andi@splitbrain.org>
      */
-    public static function ltrim(string $str, string $charlist = null): string
+    public static function ltrim(string $str, string $characters = null): string
     {
         if (!isset(UTF8::$called[__FUNCTION__])) {
             require Kohana::find_file('utf8', __FUNCTION__);
@@ -543,7 +543,7 @@ class UTF8
             UTF8::$called[__FUNCTION__] = true;
         }
 
-        return _ltrim($str, $charlist);
+        return _ltrim($str, $characters);
     }
 
     /**
@@ -553,11 +553,11 @@ class UTF8
      *     $str = \Kohana\UTF8::rtrim($str);
      *
      * @param string $str Input string
-     * @param string|null $charlist String of characters to remove
+     * @param string|null $characters String of characters to remove
      * @return  string
      * @author  Andreas Gohr <andi@splitbrain.org>
      */
-    public static function rtrim(string $str, string $charlist = null): string
+    public static function rtrim(string $str, string $characters = null): string
     {
         if (!isset(UTF8::$called[__FUNCTION__])) {
             require Kohana::find_file('utf8', __FUNCTION__);
@@ -566,7 +566,7 @@ class UTF8
             UTF8::$called[__FUNCTION__] = true;
         }
 
-        return _rtrim($str, $charlist);
+        return _rtrim($str, $characters);
     }
 
     /**

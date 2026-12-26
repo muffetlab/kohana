@@ -115,6 +115,9 @@ URIs; all front controllers get this protection without extra code. Explicitly s
 | `Kohana_Cookie::$httponly` | `\Kohana\Cookie::$httpOnly` |
 | `Kohana_File::exts_by_mime()` | `\Kohana\File::extensionsByMime()` |
 | `Kohana_Image_Imagick::_get_imagetype()` | `\Kohana\Image\Imagick::getImageType()` |
+| `Kohana_UTF8::ltrim($str, $charlist)` | `\Kohana\UTF8::ltrim($str, $characters)` |
+| `Kohana_UTF8::rtrim($str, $charlist)` | `\Kohana\UTF8::rtrim($str, $characters)` |
+| `Kohana_UTF8::trim($str, $charlist)` | `\Kohana\UTF8::trim($str, $characters)` |
 
 ## Removed members
 

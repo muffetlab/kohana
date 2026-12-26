@@ -11,15 +11,15 @@ use Kohana\UTF8;
  * @copyright  (c) 2005 Harry Fuecks
  * @license    https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
  */
-function _rtrim($str, $charlist = null)
+function _rtrim($str, $characters = null)
 {
-    if ($charlist === null)
+    if ($characters === null)
         return rtrim($str);
 
-    if (UTF8::is_ascii($charlist))
-        return rtrim($str, $charlist);
+    if (UTF8::is_ascii($characters))
+        return rtrim($str, $characters);
 
-    $charlist = preg_replace('#[-\[\]:\\\\^/]#', '\\\\$0', $charlist);
+    $characters = preg_replace('#[-\[\]:\\\\^/]#', '\\\\$0', $characters);
 
-    return preg_replace('/[' . $charlist . ']++$/uD', '', $str);
+    return preg_replace('/[' . $characters . ']++$/uD', '', $str);
 }
