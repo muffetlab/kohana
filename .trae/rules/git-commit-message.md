@@ -37,7 +37,7 @@ Use a title line only by default. Add a body only when essential information can
 
 ### Scope
 
-The scope MUST be enclosed in parentheses and specify the name of the affected root directory or a subdirectory under "modules" (as perceived by the person reading the changelog). If the change affects multiple modules or is global, the scope should be omitted.
+The scope MUST be enclosed in parentheses and specify the name of the affected root directory or a subdirectory under "modules" (as perceived by the person reading the changelog). Scope names are written in lowercase, exactly as listed below. If the change affects multiple modules or is global, the scope should be omitted.
 
 - `application`
 - `auth`
@@ -86,7 +86,7 @@ Do not use a `BREAKING CHANGE:` footer as the marker; a footer may be added only
 - `docs(userguide): update Windows installation instructions`
 - `style(system): format routing middleware to comply with coding standards`
 - `test(unittest): add missing test cases for captcha verification`
-- `chore: update dependencies and bump npm package version`
+- `chore: update dependencies and bump package version`
 - `refactor(application)!: rename parse_attrs to parseAttrs`
 - `refactor(application): rename local $xmlrpc variable to $xmlRpc`
 - `docs(system): update DocBlock @package annotations for ORM classes`
@@ -95,10 +95,10 @@ Do not use a `BREAKING CHANGE:` footer as the marker; a footer may be added only
 - `ci: add PHP 7.4 to the test matrix`
 - `revert: revert "feat(auth): add Google OAuth2 login provider"`
 
-Breaking change with extra details:
+A footer may be added when the impact needs extra explanation — the `!` in the title remains the marker:
 
 ```
 refactor(application)!: rename parse_attrs to parseAttrs
 
-BREAKING CHANGE: the parse_attrs method has been renamed to parseAttrs
+BREAKING CHANGE: third-party extensions calling parse_attrs() will fatal and must switch to parseAttrs()
 ```
