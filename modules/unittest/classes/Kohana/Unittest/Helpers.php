@@ -3,9 +3,10 @@
 namespace Kohana\Unittest;
 
 use Kohana\Exception;
+use Kohana\Kohana;
 use ReflectionClass;
 use ReflectionException;
-use Kohana\Kohana;
+use Throwable;
 
 /**
  * Unit testing helpers.
@@ -31,10 +32,13 @@ class Helpers
     public static function has_internet(): ?bool
     {
         if (!isset(self::$_has_internet)) {
-            // The @ operator is used here to avoid DNS errors when there is no connection.
-            $sock = @fsockopen("www.google.com", 80, $errno, $errstr, 1);
-
-            self::$_has_internet = (bool) $sock;
+            try {
+                $sock = fsockopen('www.google.com', 80, $errorCode, $errorMessage, 1);
+                self::$_has_internet = (bool) $sock;
+            } catch (Throwable $e) {
+                // A failed DNS lookup or connection raises a warning, converted into an exception by the error handler
+                self::$_has_internet = false;
+            }
         }
 
         return self::$_has_internet;
