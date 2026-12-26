@@ -108,6 +108,12 @@ The `$allow_external` argument has been removed from `\Kohana\Request::factory()
 request from turning into an open proxy, `\Kohana\Request::detect_uri()` now strips scheme separators from server-detected
 URIs; all front controllers get this protection without extra code. Explicitly supplied URIs may still be external.
 
+## Cookie names
+
+The ORM Auth driver stores the remember-me token in the `auth_autologin` cookie instead of `authautologin`. Existing
+`authautologin` cookies are ignored after the upgrade, so users with "remember me" enabled must log in once again; the
+old cookie expires on its own and `logout()` only removes the new name.
+
 ## Renamed members
 
 | 3.5 | 4.0 |

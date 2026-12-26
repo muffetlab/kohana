@@ -114,7 +114,7 @@ class ORM extends Auth
                     ->create();
 
                 // Set the autologin cookie
-                Cookie::set('authautologin', $token->token, $this->_config['lifetime']);
+                Cookie::set('auth_autologin', $token->token, $this->_config['lifetime']);
             }
 
             // Finish the login
@@ -155,7 +155,7 @@ class ORM extends Auth
     }
 
     /**
-     * Logs a user in, based on the authautologin cookie.
+     * Logs a user in, based on the auth_autologin cookie.
      *
      * @return  mixed
      * @throws Exception
@@ -164,7 +164,7 @@ class ORM extends Auth
      */
     public function auto_login()
     {
-        if ($token = Cookie::get('authautologin')) {
+        if ($token = Cookie::get('auth_autologin')) {
             // Load the token and user
             $token = \Kohana\ORM::factory('User_Token', ['token' => $token]);
 
@@ -174,7 +174,7 @@ class ORM extends Auth
                     $token->save();
 
                     // Set the new token
-                    Cookie::set('authautologin', $token->token, $token->expires - time());
+                    Cookie::set('auth_autologin', $token->token, $token->expires - time());
 
                     // Complete the login with the found data
                     $this->complete_login($token->user);
@@ -227,9 +227,9 @@ class ORM extends Auth
         // Set by force_login()
         $this->_session->delete('auth_forced');
 
-        if ($token = Cookie::get('authautologin')) {
+        if ($token = Cookie::get('auth_autologin')) {
             // Delete the autologin cookie to prevent re-login
-            Cookie::delete('authautologin');
+            Cookie::delete('auth_autologin');
 
             // Clear the autologin token from the database
             $token = \Kohana\ORM::factory('User_Token', ['token' => $token]);
