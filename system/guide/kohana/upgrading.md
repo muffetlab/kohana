@@ -121,6 +121,7 @@ old cookie expires on its own and `logout()` only removes the new name.
 | `Kohana_Cookie::$httponly` | `\Kohana\Cookie::$httpOnly` |
 | `Kohana_File::exts_by_mime()` | `\Kohana\File::extensionsByMime()` |
 | `Kohana_Image_Imagick::_get_imagetype()` | `\Kohana\Image\Imagick::getImageType()` |
+| `Kohana_Minion_Task::_parse_doccomment()` | `\Kohana\Minion\Task::parseDocComment()` |
 | `Kohana_UTF8::ltrim($str, $charlist)` | `\Kohana\UTF8::ltrim($str, $characters)` |
 | `Kohana_UTF8::rtrim($str, $charlist)` | `\Kohana\UTF8::rtrim($str, $characters)` |
 | `Kohana_UTF8::trim($str, $charlist)` | `\Kohana\UTF8::trim($str, $characters)` |

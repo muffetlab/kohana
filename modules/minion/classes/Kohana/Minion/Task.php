@@ -204,7 +204,7 @@ abstract class Task
      *     public function build_validation(Validation $validation)
      *     {
      *         return parent::build_validation($validation)
-     *             ->rule('paramname', 'not_empty'); // Require this param
+     *             ->rule('param_name', 'not_empty'); // Require this param
      *     }
      *
      * @param Validation $validation the validation object to add rules to
@@ -271,7 +271,7 @@ abstract class Task
 
         $inspector = new ReflectionClass($this);
 
-        list($description, $tags) = $this->_parse_doccomment($inspector->getDocComment());
+        list($description, $tags) = $this->parseDocComment($inspector->getDocComment());
 
         $view = View::factory('minion/help/task')
             ->set('description', $description)
@@ -296,7 +296,7 @@ abstract class Task
      * @param string $comment The comment to parse
      * @return array First element is the comment, second is an array of tags
      */
-    protected function _parse_doccomment(string $comment): array
+    protected function parseDocComment(string $comment): array
     {
         // Normalize all new lines to \n
         $comment = str_replace(["\r\n", "\n"], "\n", $comment);
