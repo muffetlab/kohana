@@ -54,7 +54,7 @@ class Crop extends \Kohana\Controller
         $directory = DOCROOT . 'uploads/';
 
         if ($file = \Kohana\Upload::save($image, null, $directory)) {
-            $filename = strtolower(\Kohana\Text::random('alnum', 20)) . '.jpg';
+            $filename = strtolower(\Kohana\Text::random('alphanumeric', 20)) . '.jpg';
 
             $img = \Kohana\Image::factory($file);
 

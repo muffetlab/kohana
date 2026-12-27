@@ -58,7 +58,7 @@ class Avatar extends \Kohana\Controller
         $directory = DOCROOT . 'uploads/';
 
         if ($file = \Kohana\Upload::save($image, null, $directory)) {
-            $filename = strtolower(\Kohana\Text::random('alnum', 20)) . '.jpg';
+            $filename = strtolower(\Kohana\Text::random('alphanumeric', 20)) . '.jpg';
 
             \Kohana\Image::factory($file)
                 ->resize(200, 200, \Kohana\Image::AUTO)

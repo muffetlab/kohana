@@ -138,21 +138,27 @@ class Text
     /**
      * Generates a random string of a given type and length.
      *
-     *
      *     $str = \Kohana\Text::random(); // 8 character random string
      *
      * The following types are supported:
      *
-     * alnum
-     * :  Upper and lower case a-z, 0-9 (default)
+     * alphanumeric
+     * :  Upper and lower case a-z, 0-9 (default). Strings longer than one character always contain at least one letter
+     *    and one digit.
      *
-     * alpha
+     * alphabetic
      * :  Upper and lower case a-z
      *
-     * hexdec
-     * :  Hexadecimal characters a-f, 0-9
+     * hexadecimal
+     * :  Lowercase hexadecimal characters a-f, 0-9
      *
-     * distinct
+     * digits
+     * :  0-9
+     *
+     * non_zero_digits
+     * :  1-9
+     *
+     * unambiguous
      * :  Uppercase characters and numbers that cannot be confused
      *
      * You can also create a custom type by providing the "pool" of characters
@@ -167,32 +173,32 @@ class Text
     {
         if ($type === null) {
             // Default is to generate an alphanumeric string
-            $type = 'alnum';
+            $type = 'alphanumeric';
         }
 
         $utf8 = false;
 
         switch ($type) {
-            case 'alnum':
+            case 'alphanumeric':
                 $pool = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
                 break;
-            case 'alpha':
+            case 'alphabetic':
                 $pool = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
                 break;
-            case 'hexdec':
+            case 'hexadecimal':
                 $pool = '0123456789abcdef';
                 break;
-            case 'numeric':
+            case 'digits':
                 $pool = '0123456789';
                 break;
-            case 'nozero':
+            case 'non_zero_digits':
                 $pool = '123456789';
                 break;
-            case 'distinct':
+            case 'unambiguous':
                 $pool = '2345679ACDEFHJKLMNPRSTUVWXYZ';
                 break;
             default:
-                $pool = (string) $type;
+                $pool = $type;
                 $utf8 = !UTF8::is_ascii($pool);
                 break;
         }
@@ -209,8 +215,8 @@ class Text
             $str .= $pool[mt_rand(0, $max)];
         }
 
-        // Make sure alnum strings contain at least one letter and one digit
-        if ($type === 'alnum' && $length > 1) {
+        // Make sure alphanumeric strings contain at least one letter and one digit
+        if ($type === 'alphanumeric' && $length > 1) {
             if (ctype_alpha($str)) {
                 // Add a random digit
                 $str[mt_rand(0, $length - 1)] = chr(mt_rand(48, 57));

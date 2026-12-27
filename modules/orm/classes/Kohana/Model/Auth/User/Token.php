@@ -77,7 +77,7 @@ class Token extends ORM
     protected function create_token(): string
     {
         do {
-            $token = sha1(uniqid(Text::random('alnum', 32), true));
+            $token = sha1(uniqid(Text::random('alphanumeric', 32), true));
         } while (ORM::factory('User_Token', ['token' => $token])->loaded());
 
         return $token;

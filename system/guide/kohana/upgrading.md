@@ -126,6 +126,21 @@ old cookie expires on its own and `logout()` only removes the new name.
 | `Kohana_UTF8::rtrim($str, $charlist)` | `\Kohana\UTF8::rtrim($str, $characters)` |
 | `Kohana_UTF8::trim($str, $charlist)` | `\Kohana\UTF8::trim($str, $characters)` |
 
+### `\Kohana\Text::random()` type names
+
+The `$type` argument now uses descriptive names instead of abbreviations:
+
+| 3.5 | 4.0 |
+|---|---|
+| `'alnum'` | `'alphanumeric'` |
+| `'alpha'` | `'alphabetic'` |
+| `'hexdec'` | `'hexadecimal'` |
+| `'numeric'` | `'digits'` |
+| `'nozero'` | `'non_zero_digits'` |
+| `'distinct'` | `'unambiguous'` |
+
+There is no compatibility layer for the old names. Any string that is not a named type is treated as a custom character pool, so an un-updated call such as `Text::random('alnum', 8)` will silently pick characters from `a`, `l`, `n`, `u`, `m` instead of generating an alphanumeric string. Update every `Text::random()` call that passes one of the old type names.
+
 ## Removed members
 
 - `\Kohana\Core::deinit()` has been removed; `\Kohana\Kohana::init()` runs once per request and has no teardown counterpart.

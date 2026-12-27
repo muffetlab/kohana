@@ -352,12 +352,12 @@ class TextTest extends TestCase
     function provider_random(): array
     {
         return [
-            ['alnum', 8],
-            ['alpha', 10],
-            ['hexdec', 20],
-            ['nozero', 5],
-            ['numeric', 14],
-            ['distinct', 12],
+            ['alphanumeric', 8],
+            ['alphabetic', 10],
+            ['hexadecimal', 20],
+            ['non_zero_digits', 5],
+            ['digits', 14],
+            ['unambiguous', 12],
             ['aeiou', 4],
             ['‹¡›«¿»', 8], // UTF8 characters
             [null, 8], // Issue #3256
@@ -380,28 +380,28 @@ class TextTest extends TestCase
     function test_random($type, $length)
     {
         if ($type === null) {
-            $type = 'alnum';
+            $type = 'alphanumeric';
         }
 
         $pool = (string) $type;
 
         switch ($pool) {
-            case 'alnum':
+            case 'alphanumeric':
                 $pool = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
                 break;
-            case 'alpha':
+            case 'alphabetic':
                 $pool = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
                 break;
-            case 'hexdec':
+            case 'hexadecimal':
                 $pool = '0123456789abcdef';
                 break;
-            case 'numeric':
+            case 'digits':
                 $pool = '0123456789';
                 break;
-            case 'nozero':
+            case 'non_zero_digits':
                 $pool = '123456789';
                 break;
-            case 'distinct':
+            case 'unambiguous':
                 $pool = '2345679ACDEFHJKLMNPRSTUVWXYZ';
                 break;
         }
