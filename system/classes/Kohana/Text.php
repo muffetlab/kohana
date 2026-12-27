@@ -262,27 +262,25 @@ class Text
     /**
      * Replaces the given words with a string.
      *
-     *     // Displays "What the #####, man!"
-     *     echo \Kohana\Text::censor('What the frick, man!', [
-     *         'frick' => '#####',
-     *     ]);
+     *     // Displays "What the ####, man!"
+     *     echo \Kohana\Text::censor('What the heck, man!', ['heck']);
      *
      * @param string $str Phrase to replace words in
-     * @param array $badwords Words to replace
+     * @param array $badWords Words to replace
      * @param string $replacement Replacement string
-     * @param bool $replace_partial_words Replace words across word boundaries (space, period, etc.)
+     * @param bool $replacePartialWords Replace words across word boundaries (space, period, etc.)
      * @return  string
      * @uses    UTF8::strlen
      */
-    public static function censor(string $str, array $badwords, string $replacement = '#', bool $replace_partial_words = true): string
+    public static function censor(string $str, array $badWords, string $replacement = '#', bool $replacePartialWords = true): string
     {
-        foreach ($badwords as $key => $badword) {
-            $badwords[$key] = str_replace('\*', '\S*?', preg_quote((string) $badword));
+        foreach ($badWords as $key => $badWord) {
+            $badWords[$key] = str_replace('\*', '\S*?', preg_quote((string) $badWord));
         }
 
-        $regex = '(' . implode('|', $badwords) . ')';
+        $regex = '(' . implode('|', $badWords) . ')';
 
-        if ($replace_partial_words === false) {
+        if ($replacePartialWords === false) {
             // Just using \b isn't sufficient when we need to replace a bad word that already contains word boundaries itself
             $regex = '(?<=\b|\s|^)' . $regex . '(?=\b|\s|$)';
         }

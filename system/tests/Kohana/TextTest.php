@@ -339,9 +339,9 @@ class TextTest extends TestCase
      * @test
      * @dataProvider provider_censor
      */
-    function test_censor($expected, $str, $badwords, $replacement, $replace_partial_words)
+    function test_censor($expected, $str, $badWords, $replacement, $replacePartialWords)
     {
-        $this->assertSame($expected, Text::censor($str, $badwords, $replacement, $replace_partial_words));
+        $this->assertSame($expected, Text::censor($str, $badWords, $replacement, $replacePartialWords));
     }
 
     /**
