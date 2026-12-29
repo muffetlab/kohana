@@ -24,7 +24,7 @@ use Throwable;
  * @copyright  (c) 2008-2013 Kohana Team
  * @license    https://kohana.top/license
  */
-class Userguide extends Template
+class UserGuide extends Template
 {
     public $template = 'userguide/template';
     // Routes

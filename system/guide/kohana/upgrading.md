@@ -278,7 +278,7 @@ There is no compatibility layer for the old names. Any string that is not a name
 | `Unittest_TestCase` | `Kohana\Unittest\TestCase` |
 | `Unittest_TestSuite` | `Kohana\Unittest\TestSuite` |
 | `Unittest_Tests` | `Kohana\Unittest\Tests` |
-| `Controller_Userguide` | `Kohana\Controller\Userguide` |
+| `Controller_Userguide` | `Kohana\Controller\UserGuide` |
 | `Kodoc` | `Kohana\Kodoc` |
 | `Kodoc_Class` | `Kohana\Kodoc\Class` |
 | `Kodoc_Markdown` | `Kohana\Kodoc\Markdown` |
@@ -286,7 +286,7 @@ There is no compatibility layer for the old names. Any string that is not a name
 | `Kodoc_Method_Param` | `Kohana\Kodoc\Method\Param` |
 | `Kodoc_Missing` | `Kohana\Kodoc\Missing` |
 | `Kodoc_Property` | `Kohana\Kodoc\Property` |
-| `Kohana_Controller_Userguide` | `Kohana\Controller\Userguide` |
+| `Kohana_Controller_Userguide` | `Kohana\Controller\UserGuide` |
 | `Kohana_Kodoc` | `Kohana\Kodoc` |
 | `Kohana_Kodoc_Class` | `Kohana\Kodoc\ClassDoc` |
 | `Kohana_Kodoc_Markdown` | `Kohana\Kodoc\Markdown` |

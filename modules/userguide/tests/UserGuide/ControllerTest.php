@@ -1,6 +1,6 @@
 <?php
 
-namespace Kohana\Tests\Userguide\Userguide;
+namespace Kohana\Tests\Userguide\UserGuide;
 
 use Kohana\Unittest\TestCase;
 
@@ -32,11 +32,11 @@ class ControllerTest extends TestCase
     /**
      * @dataProvider provider_file_finds_markdown_files
      * @param string $page           Page name passed in the URL
-     * @param string $expected_file  Expected result from \Kohana\Controller\Userguide::file
+     * @param string $expected_file  Expected result from \Kohana\Controller\UserGuide::file
      */
     public function test_file_finds_markdown_files(string $page, string $expected_file)
     {
-        $controller = $this->getMockBuilder('Kohana\Controller\Userguide')
+        $controller = $this->getMockBuilder('Kohana\Controller\UserGuide')
             ->onlyMethods(['__construct'])
             ->disableOriginalConstructor()
             ->getMock();
