@@ -56,26 +56,35 @@ class Codebench extends Template
      */
     public function action_index()
     {
-        $class = $this->request->param('class', '');
+        $class = trim((string) $this->request->param('class', ''));
 
         // Convert submitted class name to URI segment
         if (isset($_POST['class'])) {
-            throw Exception::factory(302)->location('codebench/' . trim($_POST['class']));
+            throw Exception::factory(302)->location('codebench/' . rawurlencode(trim((string) $_POST['class'])));
         }
 
         // Pass the class name on to the view
-        $this->template->class = (string) $class;
+        $this->template->class = $class;
 
         // Try to load the class, then run it
-        if ($class !== '' && class_exists($class)) {
+        if ($class !== '' && static::isAllowedBenchmarkClass($class)) {
             $codebench = new $class;
-
-            if (!$codebench instanceof \Kohana\Codebench) {
-                throw new \Kohana\Exception('Benchmark class :class must extend Kohana\Codebench', [':class' => $class]);
-            }
-
             $this->template->codebench = $codebench->run();
         }
+    }
+
+    /**
+     * Checks whether a class name is a trusted Codebench class before autoloading or instantiating it. The namespace
+     * whitelist prevents arbitrary constructors from running, and the identifier check prevents ".." traversal in
+     * PSR-4 file lookup.
+     */
+    protected static function isAllowedBenchmarkClass(string $class): bool
+    {
+        if (!preg_match('/^(?:Kohana|App)\\\\Bench\\\\[\w\\\\]+$/D', $class)) {
+            return false;
+        }
+
+        return is_subclass_of($class, \Kohana\Codebench::class);
     }
 
     /**

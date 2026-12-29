@@ -11,7 +11,7 @@ Route::set('code-bench/media', 'code-bench-media(/<file>)', ['file' => '.+'])
     ]);
 
 // Catch-all route for Codebench classes to run
-Route::set('codebench', 'codebench(/<class>)')
+Route::set('codebench', 'codebench(/<class>)', ['class' => '[A-Za-z0-9_\\\\]+'])
     ->defaults([
         'controller' => 'Codebench',
         'action' => 'index',

@@ -21,7 +21,7 @@ use Kohana\URL;
 
         <meta charset="utf-8" />
         <title><?php if ($class !== ''): ?>
-                <?php echo $class, ' · ' ?>
+                <?php echo HTML::chars($class), ' · ' ?>
             <?php endif; ?>Codebench</title>
 
         <style>
@@ -157,7 +157,7 @@ use Kohana\URL;
 
         <form id="runner" method="post" action="<?php echo URL::site('codebench') ?>">
             <h1>
-                <input name="class" type="text" value="<?php echo $class !== '' ? $class : 'Kohana\\Bench\\' ?>" size="25" title="Name of the Codebench library to run" />
+                <input name="class" type="text" value="<?php echo $class !== '' ? HTML::chars($class) : 'Kohana\\Bench\\' ?>" size="25" title="Name of the Codebench library to run" />
                 <input type="submit" value="Run" />
                 <?php if (!empty($class)) { ?>
                     <?php if (empty($codebench)) { ?>
