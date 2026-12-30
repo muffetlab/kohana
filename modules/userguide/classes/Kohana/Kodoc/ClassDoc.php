@@ -238,20 +238,20 @@ class ClassDoc extends Kodoc
             return 1;
 
         // Otherwise, get the parents of each method's declaring class, then compare which function has more "ancestors"
-        $adepth = 0;
-        $bdepth = 0;
+        $aDepth = 0;
+        $bDepth = 0;
 
         $parent = $a->getDeclaringClass();
         do {
-            $adepth++;
+            $aDepth++;
         } while ($parent = $parent->getParentClass());
 
         $parent = $b->getDeclaringClass();
         do {
-            $bdepth++;
+            $bDepth++;
         } while ($parent = $parent->getParentClass());
 
-        return $bdepth - $adepth;
+        return $bDepth - $aDepth;
     }
 
     /**
