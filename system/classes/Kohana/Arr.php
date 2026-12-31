@@ -382,14 +382,14 @@ class Arr
      *
      * Note that this does not work the same as [array_merge_recursive](https://www.php.net/array_merge_recursive)!
      *
-     *     $john = ['name' => 'john', 'children' => ['fred', 'paul', 'sally', 'jane']];
-     *     $mary = ['name' => 'mary', 'children' => ['jane']];
+     *     $john = ['name' => 'John', 'children' => ['Fred', 'Paul', 'Sally', 'Jane']];
+     *     $mary = ['name' => 'Mary', 'children' => ['Jane']];
      *
      *     // John and Mary are married, merge them together
      *     $john = \Kohana\Arr::merge($john, $mary);
      *
      *     // The output of $john will now be:
-     *     ['name' => 'mary', 'children' => ['fred', 'paul', 'sally', 'jane']]
+     *     ['name' => 'Mary', 'children' => ['Fred', 'Paul', 'Sally', 'Jane']]
      *
      * @param array $array1 Initial array
      * @param   array  ...$arrays   array to merge

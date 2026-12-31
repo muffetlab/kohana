@@ -113,10 +113,9 @@ class Date
      */
     public static function minutes(int $step = 5): array
     {
-        // Because there are the same number of minutes as seconds in this set,
-        // we choose to re-use seconds(), rather than creating an entirely new
-        // function. Shhhh, it's cheating! ;) There are several more of these
-        // in the following methods.
+        // Because there are the same number of minutes as seconds in this set, we choose to re-use seconds(), rather
+        // than creating an entirely new function. Shh, it's cheating! ;) There are several more of these in the
+        // following methods.
         return Date::seconds($step);
     }
 
@@ -515,7 +514,7 @@ class Date
         $time = new DateTime($datetime_str, $tz);
 
         // Convert the time back to the expected timezone if required (in case the datetime_str provided a timezone,
-        // offset or unix timestamp).
+        // offset or Unix timestamp).
         $time->setTimeZone($tz);
 
         return $time->format($timestamp_format);

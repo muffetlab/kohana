@@ -19,7 +19,7 @@ You can force the deletion of a Fragment using [Kohana/Fragment::delete()], or s
 ~~~
 // Cache for 5 minutes, and cache each language
 if (!\Kohana\Fragment::load('foobar', \Kohana\Date::MINUTE * 5, true)) {
-    // Anything that is echo'ed here will be saved
+    // Anything that is echoed here will be saved
     \Kohana\Fragment::save();
 }
 ~~~

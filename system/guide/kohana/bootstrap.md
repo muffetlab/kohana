@@ -70,7 +70,7 @@ if (strpos($_SERVER['HTTP_HOST'], 'kohana.top') !== false) {
 ]);
 ~~~
 
-[!!] Note: The default bootstrap will set `\Kohana\Kohana::$environment = $_ENV['KOHANA_ENV']` if set. Docs on how to supply this variable are available in your web server's documentation (e.g. [Apache](http://httpd.apache.org/docs/1.3/mod/mod_env.html#setenv), [Lighttpd](http://redmine.lighttpd.net/wiki/1/Docs:ModSetEnv#Options)). This is considered better practice than many alternative methods to set `\Kohana\Kohana::$enviroment`, as you can change the setting per server, without having to rely on config options or hostnames.
+[!!] Note: The default bootstrap will set `\Kohana\Kohana::$environment = $_ENV['KOHANA_ENV']` if set. Docs on how to supply this variable are available in your web server's documentation (e.g. [Apache](http://httpd.apache.org/docs/1.3/mod/mod_env.html#setenv), [Lighttpd](http://redmine.lighttpd.net/wiki/1/Docs:ModSetEnv#Options)). This is considered better practice than many alternative methods to set `\Kohana\Kohana::$environment`, as you can change the setting per server, without having to rely on config options or hostnames.
 
 ## Modules
 

@@ -420,7 +420,7 @@ abstract class Database
      *
      *     $db->quote(null);   // 'NULL'
      *     $db->quote(10);     // 10
-     *     $db->quote('fred'); // 'fred'
+     *     $db->quote('Fred'); // 'Fred'
      *
      * Objects passed to this function will be converted to strings.
      * [Kohana/Database/Expression] objects will be compiled.

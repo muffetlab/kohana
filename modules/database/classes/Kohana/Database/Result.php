@@ -71,7 +71,7 @@ abstract class Result implements Countable, Iterator, SeekableIterator, ArrayAcc
     /**
      * Get a cached database result from the current result iterator.
      *
-     *     $cachable = serialize($result->cached());
+     *     $cacheable = serialize($result->cached());
      *
      * @return  Cached
      * @since   3.0.5

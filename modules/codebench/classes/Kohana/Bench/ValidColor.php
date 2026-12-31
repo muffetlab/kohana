@@ -34,8 +34,8 @@ class ValidColor extends Codebench
         '}§è!çà%$z',
     ];
 
-    // Note that I added the D modifier to corey's regexes. We need to match exactly
-    // the same if we want the benchmarks to be of any value.
+    // Note that I added the D modifier to Corey's regexes. We need to match exactly the same if we want the benchmarks
+    // to be of any value.
     public function benchCoreyRegex1Invalid($subject): bool
     {
         return (bool) preg_match('/^#?([0-9a-f]{1,2}){3}$/iD', $subject);

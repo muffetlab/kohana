@@ -196,13 +196,13 @@ class User extends ORM
      * Example usage:
      * ~~~
      * $user = \Kohana\ORM::factory('User')
-     *     ->where('username', '=', 'kiall')
+     *     ->where('username', '=', 'john')
      *     ->find()
      *     ->update_user($_POST, [
      *         'username',
      *         'password',
      *         'email',
-     * ]);
+     *     ]);
      * ~~~
      *
      * @param array $values

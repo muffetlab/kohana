@@ -15,7 +15,7 @@ Caching should be implemented with consideration. Generally, caching the result 
 
 Caching engines that use memory are considerably faster than file based alternatives. But memory is limited whereas disk space is plentiful. If caching large datasets, such as large database result sets, it is best to use file caching.
 
-[!!] Cache drivers require the relevant PHP extensions to be installed. APCu and Memecached all require non-standard PHP extensions.
+[!!] Cache drivers require the relevant PHP extensions to be installed. APCu and Memcached all require non-standard PHP extensions.
 
 ## What the Kohana Cache module does (and does not do)
 

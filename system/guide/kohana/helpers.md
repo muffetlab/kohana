@@ -30,7 +30,7 @@ You can make your own helpers by declaring a class in your `App\` namespace, and
 
  - **[Kohana/Kohana]** - The Kohana class is also a helper. Debug variables (like print_r but better), file loading, etc.
 
- - **[Kohana/Num]** - Provides locale aware formatting and english ordinals (th, st, nd, etc.).
+ - **[Kohana/Num]** - Provides locale aware formatting and English ordinals (th, st, nd, etc.).
 
  - **[Kohana/Profiler]** - Covered in more detail on the [Profiling](profiling) page.
 

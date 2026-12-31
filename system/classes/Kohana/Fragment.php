@@ -67,7 +67,7 @@ class Fragment
      * be nested with different life times.
      *
      *     if ( ! \Kohana\Fragment::load('footer')) {
-     *         // Anything that is echo'ed here will be saved
+     *         // Anything that is echoed here will be saved
      *         \Kohana\Fragment::save();
      *     }
      *

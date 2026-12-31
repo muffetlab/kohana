@@ -61,7 +61,7 @@ abstract class HTTP
      */
     public static function check_cache(Request $request, Response $response, string $etag = null): Response
     {
-        // Generate an etag if necessary
+        // Generate an ETag if necessary
         if ($etag === null) {
             $etag = $response->generate_etag();
         }
@@ -69,15 +69,14 @@ abstract class HTTP
         // Set the ETag header
         $response->headers('etag', $etag);
 
-        // Add the Cache-Control header if it is not already set
-        // This allows etags to be used with max-age, etc.
+        // Add the Cache-Control header if it is not already set. This allows ETags to be used with max-age, etc.
         if ($response->headers('cache-control')) {
             $response->headers('cache-control', $response->headers('cache-control') . ', must-revalidate');
         } else {
             $response->headers('cache-control', 'must-revalidate');
         }
 
-        // Check if we have a matching etag
+        // Check if we have a matching ETag
         if ($request->headers('if-none-match') && (string) $request->headers('if-none-match') === $etag) {
             // No need to send data again
             throw HTTP\Exception::factory(304)->headers('etag', $etag);

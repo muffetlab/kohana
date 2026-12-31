@@ -41,7 +41,7 @@ Setting a value to cache using the [Kohana/Cache::set] method can be done in one
 
 The first example demonstrates how to quickly load and set a value to the default cache instance.
 
-    // Create a cachable object
+    // Create a cacheable object
     $object = new stdClass;
 
     // Set a property

@@ -301,7 +301,7 @@ class Text
     /**
      * Finds the text that is similar between a set of words.
      *
-     *     $match = \Kohana\Text::similar(['fred', 'fran', 'free']); // "fr"
+     *     $match = \Kohana\Text::similar(['fresh', 'frost', 'free']); // "fr"
      *
      * @param   array   $words  words to find similar text of
      * @return  string

@@ -58,15 +58,15 @@ To allow users to selectively run tests you need to organise your tests into gro
     /**
      * This is a description for my testcase.
      *
-     * @group somegroup
-     * @group somegroup.morespecific
+     * @group some_group
+     * @group some_group.more_specific
      */
     Class AnotherReallyCoolTest extends \Kohana\Unittest\TestCase
     {
         /**
          * Tests can also be grouped too!
          *
-         * @group somegroup.morespecific.annoyingstuff
+         * @group some_group.more_specific.annoying_stuff
          */
         public function testSomeAnnoyingCase()
         {
@@ -80,9 +80,9 @@ Our convention is to use lowercase group names, with more specific levels in a g
     kohana.validation
     kohana.validation.helpers
 
-To actually limit your testing to the "somegroup" group, use:
+To actually limit your testing to the "some_group" group, use:
 
-    $ phpunit --boostrap=modules/unittest/bootstrap.php --group=somegroup modules/unittest/tests.php
+    $ phpunit --bootstrap=modules/unittest/bootstrap.php --group=some_group modules/unittest/tests.php
 
 This functionality can be used to record which bug reports a test is for:
 
@@ -97,7 +97,7 @@ This functionality can be used to record which bug reports a test is for:
 
 To see all groups that are available in your code run:
 
-    $ phpunit --boostrap=modules/unittest/bootstrap.php --list-groups modules/unittest/tests.php
+    $ phpunit --bootstrap=modules/unittest/bootstrap.php --list-groups modules/unittest/tests.php
 
 *Note:* The `--list-groups` switch should appear before the path to the test suite loader.
 

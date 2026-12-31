@@ -82,14 +82,14 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Creates a connection to the unittesting database
+     * Creates a connection to the unittest database.
      *
      * @return PDO
      * @throws Exception
      */
     public function getConnection(): PDO
     {
-        // Get the unittesting db connection
+        // Get the unittest db connection
         $config = Kohana::$config->load('database.' . $this->_database_connection);
 
         if (strtolower($config['type']) !== 'pdo') {

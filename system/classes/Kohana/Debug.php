@@ -208,7 +208,7 @@ class Debug
     }
 
     /**
-     * Removes application, system, modpath, vendor, or docroot from a filename,
+     * Removes APPPATH, SYSPATH, MODPATH, VENDOR_PATH, or DOCROOT from a filename,
      * replacing them with the plain text equivalents. Useful for debugging
      * when you want to display a shorter path.
      *
