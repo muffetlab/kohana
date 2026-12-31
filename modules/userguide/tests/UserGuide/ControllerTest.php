@@ -5,7 +5,7 @@ namespace Kohana\Tests\Userguide\UserGuide;
 use Kohana\Unittest\TestCase;
 
 /**
- * Unit tests for internal methods of userguide controller
+ * Unit tests for internal methods of the user guide controller.
  *
  * @group kohana
  * @group kohana.userguide

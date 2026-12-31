@@ -17,7 +17,7 @@ return [
             // Whether this module's user guide pages should be shown
             'enabled' => true,
             // The name that should show up on the user guide index page
-            'name' => 'Userguide',
+            'name' => 'User Guide',
             // A short description of this module, shown on the index page
             'description' => 'Documentation viewer and api generation.',
             // Copyright message, shown in the footer for this module

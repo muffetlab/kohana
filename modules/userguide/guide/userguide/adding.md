@@ -8,7 +8,7 @@ First, copy this config and place in it `<module>/config/userguide.php`, replaci
         // Leave this alone
         'modules' => [
             /*
-             * The path to this module's userguide pages, without the 'guide/'.
+             * The path to this module's user guide pages, without the 'guide/'.
              *
              * For example, '/guide/modulename/' would be 'modulename'
              */

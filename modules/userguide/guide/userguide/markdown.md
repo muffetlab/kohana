@@ -1,8 +1,8 @@
 # Markdown Syntax
 
-The userguide uses [Markdown](https://daringfireball.net/projects/markdown/) and [Markdown Extra](http://michelf.com/projects/php-markdown/extra/) for the userguide pages, and the in-code comments used to generate the API browser. This is a brief summary of most Markdown and Markdown Extra features. It does not cover everything, and it does not cover all the caveats.
+The user guide uses [Markdown](https://daringfireball.net/projects/markdown/) and [Markdown Extra](http://michelf.com/projects/php-markdown/extra/) for the user guide pages, and the in-code comments used to generate the API browser. This is a brief summary of most Markdown and Markdown Extra features. It does not cover everything, and it does not cover all the caveats.
 
-[!!] Be sure to check out the **[Userguide Specific Syntax](#userguide-specific-syntax)** for things that Userguide adds to Markdown.
+[!!] Be sure to check out the **[User Guide Specific Syntax](#user-guide-specific-syntax)** for things that the user guide adds to Markdown.
 
 ## Headers
 
@@ -149,7 +149,7 @@ Image syntax looks like this:
 
     ![Alt text](/path/to/img.jpg "Optional title")
 
-[!!] Note that the images in userguide are [namespaced](#namespacing).
+[!!] Note that the images in the user guide are [namespaced](#namespacing).
 
 ## Tables
 ~~~
@@ -178,9 +178,9 @@ Note that the pipes on the very left and very right side are optional, and you c
 | Phone    |   $12 |   30%   |
 | Pipe     |    $1 |   0%    |
 
-# Userguide Specific Syntax
+# User Guide Specific Syntax
 
-In addition to the features and syntax of [Markdown](https://daringfireball.net/projects/markdown/) and [Markdown Extra](http://michelf.com/projects/php-markdown/extra/) the following apply to userguide pages and api documentation:
+In addition to the features and syntax of [Markdown](https://daringfireball.net/projects/markdown/) and [Markdown Extra](http://michelf.com/projects/php-markdown/extra/) the following apply to user guide pages and api documentation:
 
 ## Namespacing
 
@@ -192,7 +192,7 @@ To link to page in a different module, prefix your URL with `../` and the module
 
 **Images are also namespaced**, using `![Alt Text](imagename.jpg)` would look for `media/guide/<modulename>/imagename.jpg`.
 
-[!!] If you want your userguide pages to be browsable on GitHub or similar sites outside Kohana's own userguide module, specify the optional .md file extension in your links
+[!!] If you want your user guide pages to be browsable on GitHub or similar sites outside Kohana's own user guide module, specify the optional .md file extension in your links.
 
 ## API Links
 

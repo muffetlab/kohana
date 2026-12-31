@@ -24,12 +24,12 @@ Modules are enabled by calling [Kohana/Kohana::modules] and passing an array of 
         'oauth' => MODPATH . 'oauth', // OAuth authentication
         'pagination' => MODPATH . 'pagination', // Paging of results
         'unittest' => MODPATH . 'unittest', // Unit testing
-        'userguide' => MODPATH . 'userguide', // User guide and API documentation
+        'userguide' => MODPATH . 'userguide', // User Guide and API documentation
     ]);
 
 ## Init.php
 
-When a module is activated, if an `init.php` file exists in that module's directory, it is included. This is the ideal place to have a module include routes or other initialization necessary for the module to function. The Userguide and Codebench modules have init.php files you can look at.
+When a module is activated, if an `init.php` file exists in that module's directory, it is included. This is the ideal place to have a module include routes or other initialization necessary for the module to function. The User Guide and Codebench modules have `init.php` files you can look at.
 
 ## How modules work
 

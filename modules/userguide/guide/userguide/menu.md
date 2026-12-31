@@ -1,8 +1,8 @@
-## [Userguide]()
+## [User Guide]()
 
 - Getting Started
-   - [Using the Userguide](using)
-   - [How the Userguide works](works)
+   - [Using the User Guide](using)
+   - [How the User Guide works](works)
    - [Configuration](config)
 - Learning More
    - [Contributing](contributing)

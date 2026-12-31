@@ -1,3 +1,3 @@
-# Userguide
+# User Guide
 
-The userguide module provides documentation viewing including browsing the source code comments.
+The user guide module provides documentation viewing including browsing the source code comments.

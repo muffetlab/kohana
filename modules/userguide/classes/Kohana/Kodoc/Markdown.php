@@ -86,7 +86,7 @@ class Markdown extends MarkdownExtra
         // Parse Kohana view inclusions at the very end
         $this->document_gamut['doIncludeViews'] = 99;
 
-        // Show table of contents for userguide pages
+        // Show table of contents for user guide pages
         $this->document_gamut['doTOC'] = 100;
 
         // Call parent constructor.
@@ -264,7 +264,7 @@ class Markdown extends MarkdownExtra
      */
     public function doTOC($text)
     {
-        // Only add the toc do userguide pages, not api since they already have one
+        // Only add the toc to user guide pages, not api since they already have one
         if (self::$show_toc && Route::name(Request::current()->route()) === "docs/guide") {
             $toc = View::factory('userguide/page-toc')
                 ->set('array', self::$_toc)

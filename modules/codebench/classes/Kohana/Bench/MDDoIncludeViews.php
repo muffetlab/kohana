@@ -11,8 +11,7 @@ use Kohana\Codebench;
  */
 class MDDoIncludeViews extends Codebench
 {
-    public $description = 'Optimization for the <code>doIncludeViews()</code> method of <code>Kohana\Kodoc\Markdown</code>
-		 for the Kohana Userguide.';
+    public $description = 'Optimization for the <code>doIncludeViews()</code> method of <code>Kohana\Kodoc\Markdown</code> for the Kohana User Guide.';
     public $loops = 10000;
     public $subjects = [
         // Valid matches

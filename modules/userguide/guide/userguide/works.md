@@ -1,10 +1,10 @@
-# How the Userguide works
+# How the User Guide works
 
-The userguide uses [Markdown](markdown) for the documentation. Both the userguide pages, and the in code comments for the API browser are written in Markdown.
+The user guide uses [Markdown](markdown) for the documentation. Both the user guide pages, and the in code comments for the API browser are written in Markdown.
 
-## Userguide pages
+## User Guide pages
 
-Userguide pages are in the module they apply to, in `guide/<module>`. For example, documentation for Kohana is in `system/guide/kohana` and documentation for orm is in `modules/orm/guide/orm`, database is in `modules/database/guide/database`, etc.
+User Guide pages are in the module they apply to, in `guide/<module>`. For example, documentation for Kohana is in `system/guide/kohana` and documentation for orm is in `modules/orm/guide/orm`, database is in `modules/database/guide/database`, etc.
 
 Each module has an index page at `guide/<module>/index.md`.
 
@@ -12,11 +12,11 @@ Each module's menu is at `guide/<module>/menu.md`.
 
 All other pages are in `guide/<module>` and can be organized in subfolders and named however you want.
 
-For more info on how to make your module have userguide pages, see [Adding your module](adding).
+For more info on how to make your module have user guide pages, see [Adding your module](adding).
 
 ### Images
 
-Any images used in the userguide pages must be in `media/guide/<module>/`. For example, if a page has `![Image Title](hello-world.jpg)` the image would be located at `media/guide/<module>/hello-world.jpg`. Images for the ORM module are in `modules/orm/media/guide/orm`, and images for the Kohana docs are in `system/media/guide/kohana`.
+Any images used in the user guide pages must be in `media/guide/<module>/`. For example, if a page has `![Image Title](hello-world.jpg)` the image would be located at `media/guide/<module>/hello-world.jpg`. Images for the ORM module are in `modules/orm/media/guide/orm`, and images for the Kohana docs are in `system/media/guide/kohana`.
 
 ### API browser
 

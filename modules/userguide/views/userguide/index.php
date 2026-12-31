@@ -6,7 +6,7 @@ use Kohana\Route;
 ?>
 <h1>User Guide</h1>
 
-<p>The following modules have userguide pages:</p>
+<p>The following modules have user guide pages:</p>
 
 <?php if (!empty($modules)): ?>
 
@@ -21,6 +21,6 @@ use Kohana\Route;
 
 <?php else: ?>
 
-    <p class="error">I couldn't find any modules with userguide pages.</p>
+    <p class="error">I couldn't find any modules with user guide pages.</p>
 
 <?php endif; ?>

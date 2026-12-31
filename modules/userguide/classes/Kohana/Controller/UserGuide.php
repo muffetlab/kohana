@@ -58,19 +58,19 @@ class UserGuide extends Template
     }
 
     /**
-     * List all modules that have userguides.
+     * List all modules that have user guides.
      *
      * @throws Exception
      * @throws \Kohana\Exception
      */
     public function index()
     {
-        $this->template->title = "Userguide";
+        $this->template->title = 'User Guide';
         $this->template->breadcrumb = ['User Guide'];
         $this->template->content = View::factory('userguide/index', ['modules' => $this->_modules()]);
         $this->template->menu = View::factory('userguide/menu', ['modules' => $this->_modules()]);
 
-        // Don't show disqus on the index page
+        // Don't show Disqus on the index page
         $this->template->show_comments = false;
     }
 
@@ -86,10 +86,10 @@ class UserGuide extends Template
     public function error($message)
     {
         $this->response->status(404);
-        $this->template->title = "Userguide - Error";
+        $this->template->title = 'User Guide - Error';
         $this->template->content = View::factory('userguide/error', ['message' => $message]);
 
-        // Don't show disqus on error pages
+        // Don't show Disqus on error pages
         $this->template->show_comments = false;
 
         // If we are in a module and that module has a menu, show that
@@ -116,7 +116,7 @@ class UserGuide extends Template
                 'Error'
             ];
         }
-        // Otherwise, show the userguide module menu on the side
+        // Otherwise, show the user guide module menu on the side
         else {
             $this->template->menu = View::factory('userguide/menu', ['modules' => $this->_modules()]);
             $this->template->breadcrumb = [$this->request->route()->uri() => 'User Guide', 'Error'];
@@ -143,15 +143,15 @@ class UserGuide extends Template
             return;
         }
 
-        // If this module's userguide pages are disabled, show the error page
+        // If this module's user guide pages are disabled, show the error page
         if (!Kohana::$config->load('userguide.modules.' . $module . '.enabled')) {
-            $this->error('That module doesn\'t exist, or has userguide pages disabled.');
+            $this->error("That module doesn't exist, or has user guide pages disabled.");
             return;
         }
 
         // Prevent "guide/module" and "guide/module/index" from having duplicate content
         if ($page === 'index') {
-            $this->error('Userguide page not found');
+            $this->error('User Guide page not found');
             return;
         }
 
@@ -165,7 +165,7 @@ class UserGuide extends Template
 
         // If it's not found, show the error page
         if (!$file) {
-            $this->error('Userguide page not found');
+            $this->error('User Guide page not found');
             return;
         }
 
@@ -341,7 +341,7 @@ class UserGuide extends Template
      *  * userguide/adding.md
      *  * userguide/adding.markdown
      *
-     * In every case, the userguide will search the cascading file system paths
+     * In every case, the user guide will search the cascading file system paths
      * for the file guide/userguide/adding.md.
      *
      * @param string $page The relative URL of the guide page

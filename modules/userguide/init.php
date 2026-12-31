@@ -21,7 +21,7 @@ if (Kohana::$config->load('userguide.api_browser') === true) {
     ]);
 }
 
-// User guide pages, in modules
+// User Guide pages, in modules
 Route::set('docs/guide', 'guide(/<module>(/<page>))', ['page' => '.+'])
     ->defaults([
         'controller' => 'UserGuide',
