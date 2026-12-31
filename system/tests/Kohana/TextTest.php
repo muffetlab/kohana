@@ -109,9 +109,9 @@ class TextTest extends TestCase
     {
         return [
             ['', '', 100, null],
-            ['…', 'The rain in spain', -10, null],
-            ['The rain…', 'The rain in spain', 2, null],
-            ['The rain...', 'The rain in spain', 2, '...'],
+            ['…', 'The rain in Spain', -10, null],
+            ['The rain…', 'The rain in Spain', 2, null],
+            ['The rain...', 'The rain in Spain', 2, '...'],
         ];
     }
 
@@ -309,8 +309,8 @@ class TextTest extends TestCase
                 true
             ],
             [
-                "Cake### isn't nearly as good as kohana###",
-                "CakePHP isn't nearly as good as kohanaphp",
+                "Cake### isn't nearly as good as Kohana###",
+                "CakePHP isn't nearly as good as KohanaPHP",
                 ['php'],
                 '#',
                 true
@@ -417,8 +417,16 @@ class TextTest extends TestCase
     function provider_similar(): array
     {
         return [
-            // TODO: add some more cases
-            ['foo', ['foobar', 'food', 'fooberry']],
+            // Common prefix shorter than the first word
+            ['foo', ['foobar', 'food', 'football']],
+            // First word longer than the common prefix
+            ['ab', ['abc', 'abd']],
+            // A single word returns itself
+            ['abc', ['abc']],
+            // No common prefix
+            ['', ['abc', 'xyz']],
+            // Case-sensitive
+            ['', ['Foo', 'foo']],
         ];
     }
 
@@ -612,7 +620,7 @@ class TextTest extends TestCase
     }
 
     /**
-     * Checks that \Kohana\Text::number formats a number into english text
+     * Checks that \Kohana\Text::number formats a number into English text.
      *
      * @test
      * @dataProvider provider_number
