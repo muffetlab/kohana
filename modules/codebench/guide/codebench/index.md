@@ -26,10 +26,10 @@ Throwing valuable benchmark data away every time I needed to optimize another re
 
 Obviously providing a visual representation of the benchmark results, via simple graphs, would make interpreting them easier. Having not to think about Internet Explorer for once, made writing CSS a lot more easy and fun. It resulted in some fine graphs which are fully resizable.
 
-Below are two screenshots of Codebench in action. `Valid_Color` is a class made for benchmarking different ways to validate hexadecimal HTML color values, e.g. `#FFF`.
+Below are two screenshots of Codebench in action. `ValidColor` is a class made for benchmarking different ways to validate hexadecimal HTML color values, e.g. `#FFF`.
 
 ![Benchmarking several ways to validate HTML color values](codebench_screenshot1.png)
-**Benchmarking seven ways to validate HTML color values**
+**Benchmarking ten ways to validate HTML color values**
 
 ![Collapsable results per subject for each method](codebench_screenshot2.png)
 **Collapsable results per subject for each method**
@@ -38,12 +38,16 @@ Below are two screenshots of Codebench in action. `Valid_Color` is a class made 
 
 Codebench is included in Kohana 3, but if you need you [can download it](https://github.com/kohana/codebench/) from GitHub. Be sure Codebench is activated in your `application/bootstrap.php`.
 
-Creating your own benchmarks is just a matter of creating a class that extends the Codebench class. The class should go in `classes/bench` and the class name should have the `Bench_` prefix. Put the code parts you want to compare into separate methods. Be sure to prefix those methods with `bench_`, other methods will not be benchmarked. Glance at the files in `modules/codebench/classes/bench/` for more examples.
+Creating your own benchmarks is just a matter of creating a class that extends the `Codebench` class. The class should go in `classes/Kohana/Bench/` and be declared in the `Kohana\Bench` namespace. Put the code parts you want to compare into separate methods. Be sure to prefix those methods with `bench`, other methods will not be benchmarked. Glance at the files in `modules/codebench/classes/Kohana/Bench/` for more examples.
 
 Here is another short example with some extra explanations.
 
-    // classes/bench/ltrimdigits.php
-    class \Kohana\Bench\LtrimDigits extends \Kohana\Codebench
+    // modules/codebench/classes/Kohana/Bench/LtrimDigits.php
+    namespace Kohana\Bench;
+
+    use Kohana\Codebench;
+
+    class LtrimDigits extends Codebench
     {
         /**
          * Some optional explanatory comments about the benchmark file.
@@ -65,12 +69,12 @@ Here is another short example with some extra explanations.
             'no-digits',
         ];
 
-        public function bench_regex($subject)
+        public function benchRegex($subject)
         {
             return preg_replace('/^\d+/', '', $subject);
         }
 
-        public function bench_ltrim($subject)
+        public function benchLtrim($subject)
         {
             return ltrim($subject, '0..9');
         }

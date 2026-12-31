@@ -20,17 +20,17 @@ class StripNullBytes extends Codebench
         "blablablablablablablablablablablablablablablabla",
     ];
 
-    public function bench_str_replace($subject)
+    public function benchStrReplace($subject)
     {
         return str_replace("\0", '', $subject);
     }
 
-    public function bench_strtr($subject): string
+    public function benchStrtr($subject): string
     {
         return strtr($subject, ["\0" => '']);
     }
 
-    public function bench_preg_replace($subject)
+    public function benchPregReplace($subject)
     {
         return preg_replace('~\0+~', '', $subject);
     }

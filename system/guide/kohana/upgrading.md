@@ -142,6 +142,63 @@ The `$type` argument now uses descriptive names instead of abbreviations:
 
 There is no compatibility layer for the old names. Any string that is not a named type is treated as a custom character pool, so an un-updated call such as `Text::random('alnum', 8)` will silently pick characters from `a`, `l`, `n`, `u`, `m` instead of generating an alphanumeric string. Update every `Text::random()` call that passes one of the old type names.
 
+### Codebench benchmark methods
+
+The bundled benchmark classes (`Bench_*`, now `\Kohana\Bench\*`) had their benchmark methods renamed from `bench_snake_case` to camelCase, plus the protected `Bench_UserFuncArray::callme()` → `callMe()`:
+
+| 3.5 | 4.0 |
+|---|---|
+| `Bench_ArrCallback::bench_geert_regex_1()` | `\Kohana\Bench\ArrCallback::benchGeertRegex1()` |
+| `Bench_ArrCallback::bench_geert_regex_2()` | `\Kohana\Bench\ArrCallback::benchGeertRegex2()` |
+| `Bench_ArrCallback::bench_geert_str()` | `\Kohana\Bench\ArrCallback::benchGeertStr()` |
+| `Bench_AutoLinkEmails::bench_match_all_loop()` | `\Kohana\Bench\AutoLinkEmails::benchMatchAllLoop()` |
+| `Bench_AutoLinkEmails::bench_replace_callback_external()` | `\Kohana\Bench\AutoLinkEmails::benchReplaceCallbackExternal()` |
+| `Bench_AutoLinkEmails::bench_replace_callback_internal()` | `\Kohana\Bench\AutoLinkEmails::benchReplaceCallbackInternal()` |
+| `Bench_DateSpan::bench_span_original()` | `\Kohana\Bench\DateSpan::benchSpanOriginal()` |
+| `Bench_DateSpan::bench_span_use_array()` | `\Kohana\Bench\DateSpan::benchSpanUseArray()` |
+| `Bench_ExplodeLimit::bench_explode_without_limit()` | `\Kohana\Bench\ExplodeLimit::benchExplodeWithoutLimit()` |
+| `Bench_ExplodeLimit::bench_explode_with_limit()` | `\Kohana\Bench\ExplodeLimit::benchExplodeWithLimit()` |
+| `Bench_GruberURL::bench_daringfireball()` | `\Kohana\Bench\GruberURL::benchDaringFireball()` |
+| `Bench_GruberURL::bench_daringfireball_v2()` | `\Kohana\Bench\GruberURL::benchDaringFireballV2()` |
+| `Bench_GruberURL::bench_daringfireball_v3()` | `\Kohana\Bench\GruberURL::benchDaringFireballV3()` |
+| `Bench_LtrimDigits::bench_regex()` | `\Kohana\Bench\LtrimDigits::benchRegex()` |
+| `Bench_LtrimDigits::bench_ltrim()` | `\Kohana\Bench\LtrimDigits::benchLtrim()` |
+| `Bench_MDDoBaseURL::bench_original()` | `\Kohana\Bench\MDDoBaseURL::benchOriginal()` |
+| `Bench_MDDoBaseURL::bench_optimized_callback()` | `\Kohana\Bench\MDDoBaseURL::benchOptimizedCallback()` |
+| `Bench_MDDoBaseURL::bench_callback_gone()` | `\Kohana\Bench\MDDoBaseURL::benchCallbackGone()` |
+| `Bench_MDDoImageURL::bench_original()` | `\Kohana\Bench\MDDoImageURL::benchOriginal()` |
+| `Bench_MDDoImageURL::bench_optimized_callback()` | `\Kohana\Bench\MDDoImageURL::benchOptimizedCallback()` |
+| `Bench_MDDoImageURL::bench_callback_gone()` | `\Kohana\Bench\MDDoImageURL::benchCallbackGone()` |
+| `Bench_MDDoIncludeViews::bench_original()` | `\Kohana\Bench\MDDoIncludeViews::benchOriginal()` |
+| `Bench_MDDoIncludeViews::bench_possessive()` | `\Kohana\Bench\MDDoIncludeViews::benchPossessive()` |
+| `Bench_MDDoIncludeViews::bench_lookaround()` | `\Kohana\Bench\MDDoIncludeViews::benchLookaround()` |
+| `Bench_StripNullBytes::bench_str_replace()` | `\Kohana\Bench\StripNullBytes::benchStrReplace()` |
+| `Bench_StripNullBytes::bench_strtr()` | `\Kohana\Bench\StripNullBytes::benchStrtr()` |
+| `Bench_StripNullBytes::bench_preg_replace()` | `\Kohana\Bench\StripNullBytes::benchPregReplace()` |
+| `Bench_Transliterate::bench_utf8()` | `\Kohana\Bench\Transliterate::benchUtf8()` |
+| `Bench_Transliterate::bench_iconv()` | `\Kohana\Bench\Transliterate::benchIconv()` |
+| `Bench_URLSite::bench_original()` | `\Kohana\Bench\URLSite::benchOriginal()` |
+| `Bench_URLSite::bench_explode()` | `\Kohana\Bench\URLSite::benchExplode()` |
+| `Bench_URLSite::bench_regex()` | `\Kohana\Bench\URLSite::benchRegex()` |
+| `Bench_URLSite::bench_regex_without_arrget()` | `\Kohana\Bench\URLSite::benchRegexWithoutArrGet()` |
+| `Bench_URLSite::bench_less_is_more()` | `\Kohana\Bench\URLSite::benchLessIsMore()` |
+| `Bench_URLSite::bench_less_is_more_with_strpos_optimization()` | `\Kohana\Bench\URLSite::benchLessIsMoreWithStrposOptimization()` |
+| `Bench_UserFuncArray::bench_count_args()` | `\Kohana\Bench\UserFuncArray::benchCountArgs()` |
+| `Bench_UserFuncArray::bench_direct_call()` | `\Kohana\Bench\UserFuncArray::benchDirectCall()` |
+| `Bench_UserFuncArray::callme()` | `\Kohana\Bench\UserFuncArray::callMe()` |
+| `Bench_ValidColor::bench_corey_regex_1_invalid()` | `\Kohana\Bench\ValidColor::benchCoreyRegex1Invalid()` |
+| `Bench_ValidColor::bench_corey_regex_2()` | `\Kohana\Bench\ValidColor::benchCoreyRegex2()` |
+| `Bench_ValidColor::bench_geert_regex_1a_invalid()` | `\Kohana\Bench\ValidColor::benchGeertRegex1aInvalid()` |
+| `Bench_ValidColor::bench_geert_regex_2a()` | `\Kohana\Bench\ValidColor::benchGeertRegex2a()` |
+| `Bench_ValidColor::bench_geert_regex_1b_invalid()` | `\Kohana\Bench\ValidColor::benchGeertRegex1bInvalid()` |
+| `Bench_ValidColor::bench_geert_regex_2b()` | `\Kohana\Bench\ValidColor::benchGeertRegex2b()` |
+| `Bench_ValidColor::bench_salathe_regex_1()` | `\Kohana\Bench\ValidColor::benchSalatheRegex1()` |
+| `Bench_ValidColor::bench_salathe_regex_2()` | `\Kohana\Bench\ValidColor::benchSalatheRegex2()` |
+| `Bench_ValidColor::bench_geert_str()` | `\Kohana\Bench\ValidColor::benchGeertStr()` |
+| `Bench_ValidColor::bench_salathe_str()` | `\Kohana\Bench\ValidColor::benchSalatheStr()` |
+| `Bench_ValidURL::bench_filter_var()` | `\Kohana\Bench\ValidURL::benchFilterVar()` |
+| `Bench_ValidURL::bench_regex()` | `\Kohana\Bench\ValidURL::benchRegex()` |
+
 ## Removed members
 
 - `\Kohana\Core::deinit()` has been removed; `\Kohana\Kohana::init()` runs once per request and has no teardown counterpart.

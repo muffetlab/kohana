@@ -29,7 +29,7 @@ class DateSpan extends Codebench
     }
 
     // Original method
-    public static function bench_span_original($remote, $local = null, $output = 'years,months,weeks,days,hours,minutes,seconds')
+    public static function benchSpanOriginal($remote, $local = null, $output = 'years,months,weeks,days,hours,minutes,seconds')
     {
         // Array with the output formats
         $output = preg_split('/[^a-z]+/', strtolower((string) $output));
@@ -106,7 +106,7 @@ class DateSpan extends Codebench
     }
 
     // Using an array for the output
-    public static function bench_span_use_array($remote, $local = null, $output = 'years,months,weeks,days,hours,minutes,seconds')
+    public static function benchSpanUseArray($remote, $local = null, $output = 'years,months,weeks,days,hours,minutes,seconds')
     {
         // Array with the output formats
         $output = preg_split('/[^a-z]+/', strtolower((string) $output));

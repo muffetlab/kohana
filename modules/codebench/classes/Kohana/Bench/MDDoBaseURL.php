@@ -25,7 +25,7 @@ class MDDoBaseURL extends Codebench
         '[filesystem](about.filesystem',
     ];
 
-    public function bench_original($subject)
+    public function benchOriginal($subject)
     {
         // The original regex contained a bug, which is fixed here for benchmarking purposes.
         // At the very start of the regex, (?!!) has been replaced by (?<!!).
@@ -43,7 +43,7 @@ class MDDoBaseURL extends Codebench
         return "[$matches[1]]($matches[2])";
     }
 
-    public function bench_optimized_callback($subject)
+    public function benchOptimizedCallback($subject)
     {
         return preg_replace_callback('~(?<!!)\[(.+?)\]\((?!\w++://)([^#]\S*(?:\s*+".+?")?)\)~', [$this, '_add_base_url_optimized'], $subject);
     }
@@ -57,7 +57,7 @@ class MDDoBaseURL extends Codebench
         return "[$matches[1]]($matches[2])";
     }
 
-    public function bench_callback_gone($subject)
+    public function benchCallbackGone($subject)
     {
         // What the optimized callback was doing is prepending some text to the URL.
         // We don't need a callback for that, and that should be clearly faster.

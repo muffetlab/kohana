@@ -20,13 +20,13 @@ class ExplodeLimit extends Codebench
         'http://example.com/articles/123a/view/x/x/x/x/x/x/x/x/x/x/x/x/x/x/x/x/x/x',
     ];
 
-    public function bench_explode_without_limit($subject)
+    public function benchExplodeWithoutLimit($subject)
     {
         $parts = explode('/', $subject);
         return $parts[4];
     }
 
-    public function bench_explode_with_limit($subject)
+    public function benchExplodeWithLimit($subject)
     {
         $parts = explode('/', $subject, 6);
         return $parts[4];

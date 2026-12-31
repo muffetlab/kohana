@@ -39,7 +39,7 @@ class URLSite extends Codebench
         parent::__construct();
     }
 
-    public function bench_original($uri): string
+    public function benchOriginal($uri): string
     {
         // Get the path from the URI
         $path = trim(parse_url($uri, PHP_URL_PATH), '/');
@@ -55,7 +55,7 @@ class URLSite extends Codebench
         return $path . $query . $fragment;
     }
 
-    public function bench_explode($uri): string
+    public function benchExplode($uri): string
     {
         // Chop off possible scheme, host, port, user and pass parts
         $path = preg_replace('~^[-a-z0-9+.]++://[^/]++/?~', '', trim($uri, '/'));
@@ -77,7 +77,7 @@ class URLSite extends Codebench
         return $path . $query . $fragment;
     }
 
-    public function bench_regex($uri): string
+    public function benchRegex($uri): string
     {
         preg_match('~^(?:[-a-z0-9+.]++://[^/]++/?)?([^?#]++)?(\?[^#]*+)?(#.*)?~', trim($uri, '/'), $matches);
         $path = Arr::get($matches, 1, '');
@@ -87,7 +87,7 @@ class URLSite extends Codebench
         return $path . $query . $fragment;
     }
 
-    public function bench_regex_without_arrget($uri): string
+    public function benchRegexWithoutArrGet($uri): string
     {
         preg_match('~^(?:[-a-z0-9+.]++://[^/]++/?)?([^?#]++)?(\?[^#]*+)?(#.*)?~', trim($uri, '/'), $matches);
         $path = $matches[1] ?? '';
@@ -99,13 +99,13 @@ class URLSite extends Codebench
 
     // And then I thought, why do all the work of extracting the query and fragment parts and then re-appending them?
     // Just leaving them alone should be fine, right? As a bonus we get a very nice speed boost.
-    public function bench_less_is_more($uri)
+    public function benchLessIsMore($uri)
     {
         // Chop off possible scheme, host, port, user and pass parts
         return preg_replace('~^[-a-z0-9+.]++://[^/]++/?~', '', trim($uri, '/'));
     }
 
-    public function bench_less_is_more_with_strpos_optimization($uri)
+    public function benchLessIsMoreWithStrposOptimization($uri)
     {
         if (strpos($uri, '://') !== false) {
             // Chop off possible scheme, host, port, user and pass parts

@@ -51,12 +51,12 @@ class Transliterate extends Codebench
         'Û', 'Þ', 'Ð', 'Æ', 'İ',
     ];
 
-    public function bench_utf8($subject): string
+    public function benchUtf8($subject): string
     {
         return UTF8::transliterate_to_ascii($subject);
     }
 
-    public function bench_iconv($subject)
+    public function benchIconv($subject)
     {
         // Note: need to suppress errors on iconv because some chars trigger the following notice:
         // "Detected an illegal character in input string"

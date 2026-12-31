@@ -22,9 +22,9 @@ class UserFuncArray extends Codebench
         ['one', 'two', 'three'],
     ];
 
-    public function bench_count_args($args)
+    public function benchCountArgs($args)
     {
-        $name = 'callme';
+        $name = 'callMe';
         switch (count($args)) {
             case 1:
                 $this->$name($args[0]);
@@ -44,13 +44,13 @@ class UserFuncArray extends Codebench
         }
     }
 
-    public function bench_direct_call($args)
+    public function benchDirectCall($args)
     {
-        $name = 'callme';
+        $name = 'callMe';
         call_user_func_array([$this, $name], $args);
     }
 
-    protected function callme(): int
+    protected function callMe(): int
     {
         return count(func_get_args());
     }

@@ -26,7 +26,7 @@ class MDDoImageURL extends Codebench
         '![Alt text](img/install.png                 "No closing parenthesis"',
     ];
 
-    public function bench_original($subject)
+    public function benchOriginal($subject)
     {
         return preg_replace_callback('~!\[(.+?)\]\((\S*(?:\s*".+?")?)\)~', [$this, '_add_image_url_original'], $subject);
     }
@@ -42,7 +42,7 @@ class MDDoImageURL extends Codebench
         return "![$matches[1]]($matches[2])";
     }
 
-    public function bench_optimized_callback($subject)
+    public function benchOptimizedCallback($subject)
     {
         // Moved the check for "://" to the regex, simplifying the callback function
         return preg_replace_callback('~!\[(.+?)\]\((?!\w++://)(\S*(?:\s*+".+?")?)\)~', [$this, '_add_image_url_optimized'], $subject);
@@ -57,7 +57,7 @@ class MDDoImageURL extends Codebench
         return "![$matches[1]]($matches[2])";
     }
 
-    public function bench_callback_gone($subject)
+    public function benchCallbackGone($subject)
     {
         // What the optimized callback was doing is prepending some text to the URL.
         // We don't need a callback for that, and that should be clearly faster.

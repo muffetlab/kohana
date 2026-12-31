@@ -34,25 +34,25 @@ class GruberURL extends Codebench
         'www.➡.ws/䨹',
         '<tag>http://example.com</tag>',
         'Just a www.example.com link.',
-        // To test the use of possessive quatifiers:
+        // To test the use of possessive quantifiers:
         'httpppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp',
     ];
 
-    public function bench_daringfireball($subject)
+    public function benchDaringFireball($subject)
     {
         // Original regex by John Gruber
         preg_match('~\b(([\w-]+://?|www[.])[^\s()<>]+(?:\([\w\d]+\)|([^[:punct:]\s]|/)))~', $subject, $matches);
         return empty($matches) ? false : $matches[0];
     }
 
-    public function bench_daringfireball_v2($subject)
+    public function benchDaringFireballV2($subject)
     {
         // Removed outer capturing parentheses, made another pair non-capturing
         preg_match('~\b(?:[\w-]+://?|www[.])[^\s()<>]+(?:\([\w\d]+\)|(?:[^[:punct:]\s]|/))~', $subject, $matches);
         return empty($matches) ? false : $matches[0];
     }
 
-    public function bench_daringfireball_v3($subject)
+    public function benchDaringFireballV3($subject)
     {
         // Made quantifiers possessive where possible
         preg_match('~\b(?:[\w-]++://?+|www[.])[^\s()<>]+(?:\([\w\d]++\)|(?:[^[:punct:]\s]|/))~', $subject, $matches);

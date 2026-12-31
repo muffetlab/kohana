@@ -18,12 +18,12 @@ class LtrimDigits extends Codebench
         'no-digits',
     ];
 
-    public function bench_regex($subject)
+    public function benchRegex($subject)
     {
         return preg_replace('/^\d+/', '', $subject);
     }
 
-    public function bench_ltrim($subject): string
+    public function benchLtrim($subject): string
     {
         return ltrim($subject, '0..9');
     }

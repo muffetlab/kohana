@@ -22,7 +22,7 @@ class AutoLinkEmails extends Codebench
     ];
 
     // The original function, with str_replace replaced by preg_replace. Looks clean.
-    public function bench_match_all_loop($subject)
+    public function benchMatchAllLoop($subject)
     {
         if (preg_match_all('~\b(?<!href="mailto:|">|58;)(?!\.)[-+_a-z0-9.]++(?<!\.)@(?![-.])[-a-z0-9.]+(?<!\.)\.[a-z]{2,6}\b~i', $subject, $matches)) {
             foreach ($matches[0] as $match) {
@@ -34,7 +34,7 @@ class AutoLinkEmails extends Codebench
     }
 
     // This one should be quite okay, it just requires an otherwise useless single-purpose callback.
-    public function bench_replace_callback_external($subject)
+    public function benchReplaceCallbackExternal($subject)
     {
         return preg_replace_callback(
             '~\b(?<!href="mailto:|">|58;)(?!\.)[-+_a-z0-9.]++(?<!\.)@(?![-.])[-a-z0-9.]+(?<!\.)\.[a-z]{2,6}\b~i', [$this, '_callback_external'], $subject
@@ -47,7 +47,7 @@ class AutoLinkEmails extends Codebench
     }
 
     // This one clearly is the ugliest, the slowest and consumes a lot of memory!
-    public function bench_replace_callback_internal($subject)
+    public function benchReplaceCallbackInternal($subject)
     {
         return preg_replace_callback(
             '~\b(?<!href="mailto:|">|58;)(?!\.)[-+_a-z0-9.]++(?<!\.)@(?![-.])[-a-z0-9.]+(?<!\.)\.[a-z]{2,6}\b~i',
