@@ -198,19 +198,19 @@ class HeaderTest extends TestCase
     {
         return [
             [
-                'compress, gzip, blowfish',
+                'compress, gzip, br',
                 [
                     'compress' => 1.0,
                     'gzip' => 1.0,
-                    'blowfish' => 1.0
+                    'br' => 1.0
                 ]
             ],
             [
-                'compress, gzip; q=0.12345, blowfish; q=1.0',
+                'compress, gzip; q=0.12345, br; q=1.0',
                 [
                     'compress' => 1.0,
                     'gzip' => 0.12345,
-                    'blowfish' => 1.0
+                    'br' => 1.0
                 ]
             ],
             [
@@ -463,13 +463,13 @@ class HeaderTest extends TestCase
                 ],
                 [
                     ['Accept-Encoding', 'compress, gzip', false],
-                    ['Accept-Encoding', 'bzip', false]
+                    ['Accept-Encoding', 'deflate', false]
                 ],
                 [
                     'content-type' => 'application/x-www-form-urlencoded',
                     'accept' => 'text/html, text/plain; q=.1, */*',
                     'accept-language' => 'en-gb, en-us, en; q=.1',
-                    'accept-encoding' => ['compress, gzip', 'bzip']
+                    'accept-encoding' => ['compress, gzip', 'deflate']
                 ]
             ],
             [
@@ -480,14 +480,14 @@ class HeaderTest extends TestCase
                 ],
                 [
                     ['Accept-Encoding', 'compress, gzip', false],
-                    ['Accept-Encoding', 'bzip', true],
+                    ['Accept-Encoding', 'deflate', true],
                     ['Accept', 'text/*', false]
                 ],
                 [
                     'content-type' => 'application/x-www-form-urlencoded',
                     'accept' => ['text/html, text/plain; q=.1, */*', 'text/*'],
                     'accept-language' => 'en-gb, en-us, en; q=.1',
-                    'accept-encoding' => 'bzip'
+                    'accept-encoding' => 'deflate'
                 ]
             ],
         ];
@@ -1052,7 +1052,7 @@ class HeaderTest extends TestCase
         return [
             [
                 [
-                    'accept-encoding' => 'compress, gzip, blowfish; q=.7, *; q=.5'
+                    'accept-encoding' => 'compress, gzip, br; q=.7, *; q=.5'
                 ],
                 'gzip',
                 false,
@@ -1060,7 +1060,7 @@ class HeaderTest extends TestCase
             ],
             [
                 [
-                    'accept-encoding' => 'compress, gzip, blowfish; q=.7, *; q=.5'
+                    'accept-encoding' => 'compress, gzip, br; q=.7, *; q=.5'
                 ],
                 'gzip',
                 true,
@@ -1068,25 +1068,25 @@ class HeaderTest extends TestCase
             ],
             [
                 [
-                    'accept-encoding' => 'compress, gzip, blowfish; q=.7, *; q=.5'
+                    'accept-encoding' => 'compress, gzip, br; q=.7, *; q=.5'
                 ],
-                'blowfish',
+                'br',
                 false,
                 0.7
             ],
             [
                 [
-                    'accept-encoding' => 'compress, gzip, blowfish; q=.7, *; q=.5'
+                    'accept-encoding' => 'compress, gzip, br; q=.7, *; q=.5'
                 ],
-                'bzip',
+                'deflate',
                 false,
                 0.5
             ],
             [
                 [
-                    'accept-encoding' => 'compress, gzip, blowfish; q=.7, *; q=.5'
+                    'accept-encoding' => 'compress, gzip, br; q=.7, *; q=.5'
                 ],
-                'bzip',
+                'deflate',
                 true,
                 0.0
             ],
@@ -1121,35 +1121,35 @@ class HeaderTest extends TestCase
         return [
             [
                 [
-                    'accept-encoding' => 'compress, gzip, blowfish; q=.7, *; q=.5'
+                    'accept-encoding' => 'compress, gzip, br; q=.7, *; q=.5'
                 ],
-                ['gzip', 'blowfish', 'bzip'],
+                ['gzip', 'br', 'deflate'],
                 false,
                 'gzip'
             ],
             [
                 [
-                    'accept-encoding' => 'compress, gzip, blowfish; q=.7, *; q=.5'
+                    'accept-encoding' => 'compress, gzip, br; q=.7, *; q=.5'
                 ],
-                ['bzip', 'ROT-13'],
+                ['deflate', 'zstd'],
                 false,
-                'bzip'
+                'deflate'
             ],
             [
                 [
-                    'accept-encoding' => 'compress, gzip, blowfish; q=.7, *; q=.5'
+                    'accept-encoding' => 'compress, gzip, br; q=.7, *; q=.5'
                 ],
-                ['bzip', 'ROT-13'],
+                ['deflate', 'zstd'],
                 true,
                 false
             ],
             [
                 [
-                    'accept-encoding' => 'compress, gzip, blowfish; q=.2, *; q=.5'
+                    'accept-encoding' => 'compress, gzip, br; q=.2, *; q=.5'
                 ],
-                ['ROT-13', 'blowfish'],
+                ['zstd', 'br'],
                 false,
-                'ROT-13'
+                'zstd'
             ],
         ];
     }

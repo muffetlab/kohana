@@ -607,7 +607,7 @@ class Header extends ArrayObject
      *
      *      // Accept-Encoding: compress, gzip, *; q=.5
      *      $encoding = $header->accepts_encoding_at_quality('gzip');
-     *      // $encoding = (float) 1.0s
+     *      // $encoding = (float) 1.0
      *
      * @param string $encoding Encoding type to interrogate
      * @param bool $explicit Explicit check, ignoring wildcards and `identity`
@@ -649,9 +649,9 @@ class Header extends ArrayObject
      * optionally ignore wildcard references. If two or more encodings have the
      * same quality, the first listed in `$encodings` will be returned.
      *
-     *     // Accept-Encoding: compress, gzip, *; q.5
+     *     // Accept-Encoding: compress, gzip, *; q=.5
      *     $encoding = $header->preferred_encoding([
-     *          'gzip', 'bzip', 'blowfish'
+     *          'gzip', 'br', 'deflate'
      *     ]);
      *     // $encoding = 'gzip';
      *
