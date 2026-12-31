@@ -3,9 +3,10 @@
 use Kohana\Kohana;
 
 return [
-    // Enable the API browser.  true or false
+    // Enable the API browser. Set to true or false.
     'api_browser' => true,
-    // Enable these packages in the API browser.  true for all packages, or a string of comma seperated packages, using 'None' for a class with no @package
+    // Enable these packages in the API browser. Set to true for all packages or to a string of comma-separated
+    // packages, using 'None' for a class with no @package.
     // Example: 'api_packages' => 'Kohana,Kohana/Database,Kohana/ORM,None',
     'api_packages' => true,
     // Enables Disqus comments on the API and User Guide pages
