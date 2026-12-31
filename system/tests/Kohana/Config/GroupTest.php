@@ -190,7 +190,7 @@ class GroupTest extends TestCase
     public function test_to_string_serializes_array_output()
     {
         $vars = ['kohana' => 'cool', 'unit_tests' => 'boring'];
-        $config = $this->get_mock_group('hehehe', $vars);
+        $config = $this->get_mock_group('example', $vars);
 
         $this->assertSame(serialize($vars), (string) $config);
     }

@@ -29,7 +29,7 @@ use ReflectionException;
  */
 class ClientTest extends TestCase
 {
-    protected $_inital_request;
+    protected $initialRequest;
     protected static $_original_routes;
 
     /**
@@ -91,7 +91,7 @@ class ClientTest extends TestCase
         parent::setUp();
         // Resolve the shunt controller from the test namespace instead of App\Controller
         $this->setEnvironment(['Kohana\Request::$baseClass' => 'Kohana\\Tests\\Request']);
-        $this->_initial_request = Request::$initial;
+        $this->initialRequest = Request::$initial;
         Request::$initial = new Request('/');
     }
 
@@ -99,7 +99,7 @@ class ClientTest extends TestCase
     public function tearDown(): void
     {
         // @codingStandardsIgnoreEnd
-        Request::$initial = $this->_initial_request;
+        Request::$initial = $this->initialRequest;
         parent::tearDown();
     }
 

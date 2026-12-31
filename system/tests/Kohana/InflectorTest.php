@@ -7,7 +7,7 @@ use Kohana\Inflector;
 use Kohana\Unittest\TestCase;
 
 /**
- * Tests Kohana inflector class
+ * Tests the Kohana Inflector class.
  *
  * @group kohana
  * @group kohana.core

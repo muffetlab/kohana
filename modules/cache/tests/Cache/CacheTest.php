@@ -111,14 +111,14 @@ class CacheTest extends TestCase
         return [
             [
                 [
-                    'server' => 'otherhost',
+                    'server' => 'other-host',
                     'port' => 5555,
                     'persistent' => true,
                 ],
                 null,
                 CacheTest::EXPECT_SELF,
                 [
-                    'server' => 'otherhost',
+                    'server' => 'other-host',
                     'port' => 5555,
                     'persistent' => true,
                 ],

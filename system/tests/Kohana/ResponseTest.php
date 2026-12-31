@@ -71,7 +71,7 @@ class ResponseTest extends TestCase
     }
 
     /**
-     * Test that \Kohana\Response::body() handles numerics correctly
+     * Test that \Kohana\Response::body() handles numeric strings correctly.
      *
      * @test
      * @dataProvider provider_body_string_zero
@@ -107,13 +107,13 @@ class ResponseTest extends TestCase
             ],
             [
                 [
-                    'test2' => 'stfu',
+                    'test2' => 'bar',
                     'test3' => ['value' => 'snafu', 'expiration' => 123456789]
                 ],
                 null,
                 [
                     'test2' => [
-                        'value' => 'stfu',
+                        'value' => 'bar',
                         'expiration' => Cookie::$expiration
                     ],
                     'test3' => [

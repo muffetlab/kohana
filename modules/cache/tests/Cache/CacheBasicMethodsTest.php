@@ -217,13 +217,13 @@ TESTTEXT;
             [
                 [
                     'id' => 'test with 60*5',
-                    'value' => 'blabla',
+                    'value' => 'bla bla',
                     'ttl' => 60 * 5,
                     'wait' => false,
                     'type' => 'string',
                     'default' => null,
                 ],
-                'blabla'
+                'bla bla'
             ],
             [
                 [

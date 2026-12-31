@@ -450,15 +450,15 @@ class ValidTest extends TestCase
     public function provider_exact_length(): array
     {
         return [
-            ['somestring', 10, true],
-            ['somestring', 11, false],
-            ['anotherstring', 13, true],
+            ['someString', 10, true],
+            ['someString', 11, false],
+            ['anotherString', 13, true],
             // Empty test
             ['', 0, true],
             ['', 10, false],
             // Test array of allowed lengths
-            ['somestring', [1, 3, 5, 7, 9, 10], true],
-            ['somestring', [1, 3, 5, 7, 9], false],
+            ['someString', [1, 3, 5, 7, 9, 10], true],
+            ['someString', [1, 3, 5, 7, 9], false],
         ];
     }
 
@@ -563,7 +563,7 @@ class ValidTest extends TestCase
             // Borderline
             ['some', 4, true],
             // Exceeds
-            ['KOHANARULLLES', 2, false],
+            ['KohanaRules', 2, false],
             // Under
             ['CakeSucks', 10, true],
             // Empty test

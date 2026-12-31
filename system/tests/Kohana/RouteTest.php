@@ -73,7 +73,7 @@ class RouteTest extends TestCase
     {
         $this->expectException(Exception::class);
 
-        Route::get('HAHAHAHAHAHAHAHAHA');
+        Route::get('nonexistent');
     }
 
     /**
@@ -790,7 +790,7 @@ class RouteTest extends TestCase
      * @test
      * @covers \Kohana\Route::compile
      */
-    public function test_compile_uses_custom_regex_if_specificed()
+    public function testCompileUsesCustomRegexIfSpecified()
     {
         $compiled = Route::compile('<controller>(/<action>(/<id>))', [
                 'controller' => '[a-z]+',

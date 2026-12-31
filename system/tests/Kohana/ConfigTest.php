@@ -88,8 +88,8 @@ class ConfigTest extends TestCase
     }
 
     /**
-     * Test that attaching a new reader (and passing false as second param) causes
-     * phpunit to append the reader rather than prepend
+     * Tests that attaching a new reader with false as the second parameter appends the reader to the end of the queue
+     * rather than prepending it.
      *
      * @test
      * @covers \Kohana\Config::attach
@@ -120,9 +120,9 @@ class ConfigTest extends TestCase
     {
         $config = new Config;
 
-        // Due to the way phpunit mock generator works if you try and mock a class
-        // that has already been used then it just re-uses the first's name
-        // To get around this we have to specify a totally random name for the second mock object
+        // Due to the way the PHPUnit mock generator works, if you try to mock a class that has already been used, it
+        // reuses the name of the first mock.
+        // To get around this, we have to specify a unique name for the second mock object.
         $reader1 = $this->createMock('Kohana\Config\Reader');
         $reader2 = $this->getMockBuilder('Kohana\Config\Reader')
             ->setMockClassName('MY_AWESOME_READER')
@@ -226,7 +226,7 @@ class ConfigTest extends TestCase
     {
         $this->expectException(Exception::class);
 
-        // The following code should throw an exception and phpunit will catch / handle it
+        // The following code should throw an exception and PHPUnit will catch / handle it
         $config = new Config;
 
         $config->load('random');
@@ -293,7 +293,7 @@ class ConfigTest extends TestCase
      */
     public function test_config_is_loaded_from_top_to_bottom_of_stack()
     {
-        $group_name = 'lolumns';
+        $group_name = 'columns';
 
         $reader1 = $this->getMockBuilder('Kohana\Config\Reader')
             ->onlyMethods(['load'])

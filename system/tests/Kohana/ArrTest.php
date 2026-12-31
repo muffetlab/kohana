@@ -56,8 +56,8 @@ class ArrTest extends TestCase
             ],
             // That static callbacks are parsed into arrays
             [
-                'kohana::appify(this)',
-                [['kohana', 'appify'], ['this']]
+                'kohana::apply(this)',
+                [['kohana', 'apply'], ['this']]
             ],
             // Spaces are preserved in parameters
             [
@@ -94,7 +94,7 @@ class ArrTest extends TestCase
             [
                 [
                     'kohana' => 'awesome',
-                    'blueflame' => 'was'
+                    'blue flame' => 'was'
                 ],
                 ['kohana', 'cakephp', 'symfony'],
                 null,
@@ -470,7 +470,7 @@ class ArrTest extends TestCase
                 2 => [
                     'name' => 'john',
                     'interests' => [
-                        'hocky' => ['length' => 2],
+                        'hockey' => ['length' => 2],
                         'football' => []
                     ]
                 ],

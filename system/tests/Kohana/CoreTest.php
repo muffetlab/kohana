@@ -109,9 +109,9 @@ class CoreTest extends TestCase
      */
     public function test_find_file_returns_false_or_array_on_failure()
     {
-        $this->assertFalse(Kohana::find_file('configy', 'zebra'));
+        $this->assertFalse(Kohana::find_file('nonexistent', 'zebra'));
 
-        $this->assertSame([], Kohana::find_file('configy', 'zebra', null, true));
+        $this->assertSame([], Kohana::find_file('nonexistent', 'zebra', null, true));
     }
 
     /**
@@ -127,7 +127,7 @@ class CoreTest extends TestCase
         $this->assertIsArray($files);
         $this->assertGreaterThan(3, count($files));
 
-        $this->assertSame([], Kohana::list_files('geshmuck'));
+        $this->assertSame([], Kohana::list_files('nonexistent'));
     }
 
     /**
@@ -400,9 +400,9 @@ class CoreTest extends TestCase
     }
 
     /**
-     * Tests \Kohana\Kohana::include_paths()
+     * Tests \Kohana\Kohana::include_paths().
+     * The include paths must contain the APPPATH and SYSPATH.
      *
-     * The include paths must contain the apppath and syspath
      * @test
      * @covers \Kohana\Kohana::include_paths
      * @throws Exception

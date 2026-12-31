@@ -88,7 +88,7 @@ class FeedTest extends TestCase
     }
 
     /**
-     * Provides test data for test_create()
+     * Provides test data for testCreate().
      *
      * @return array
      */
@@ -143,15 +143,15 @@ class FeedTest extends TestCase
      *
      * @param array $info info to pass
      * @param array $items items to add
-     * @param array $enviroment Server environment data.
+     * @param array $environment Server environment data
      * @param array $matcher_item XML matcher structure for the main item.
      * @param array $matchers_image Array of XML matcher structures for image elements.
      * @throws Exception
      * @throws ReflectionException
      */
-    public function test_create(array $info, array $items, array $enviroment, array $matcher_item, array $matchers_image)
+    public function testCreate(array $info, array $items, array $environment, array $matcher_item, array $matchers_image)
     {
-        $this->setEnvironment($enviroment);
+        $this->setEnvironment($environment);
 
         $this->assertSelectEquals($matcher_item[0], $matcher_item[1], true, Feed::create($info, $items), '', false);
 

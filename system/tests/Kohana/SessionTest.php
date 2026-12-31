@@ -110,7 +110,7 @@ class SessionTest extends TestCase
     public function test_constructor_loads_session_with_session_id()
     {
         $config = [];
-        $session_id = 'lolums';
+        $session_id = 'test_session_id';
 
         // Don't auto-call constructor, we need to set up the mock first
         $session = $this->getMockBuilder('Kohana\Session')
@@ -270,9 +270,9 @@ class SessionTest extends TestCase
     {
         $session = $this->getMockSession();
 
-        $session->set('arkward', null);
+        $session->set('awkward', null);
 
-        $this->assertSame(null, $session->get('arkward', 'uh oh'));
+        $this->assertSame(null, $session->get('awkward', 'uh oh'));
     }
 
     /**
@@ -376,7 +376,7 @@ class SessionTest extends TestCase
             // If driver returns array then just load it up
             [
                 [],
-                'wacka_wacka',
+                'wacky_wacky',
                 []
             ],
             [
@@ -387,7 +387,7 @@ class SessionTest extends TestCase
             // If it's a string and encryption is disabled (by default), base64_decode and unserialize it
             [
                 ['dead' => 'arrival'],
-                'lolums',
+                'test_session_id',
                 'YToxOntzOjQ6ImRlYWQiO3M6NzoiYXJyaXZhbCI7fQ=='
             ],
         ];
@@ -431,7 +431,7 @@ class SessionTest extends TestCase
     {
         $session = $this->getMockSession();
 
-        $new_session_id = 'asdnoawdnoainf';
+        $new_session_id = 'fresh_start';
 
         $session->expects($this->once())
             ->method('_regenerate')

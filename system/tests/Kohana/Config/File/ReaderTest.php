@@ -48,13 +48,13 @@ class ReaderTest extends TestCase
      */
     public function test_constructor_sets_search_dir_from_param()
     {
-        $reader = new Reader('gafloog');
+        $reader = new Reader('foobar');
 
         $reflection = new ReflectionClass($reader);
         $property = $reflection->getProperty('_directory');
         $property->setAccessible(true);
 
-        $this->assertSame('gafloog', $property->getValue($reader));
+        $this->assertSame('foobar', $property->getValue($reader));
     }
 
     /**
@@ -66,7 +66,7 @@ class ReaderTest extends TestCase
      */
     public function test_load_returns_empty_array_if_conf_dir_dnx()
     {
-        $config = new Reader('gafloogle');
+        $config = new Reader('foobar');
 
         $this->assertSame([], $config->load('values'));
     }
@@ -82,7 +82,7 @@ class ReaderTest extends TestCase
     {
         $config = new Reader;
 
-        $this->assertSame([], $config->load('gafloogle'));
+        $this->assertSame([], $config->load('foobar'));
     }
 
     /**

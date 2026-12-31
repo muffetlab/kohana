@@ -25,7 +25,7 @@ use ReflectionException;
  */
 class HTTPTest extends TestCase
 {
-    protected $_inital_request;
+    protected $initialRequest;
 
     /**
      * Sets up the environment
@@ -41,7 +41,7 @@ class HTTPTest extends TestCase
         Kohana::$config->load('url')->set('trusted_hosts', [
             'www\.example\.com'
         ]);
-        $this->_initial_request = Request::$initial;
+        $this->initialRequest = Request::$initial;
         Request::$initial = new Request('/');
     }
 
@@ -55,7 +55,7 @@ class HTTPTest extends TestCase
     public function tearDown(): void
     // @codingStandardsIgnoreEnd
     {
-        Request::$initial = $this->_initial_request;
+        Request::$initial = $this->initialRequest;
         parent::tearDown();
     }
 

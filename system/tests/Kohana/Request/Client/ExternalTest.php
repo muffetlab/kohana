@@ -78,9 +78,9 @@ class ExternalTest extends TestCase
                 []
             ],
             [
-                ['foo' => 'bar', 'stfu' => 'snafu'],
+                ['foo' => 'bar', 'baz' => 'qux'],
                 null,
-                ['foo' => 'bar', 'stfu' => 'snafu']
+                ['foo' => 'bar', 'baz' => 'qux']
             ],
             [
                 'foo',
@@ -121,8 +121,8 @@ class ExternalTest extends TestCase
      */
     public function provider_execute(): array
     {
-        $json = '{"foo": "bar", "snafu": "stfu"}';
-        $post = ['foo' => 'bar', 'snafu' => 'stfu'];
+        $json = '{"foo": "bar", "baz": "qux"}';
+        $post = ['foo' => 'bar', 'baz' => 'qux'];
 
         return [
             [

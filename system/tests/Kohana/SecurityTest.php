@@ -27,7 +27,7 @@ class SecurityTest extends TestCase
     public function provider_encode_php_tags(): array
     {
         return [
-            ["&lt;?php echo 'helloo'; ?&gt;", "<?php echo 'helloo'; ?>"],
+            ["&lt;?php echo 'hello'; ?&gt;", "<?php echo 'hello'; ?>"],
         ];
     }
 

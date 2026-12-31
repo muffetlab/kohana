@@ -33,7 +33,7 @@ use Kohana\Unittest\TestCase;
  */
 class RequestTest extends TestCase
 {
-    protected $_inital_request;
+    protected $initialRequest;
 
     /**
      * @throws Exception
@@ -45,7 +45,7 @@ class RequestTest extends TestCase
     {
         parent::setUp();
         Kohana::$config->load('url')->set('trusted_hosts', ['localhost']);
-        $this->_initial_request = Request::$initial;
+        $this->initialRequest = Request::$initial;
         Request::$initial = new Request('/');
     }
 
@@ -53,7 +53,7 @@ class RequestTest extends TestCase
     public function tearDown(): void
     // @codingStandardsIgnoreEnd
     {
-        Request::$initial = $this->_initial_request;
+        Request::$initial = $this->initialRequest;
         parent::tearDown();
     }
 
@@ -396,12 +396,12 @@ class RequestTest extends TestCase
     }
 
     /**
-     * Provides data for test_uri_only_trimed_on_internal()
+     * Provides data for testUriOnlyTrimmedOnInternal().
      *
      * @return  array
      * @throws RequestException
      */
-    public function provider_uri_only_trimed_on_internal(): array
+    public function providerUriOnlyTrimmedOnInternal(): array
     {
         // issue #3967: inject the route so that we don't conflict with the application's default route
         $route = new Route('(<controller>(/<action>))');
@@ -429,14 +429,12 @@ class RequestTest extends TestCase
     }
 
     /**
-     * Tests that the URI supplied to Request is only trimed
-     * for internal requests.
+     * Tests that the URI supplied to Request is only trimmed for internal requests.
      *
-     * @dataProvider provider_uri_only_trimed_on_internal
-     *
+     * @dataProvider providerUriOnlyTrimmedOnInternal
      * @return void
      */
-    public function test_uri_only_trimed_on_internal(Request $request, $expected)
+    public function testUriOnlyTrimmedOnInternal(Request $request, $expected)
     {
         $this->assertSame($request->uri(), $expected);
     }

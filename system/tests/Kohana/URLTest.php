@@ -58,7 +58,7 @@ class URLTest extends TestCase
     // @codingStandardsIgnoreEnd
 
     /**
-     * Provides test data for test_base()
+     * Provides test data for testBase().
      *
      * @return array
      * @throws Exception
@@ -172,13 +172,14 @@ class URLTest extends TestCase
      * @param mixed $protocol Parameter for Url::base()
      * @param bool $index Parameter for Url::base()
      * @param string $expected Expected URL
-     * @param array $enviroment Array of environment vars to change @see URLTest::setEnvironment()
+     * @param array $environment Array of environment vars to change
+     * @see URLTest::setEnvironment()
      * @throws Exception
      * @throws ReflectionException
      */
-    public function test_base($protocol, bool $index, string $expected, array $enviroment = [])
+    public function testBase($protocol, bool $index, string $expected, array $environment = [])
     {
-        $this->setEnvironment($enviroment);
+        $this->setEnvironment($environment);
 
         $this->assertSame(
             $expected, URL::base($protocol, $index)
@@ -186,7 +187,7 @@ class URLTest extends TestCase
     }
 
     /**
-     * Provides test data for test_site()
+     * Provides test data for testSite().
      *
      * @return array
      */
@@ -285,13 +286,13 @@ class URLTest extends TestCase
      * @param string $uri URI to use
      * @param mixed $protocol Protocol to use
      * @param string $expected Expected result
-     * @param array $enviroment Array of environment vars to set
+     * @param array $environment Array of environment vars to set
      * @throws Exception
      * @throws ReflectionException
      */
-    public function test_site(string $uri, $protocol, string $expected, array $enviroment = [])
+    public function testSite(string $uri, $protocol, string $expected, array $environment = [])
     {
-        $this->setEnvironment($enviroment);
+        $this->setEnvironment($environment);
 
         $this->assertSame(
             $expected, URL::site($uri, $protocol)
@@ -354,8 +355,8 @@ class URLTest extends TestCase
             ],
             // Excessive white space is removed and replaced with 1 char
             [
-                'thissssss-is-it',
-                'THISSSSSS         IS       IT  ',
+                'this-is-it',
+                'THIS         IS       IT  ',
                 '-'
             ],
             // separator is either - (dash) or _ (underscore) & others are converted to underscores
@@ -512,16 +513,16 @@ class URLTest extends TestCase
      *
      * @test
      * @dataProvider provider_query
-     * @param array $enviroment Set environment
+     * @param array $environment Set environment
      * @param string $expected Expected result
      * @param array|null $params Query string
      * @param bool $use_get Combine with GET parameters
      * @throws Exception
      * @throws ReflectionException
      */
-    public function test_query(array $enviroment, string $expected, ?array $params, bool $use_get = true)
+    public function testQuery(array $environment, string $expected, ?array $params, bool $use_get = true)
     {
-        $this->setEnvironment($enviroment);
+        $this->setEnvironment($environment);
 
         $this->assertSame(
             $expected, URL::query($params, $use_get)
@@ -537,14 +538,14 @@ class URLTest extends TestCase
         return [
             // data set #0
             [
-                'givenhost',
+                'given-host',
                 ['list-of-trusted-hosts'],
                 false
             ],
             // data set #1
             [
-                'givenhost',
-                ['givenhost', 'example\.com'],
+                'given-host',
+                ['given-host', 'example\.com'],
                 true
             ],
             // data set #2
