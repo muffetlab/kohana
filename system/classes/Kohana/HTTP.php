@@ -188,26 +188,4 @@ abstract class HTTP
 
         return new HTTP\Header($headers);
     }
-
-    /**
-     * Processes an array of key value pairs and encodes
-     * the values to meet RFC 3986
-     *
-     * @param   array   $params  Params
-     * @return  string
-     */
-    public static function www_form_urlencode(array $params = []): string
-    {
-        if (!$params)
-            return '';
-
-        $encoded = [];
-
-        foreach ($params as $key => $value) {
-            $encoded[] = $key . '=' . rawurlencode($value);
-        }
-
-        return implode('&', $encoded);
-    }
-
 }

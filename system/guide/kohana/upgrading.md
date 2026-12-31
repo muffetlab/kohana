@@ -201,9 +201,12 @@ The bundled benchmark classes (`Bench_*`, now `\Kohana\Bench\*`) had their bench
 
 ## Removed members
 
+Members below are listed under their 4.0 fully qualified names; see the complete class name mapping below for the corresponding 3.5 names.
+
 - `\Kohana\Core::deinit()` has been removed; `\Kohana\Kohana::init()` runs once per request and has no teardown counterpart.
 - `\Kohana\Core::$magic_quotes`, `\Kohana\Core::$safe_mode`, `\Kohana\Core::$server_name`, `\Kohana\Core::$hostnames`, and the `FILE_CACHE` constant have been removed. `\Kohana\Core::sanitize()` no longer strips slashes from strings because `$magic_quotes` relied on `get_magic_quotes_gpc()`, which always returns `false` on supported PHP versions. `\Kohana\Response::send_file()` now calls `set_time_limit(0)` unconditionally because PHP's `safe_mode` feature has been removed.
 - `\Kohana\Database\Query\Builder::reset()` and its overrides in the Select, Insert, Update, Delete, and Join builders have been removed. Create a new builder instance instead of reusing and resetting an existing one.
+- `\Kohana\HTTP::www_form_urlencode()` has been removed. Use `http_build_query($params, '', '&', PHP_QUERY_RFC3986)` for the same RFC 3986 encoding, which also encodes keys and handles nested arrays.
 - The deprecated `Memcache` and `Wincache` cache drivers have been removed. Use `Memcached` or `Apcu` instead.
 - The `master` argument of `\Kohana\Image::resize()` should now be one of `AUTO`, `INVERSE`, `NONE` or `PRECISE`. `WIDTH` and `HEIGHT` are retained as internal resize modes and passing them still computes the same dimensions, but that usage is no longer documented; pass `null` for the dimension to be scaled proportionally (e.g. `resize(500, null)` or `resize(null, 500)`).
 
