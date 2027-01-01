@@ -342,60 +342,6 @@ class Kohana_Request implements HTTP_Request
     }
 
     /**
-     * Parses an Accept header and returns an array (type => quality) of the
-     * accepted types, ordered by quality.
-     *
-     *     $accept = Request::_parse_accept($header, $defaults);
-     *
-     * @param string $header Header to parse
-     * @param array|null $accepts Default values
-     * @return  array
-     */
-    protected static function _parse_accept(string &$header, array $accepts = null): array
-    {
-        if (!empty($header)) {
-            // Get all the types
-            $types = explode(',', $header);
-
-            foreach ($types as $type) {
-                // Split the type into parts
-                $parts = explode(';', $type);
-
-                // Make the type only the MIME
-                $type = trim(array_shift($parts));
-
-                // Default quality is 1.0
-                $quality = 1.0;
-
-                foreach ($parts as $part) {
-                    // Prevent undefined $value notice below
-                    if (strpos($part, '=') === false)
-                        continue;
-
-                    // Separate the key and value
-                    list ($key, $value) = explode('=', trim($part));
-
-                    if ($key === 'q') {
-                        // There is a quality for this type
-                        $quality = (float) trim($value);
-                    }
-                }
-
-                // Add the accept type and quality
-                $accepts[$type] = $quality;
-            }
-        }
-
-        // Make sure that accepts is an array
-        $accepts = (array) $accepts;
-
-        // Order by quality
-        arsort($accepts);
-
-        return $accepts;
-    }
-
-    /**
      * @var  string  the x-requested-with header which most likely
      *               will be xmlhttprequest
      */
